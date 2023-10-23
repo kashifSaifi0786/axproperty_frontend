@@ -1,0 +1,138 @@
+import React from "react";
+import AuthBack from "./AuthBack";
+import { Box, Button, TextField } from "@mui/material";
+import { Formik } from "formik";
+import Logo from "../../assets/AuthLogo.svg";
+import { useDispatch } from "react-redux";
+import { userLogin } from "../../store/actions/authActions";
+
+const Login = () => {
+  const dispatch = useDispatch();
+
+  return (
+    <Box sx={{ height: "100%" }}>
+      <AuthBack />
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "100%",
+        }}
+      >
+        <Box sx={{ position: "relative" }}>
+          <Box
+            sx={{
+              position: "absolute",
+              bgcolor: "white",
+              top: -6,
+              left: -76,
+              height: "380px",
+              width: "380px",
+              transform: "rotate(45deg)",
+              boxShadow: "2px 3px 14px 0px #00000026",
+              borderRadius: 3,
+              zIndex: -1,
+            }}
+          ></Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              alignItems: "center",
+            }}
+          >
+            <img
+              src={Logo}
+              alt="Logo"
+              style={{
+                height: "80px",
+                width: "120px",
+              }}
+            />
+            <Box sx={{ fontWeight: "bold", fontSize: "1.5rem", my: 1 }}>
+              Login
+            </Box>
+
+            {/* form starts */}
+            <Formik
+              initialValues={{ email: "", password: "" }}
+              validate={(values) => {
+                const errors = {};
+                if (!values.email) {
+                  errors.email = "Required";
+                } else if (!values.password) {
+                  errors.password = "Password is Required";
+                } else if (
+                  !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)
+                ) {
+                  errors.email = "Invalid email address";
+                }
+                return errors;
+              }}
+              onSubmit={async (values, { setSubmitting }) => {
+                const res = await dispatch(userLogin(values));
+                // type = user/login/fulfilled
+                //navigate using this
+              }}
+            >
+              {({
+                values,
+                errors,
+                touched,
+                handleChange,
+                handleSubmit,
+                handleBlur,
+              }) => (
+                <form
+                  onSubmit={handleSubmit}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 16,
+                    alignItems: "center",
+                  }}
+                >
+                  <TextField
+                    type="email"
+                    name="email"
+                    size="small"
+                    placeholder="Email Address"
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    value={values.email}
+                  />
+                  {errors.email && touched.email && (
+                    <div style={{ color: "red" }}>{errors.email}</div>
+                  )}
+                  <TextField
+                    type="password"
+                    name="password"
+                    size="small"
+                    placeholder="password"
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    value={values.password}
+                  />
+                  {errors.password && touched.password && (
+                    <div style={{ color: "red" }}>{errors.password}</div>
+                  )}
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    sx={{ width: "fit-content" }}
+                  >
+                    Login
+                  </Button>
+                </form>
+              )}
+            </Formik>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+export default Login;
