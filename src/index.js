@@ -9,6 +9,8 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { ThemeProvider } from "@emotion/react";
+import { theme } from "./theme";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -16,7 +18,9 @@ root.render(
     <ReduxProvider store={store}>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <ToastContainer theme="colored" />
-        <App />
+        <ThemeProvider theme={theme}>
+          <App />
+        </ThemeProvider>
       </LocalizationProvider>
     </ReduxProvider>
   </React.StrictMode>

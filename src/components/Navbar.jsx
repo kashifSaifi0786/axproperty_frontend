@@ -34,21 +34,25 @@ const Navbar = () => {
             sx={{ display: "flex", alignItems: "center", fontWeight: "bold" }}
           >
             <Dashboard />
-            <Box>Dashboard</Box>
+            <Box>Leads</Box>
           </Box>
           <Box
             sx={{ display: "flex", alignItems: "center", fontWeight: "bold" }}
           >
             <Dashboard />
-            <Box>Dashboard</Box>
+            <Box>Meetings</Box>
           </Box>
           <Box
-            sx={{ display: "flex", alignItems: "center", fontWeight: "bold" }}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              fontWeight: "bold",
+            }}
           >
             <Dashboard />
-            <Box>Dashboard</Box>
+            <Box>Bookings</Box>
           </Box>
-          <Button variant="contained" sx={{ bgcolor: "#FFC857" }}>
+          <Button variant="contained" color="custom">
             User
           </Button>
         </Box>
