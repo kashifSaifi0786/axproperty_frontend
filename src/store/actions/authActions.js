@@ -20,6 +20,7 @@ export const userLogin = createAsyncThunk(
       );
 
       localStorage.setItem("token", data.token);
+      localStorage.setItem("info", JSON.stringify(data));
       toast.success("Login successfully");
       return data;
     } catch (error) {

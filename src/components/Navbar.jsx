@@ -1,6 +1,7 @@
 import React from "react";
-import { Box, Button } from "@mui/material";
-import { Dashboard } from "@mui/icons-material";
+import { Box } from "@mui/material";
+import { Dashboard, Group, Person, SupportAgent } from "@mui/icons-material";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   return (
@@ -21,40 +22,98 @@ const Navbar = () => {
             ml: "auto",
             display: "flex",
             alignItems: "center",
-            gap: "3rem",
+            gap: "2rem",
           }}
         >
-          <Box
-            sx={{ display: "flex", alignItems: "center", fontWeight: "bold" }}
-          >
-            <Dashboard />
-            <Box>Dashboard</Box>
-          </Box>
-          <Box
-            sx={{ display: "flex", alignItems: "center", fontWeight: "bold" }}
-          >
-            <Dashboard />
-            <Box>Leads</Box>
-          </Box>
-          <Box
-            sx={{ display: "flex", alignItems: "center", fontWeight: "bold" }}
-          >
-            <Dashboard />
-            <Box>Meetings</Box>
-          </Box>
-          <Box
+          <Link to={"/"}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                fontWeight: "bold",
+                gap: 1,
+                p: 1,
+                borderRadius: 2,
+              }}
+            >
+              <Dashboard />
+              <Box>Dashboard</Box>
+            </Box>
+          </Link>
+          <Link to={"/"}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                fontWeight: "bold",
+                gap: 1,
+                p: 1,
+                borderRadius: 2,
+              }}
+            >
+              <Person />
+              <Box>Leads</Box>
+            </Box>
+          </Link>
+
+          <Link to={"/"}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                fontWeight: "bold",
+                gap: 1,
+                p: 1,
+                borderRadius: 2,
+              }}
+            >
+              <Group />
+              <Box>Meetings</Box>
+            </Box>
+          </Link>
+
+          <Link to={"/"}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                fontWeight: "bold",
+                gap: 1,
+                p: 1,
+                borderRadius: 2,
+              }}
+            >
+              <Dashboard />
+              <Box>Bookings</Box>
+            </Box>
+          </Link>
+          {/* <Box
             sx={{
               display: "flex",
               alignItems: "center",
               fontWeight: "bold",
+              gap: 1,
             }}
           >
-            <Dashboard />
-            <Box>Bookings</Box>
-          </Box>
-          <Button variant="contained" color="custom">
-            User
-          </Button>
+            <SupportAgent />
+            <Box>Users</Box>
+          </Box> */}
+          <Link to={"/users"}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                fontWeight: "bold",
+                gap: 1,
+                p: 1,
+                borderRadius: 2,
+                bgcolor: "custom.main",
+              }}
+            >
+              <SupportAgent />
+              <Box>Users</Box>
+            </Box>
+          </Link>
         </Box>
       </Box>
     </Box>

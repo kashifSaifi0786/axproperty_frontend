@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
 
 const initialState = {
   users: [],
@@ -8,9 +9,7 @@ const initialState = {
 
 export const getUsers = createAsyncThunk("usersList", async (thunkApi) => {
   try {
-    const { data } = await axios.get("http://localhost:5000/api/user", {
-      headers: { token: `Bearer ${localStorage.getItem("token")}` },
-    });
+    const { data } = await API_AXIOS.get(Apis.users);
 
     return data;
   } catch (err) {

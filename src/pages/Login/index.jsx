@@ -5,9 +5,11 @@ import { Formik } from "formik";
 import Logo from "../../assets/AuthLogo.svg";
 import { useDispatch } from "react-redux";
 import { userLogin } from "../../store/actions/authActions";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   return (
     <Box sx={{ height: "100%" }}>
@@ -72,7 +74,10 @@ const Login = () => {
                 return errors;
               }}
               onSubmit={async (values, { setSubmitting }) => {
-                const res = await dispatch(userLogin(values));
+                const { type } = await dispatch(userLogin(values));
+                if (type === "user/login/fulfilled") {
+                  navigate("/users");
+                }
                 // type = user/login/fulfilled
                 //navigate using this
               }}

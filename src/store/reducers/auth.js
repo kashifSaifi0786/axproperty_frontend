@@ -1,8 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { userLogin } from "../actions/authActions";
 
+const userInfo = localStorage.getItem("info");
+
 const initialState = {
-  auth: null,
+  auth: JSON.parse(userInfo) || null,
   loading: false,
 };
 

@@ -1,8 +1,15 @@
-import "./App.css";
+import { lazy } from "react";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
-import Login from "./pages/Login";
+import Loadable from "./components/Loadable";
+// import Login from "./pages/Login";
 import MainLayout from "./layouts/MainLayout";
-import Test from "./pages/Test";
+// import UserList from "./pages/Users/UserList";
+import "./App.css";
+
+//lazy loading
+const Login = Loadable(lazy(() => import("./pages/Login")));
+const UserList = Loadable(lazy(() => import("./pages/Users/UserList")));
+const AddUser = Loadable(lazy(() => import("./pages/Users/AddUser")));
 
 function App() {
   const router = createBrowserRouter([
@@ -11,12 +18,16 @@ function App() {
       element: <Login />,
     },
     {
-      path: "/axproperty",
+      path: "/",
       element: <MainLayout />,
       children: [
         {
           path: "users",
-          element: <Test />,
+          element: <UserList />,
+        },
+        {
+          path: "users/addUser",
+          element: <AddUser />,
         },
       ],
     },
