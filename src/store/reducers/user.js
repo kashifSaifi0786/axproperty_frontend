@@ -28,7 +28,6 @@ export const userSlice = createSlice({
     });
     builder.addCase(getUsers.fulfilled, (state, { payload }) => {
       state.usersLoading = false;
-      console.log(payload);
       state.users = payload;
     });
     builder.addCase(getUsers.rejected, (state) => {

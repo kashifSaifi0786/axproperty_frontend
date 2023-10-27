@@ -5,7 +5,12 @@ const Apis = {
   login: baseUrl + "auth/login",
   users: baseUrl + "user",
   leads: baseUrl + "lead",
-  meetings: baseUrl + "meeting",
+  meeting: baseUrl + "meeting",
+  team: baseUrl + "team",
+  leadUpdateById: baseUrl + "lead/leadUpdateById/",
+  teamUpdatedById: baseUrl + "team/teamUpdateById/",
+  leadAssignById: baseUrl + "lead/leadAssignById",
+  updateMeetingById: baseUrl + "meeting/updateMeetingById/",
 };
 
 export default Apis;

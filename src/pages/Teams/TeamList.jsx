@@ -1,0 +1,133 @@
+import { Box, Menu, MenuItem } from "@mui/material";
+import React, { useState } from "react";
+import Header from "../../components/User/Header";
+import BasicTable from "../../components/BasicTable";
+import { useDispatch, useSelector } from "react-redux";
+import { MoreVert } from "@mui/icons-material";
+import { Link } from "react-router-dom";
+import ConfirmDialog from "../../components/ConfirmDialog";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import { toast } from "react-toastify";
+import { getTeams } from "../../store/reducers/team";
+
+const TeamList = () => {
+  const { teams } = useSelector((state) => state.teams);
+
+  const columns = [
+    { field: "_id", headerName: "ID", minWidth: 150, flex: 1 },
+    {
+      field: "name",
+      headerName: "Name",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "srManager",
+      headerName: "Sr. Manager",
+      valueGetter: (params) => params.row.srManager?.name,
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "manager",
+      headerName: "Manager",
+      valueGetter: (params) => params.row.manager?.name,
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "teamLead",
+      headerName: "Team Lead",
+      valueGetter: (params) => params.row.teamLead?.name,
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "agents",
+      headerName: "Agents",
+      valueGetter: (params) => params.row.agents.length,
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "action",
+      headerName: "Action",
+      renderCell: (params) => <More {...params} />,
+      minWidth: 150,
+      flex: 1,
+    },
+  ];
+  return (
+    <Box>
+      <Header />
+      <BasicTable columns={columns} rows={teams} getRowId={(row) => row._id} />
+    </Box>
+  );
+};
+
+const More = (params) => {
+  const dispatch = useDispatch();
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const [openDialog, setOpenDialog] = useState(false);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const openDeleteDialog = () => {
+    setOpenDialog(true);
+  };
+
+  const closeDialog = () => {
+    setOpenDialog(false);
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await API_AXIOS.delete(`${Apis.team}/${id}`);
+      toast.success("Team deleted successfully");
+      closeDialog();
+      handleClose();
+      dispatch(getTeams());
+    } catch (err) {
+      toast.error(err?.response?.message || err);
+    }
+  };
+
+  return (
+    <>
+      <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        <Link to={`/users/teams/${params.row._id}`}>
+          <MenuItem>View Detials</MenuItem>
+        </Link>
+        <Link to={`/users/addTeam?id=${params.row._id}`}>
+          <MenuItem>Edit</MenuItem>
+        </Link>
+        <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+      </Menu>
+      <ConfirmDialog
+        open={openDialog}
+        title={`Are you sure, you want to delete ${params.row.name}`}
+        actionButtonLabel={"Delete"}
+        handleConfirm={() => handleDelete(params.row._id)}
+        handleClose={closeDialog}
+      />
+    </>
+  );
+};
+
+export default TeamList;

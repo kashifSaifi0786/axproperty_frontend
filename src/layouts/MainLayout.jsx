@@ -6,6 +6,8 @@ import Header from "../components/Header";
 import { useDispatch, useSelector } from "react-redux";
 import { getLeads } from "../store/reducers/lead";
 import { getUsers } from "../store/reducers/user";
+import { getTeams } from "../store/reducers/team";
+import { getMeetings } from "../store/reducers/meeting";
 
 const MainLayout = () => {
   const navigate = useNavigate();
@@ -13,6 +15,8 @@ const MainLayout = () => {
   const { auth } = useSelector((state) => state.auth);
   const { leads } = useSelector((state) => state.leads);
   const { users } = useSelector((state) => state.users);
+  const { teams } = useSelector((state) => state.teams);
+  const { meetings } = useSelector((state) => state.meetings);
 
   useEffect(() => {
     if (!auth) {
@@ -27,6 +31,12 @@ const MainLayout = () => {
     if (users.length === 0) {
       dispatch(getUsers());
     }
+    if (teams.length === 0) {
+      dispatch(getTeams());
+    }
+    if (meetings.length === 0) {
+      dispatch(getMeetings());
+    }
   }, [dispatch]);
 
   useEffect(() => {
@@ -37,7 +47,7 @@ const MainLayout = () => {
     <Box>
       <Header />
       <Navbar />
-      <Box sx={{ px: "1.5rem", mb: 1 }}>
+      <Box sx={{ px: "1.5rem", pb: 4 }}>
         <Outlet />
       </Box>
     </Box>

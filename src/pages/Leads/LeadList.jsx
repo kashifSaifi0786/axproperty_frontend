@@ -1,0 +1,300 @@
+import {
+  Autocomplete,
+  Box,
+  Button,
+  IconButton,
+  Menu,
+  MenuItem,
+  TextField,
+} from "@mui/material";
+import React, { useState } from "react";
+import BasicTable from "../../components/BasicTable";
+import { useDispatch, useSelector } from "react-redux";
+import Header from "../../components/Lead/Header";
+import { Assignment, Delete, MoreVert } from "@mui/icons-material";
+import { Link } from "react-router-dom";
+import BasicSelect from "../../components/BasicSelect";
+import BasicDialog from "../../components/BasicDialog";
+import { API_AXIOS } from "../../http/interceptor";
+import { getLeads } from "../../store/reducers/lead";
+import Apis from "../../utils/apis";
+import { toast } from "react-toastify";
+import ConfirmDialog from "../../components/ConfirmDialog";
+
+const LeadList = () => {
+  const dispatch = useDispatch();
+  const { leads } = useSelector((state) => state.leads);
+  const [open, setOpen] = useState(false);
+  const [openDelete, setOpenDelete] = useState(false);
+  const [rowSelectionModel, setRowSelectionModel] = useState([]);
+
+  const handleClickOpen = (lead) => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setRowSelectionModel([]);
+    setOpen(false);
+  };
+
+  const handleDelete = async () => {
+    try {
+      const { data } = await API_AXIOS.post(
+        `http://localhost:5000/api/lead/deleteLeadsByIds`,
+        rowSelectionModel
+      );
+      setRowSelectionModel([]);
+      dispatch(getLeads());
+      toast.success(data);
+      setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+  };
+
+  const columns = [
+    { field: "_id", headerName: "ID", minWidth: 150, flex: 1 },
+    {
+      field: "name",
+      headerName: "Name",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "clientName",
+      headerName: "Client Name",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "clientMobile",
+      headerName: "Client Mobile",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "self",
+      headerName: "Self",
+      valueGetter: (params) => (params.row.self ? "yes" : "No"),
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "clientEmail",
+      headerName: "Client Email",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "whatsapp",
+      headerName: "Whatsapp Link",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "action",
+      headerName: "Action",
+      renderCell: (params) => <More {...params} />,
+      sortable: false,
+      minWidth: 150,
+      flex: 1,
+    },
+  ];
+
+  return (
+    <Box>
+      <Header />
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "end",
+          px: 2,
+        }}
+      >
+        <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+          <Delete />
+        </IconButton>
+        <IconButton sx={{ ml: 1 }} color="custom" onClick={handleClickOpen}>
+          <Assignment />
+        </IconButton>
+      </Box>
+      {/* <Button variant="contained" onClick={handleClickOpen} sx={{ mr: 1 }}>
+        Assign
+      </Button> */}
+      <BasicTable
+        columns={columns}
+        rows={leads}
+        getRowId={(row) => row._id}
+        onRowSelectionModelChange={(newRowSelectionModel) => {
+          setRowSelectionModel(newRowSelectionModel);
+        }}
+        rowSelectionModel={rowSelectionModel}
+      />
+      <ConfirmDialog
+        open={openDelete}
+        title={`Are you sure, you want to multiple delete`}
+        actionButtonLabel={"Delete"}
+        handleConfirm={handleDelete}
+        handleClose={() => setOpenDelete(false)}
+      />
+      <BasicDialog open={open} handleClose={handleClose} title={"Assign Lead"}>
+        <AssignForm handleClose={handleClose} leads={rowSelectionModel} />
+      </BasicDialog>
+    </Box>
+  );
+};
+
+const More = (params) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <>
+      <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        <Link to={`/leads/${params.row._id}`}>
+          <MenuItem>View Detials</MenuItem>
+        </Link>
+        <Link to={`/leads/addLead?id=${params.row._id}`}>
+          <MenuItem>Edit</MenuItem>
+        </Link>
+        <MenuItem onClick={handleClose}>Delete</MenuItem>
+      </Menu>
+    </>
+  );
+};
+
+const AssignForm = ({ leads, handleClose }) => {
+  const dispatch = useDispatch();
+  const { users } = useSelector((state) => state.users);
+  const { auth } = useSelector((state) => state.auth);
+  const [srManager, setSrManager] = useState("");
+  const [value, setValue] = React.useState("");
+  const [inputValue, setInputValue] = React.useState("");
+
+  const handleChange = (e) => {
+    console.log(e.target.value);
+    setSrManager(e.target.value);
+  };
+
+  const filterUsersAuto = (value, type) => {
+    return users
+      ?.filter((user) =>
+        type === "add"
+          ? user.role === value
+          : user.role !== value
+          ? { _id: user._id, value: user.name }
+          : null
+      )
+      .map((user) => ({ id: user._id, label: user.name, role: user.role }));
+  };
+  const filterUsers = (value) => {
+    return users
+      ?.filter((user) =>
+        user.role === value ? { _id: user._id, value: user.name } : null
+      )
+      .map((user) => ({ value: user._id, label: user.name }));
+  };
+
+  const handleSubmit = async () => {
+    console.log({
+      srManager,
+      assign: value?.id || srManager,
+      data: leads,
+    });
+    try {
+      const { data } = await API_AXIOS.put(Apis.leadAssignById, {
+        srManager: auth.role === "sr_manager" ? auth._id : srManager,
+        assign: value.id || srManager,
+        leads,
+      });
+
+      dispatch(getLeads());
+      toast.success("Leads Assigned successfully");
+      handleClose();
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+  };
+
+  return (
+    <Box
+      sx={{
+        minWidth: "20rem",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+      }}
+    >
+      {auth.role === "sup_admin" || auth.role === "sub_admin" ? (
+        <BasicSelect
+          label={"Sr Manager"}
+          items={filterUsers("sr_manager")}
+          name="sr_manager"
+          size="small"
+          value={srManager}
+          handleChange={handleChange}
+        />
+      ) : null}
+      <Autocomplete
+        value={value}
+        onChange={(event, newValue) => {
+          setValue(newValue);
+        }}
+        inputValue={inputValue}
+        onInputChange={(event, newInputValue) => {
+          setInputValue(newInputValue);
+        }}
+        id="controllable-states-demo"
+        options={filterUsersAuto("sr_manager")}
+        renderOption={(props, option) => (
+          <Box
+            component="li"
+            sx={{
+              display: "flex",
+              alignItems: "end",
+              justifyContent: "space-between",
+            }}
+            {...props}
+          >
+            <Box>{option.label}</Box>
+            <Box sx={{ fontSize: "12px", color: "gray", mr: 5 }}>
+              ({option.role})
+            </Box>
+          </Box>
+        )}
+        isOptionEqualToValue={(option, value) => {
+          console.log(option);
+          return value.id === option.id || value.id === "";
+        }}
+        size="small"
+        renderInput={(params) => <TextField {...params} label="Controllable" />}
+      />
+
+      <Button onClick={handleSubmit}>Save</Button>
+    </Box>
+  );
+};
+
+export default LeadList;

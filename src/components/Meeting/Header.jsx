@@ -1,0 +1,27 @@
+import { Box, Button } from "@mui/material";
+import React from "react";
+import { Link } from "react-router-dom";
+
+const Header = () => {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        mb: 2,
+      }}
+    >
+      <Box sx={{ fontWeight: 900, fontSize: "2rem" }}>Meetings</Box>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <Link to={"/meetings/addMeeting"}>
+          <Button variant="contained" color="custom">
+            Add Meetings
+          </Button>
+        </Link>
+      </Box>
+    </Box>
+  );
+};
+
+export default Header;

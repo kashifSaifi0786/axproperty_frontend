@@ -1,12 +1,22 @@
-import { Box } from "@mui/material";
+import { Box, Menu, MenuItem } from "@mui/material";
 import React from "react";
 import Header from "../../components/User/Header";
 import BasicTable from "../../components/BasicTable";
 import { useSelector } from "react-redux";
 import { userTypes } from "../../utils/menuItems";
+import { MoreVert } from "@mui/icons-material";
 
 const UserList = () => {
   const { users } = useSelector((state) => state.users);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
   const columns = [
     {
       field: "_id",
@@ -36,6 +46,24 @@ const UserList = () => {
     {
       field: "action",
       headerName: "Action",
+      renderCell: (params) => (
+        <>
+          <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
+          <Menu
+            id="basic-menu"
+            anchorEl={anchorEl}
+            open={open}
+            onClose={handleClose}
+            MenuListProps={{
+              "aria-labelledby": "basic-button",
+            }}
+          >
+            <MenuItem onClick={handleClose}>View Detials</MenuItem>
+            <MenuItem onClick={handleClose}>Edit</MenuItem>
+            <MenuItem onClick={handleClose}>Delete</MenuItem>
+          </Menu>
+        </>
+      ),
       minWidth: 150,
       flex: 1,
     },
@@ -44,7 +72,6 @@ const UserList = () => {
   return (
     <Box>
       <Header />
-      {/* table */}
       <BasicTable columns={columns} rows={users} getRowId={(row) => row._id} />
     </Box>
   );

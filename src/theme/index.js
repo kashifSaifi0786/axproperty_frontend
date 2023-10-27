@@ -3,7 +3,12 @@ import { createTheme } from "@mui/material";
 export const theme = createTheme({
   palette: {
     custom: {
-      main: "#FFC857",
+      main: "#FDDB32",
+    },
+  },
+  typography: {
+    button: {
+      textTransform: "unset",
     },
   },
 });

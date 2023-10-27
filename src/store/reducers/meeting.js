@@ -1,5 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
 
 const initialState = {
   meetings: [],
@@ -8,9 +10,7 @@ const initialState = {
 
 export const getMeetings = createAsyncThunk("meetingList", async (thunkApi) => {
   try {
-    const { data } = await axios.get("http://localhost:5000/api/meeting", {
-      headers: { token: `Bearer ${localStorage.getItem("token")}` },
-    });
+    const { data } = await API_AXIOS.get(Apis.meeting);
 
     return data;
   } catch (err) {

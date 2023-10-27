@@ -1,20 +1,33 @@
 import React from "react";
-import { Box } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import { Dashboard, Group, Person, SupportAgent } from "@mui/icons-material";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { navItems, userTypes } from "../utils/menuItems";
+
+const types = {
+  ...userTypes,
+  sup_admin: "Super Admin",
+  sub_admin: "Sub Admin",
+};
 
 const Navbar = () => {
+  const { pathname } = useLocation();
+  const { auth } = useSelector((state) => state.auth);
+
   return (
     <Box sx={{ p: "1.5rem", mb: 1 }}>
       <Box sx={{ display: "flex", alignItems: "center" }}>
         <Box>
           <Box sx={{ display: "flex", alignItems: "end", gap: 1 }}>
             <Box sx={{ fontWeight: "bold", fontSize: "2.1rem" }}>
-              Suraj Kumar
+              {auth?.name || "NA"}
             </Box>
-            <Box sx={{ color: "#BFBFBF", fontSize: 20 }}>Senior manager</Box>
+            <Box sx={{ color: "#BFBFBF", fontSize: 20 }}>
+              {types[auth?.role] || "NA"}
+            </Box>
           </Box>
-          <Box sx={{ fontSize: 18 }}>surajkumar@gmail.com</Box>
+          <Box sx={{ fontSize: 18 }}>{auth?.email || "NA"}</Box>
         </Box>
 
         <Box
@@ -25,95 +38,36 @@ const Navbar = () => {
             gap: "2rem",
           }}
         >
-          <Link to={"/"}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                fontWeight: "bold",
-                gap: 1,
-                p: 1,
-                borderRadius: 2,
-              }}
-            >
-              <Dashboard />
-              <Box>Dashboard</Box>
-            </Box>
-          </Link>
-          <Link to={"/"}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                fontWeight: "bold",
-                gap: 1,
-                p: 1,
-                borderRadius: 2,
-              }}
-            >
-              <Person />
-              <Box>Leads</Box>
-            </Box>
-          </Link>
-
-          <Link to={"/"}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                fontWeight: "bold",
-                gap: 1,
-                p: 1,
-                borderRadius: 2,
-              }}
-            >
-              <Group />
-              <Box>Meetings</Box>
-            </Box>
-          </Link>
-
-          <Link to={"/"}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                fontWeight: "bold",
-                gap: 1,
-                p: 1,
-                borderRadius: 2,
-              }}
-            >
-              <Dashboard />
-              <Box>Bookings</Box>
-            </Box>
-          </Link>
-          {/* <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              fontWeight: "bold",
-              gap: 1,
-            }}
-          >
-            <SupportAgent />
-            <Box>Users</Box>
-          </Box> */}
-          <Link to={"/users"}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                fontWeight: "bold",
-                gap: 1,
-                p: 1,
-                borderRadius: 2,
-                bgcolor: "custom.main",
-              }}
-            >
-              <SupportAgent />
-              <Box>Users</Box>
-            </Box>
-          </Link>
+          {navItems.map((item) =>
+            pathname.includes(item.url) ? (
+              <Link to={item.url} key={item.url}>
+                <Button
+                  variant="contained"
+                  color="custom"
+                  startIcon={item.icon}
+                  sx={{ fontWeight: "bold", textTransform: "unset" }}
+                >
+                  {item.title}
+                </Button>
+              </Link>
+            ) : (
+              <Link to={item.url} key={item.url}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    fontWeight: "bold",
+                    gap: 1,
+                    p: 1,
+                    borderRadius: 2,
+                  }}
+                >
+                  {item.icon}
+                  <Box>{item.title}</Box>
+                </Box>
+              </Link>
+            )
+          )}
         </Box>
       </Box>
     </Box>

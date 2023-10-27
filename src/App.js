@@ -10,6 +10,18 @@ import "./App.css";
 const Login = Loadable(lazy(() => import("./pages/Login")));
 const UserList = Loadable(lazy(() => import("./pages/Users/UserList")));
 const AddUser = Loadable(lazy(() => import("./pages/Users/AddUser")));
+const AddTeam = Loadable(lazy(() => import("./pages/Teams/AddTeam")));
+const TeamList = Loadable(lazy(() => import("./pages/Teams/TeamList")));
+const LeadList = Loadable(lazy(() => import("./pages/Leads/LeadList")));
+const AddLead = Loadable(lazy(() => import("./pages/Leads/AddLead")));
+const LeadDetails = Loadable(lazy(() => import("./pages/Leads/LeadDetails")));
+const MeetingList = Loadable(
+  lazy(() => import("./pages/Meetings/MeetingList"))
+);
+const AddMeeting = Loadable(lazy(() => import("./pages/Meetings/AddMeeting")));
+const MeetingDetails = Loadable(
+  lazy(() => import("./pages/Meetings/MeetingDetails"))
+);
 
 function App() {
   const router = createBrowserRouter([
@@ -28,6 +40,38 @@ function App() {
         {
           path: "users/addUser",
           element: <AddUser />,
+        },
+        {
+          path: "users/addTeam",
+          element: <AddTeam />,
+        },
+        {
+          path: "users/teams",
+          element: <TeamList />,
+        },
+        {
+          path: "leads",
+          element: <LeadList />,
+        },
+        {
+          path: "leads/:id",
+          element: <LeadDetails />,
+        },
+        {
+          path: "leads/addLead",
+          element: <AddLead />,
+        },
+        {
+          path: "meetings",
+          element: <MeetingList />,
+        },
+        {
+          path: "meetings/addMeeting",
+          element: <AddMeeting />,
+        },
+        {
+          path: "meetings/:id",
+          element: <MeetingDetails />,
         },
       ],
     },

@@ -19,11 +19,21 @@ const Header = () => {
             Add User
           </Button>
         </Link>
-        <Link to={"/users"}>
+        <Link to={"/users/addTeam"}>
+          <Button variant="contained" color="custom">
+            Add Team
+          </Button>
+        </Link>
+        <Link to={"/users/teams"}>
+          <Button variant="contained" color="custom">
+            View Teams
+          </Button>
+        </Link>
+        {/* <Link to={"/users"}>
           <Button variant="contained" color="custom">
             View User
           </Button>
-        </Link>
+        </Link> */}
       </Box>
     </Box>
   );

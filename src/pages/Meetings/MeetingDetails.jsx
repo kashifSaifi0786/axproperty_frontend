@@ -1,0 +1,265 @@
+import { Box, Button, Grid, TextField } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
+import { formatDate } from "../../utils/commonMethods";
+import dayjs from "dayjs";
+import BasicSelect from "../../components/BasicSelect";
+import { DatePicker } from "@mui/x-date-pickers";
+import { toast } from "react-toastify";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import { getMeetings } from "../../store/reducers/meeting";
+
+const status = [
+  { value: "schedule", label: "Meeting Schedule" },
+  { value: "conducted", label: "Meeting Conducted" },
+];
+
+const MeetingDetails = () => {
+  const { id } = useParams();
+  const dispatch = useDispatch();
+  const { meetings } = useSelector((state) => state.meetings);
+  const { auth } = useSelector((state) => state.auth);
+  const meeting = useSelector((state) =>
+    state.meetings.meetings.find((meet) => meet._id === id)
+  );
+  const [values, setValues] = useState({
+    status: meeting?.status || "",
+    remarks: meeting?.remarks || "",
+    scheduleDate: dayjs(meeting?.scheduleDate) || dayjs(Date.now()),
+  });
+
+  const handleChange = (e) => {
+    setValues((state) => ({ ...state, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async () => {
+    try {
+      const { data } = await API_AXIOS.put(
+        `${Apis.updateMeetingById}${meeting?._id}`,
+        values
+      );
+
+      dispatch(getMeetings());
+      toast.success(data);
+    } catch (error) {
+      toast.error(error.response.data);
+    }
+  };
+
+  return (
+    <Box>
+      <Box sx={{ bgcolor: "#FCFAFA", p: "1.8rem" }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            mb: 2,
+          }}
+        >
+          <Box sx={{ fontWeight: 700, fontSize: "1.7rem" }}>
+            Meeting Details
+          </Box>
+          <Button
+            variant="contained"
+            sx={{
+              bgcolor: "#BFBFBF",
+              color: "black",
+              fontWeight: "bold",
+              "&:hover": { bgcolor: "#BFBFBF" },
+            }}
+          >
+            Convert to Booking
+          </Button>
+        </Box>
+
+        <Grid container spacing={4}>
+          <Grid item xs={12} sx={{ fontWeight: 300, fontSize: "1.3rem" }}>
+            Client Details
+          </Grid>
+
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Name
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            : <Box>{meeting?.lead?.clientName}</Box>
+          </Grid>
+          {meeting?.lead?.clientMobile && (
+            <>
+              <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+                Mobile Number
+              </Grid>
+              <Grid
+                item
+                xs={10}
+                sx={{ display: "flex", alignItems: "center", gap: 2 }}
+              >
+                : <Box>{meeting?.lead?.clientMobile}</Box>
+              </Grid>
+            </>
+          )}
+          {meeting?.lead?.clientEmail && (
+            <>
+              <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+                Email Address
+              </Grid>
+              <Grid
+                item
+                xs={10}
+                sx={{ display: "flex", alignItems: "center", gap: 2 }}
+              >
+                : <Box>{meeting?.lead?.clientEmail}</Box>
+              </Grid>
+            </>
+          )}
+          {meeting?.lead?.whatsapp && (
+            <>
+              <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+                WhatsApp Link
+              </Grid>
+              <Grid
+                item
+                xs={10}
+                sx={{ display: "flex", alignItems: "center", gap: 2 }}
+              >
+                : <Box>{meeting?.lead?.whatsapp}</Box>
+              </Grid>
+            </>
+          )}
+
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Address
+          </Grid>
+          <Grid
+            item
+            xs={2}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            : <Box>{meeting?.clientAddress}</Box>
+          </Grid>
+          <Grid item xs={8}></Grid>
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            City
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            : <Box>{meeting?.clientCity}</Box>
+          </Grid>
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Country
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            :<Box>{meeting?.clientCountry}</Box>
+          </Grid>
+          <Grid item xs={12} sx={{ fontWeight: 300, fontSize: "1.3rem" }}>
+            Meeting Information
+          </Grid>
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Product Pitch
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            :<Box>{meeting?.productPitch}</Box>
+          </Grid>
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Date
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            :
+            {meeting?.createdBy === auth?._id ? (
+              <DatePicker
+                value={values.scheduleDate}
+                disablePast
+                onChange={(newValue) =>
+                  setValues((state) => ({ ...state, scheduleDate: newValue }))
+                }
+                // sx={{ width: "100%" }}
+                slotProps={{
+                  field: {
+                    size: "small",
+                  },
+                }}
+              />
+            ) : (
+              <Box>{formatDate(meeting?.scheduleDate)}</Box>
+            )}
+          </Grid>
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Remarks
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            :
+            {meeting?.createdBy === auth?._id ? (
+              <TextField
+                name="remarks"
+                value={values.remarks}
+                size="small"
+                onChange={handleChange}
+              />
+            ) : (
+              <Box>{meeting?.remarks}</Box>
+            )}
+          </Grid>
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Status
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            :
+            {meeting?.createdBy === auth?._id ? (
+              <>
+                <BasicSelect
+                  value={values.status}
+                  name={"status"}
+                  label={"Status"}
+                  size="small"
+                  handleChange={handleChange}
+                  items={status}
+                />
+                <Button
+                  sx={{ ml: "auto" }}
+                  onClick={handleSubmit}
+                  color="custom"
+                  variant="contained"
+                >
+                  Submit
+                </Button>
+              </>
+            ) : (
+              <Box>{meeting?.status}</Box>
+            )}
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
+  );
+};
+
+export default MeetingDetails;

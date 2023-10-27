@@ -1,8 +1,26 @@
 import { Box, Button, Grid, TextField } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import Header from "../../components/User/Header";
+import BasicSelect from "../../components/BasicSelect";
+import { userTypeArr } from "../../utils/menuItems";
+import { Formik } from "formik";
+import { UserSchema } from "../../utils/validation";
+import { API_AXIOS } from "../../http/interceptor";
+import { useDispatch } from "react-redux";
+import { getUsers } from "../../store/reducers/user";
+import Apis from "../../utils/apis";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const AddUser = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    role: "",
+  });
+
   return (
     <>
       <Header />
@@ -15,25 +33,81 @@ const AddUser = () => {
           bgcolor: "#FCFAFA",
         }}
       >
-        <Grid container rowSpacing={6} columnSpacing={4}>
-          <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
-            User Information
-          </Grid>
-          <Grid item xs={4}>
-            <TextField label="Name" fullWidth />
-          </Grid>
-          <Grid item xs={4}>
-            <TextField label="Email Address" fullWidth />
-          </Grid>
-          <Grid item xs={4}>
-            <TextField label="Role" fullWidth />
-          </Grid>
-          <Grid item xs={4}>
-            <Button variant="contained" color="custom">
-              Create User
-            </Button>
-          </Grid>
-        </Grid>
+        <Formik
+          initialValues={values}
+          validationSchema={UserSchema}
+          onSubmit={async (values) => {
+            try {
+              const { data } = await API_AXIOS.post(Apis.users, values);
+
+              toast.success("User created successfully");
+              dispatch(getUsers());
+              navigate("/users");
+            } catch (err) {
+              console.log(err?.response?.data || err);
+            }
+          }}
+        >
+          {({
+            values,
+            errors,
+            touched,
+            handleChange,
+            handleBlur,
+            handleSubmit,
+          }) => (
+            <form onSubmit={handleSubmit}>
+              <Grid container rowSpacing={6} columnSpacing={4}>
+                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                  User Information
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    label="Name"
+                    name="name"
+                    value={values.name}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                  />
+                  {errors.name && touched.name ? (
+                    <Box sx={{ color: "red" }}>{errors.name}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    label="Email Address"
+                    name="email"
+                    value={values.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                  />
+                  {errors.email && touched.email ? (
+                    <Box sx={{ color: "red" }}>{errors.email}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <BasicSelect
+                    name="role"
+                    label={"Role"}
+                    value={values.role}
+                    handleChange={handleChange}
+                    items={userTypeArr}
+                  />
+                  {errors.role && touched.role ? (
+                    <Box sx={{ color: "red" }}>{errors.role}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <Button type="submit" variant="contained" color="custom">
+                    Create User
+                  </Button>
+                </Grid>
+              </Grid>
+            </form>
+          )}
+        </Formik>
       </Box>
     </>
   );
