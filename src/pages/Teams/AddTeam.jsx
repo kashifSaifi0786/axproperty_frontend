@@ -109,7 +109,7 @@ const AddTeam = () => {
             <form onSubmit={handleSubmit}>
               <Grid container rowSpacing={6} columnSpacing={4}>
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
-                  User Information
+                  Team Information
                 </Grid>
                 <Grid item xs={4}>
                   <TextField
@@ -186,14 +186,9 @@ const AddTeam = () => {
                           ))}
                         </Box>
                       )}
-                      //   MenuProps={MenuProps}
                     >
                       {filterUsers("agent")?.map((item) => (
-                        <MenuItem
-                          key={item.value}
-                          value={item.value}
-                          //   style={getStyles(name, personName, theme)}
-                        >
+                        <MenuItem key={item.value} value={item.value}>
                           {item.label}
                         </MenuItem>
                       ))}
@@ -203,7 +198,7 @@ const AddTeam = () => {
 
                 <Grid item xs={12}>
                   <Button type="submit" variant="contained" color="custom">
-                    Create User
+                    {id ? "Update Team" : "Create Team"}
                   </Button>
                 </Grid>
               </Grid>

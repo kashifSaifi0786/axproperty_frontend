@@ -1,5 +1,5 @@
 import { Box, Grid, MenuItem, Select, TextField } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import { Formik } from "formik";
@@ -9,13 +9,16 @@ import { LeadSchema } from "../../utils/validation";
 import { getLeads } from "../../store/reducers/lead";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import AddBulk from "../../components/Lead/AddBulk";
 
 const AddLead = () => {
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get("id");
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { users } = useSelector((state) => state.users);
+  const { leads } = useSelector((state) => state.leads);
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
@@ -27,6 +30,23 @@ const AddLead = () => {
     whatsapp: "",
     srManager: "",
   });
+
+  useEffect(() => {
+    const lead = leads.find((lead) => lead._id === id);
+    if (lead) {
+      console.log(lead);
+      const [code, mobile] = lead.clientMobile.split("-");
+      setValues({
+        name: lead.name,
+        clientName: lead.clientName,
+        clientEmail: lead.clientEmail,
+        code,
+        mobile,
+        srManager: lead.team?.srManager,
+        whatsapp: lead.whatsapp,
+      });
+    }
+  }, [id, leads]);
 
   const filterUsers = (value) => {
     return users
@@ -52,29 +72,38 @@ const AddLead = () => {
       >
         <Formik
           initialValues={values}
+          enableReinitialize
           validationSchema={LeadSchema}
           onSubmit={async (values) => {
             setLoading(true);
             const { srManager, code, mobile, ...rest } = values;
             try {
-              console.log({
-                data: {
-                  ...rest,
-                  clientMobile: `${code}-${mobile}`,
-                },
-                srManager,
-                assign: srManager,
-              });
-              const { data } = await API_AXIOS.post(Apis.leads, {
-                data: {
-                  ...rest,
-                  clientMobile: `${code}-${mobile}`,
-                },
-                srManager,
-                assign: srManager,
-              });
+              if (id) {
+                const { data } = await API_AXIOS.put(
+                  `${Apis.leadUpdateById}${id}`,
+                  {
+                    data: {
+                      ...rest,
+                      clientMobile: `${code}-${mobile}`,
+                    },
+                    srManager,
+                    assign: srManager,
+                  }
+                );
 
-              toast.success("Lead saved successfully");
+                toast.success("Lead Updated successfully");
+              } else {
+                const { data } = await API_AXIOS.post(Apis.leads, {
+                  data: {
+                    ...rest,
+                    clientMobile: `${code}-${mobile}`,
+                  },
+                  srManager,
+                  assign: srManager,
+                });
+
+                toast.success("Lead saved successfully");
+              }
               dispatch(getLeads());
               navigate("/leads");
             } catch (err) {

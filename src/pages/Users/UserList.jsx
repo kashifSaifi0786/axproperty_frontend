@@ -1,9 +1,14 @@
 import { Box, Menu, MenuItem } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import Header from "../../components/User/Header";
 import BasicTable from "../../components/BasicTable";
-import { useSelector } from "react-redux";
 import { userTypes } from "../../utils/menuItems";
+import { getUsers } from "../../store/reducers/user";
+import { useDispatch, useSelector } from "react-redux";
+import ConfirmDialog from "../../components/ConfirmDialog";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import { toast } from "react-toastify";
 import { MoreVert } from "@mui/icons-material";
 
 const UserList = () => {
@@ -46,24 +51,7 @@ const UserList = () => {
     {
       field: "action",
       headerName: "Action",
-      renderCell: (params) => (
-        <>
-          <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
-          <Menu
-            id="basic-menu"
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-            MenuListProps={{
-              "aria-labelledby": "basic-button",
-            }}
-          >
-            <MenuItem onClick={handleClose}>View Detials</MenuItem>
-            <MenuItem onClick={handleClose}>Edit</MenuItem>
-            <MenuItem onClick={handleClose}>Delete</MenuItem>
-          </Menu>
-        </>
-      ),
+      renderCell: (params) => <More {...params} />,
       minWidth: 150,
       flex: 1,
     },
@@ -74,6 +62,64 @@ const UserList = () => {
       <Header />
       <BasicTable columns={columns} rows={users} getRowId={(row) => row._id} />
     </Box>
+  );
+};
+
+const More = (params) => {
+  const dispatch = useDispatch();
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const [openDialog, setOpenDialog] = useState(false);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const openDeleteDialog = () => {
+    setOpenDialog(true);
+  };
+
+  const closeDialog = () => {
+    setOpenDialog(false);
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      const { data } = await API_AXIOS.delete(`${Apis.users}/${id}`);
+      toast.success(data);
+      closeDialog();
+      handleClose();
+      dispatch(getUsers());
+    } catch (err) {
+      toast.error(err?.response?.data);
+    }
+  };
+
+  return (
+    <>
+      <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+      </Menu>
+      <ConfirmDialog
+        open={openDialog}
+        title={`Are you sure, you want to delete ${params.row.email}`}
+        actionButtonLabel={"Delete"}
+        handleConfirm={() => handleDelete(params.row._id)}
+        handleClose={closeDialog}
+      />
+    </>
   );
 };
 

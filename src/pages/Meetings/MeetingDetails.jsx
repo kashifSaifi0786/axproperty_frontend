@@ -218,6 +218,7 @@ const MeetingDetails = () => {
                 name="remarks"
                 value={values.remarks}
                 size="small"
+                sx={{ minWidth: 260 }}
                 onChange={handleChange}
               />
             ) : (
@@ -242,6 +243,7 @@ const MeetingDetails = () => {
                   size="small"
                   handleChange={handleChange}
                   items={status}
+                  sx={{ minWidth: 260 }}
                 />
                 <Button
                   sx={{ ml: "auto" }}

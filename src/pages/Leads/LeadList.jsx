@@ -69,6 +69,8 @@ const LeadList = () => {
     {
       field: "clientMobile",
       headerName: "Client Mobile",
+      valueGetter: (params) =>
+        params.row.clientMobile ? params.row.clientMobile : "Restricted",
       minWidth: 120,
       flex: 1,
     },
@@ -82,12 +84,16 @@ const LeadList = () => {
     {
       field: "clientEmail",
       headerName: "Client Email",
+      valueGetter: (params) =>
+        params.row.clientEmail ? params.row.clientEmail : "Restricted",
       minWidth: 120,
       flex: 1,
     },
     {
       field: "whatsapp",
       headerName: "Whatsapp Link",
+      valueGetter: (params) =>
+        params.row.whatsapp ? params.row.whatsapp : "Restricted",
       minWidth: 120,
       flex: 1,
     },
@@ -179,7 +185,6 @@ const More = (params) => {
         <Link to={`/leads/addLead?id=${params.row._id}`}>
           <MenuItem>Edit</MenuItem>
         </Link>
-        <MenuItem onClick={handleClose}>Delete</MenuItem>
       </Menu>
     </>
   );

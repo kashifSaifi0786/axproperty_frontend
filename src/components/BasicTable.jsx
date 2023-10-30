@@ -22,7 +22,13 @@ const BasicTable = ({ columns = [], rows = [], pageSize, ...props }) => {
         autoHeight
         rows={rows}
         columns={columns}
-        sx={{ border: "none" }}
+        sx={{
+          border: "none",
+          "& .MuiDataGrid-columnHeaderTitle": {
+            color: "black",
+            fontWeight: "700",
+          },
+        }}
         checkboxSelection
         disableColumnMenu
         disableRowSelectionOnClick

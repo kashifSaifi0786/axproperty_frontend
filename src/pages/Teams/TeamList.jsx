@@ -111,9 +111,10 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/users/teams/${params.row._id}`}>
+        {/* Have to implement feature later */}
+        {/* <Link to={`/users/teams/${params.row._id}`}>
           <MenuItem>View Detials</MenuItem>
-        </Link>
+        </Link> */}
         <Link to={`/users/addTeam?id=${params.row._id}`}>
           <MenuItem>Edit</MenuItem>
         </Link>

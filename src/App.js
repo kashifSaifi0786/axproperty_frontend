@@ -1,10 +1,15 @@
 import { lazy } from "react";
-import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import {
+  RouterProvider,
+  createBrowserRouter,
+  useRouteError,
+} from "react-router-dom";
 import Loadable from "./components/Loadable";
 // import Login from "./pages/Login";
 import MainLayout from "./layouts/MainLayout";
 // import UserList from "./pages/Users/UserList";
 import "./App.css";
+import { Box } from "@mui/material";
 
 //lazy loading
 const Login = Loadable(lazy(() => import("./pages/Login")));
@@ -32,6 +37,7 @@ function App() {
     {
       path: "/",
       element: <MainLayout />,
+      errorElement: <ErrorBoundary />,
       children: [
         {
           path: "users",
@@ -120,4 +126,25 @@ function App() {
   return <RouterProvider router={router} />;
 }
 
+function ErrorBoundary() {
+  let error = useRouteError();
+  console.error(error);
+  // Uncaught ReferenceError: path is not defined
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "100vh",
+        textAlign: "center",
+        backgroundColor: "#f8f8f8",
+      }}
+    >
+      <h1>An error occurred</h1>
+      <p>Sorry, something went wrong.</p>
+    </Box>
+  );
+}
 export default App;

@@ -68,6 +68,7 @@ const AddUser = () => {
                     value={values.name}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    size="small"
                     fullWidth
                   />
                   {errors.name && touched.name ? (
@@ -81,6 +82,7 @@ const AddUser = () => {
                     value={values.email}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    size="small"
                     fullWidth
                   />
                   {errors.email && touched.email ? (
@@ -93,6 +95,7 @@ const AddUser = () => {
                     label={"Role"}
                     value={values.role}
                     handleChange={handleChange}
+                    size="small"
                     items={userTypeArr}
                   />
                   {errors.role && touched.role ? (

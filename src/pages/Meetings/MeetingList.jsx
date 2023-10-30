@@ -101,8 +101,8 @@ const More = (params) => {
         <Link to={`/meetings/${params.row._id}`}>
           <MenuItem>View Detials</MenuItem>
         </Link>
-        <MenuItem onClick={handleClose}>Edit</MenuItem>
-        <MenuItem onClick={handleClose}>Delete</MenuItem>
+        {/* <MenuItem onClick={handleClose}>Edit</MenuItem>
+        <MenuItem onClick={handleClose}>Delete</MenuItem> */}
       </Menu>
     </>
   );
