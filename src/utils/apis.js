@@ -1,4 +1,4 @@
-let baseUrl = "http://localhost:5000/api/";
+let baseUrl = process.env.REACT_APP_BASE_URL;
 
 const Apis = {
   baseUrl,
