@@ -13,6 +13,7 @@ import { Box } from "@mui/material";
 
 //lazy loading
 const Login = Loadable(lazy(() => import("./pages/Login")));
+const Dashboard = Loadable(lazy(() => import("./pages/Dashboard")));
 const UserList = Loadable(lazy(() => import("./pages/Users/UserList")));
 const AddUser = Loadable(lazy(() => import("./pages/Users/AddUser")));
 const AddTeam = Loadable(lazy(() => import("./pages/Teams/AddTeam")));
@@ -39,6 +40,10 @@ function App() {
       element: <MainLayout />,
       errorElement: <ErrorBoundary />,
       children: [
+        {
+          path: "dashboard",
+          element: <Dashboard />,
+        },
         {
           path: "users",
           element: <UserList />,

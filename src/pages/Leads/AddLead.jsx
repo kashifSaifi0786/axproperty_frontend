@@ -5,12 +5,13 @@ import LoadButton from "../../components/LoadButton";
 import { Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { API_AXIOS } from "../../http/interceptor";
-import { LeadSchema } from "../../utils/validation";
+import { LeadSchema, LeadSchemaAdmin } from "../../utils/validation";
 import { getLeads } from "../../store/reducers/lead";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import AddBulk from "../../components/Lead/AddBulk";
+import { leadType } from "../../utils/menuItems";
 
 const AddLead = () => {
   const [searchParams] = useSearchParams();
@@ -27,6 +28,7 @@ const AddLead = () => {
     code: "+971",
     clientName: "",
     clientEmail: "",
+    type: "",
     whatsapp: "",
     srManager: "",
   });
@@ -34,7 +36,9 @@ const AddLead = () => {
   useEffect(() => {
     const lead = leads.find((lead) => lead._id === id);
     if (lead) {
-      console.log(lead);
+      const whtsppSplit = lead.whatsapp?.split("/");
+      const whatsappNumber = whtsppSplit[whtsppSplit.length - 1];
+
       const [code, mobile] = lead.clientMobile.split("-");
       setValues({
         name: lead.name,
@@ -42,8 +46,9 @@ const AddLead = () => {
         clientEmail: lead.clientEmail,
         code,
         mobile,
+        type: lead.type,
         srManager: lead.team?.srManager,
-        whatsapp: lead.whatsapp,
+        whatsapp: whatsappNumber,
       });
     }
   }, [id, leads]);
@@ -51,14 +56,14 @@ const AddLead = () => {
   const filterUsers = (value) => {
     return users
       ?.filter((user) =>
-        user.role === value ? { _id: user._id, value: user.name } : null
+        user?.role === value ? { _id: user?._id, value: user?.name } : null
       )
-      .map((user) => ({ value: user._id, label: user.name }));
+      .map((user) => ({ value: user?._id, label: user?.name }));
   };
 
   return (
     <>
-      {auth.role === "sup_admin" || auth.role === "sub_admin" ? (
+      {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
         <AddBulk />
       ) : null}
       <Box
@@ -73,10 +78,14 @@ const AddLead = () => {
         <Formik
           initialValues={values}
           enableReinitialize
-          validationSchema={LeadSchema}
+          validationSchema={
+            auth?.role === "sup_admin" || auth?.role === "sub_admin"
+              ? LeadSchemaAdmin
+              : LeadSchema
+          }
           onSubmit={async (values) => {
             setLoading(true);
-            const { srManager, code, mobile, ...rest } = values;
+            const { srManager, code, mobile, whatsapp, ...rest } = values;
             try {
               if (id) {
                 const { data } = await API_AXIOS.put(
@@ -85,6 +94,7 @@ const AddLead = () => {
                     data: {
                       ...rest,
                       clientMobile: `${code}-${mobile}`,
+                      whatsapp: `https://wa.me/${whatsapp}`,
                     },
                     srManager,
                     assign: srManager,
@@ -97,6 +107,7 @@ const AddLead = () => {
                   data: {
                     ...rest,
                     clientMobile: `${code}-${mobile}`,
+                    whatsapp: `https://wa.me/${whatsapp}`,
                   },
                   srManager,
                   assign: srManager,
@@ -167,6 +178,7 @@ const AddLead = () => {
                       >
                         <MenuItem value="+1">+1 (USA)</MenuItem>
                         <MenuItem value="+44">+44 (UK)</MenuItem>
+                        <MenuItem value="+44">+91 (IN)</MenuItem>
                         <MenuItem value="+971">+971 (UAE)</MenuItem>
                         {/* Add more country codes as needed */}
                       </Select>
@@ -205,12 +217,27 @@ const AddLead = () => {
                   ) : null}
                 </Grid>
                 <Grid item xs={4}>
+                  <BasicSelect
+                    name="type"
+                    label={"Lead Type"}
+                    size="small"
+                    value={values.type}
+                    handleChange={handleChange}
+                    onBlur={handleBlur}
+                    items={leadType}
+                  />
+                  {errors.type && touched.type ? (
+                    <Box sx={{ color: "red" }}>{errors.type}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
                   <TextField
                     value={values.whatsapp}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     name="whatsapp"
                     label="WhatsApp Link"
+                    placeholder="Please enter whatsapp number with country code"
                     fullWidth
                     size="small"
                   />
@@ -218,39 +245,38 @@ const AddLead = () => {
                     <Box sx={{ color: "red" }}>{errors.whatsapp}</Box>
                   ) : null}
                 </Grid>
-                {/* <Grid item xs={4}>
-                <BasicSelect
-                  name="type"
-                  label={"Lead Type"}
-                  size="small"
-                  // value={values.role}
-                  // handleChange={handleChange}
-                  // items={userTypeArr}
-                />
-              </Grid> */}
+
                 {/* <Grid item xs={4}>
                 <TextField value={values.c}
                     onChange={handleChange} label="Comments" fullWidth size="small" />
               </Grid> */}
 
-                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
-                  Assign To
-                </Grid>
+                {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+                  <>
+                    <Grid
+                      item
+                      xs={12}
+                      sx={{ fontSize: "1.5rem", fontWeight: 700 }}
+                    >
+                      Assign To
+                    </Grid>
 
-                <Grid item xs={4}>
-                  <BasicSelect
-                    name="srManager"
-                    label={"Sr Manager"}
-                    size="small"
-                    value={values.srManager}
-                    handleChange={handleChange}
-                    handleBlur={handleBlur}
-                    items={filterUsers("sr_manager")}
-                  />
-                  {errors.srManager && touched.srManager ? (
-                    <Box sx={{ color: "red" }}>{errors.srManager}</Box>
-                  ) : null}
-                </Grid>
+                    <Grid item xs={4}>
+                      <BasicSelect
+                        name="srManager"
+                        label={"Sr Manager"}
+                        size="small"
+                        value={values.srManager}
+                        handleChange={handleChange}
+                        handleBlur={handleBlur}
+                        items={filterUsers("sr_manager")}
+                      />
+                      {errors.srManager && touched.srManager ? (
+                        <Box sx={{ color: "red" }}>{errors.srManager}</Box>
+                      ) : null}
+                    </Grid>
+                  </>
+                )}
                 <Grid item xs={4}>
                   {/* <BasicSelect
             name="agents"

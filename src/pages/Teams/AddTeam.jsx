@@ -20,6 +20,7 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { getTeams } from "../../store/reducers/team";
+import { TeamSchema } from "../../utils/validation";
 
 const AddTeam = () => {
   const [searchParams] = useSearchParams();
@@ -74,6 +75,7 @@ const AddTeam = () => {
         <Formik
           initialValues={values}
           enableReinitialize={true}
+          validationSchema={TeamSchema}
           onSubmit={async (values) => {
             try {
               if (id) {
@@ -117,9 +119,13 @@ const AddTeam = () => {
                     name="name"
                     value={values.name}
                     onChange={handleChange}
+                    onBlur={handleBlur}
                     fullWidth
                     size="small"
                   />
+                  {errors.name && touched.name ? (
+                    <Box sx={{ color: "red" }}>{errors.name}</Box>
+                  ) : null}
                 </Grid>
                 <Grid item xs={4}>
                   <BasicSelect
@@ -128,8 +134,12 @@ const AddTeam = () => {
                     items={filterUsers("sr_manager")}
                     value={values.srManagerId}
                     handleChange={handleChange}
+                    onBlur={handleBlur}
                     size="small"
                   />
+                  {errors.srManagerId && touched.srManagerId ? (
+                    <Box sx={{ color: "red" }}>{errors.srManagerId}</Box>
+                  ) : null}
                 </Grid>
                 <Grid item xs={4}>
                   <BasicSelect
@@ -138,8 +148,12 @@ const AddTeam = () => {
                     items={filterUsers("manager")}
                     value={values.managerId}
                     handleChange={handleChange}
+                    onBlur={handleBlur}
                     size="small"
                   />
+                  {errors.managerId && touched.managerId ? (
+                    <Box sx={{ color: "red" }}>{errors.managerId}</Box>
+                  ) : null}
                 </Grid>
                 <Grid item xs={4}>
                   <BasicSelect
@@ -148,8 +162,12 @@ const AddTeam = () => {
                     items={filterUsers("team_lead")}
                     value={values.teamLeadId}
                     handleChange={handleChange}
+                    onBlur={handleBlur}
                     size="small"
                   />
+                  {errors.teamLeadId && touched.teamLeadId ? (
+                    <Box sx={{ color: "red" }}>{errors.teamLeadId}</Box>
+                  ) : null}
                 </Grid>
                 <Grid item xs={4}>
                   <FormControl size="small" fullWidth>

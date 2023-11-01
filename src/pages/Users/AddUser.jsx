@@ -44,7 +44,7 @@ const AddUser = () => {
               dispatch(getUsers());
               navigate("/users");
             } catch (err) {
-              console.log(err?.response?.data || err);
+              toast.error(err?.response?.data || err);
             }
           }}
         >

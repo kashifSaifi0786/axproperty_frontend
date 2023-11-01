@@ -4,11 +4,17 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import Header from "../../components/Lead/Header";
 import { useDispatch, useSelector } from "react-redux";
 import BasicSelect from "../../components/BasicSelect";
-import { status } from "../../utils/menuItems";
+import {
+  leadTypeObj,
+  status,
+  statusObj,
+  userTypes,
+} from "../../utils/menuItems";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { getLeads } from "../../store/reducers/lead";
+import { WhatsApp } from "@mui/icons-material";
 
 const LeadDetails = () => {
   const { id } = useParams();
@@ -59,19 +65,21 @@ const LeadDetails = () => {
           <Box sx={{ fontWeight: 700, fontSize: "1.7rem" }}>
             Lead Information
           </Box>
-          <Link to={`/meetings/addMeeting?type=lead&id=${lead?._id}`}>
-            <Button
-              variant="contained"
-              sx={{
-                bgcolor: "#BFBFBF",
-                color: "black",
-                fontWeight: "bold",
-                "&:hover": { bgcolor: "#BFBFBF" },
-              }}
-            >
-              Convert to Meeting
-            </Button>
-          </Link>
+          {auth?._id === lead?.assign?._id && (
+            <Link to={`/meetings/addMeeting?type=lead&id=${lead?._id}`}>
+              <Button
+                variant="contained"
+                sx={{
+                  bgcolor: "#BFBFBF",
+                  color: "black",
+                  fontWeight: "bold",
+                  "&:hover": { bgcolor: "#BFBFBF" },
+                }}
+              >
+                Convert to Meeting
+              </Button>
+            </Link>
+          )}
         </Box>
 
         <Grid container spacing={4}>
@@ -136,10 +144,27 @@ const LeadDetails = () => {
                 xs={10}
                 sx={{ display: "flex", alignItems: "center", gap: 2 }}
               >
-                : <Box>{lead?.whatsapp}</Box>
+                :{" "}
+                {/* <Link target="_blank" to={lead?.whatsapp}>
+                  <Box sx={{ color: "#25d366" }}>{lead?.whatsapp}</Box>
+                </Link> */}
+                <Link target="_blank" to={lead?.whatsapp}>
+                  <WhatsApp sx={{ color: "#25d366", cursor: "pointer" }} />
+                </Link>
               </Grid>
             </>
           )}
+
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Type
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            : <Box>{leadTypeObj[lead?.type]}</Box>
+          </Grid>
 
           <Grid item xs={2} sx={{ fontWeight: "bold" }}>
             Status
@@ -160,7 +185,7 @@ const LeadDetails = () => {
                 sx={{ minWidth: "225px" }}
               />
             ) : (
-              <Box>{lead?.status}</Box>
+              <Box>{statusObj[lead?.status]}</Box>
             )}
           </Grid>
           <Grid item xs={8}></Grid>
@@ -238,7 +263,7 @@ const LeadDetails = () => {
             xs={10}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
-            : <Box>{lead?.assign?.role}</Box>
+            : <Box>{userTypes[lead?.assign?.role]}</Box>
           </Grid>
         </Grid>
       </Box>

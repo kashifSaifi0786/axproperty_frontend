@@ -15,7 +15,7 @@ export const userTypeArr = [
 ];
 
 export const status = [
-  { value: "assign", label: "Assign" },
+  { value: "assign", label: "Assigned" },
   { value: "conducted", label: "Conducted" },
   { value: "no_response", label: "No Response" },
   { value: "active_cold", label: "Active Cold" },
@@ -24,6 +24,29 @@ export const status = [
   { value: "wrong_details", label: "Spam/Wrong contact details" },
   { value: "broker", label: "Broker" },
 ];
+export const statusObj = {
+  new: "New",
+  assign: "Assigned",
+  conducted: "Conducted",
+  no_response: "No Response",
+  active_cold: "Active Cold",
+  active_hot: "Active Hot",
+  meeting_scheduled: "Meeting Scheduled",
+  wrong_details: "Spam/Wrong contact details",
+  broker: "Broker",
+};
+
+export const meetingStatus = {
+  schedule: "Meeting Schedule",
+  conducted: "Meeting Conducted",
+};
+
+export const leadType = [
+  { value: "lead", label: "Lead" },
+  { value: "calling_data", label: "Calling data" },
+];
+
+export const leadTypeObj = { lead: "Lead", calling_data: "Calling data" };
 
 export const navItems = [
   {

@@ -35,8 +35,11 @@ const AddMeeting = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [lead, setLead] = useState({});
+  const { auth } = useSelector((state) => state.auth);
   const { users } = useSelector((state) => state.users);
-  const { leads } = useSelector((state) => state.leads);
+  const leads = useSelector((state) =>
+    state.leads.leads.filter((lead) => lead.assign?._id === auth?._id)
+  );
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     lead: "",

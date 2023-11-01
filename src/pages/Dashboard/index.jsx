@@ -1,0 +1,114 @@
+import { Grid } from "@mui/material";
+import React from "react";
+import Card from "../../components/Dashboard/Card";
+import BasicTable from "../../components/BasicTable";
+import { formatDate } from "../../utils/commonMethods";
+import { useSelector } from "react-redux";
+import { statusObj } from "../../utils/menuItems";
+
+const leadColumns = [
+  {
+    field: "name",
+    headerName: "Name",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "self",
+    headerName: "Self",
+    valueGetter: (params) => (params.row.self ? "yes" : "No"),
+    minWidth: 120,
+    flex: 1,
+  },
+
+  {
+    field: "status",
+    headerName: "Status",
+    valueGetter: (params) => statusObj[params.row.status],
+    minWidth: 120,
+    flex: 1,
+  },
+];
+
+const MeetingColumns = [
+  {
+    field: "clientName",
+    headerName: "Client Name",
+    valueGetter: (params) => params.row.lead?.clientName,
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "clientMobile",
+    headerName: "Client Mobile",
+    valueGetter: (params) => params.row.lead?.clientMobile,
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "productPitch",
+    headerName: "Product Pitch",
+    minWidth: 100,
+    flex: 1,
+  },
+
+  {
+    field: "meetingDate",
+    headerName: "Meeting Date",
+    valueGetter: (params) => formatDate(params.row.scheduleDate),
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "status",
+    headerName: "Status",
+    minWidth: 120,
+    flex: 1,
+  },
+];
+
+const Dashboard = () => {
+  const { leads } = useSelector((state) => state.leads);
+  const { meetings } = useSelector((state) => state.meetings);
+  const { users } = useSelector((state) => state.users);
+  const { teams } = useSelector((state) => state.teams);
+
+  return (
+    <Grid container rowSpacing={4} columnSpacing={2}>
+      <Grid item xs={12} sx={{ fontWeight: 900, fontSize: "2.1rem" }}>
+        Dashboard
+      </Grid>
+      <Grid item xs={3}>
+        <Card title={"Leads"} count={leads?.length || 0} />
+      </Grid>
+      <Grid item xs={3}>
+        <Card title={"Meetings"} count={meetings?.length || 0} />
+      </Grid>
+      <Grid item xs={3}>
+        <Card title={"Users"} count={users?.length || 0} />
+      </Grid>
+      <Grid item xs={3}>
+        <Card title={"Teams"} count={teams?.length || 0} />
+      </Grid>
+
+      <Grid item xs={6}>
+        <BasicTable
+          columns={leadColumns}
+          rows={leads}
+          checkboxSelection={false}
+          getRowId={(row) => row._id}
+        />
+      </Grid>
+      <Grid item xs={6}>
+        <BasicTable
+          columns={MeetingColumns}
+          rows={meetings}
+          checkboxSelection={false}
+          getRowId={(row) => row._id}
+        />
+      </Grid>
+    </Grid>
+  );
+};
+
+export default Dashboard;

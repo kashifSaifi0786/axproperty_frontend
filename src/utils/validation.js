@@ -1,5 +1,18 @@
 import * as Yup from "yup";
 
+export const LeadSchemaAdmin = Yup.object().shape({
+  name: Yup.string().min(3).required("Name is Required"),
+  mobile: Yup.number().min(5).required("Mobile is Required"),
+  code: Yup.string().required("Code is Required"),
+  clientName: Yup.string().min(3).required("Client Name is Required"),
+  clientEmail: Yup.string()
+    .email("Invalid email")
+    .required("Client Email is Required"),
+  type: Yup.string().required("Type is required"),
+  whatsapp: Yup.string().min(5).required("Whatsapp is Required"),
+  srManager: Yup.string().required("Sr Manager is required"),
+});
+
 export const LeadSchema = Yup.object().shape({
   name: Yup.string().min(3).required("Name is Required"),
   mobile: Yup.number().min(5).required("Mobile is Required"),
@@ -8,8 +21,9 @@ export const LeadSchema = Yup.object().shape({
   clientEmail: Yup.string()
     .email("Invalid email")
     .required("Client Email is Required"),
+  type: Yup.string().required("Type is required"),
   whatsapp: Yup.string().min(5).required("Whatsapp is Required"),
-  srManager: Yup.string().required("Sr Manager is Required"),
+  srManager: Yup.string(),
 });
 
 export const MeetingSchema = Yup.object().shape({
@@ -29,4 +43,12 @@ export const UserSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
   email: Yup.string().email("Invalid Email").required("Email is required"),
   role: Yup.string().required("Role is required"),
+});
+
+export const TeamSchema = Yup.object().shape({
+  name: Yup.string().required("Name is required"),
+  srManagerId: Yup.string().required("Sr Manager is required"),
+  managerId: Yup.string().required("Manager is required"),
+  teamLeadId: Yup.string().required("Team Lead is required"),
+  agents: Yup.array(),
 });

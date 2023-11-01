@@ -63,7 +63,7 @@ const Login = () => {
               validate={(values) => {
                 const errors = {};
                 if (!values.email) {
-                  errors.email = "Required";
+                  errors.email = "Email is Required";
                 } else if (!values.password) {
                   errors.password = "Password is Required";
                 } else if (
@@ -76,7 +76,7 @@ const Login = () => {
               onSubmit={async (values, { setSubmitting }) => {
                 const { type } = await dispatch(userLogin(values));
                 if (type === "user/login/fulfilled") {
-                  navigate("/users");
+                  navigate("/dashboard");
                 }
                 // type = user/login/fulfilled
                 //navigate using this

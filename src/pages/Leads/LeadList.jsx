@@ -20,10 +20,13 @@ import { getLeads } from "../../store/reducers/lead";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
+import { WhatsApp } from "@mui/icons-material";
+import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
 
 const LeadList = () => {
   const dispatch = useDispatch();
   const { leads } = useSelector((state) => state.leads);
+  const { auth } = useSelector((state) => state.auth);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
@@ -53,7 +56,6 @@ const LeadList = () => {
   };
 
   const columns = [
-    { field: "_id", headerName: "ID", minWidth: 150, flex: 1 },
     {
       field: "name",
       headerName: "Name",
@@ -74,13 +76,7 @@ const LeadList = () => {
       minWidth: 120,
       flex: 1,
     },
-    {
-      field: "self",
-      headerName: "Self",
-      valueGetter: (params) => (params.row.self ? "yes" : "No"),
-      minWidth: 120,
-      flex: 1,
-    },
+
     {
       field: "clientEmail",
       headerName: "Client Email",
@@ -90,17 +86,61 @@ const LeadList = () => {
       flex: 1,
     },
     {
+      field: "type",
+      headerName: "Type",
+      valueGetter: (params) => leadTypeObj[params.row.type],
+      minWidth: 120,
+      flex: 1,
+    },
+    {
       field: "whatsapp",
       headerName: "Whatsapp Link",
-      valueGetter: (params) =>
-        params.row.whatsapp ? params.row.whatsapp : "Restricted",
+      renderCell: (params) =>
+        params.row.whatsapp ? (
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Link target="_blank" to={params.row.whatsapp}>
+              <WhatsApp sx={{ color: "#25d366", cursor: "pointer" }} />
+            </Link>
+          </Box>
+        ) : (
+          <Box>Restricted</Box>
+        ),
       minWidth: 120,
       flex: 1,
     },
     {
       field: "status",
       headerName: "Status",
+      valueGetter: (params) => statusObj[params.row.status],
       minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "assign",
+      headerName: "Assigned",
+      renderCell: (params) => (
+        <Box>
+          {params.row.assign?.name}
+          <span style={{ fontSize: 12, color: "gray" }}>
+            ({userTypes[params.row.assign?.role]})
+          </span>
+        </Box>
+      ),
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "self",
+      headerName: "Self",
+      valueGetter: (params) => (params.row.self ? "yes" : "No"),
+      minWidth: 80,
       flex: 1,
     },
     {
@@ -124,9 +164,11 @@ const LeadList = () => {
           px: 2,
         }}
       >
-        <IconButton color="custom" onClick={() => setOpenDelete(true)}>
-          <Delete />
-        </IconButton>
+        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+          <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+            <Delete />
+          </IconButton>
+        )}
         <IconButton sx={{ ml: 1 }} color="custom" onClick={handleClickOpen}>
           <Assignment />
         </IconButton>
@@ -159,6 +201,7 @@ const LeadList = () => {
 
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const { auth } = useSelector((state) => state.auth);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -182,9 +225,11 @@ const More = (params) => {
         <Link to={`/leads/${params.row._id}`}>
           <MenuItem>View Detials</MenuItem>
         </Link>
-        <Link to={`/leads/addLead?id=${params.row._id}`}>
-          <MenuItem>Edit</MenuItem>
-        </Link>
+        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+          <Link to={`/leads/addLead?id=${params.row._id}`}>
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

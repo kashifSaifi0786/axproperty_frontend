@@ -11,6 +11,7 @@ const Apis = {
   teamUpdatedById: baseUrl + "team/teamUpdateById/",
   leadAssignById: baseUrl + "lead/leadAssignById",
   updateMeetingById: baseUrl + "meeting/updateMeetingById/",
+  deleteMeetingsById: baseUrl + "meeting/deleteMeetingsById",
 };
 
 export default Apis;

@@ -1,14 +1,39 @@
-import React from "react";
+import React, { useState } from "react";
 import Header from "../../components/Meeting/Header";
 import BasicTable from "../../components/BasicTable";
-import { MoreVert } from "@mui/icons-material";
-import { Menu, MenuItem } from "@mui/material";
+import { Delete, MoreVert } from "@mui/icons-material";
+import { Box, IconButton, Menu, MenuItem } from "@mui/material";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { formatDate } from "../../utils/commonMethods";
+import ConfirmDialog from "../../components/ConfirmDialog";
+import { API_AXIOS } from "../../http/interceptor";
+import { getMeetings } from "../../store/reducers/meeting";
+import { toast } from "react-toastify";
+import Apis from "../../utils/apis";
+import { meetingStatus } from "../../utils/menuItems";
 
 const MeetingList = () => {
+  const dispatch = useDispatch();
   const { meetings } = useSelector((state) => state.meetings);
+  const { auth } = useSelector((state) => state.auth);
+  const [openDelete, setOpenDelete] = useState(false);
+  const [rowSelectionModel, setRowSelectionModel] = useState([]);
+
+  const handleDelete = async () => {
+    try {
+      const { data } = await API_AXIOS.post(
+        Apis.deleteMeetingsById,
+        rowSelectionModel
+      );
+      setRowSelectionModel([]);
+      dispatch(getMeetings());
+      toast.success(data);
+      setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+  };
 
   const columns = [
     { field: "_id", headerName: "ID", minWidth: 150, flex: 1 },
@@ -51,6 +76,7 @@ const MeetingList = () => {
     {
       field: "status",
       headerName: "Status",
+      valueGetter: (params) => meetingStatus[params.row.status],
       minWidth: 120,
       flex: 1,
     },
@@ -67,10 +93,35 @@ const MeetingList = () => {
   return (
     <>
       <Header />
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "end",
+          px: 2,
+        }}
+      >
+        {auth.role === "sup_admin" && (
+          <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+            <Delete />
+          </IconButton>
+        )}
+      </Box>
       <BasicTable
         columns={columns}
         rows={meetings}
         getRowId={(row) => row._id}
+        onRowSelectionModelChange={(newRowSelectionModel) => {
+          setRowSelectionModel(newRowSelectionModel);
+        }}
+        rowSelectionModel={rowSelectionModel}
+      />
+      <ConfirmDialog
+        open={openDelete}
+        title={`Are you sure, you want to multiple delete`}
+        actionButtonLabel={"Delete"}
+        handleConfirm={handleDelete}
+        handleClose={() => setOpenDelete(false)}
       />
     </>
   );

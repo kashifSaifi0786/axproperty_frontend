@@ -15,9 +15,12 @@ import React from "react";
 
 const BasicTable = ({ columns = [], rows = [], pageSize, ...props }) => {
   return (
-    <Box sx={{ p: "1.5rem", bgcolor: "#FCFAFA" }}>
+    <Box
+      sx={{ p: "1.5rem", bgcolor: "#FCFAFA", boxShadow: 2, borderRadius: 2 }}
+    >
       {/* <Box>All Users</Box> */}
       <DataGrid
+        checkboxSelection
         {...props}
         autoHeight
         rows={rows}
@@ -29,7 +32,6 @@ const BasicTable = ({ columns = [], rows = [], pageSize, ...props }) => {
             fontWeight: "700",
           },
         }}
-        checkboxSelection
         disableColumnMenu
         disableRowSelectionOnClick
         initialState={{

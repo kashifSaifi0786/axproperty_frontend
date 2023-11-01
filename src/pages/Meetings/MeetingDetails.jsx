@@ -1,7 +1,7 @@
 import { Box, Button, Grid, TextField } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { formatDate } from "../../utils/commonMethods";
 import dayjs from "dayjs";
 import BasicSelect from "../../components/BasicSelect";
@@ -10,6 +10,8 @@ import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { getMeetings } from "../../store/reducers/meeting";
+import { WhatsApp } from "@mui/icons-material";
+import { meetingStatus, userTypes } from "../../utils/menuItems";
 
 const status = [
   { value: "schedule", label: "Meeting Schedule" },
@@ -19,6 +21,7 @@ const status = [
 const MeetingDetails = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { meetings } = useSelector((state) => state.meetings);
   const { auth } = useSelector((state) => state.auth);
   const meeting = useSelector((state) =>
@@ -42,6 +45,7 @@ const MeetingDetails = () => {
       );
 
       dispatch(getMeetings());
+      navigate("/meetings");
       toast.success(data);
     } catch (error) {
       toast.error(error.response.data);
@@ -128,7 +132,13 @@ const MeetingDetails = () => {
                 xs={10}
                 sx={{ display: "flex", alignItems: "center", gap: 2 }}
               >
-                : <Box>{meeting?.lead?.whatsapp}</Box>
+                :{" "}
+                {/* <Link target="_blank" to={meeting?.lead?.whatsapp}>
+                  <Box sx={{ color: "#25d366" }}>{meeting?.lead?.whatsapp}</Box>
+                </Link> */}
+                <Link target="_blank" to={meeting?.lead?.whatsapp}>
+                  <WhatsApp sx={{ color: "#25d366", cursor: "pointer" }} />
+                </Link>
               </Grid>
             </>
           )}
@@ -178,6 +188,17 @@ const MeetingDetails = () => {
             :<Box>{meeting?.productPitch}</Box>
           </Grid>
           <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+            Created By
+          </Grid>
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            :<Box>{meeting?.createdBy?.name}</Box>
+            <span>({userTypes[meeting?.createdBy?.role]})</span>
+          </Grid>
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
             Date
           </Grid>
           <Grid
@@ -186,7 +207,7 @@ const MeetingDetails = () => {
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :
-            {meeting?.createdBy === auth?._id ? (
+            {meeting?.createdBy?._id === auth?._id ? (
               <DatePicker
                 value={values.scheduleDate}
                 disablePast
@@ -213,7 +234,7 @@ const MeetingDetails = () => {
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :
-            {meeting?.createdBy === auth?._id ? (
+            {meeting?.createdBy?._id === auth?._id ? (
               <TextField
                 name="remarks"
                 value={values.remarks}
@@ -234,7 +255,7 @@ const MeetingDetails = () => {
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :
-            {meeting?.createdBy === auth?._id ? (
+            {meeting?.createdBy?._id === auth?._id ? (
               <>
                 <BasicSelect
                   value={values.status}
@@ -255,7 +276,7 @@ const MeetingDetails = () => {
                 </Button>
               </>
             ) : (
-              <Box>{meeting?.status}</Box>
+              <Box>{meetingStatus[meeting?.status]}</Box>
             )}
           </Grid>
         </Grid>
