@@ -1,7 +1,661 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Box, Button, Grid, TextField } from "@mui/material";
+import BasicSelect from "../../components/BasicSelect";
+import LoadButton from "../../components/LoadButton";
+import { developers, paymentMode, token } from "../../utils/menuItems";
+import { Formik } from "formik";
+import { useDispatch, useSelector } from "react-redux";
+import Apis from "../../utils/apis";
+import { toast } from "react-toastify";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import dayjs from "dayjs";
+import { DatePicker } from "@mui/x-date-pickers";
+import { API_AXIOS_MULTIPART } from "../../http/interceptor";
 
 const AddBooking = () => {
-  return <div>AddBooking</div>;
+  const [searchParams] = useSearchParams();
+  const type = searchParams.get("type");
+  const id = searchParams.get("id");
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { users } = useSelector((state) => state.users);
+  const { meetings } = useSelector((state) => state.meetings);
+  const [loading, setLoading] = useState(false);
+  const [agentCounts, setAgentCounts] = useState([1]);
+  //files
+  const [paymentProofFile, setPaymentProofFile] = useState([]);
+  const [passport, setPassport] = useState([]);
+  const [emiratesID, setEmiratesID] = useState([]);
+  const [visa, setVisa] = useState([]);
+  const [values, setValues] = useState({
+    developer: "",
+    relationshipManager: "",
+    meeting: "",
+    projectName: "",
+    unit: 0,
+    areaSQFT: 0,
+    total: 0,
+    propertyDetails: "",
+    paymentPlan: "",
+    paymentMode: "",
+    token: false,
+    bookingAmount: 0,
+    passback: 0,
+    passbackPerc: "",
+    commission: 0,
+    commissionPerc: "",
+    date: dayjs(Date.now()),
+    inputStatus: "",
+
+    agents: [
+      {
+        _id: "",
+        commission: 0,
+        commissionPerc: 0,
+      },
+    ],
+  });
+
+  // useEffect(() => {}, [type, id]);
+
+  const filterUsers = (value) => {
+    return users
+      ?.filter((user) =>
+        user.role === value ? { _id: user._id, value: user.name } : null
+      )
+      .map((user) => ({ value: user._id, label: user.name }));
+  };
+
+  const modifiedMeetings = useMemo(() => {
+    return meetings.map((meet) => ({
+      value: meet._id,
+      label: meet.clientAddress,
+    }));
+  }, [meetings]);
+
+  return (
+    <>
+      <Box
+        sx={{
+          p: "2.8rem",
+          border: "1px solid",
+          borderColor: "custom.main",
+          borderRadius: 2,
+          bgcolor: "#FCFAFA",
+        }}
+      >
+        <Formik
+          initialValues={values}
+          enableReinitialize={true}
+          // validationSchema={MeetingSchema}
+          onSubmit={async (values) => {
+            setLoading(true);
+            const { passbackPerc, commissionPerc, ...rest } = values;
+            const formData = new FormData();
+            formData.append("data", JSON.stringify(rest));
+            formData.append("paymentProof", paymentProofFile);
+            formData.append("passport", passport);
+            formData.append("emiratesID", emiratesID);
+            formData.append("visa", visa);
+
+            try {
+              const { data } = await API_AXIOS_MULTIPART.post(
+                Apis.booking,
+                formData
+              );
+              toast.success(data);
+              navigate("/bookings");
+            } catch (err) {
+              toast.error(err.response.data || "Something went wrong");
+            }
+            // try {
+            // if (type === "meeting" && id) {
+            //   const { data } = await axios.put(
+            //     `http://localhost:5000/api/meeting/updateMeetingById/${id}`,
+            //     {
+            //       ...values,
+            //     },
+            //     {
+            //       headers: {
+            //         token: `Bearer ${localStorage.getItem("token")}`,
+            //       },
+            //     }
+            //   );
+
+            //   toast.success(data);
+            // } else {
+            //     const { data } = await API_AXIOS.post(Apis.meeting, {
+            //       ...values,
+            //     });
+            //     toast.success(data);
+            //     // }
+            //     dispatch(getMeetings());
+            //     navigate("/meetings");
+            //   } catch (err) {
+            //     toast.error(err.response.data || "Something went wrong");
+            //   }
+            setLoading(false);
+          }}
+        >
+          {({
+            values,
+            errors,
+            touched,
+            setFieldValue,
+            handleChange,
+            handleBlur,
+            handleSubmit,
+          }) => (
+            <form onSubmit={handleSubmit}>
+              <Grid container rowSpacing={6} columnSpacing={4}>
+                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                  Developer Information
+                </Grid>
+                <Grid item xs={4}>
+                  <BasicSelect
+                    name="developer"
+                    label={"Developer"}
+                    size="small"
+                    value={values.developer}
+                    handleChange={handleChange}
+                    items={developers}
+                  />
+                  {errors.developer && touched.developer ? (
+                    <Box sx={{ color: "red" }}>{errors.developer}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    label="Relationship Manager"
+                    name="relationshipManager"
+                    value={values.relationshipManager}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.relationshipManager && touched.relationshipManager ? (
+                    <Box sx={{ color: "red" }}>
+                      {errors.relationshipManager}
+                    </Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                  Unit Information
+                </Grid>
+                <Grid item xs={4}>
+                  <BasicSelect
+                    name="meeting"
+                    label={"Meeting"}
+                    size="small"
+                    value={values.meeting}
+                    handleChange={(e) => {
+                      handleChange(e);
+                      // const lead =
+                      //   leads.find((lead) => lead._id === e.target.value) || {};
+                      // setLead(lead);
+                      // console.log(lead);
+                      // if (lead?.assign?.role === "agent") {
+                      //   setFieldValue("agents", [lead.assign._id]);
+                      // } else {
+                      //   setFieldValue("agents", []);
+                      // }
+                      // setFieldValue("self", lead?.self ? true : false);
+                    }}
+                    items={modifiedMeetings}
+                  />
+                  {errors.meeting && touched.meeting ? (
+                    <Box sx={{ color: "red" }}>{errors.meeting}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    label="Project Name"
+                    name="projectName"
+                    value={values.projectName}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.projectName && touched.projectName ? (
+                    <Box sx={{ color: "red" }}>{errors.projectName}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    label="Unit Number"
+                    name="unit"
+                    value={values.unit}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.unit && touched.unit ? (
+                    <Box sx={{ color: "red" }}>{errors.unit}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    label="Area SQFt"
+                    name="areaSQFT"
+                    value={values.areaSQFT}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.areaSQFT && touched.areaSQFT ? (
+                    <Box sx={{ color: "red" }}>{errors.areaSQFT}</Box>
+                  ) : null}
+                </Grid>
+                {/* Total */}
+                <Grid item xs={4}>
+                  <TextField
+                    label="Total"
+                    name="total"
+                    value={values.total}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    type="number"
+                    size="small"
+                  />
+                  {errors.total && touched.total ? (
+                    <Box sx={{ color: "red" }}>{errors.total}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    label="Property Details"
+                    name="propertyDetails"
+                    value={values.propertyDetails}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.propertyDetails && touched.propertyDetails ? (
+                    <Box sx={{ color: "red" }}>{errors.propertyDetails}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    label="Payment Plan"
+                    name="paymentPlan"
+                    value={values.paymentPlan}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.paymentPlan && touched.paymentPlan ? (
+                    <Box sx={{ color: "red" }}>{errors.paymentPlan}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <BasicSelect
+                    value={values.paymentMode}
+                    name={"paymentMode"}
+                    label={"Payment Mode"}
+                    size="small"
+                    handleChange={handleChange}
+                    items={paymentMode}
+                  />
+                  {errors.paymentMode && touched.paymentMode ? (
+                    <Box sx={{ color: "red" }}>{errors.paymentMode}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <BasicSelect
+                    value={values.token}
+                    name={"token"}
+                    label={"Token"}
+                    size="small"
+                    handleChange={handleChange}
+                    items={token}
+                  />
+                  {errors.token && touched.token ? (
+                    <Box sx={{ color: "red" }}>{errors.token}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    value={values.bookingAmount}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    label="Booking Amount"
+                    type="number"
+                    fullWidth
+                    name="bookingAmount"
+                    size="small"
+                  />
+                  {errors.bookingAmount && touched.bookingAmount ? (
+                    <Box sx={{ color: "red" }}>{errors.bookingAmount}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    value={values.passback}
+                    onChange={(e) => {
+                      setFieldValue(
+                        "passbackPerc",
+                        !e.target.value
+                          ? 0
+                          : (e.target.value / values.total) * 100
+                      );
+                      handleChange(e);
+                    }}
+                    onBlur={handleBlur}
+                    name="passback"
+                    label="Kickbak/Passback"
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.passback && touched.passback ? (
+                    <Box sx={{ color: "red" }}>{errors.passback}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    value={values.passbackPerc}
+                    onChange={(e) => {
+                      setFieldValue(
+                        "passback",
+                        !e.target.value === 0
+                          ? 0
+                          : (e.target.value / 100) * values.total
+                      );
+                      handleChange(e);
+                    }}
+                    onBlur={handleBlur}
+                    name="passbackPerc"
+                    label="Kickbak/Passback %"
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.passbackPerc && touched.passbackPerc ? (
+                    <Box sx={{ color: "red" }}>{errors.passbackPerc}</Box>
+                  ) : null}
+                </Grid>
+                {/* Needs to change here */}
+                <Grid item xs={4}>
+                  <TextField
+                    // name="clientCountry"
+                    // value={values.clientCountry}
+                    onChange={(e) => {
+                      setPaymentProofFile(e.target.files[0]);
+                    }}
+                    onBlur={handleBlur}
+                    type="file"
+                    accept=".png, .jpg, .jpeg"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.clientCountry && touched.clientCountry ? (
+                    <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    value={values.commission}
+                    onChange={(e) => {
+                      setFieldValue(
+                        "commissionPerc",
+                        !e.target.value
+                          ? 0
+                          : (e.target.value / values.total) * 100
+                      );
+                      handleChange(e);
+                    }}
+                    onBlur={handleBlur}
+                    name="commission"
+                    label="Commission"
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {/* {errors.commission && touched.commission ? (
+                    <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
+                  ) : null} */}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    value={values.commissionPerc}
+                    onChange={(e) => {
+                      setFieldValue(
+                        "commission",
+                        !e.target.value === 0
+                          ? 0
+                          : (e.target.value / 100) * values.total
+                      );
+                      handleChange(e);
+                    }}
+                    onBlur={handleBlur}
+                    name="commissionPerc"
+                    label="Commssion %"
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.commission && touched.commission ? (
+                    <Box sx={{ color: "red" }}>{errors.commission}</Box>
+                  ) : null}
+                </Grid>
+
+                {/* files */}
+                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                  Client Information
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    // value={values.locationMeeting}
+                    onChange={(e) => setPassport(e.target.files[0])}
+                    onBlur={handleBlur}
+                    type="file"
+                    accept=".png, .jpg, .jpeg"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.locationMeeting && touched.locationMeeting ? (
+                    <Box sx={{ color: "red" }}>{errors.locationMeeting}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    // value={values.remarks}
+                    onChange={(e) => setEmiratesID(e.target.files[0])}
+                    onBlur={handleBlur}
+                    name="remarks"
+                    type="file"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.remarks && touched.remarks ? (
+                    <Box sx={{ color: "red" }}>{errors.remarks}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={4}>
+                  <TextField
+                    // value={values.remarks}
+                    onChange={(e) => setVisa(e.target.files[0])}
+                    onBlur={handleBlur}
+                    name="remarks"
+                    type="file"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.remarks && touched.remarks ? (
+                    <Box sx={{ color: "red" }}>{errors.remarks}</Box>
+                  ) : null}
+                </Grid>
+
+                <Grid item xs={4}>
+                  <DatePicker
+                    value={values.date}
+                    disablePast
+                    onChange={(newValue) => setFieldValue("date", newValue)}
+                    sx={{ width: "100%" }}
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+
+                <>
+                  <Grid
+                    item
+                    xs={12}
+                    sx={{ fontSize: "1.5rem", fontWeight: 700 }}
+                  >
+                    Agents
+                  </Grid>
+
+                  {agentCounts.map((agent, index) => (
+                    <Grid
+                      item
+                      xs={12}
+                      key={agent}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "2rem",
+                      }}
+                    >
+                      {console.log(values.agents)}
+                      <Grid item xs={3}>
+                        <BasicSelect
+                          value={values.agents[index]?._id}
+                          name={"agents"}
+                          label={"Agents"}
+                          size="small"
+                          handleChange={(e) => {
+                            setFieldValue(
+                              `agents[${index}]._id`,
+                              e.target.value
+                            );
+                          }}
+                          items={filterUsers("agent")}
+                          // sx={{ width: 380 }}
+                        />
+                      </Grid>
+                      <Grid item xs={3}>
+                        <TextField
+                          value={values.agents[index]?.commission}
+                          onChange={(e) => {
+                            setFieldValue(
+                              `agents[${index}].commissionPerc`,
+                              !e.target.value
+                                ? 0
+                                : (e.target.value / values.commission) * 100
+                            );
+                            setFieldValue(e.target.name, e.target.value);
+                          }}
+                          onBlur={handleBlur}
+                          name={`agents[${index}].commission`}
+                          label="Commission"
+                          type="number"
+                          fullWidth
+                          size="small"
+                        />
+                        {/* {errors.commission && touched.commission ? (
+                          <Box sx={{ color: "red" }}>
+                            {errors.clientCountry}
+                          </Box>
+                        ) : null} */}
+                      </Grid>
+                      <Grid item xs={3}>
+                        <TextField
+                          value={values.agents[index]?.commissionPerc}
+                          onChange={(e) => {
+                            setFieldValue(
+                              `agents[${index}].commission`,
+                              !e.target.value === 0
+                                ? 0
+                                : (e.target.value / 100) * values.commission
+                            );
+                            setFieldValue(e.target.name, e.target.value);
+                          }}
+                          onBlur={handleBlur}
+                          name={`agents[${index}].commissionPerc`}
+                          label="Commssion %"
+                          type="number"
+                          fullWidth
+                          size="small"
+                        />
+                        {/* {errors.commission && touched.commission ? (
+                          <Box sx={{ color: "red" }}>{errors.commission}</Box>
+                        ) : null} */}
+                      </Grid>
+                      {agent === 1 ? (
+                        <Button
+                          color="custom"
+                          onClick={() => {
+                            setFieldValue("agents", [
+                              ...values.agents,
+                              {
+                                _id: "",
+                                commission: "",
+                                commissionPerc: "",
+                              },
+                            ]);
+                            setAgentCounts((state) => [
+                              ...state,
+                              agentCounts.length + 1,
+                            ]);
+                          }}
+                          variant="contained"
+                          size="small"
+                        >
+                          Add more
+                        </Button>
+                      ) : (
+                        <Button
+                          color="custom"
+                          onClick={() => {
+                            const filter = values.agents.filter(
+                              (agt, idx) => idx !== index
+                            );
+                            setFieldValue("agents", filter);
+                            setAgentCounts(
+                              agentCounts.filter((agt) => agt !== agent)
+                            );
+                          }}
+                          variant="contained"
+                          size="small"
+                        >
+                          Remove
+                        </Button>
+                      )}
+                    </Grid>
+                  ))}
+                </>
+
+                <Grid item xs={12}>
+                  <LoadButton
+                    loading={loading}
+                    type="submit"
+                    variant="contained"
+                    color="custom"
+                  >
+                    Submit
+                  </LoadButton>
+                </Grid>
+              </Grid>
+            </form>
+          )}
+        </Formik>
+      </Box>
+    </>
+  );
 };
 
 export default AddBooking;

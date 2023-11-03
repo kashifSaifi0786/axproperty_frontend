@@ -17,6 +17,14 @@ const API_AXIOS = axios.create({
   },
 });
 
-API_AXIOS.interceptors.request.use(requestInterceptor);
+const API_AXIOS_MULTIPART = axios.create({
+  baseURL: Apis.baseUrl,
+  headers: {
+    "Content-Type": "multipart/form-data",
+  },
+});
 
-export { API_AXIOS };
+API_AXIOS.interceptors.request.use(requestInterceptor);
+API_AXIOS_MULTIPART.interceptors.request.use(requestInterceptor);
+
+export { API_AXIOS, API_AXIOS_MULTIPART };

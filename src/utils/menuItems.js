@@ -1,5 +1,33 @@
 import { Dashboard, Group, Person, SupportAgent } from "@mui/icons-material";
 
+export const navItems = [
+  {
+    title: "Dashboard",
+    url: "/dashboard",
+    icon: <Dashboard />,
+  },
+  {
+    title: "Leads",
+    url: "/leads",
+    icon: <Person />,
+  },
+  {
+    title: "Meetings",
+    url: "/meetings",
+    icon: <Group />,
+  },
+  {
+    title: "Bookings",
+    url: "/bookings",
+    icon: <Dashboard />,
+  },
+  {
+    title: "Users",
+    url: "/users",
+    icon: <SupportAgent />,
+  },
+];
+
 export const userTypes = {
   sr_manager: "Sr Manager",
   manager: "Manager",
@@ -48,30 +76,16 @@ export const leadType = [
 
 export const leadTypeObj = { lead: "Lead", calling_data: "Calling data" };
 
-export const navItems = [
-  {
-    title: "Dashboard",
-    url: "/dashboard",
-    icon: <Dashboard />,
-  },
-  {
-    title: "Leads",
-    url: "/leads",
-    icon: <Person />,
-  },
-  {
-    title: "Meetings",
-    url: "/meetings",
-    icon: <Group />,
-  },
-  {
-    title: "Bookings",
-    url: "/bookings",
-    icon: <Dashboard />,
-  },
-  {
-    title: "Users",
-    url: "/users",
-    icon: <SupportAgent />,
-  },
+export const developers = [
+  { value: "Kashif", label: "Kashif" },
+  { value: "Rajat", label: "Rajat" },
+];
+
+export const paymentMode = [
+  { value: "mode_1", label: "Mode 1" },
+  { value: "mode_2", label: "Mode 2" },
+];
+export const token = [
+  { value: true, label: "Paid" },
+  { value: false, label: "UnPaid" },
 ];

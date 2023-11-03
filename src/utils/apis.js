@@ -7,6 +7,7 @@ const Apis = {
   leads: baseUrl + "lead",
   meeting: baseUrl + "meeting",
   team: baseUrl + "team",
+  booking: baseUrl + "booking",
   leadUpdateById: baseUrl + "lead/leadUpdateById/",
   teamUpdatedById: baseUrl + "team/teamUpdateById/",
   leadAssignById: baseUrl + "lead/leadAssignById",

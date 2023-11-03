@@ -28,6 +28,13 @@ const AddMeeting = Loadable(lazy(() => import("./pages/Meetings/AddMeeting")));
 const MeetingDetails = Loadable(
   lazy(() => import("./pages/Meetings/MeetingDetails"))
 );
+const AddBooking = Loadable(lazy(() => import("./pages/Bookings/AddBooking")));
+const BookingList = Loadable(
+  lazy(() => import("./pages/Bookings/BookingList"))
+);
+const BookingDetails = Loadable(
+  lazy(() => import("./pages/Bookings/BookingDetails"))
+);
 
 function App() {
   const router = createBrowserRouter([
@@ -84,48 +91,20 @@ function App() {
           path: "meetings/:id",
           element: <MeetingDetails />,
         },
+        {
+          path: "bookings",
+          element: <BookingList />,
+        },
+        {
+          path: "bookings/addBooking",
+          element: <AddBooking />,
+        },
+        {
+          path: "bookings/:id",
+          element: <BookingDetails />,
+        },
       ],
     },
-    // {
-    //   path: "/userForm",
-    //   element: <UserForm />,
-    // },
-    // {
-    //   path: "/users",
-    //   element: <UserList />,
-    // },
-    // {
-    //   path: "/teamForm",
-    //   element: <TeamForm />,
-    // },
-    // {
-    //   path: "/teams",
-    //   element: <TeamList />,
-    // },
-    // {
-    //   path: "/leadForm/:id",
-    //   element: <LeadForm />,
-    // },
-    // {
-    //   path: "/leads",
-    //   element: <LeadList />,
-    // },
-    // {
-    //   path: "/lead/:id",
-    //   element: <LeadDetails />,
-    // },
-    // {
-    //   path: "/meetings",
-    //   element: <MeetingList />,
-    // },
-    // {
-    //   path: "/meetingForm",
-    //   element: <MeetingForm />,
-    // },
-    // {
-    //   path: "/meeting/:id",
-    //   element: <MeetingDetails />,
-    // },
   ]);
 
   return <RouterProvider router={router} />;

@@ -8,6 +8,7 @@ import { getLeads } from "../store/reducers/lead";
 import { getUsers } from "../store/reducers/user";
 import { getTeams } from "../store/reducers/team";
 import { getMeetings } from "../store/reducers/meeting";
+import { getBookigs } from "../store/reducers/booking";
 
 const MainLayout = () => {
   const navigate = useNavigate();
@@ -17,6 +18,7 @@ const MainLayout = () => {
   const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { meetings } = useSelector((state) => state.meetings);
+  const { bookings } = useSelector((state) => state.bookings);
 
   useEffect(() => {
     if (!auth) {
@@ -36,6 +38,9 @@ const MainLayout = () => {
     }
     if (meetings.length === 0) {
       dispatch(getMeetings());
+    }
+    if (bookings.length === 0) {
+      dispatch(getBookigs());
     }
   }, [dispatch]);
 
