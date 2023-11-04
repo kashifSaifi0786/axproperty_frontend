@@ -85,6 +85,8 @@ export const paymentMode = [
   { value: "mode_1", label: "Mode 1" },
   { value: "mode_2", label: "Mode 2" },
 ];
+export const paymentModeObj = { mode_1: "Mode 1", mode_2: "Mode 2" };
+
 export const token = [
   { value: true, label: "Paid" },
   { value: false, label: "UnPaid" },

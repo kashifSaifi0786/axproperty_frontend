@@ -1,8 +1,637 @@
-import { Box } from "@mui/material";
+import { Wallpaper, WhatsApp } from "@mui/icons-material";
+import { Box, Button, Grid } from "@mui/material";
 import React from "react";
+import { useSelector } from "react-redux";
+import { Link, useParams } from "react-router-dom";
+import { paymentModeObj } from "../../utils/menuItems";
 
 const BookingDetails = () => {
-  return <Box></Box>;
+  const { id } = useParams();
+  const { users } = useSelector((state) => state.users);
+  const booking = useSelector((state) =>
+    state.bookings.bookings.find((book) => book._id === id)
+  );
+
+  const BORDER_COLOR = "#FFC857";
+
+  return (
+    <Box>
+      {/*Header  */}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <Box sx={{ fontWeight: 900, fontSize: "2.1rem" }}>Bookings</Box>
+        <Box>
+          <Button
+            variant="contained"
+            color="error"
+            sx={{
+              bgcolor: "#F2D5D5",
+              border: "1px solid #AA0101",
+              py: "8px",
+              px: "45px",
+              color: "#AA0101",
+              "&:hover": {
+                bgcolor: "#F2D5D5",
+              },
+            }}
+          >
+            Reject
+          </Button>
+          <Button
+            variant="contained"
+            color="success"
+            sx={{
+              bgcolor: "#D5F2D6",
+              border: "1px solid #04CD18",
+              py: "8px",
+              px: "45px",
+              color: "#04CD18",
+              ml: 2,
+              "&:hover": {
+                bgcolor: "#D5F2D6",
+              },
+            }}
+          >
+            Approve
+          </Button>
+        </Box>
+      </Box>
+      {/* Main */}
+
+      {/* Nested grid */}
+      {/* Parent grid */}
+      <Grid
+        container
+        sx={{
+          bgcolor: "#FCFAFA",
+          mt: 2,
+          py: "1.8rem",
+          px: "1.8rem",
+          borderRadius: 2,
+        }}
+      >
+        <Grid item xs={6}>
+          {/* Child grid */}
+          <Grid container spacing={1}>
+            <Grid
+              item
+              xs={12}
+              sx={{
+                fontWeight: 700,
+                fontSize: "1.6rem",
+              }}
+            >
+              <Box
+                sx={{
+                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  width: "fit-content",
+                }}
+              >
+                Client Details
+              </Box>
+            </Grid>
+            <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
+              <Box
+                sx={{
+                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  width: "fit-content",
+                }}
+              >
+                Client Information
+              </Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Name
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.meeting?.lead?.name}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Client Name
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.meeting?.lead?.clientName}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Mobile Number
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.meeting?.lead?.clientMobile}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Email Address
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.meeting?.lead?.clientEmail}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Whatsapp Link
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              :{" "}
+              <Box>
+                <Link target="_blank" to={booking?.meeting?.lead?.whatsapp}>
+                  <WhatsApp
+                    sx={{
+                      color: "#25d366",
+                      cursor: "pointer",
+                      fontSize: "1.3rem",
+                    }}
+                  />
+                </Link>
+              </Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Comments
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.meeting?.lead?.comments}</Box>
+            </Grid>
+            <Grid
+              item
+              xs={12}
+              sx={{ fontWeight: 400, fontSize: "1.2rem", mt: 2 }}
+            >
+              Client Documents
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Client Passport
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              :{" "}
+              <Box>
+                <Link target="_blank" to={booking?.passport}>
+                  <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                </Link>
+              </Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Client ID
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              :{" "}
+              <Box>
+                <Link target="_blank" to={booking?.emiratesID}>
+                  <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                </Link>
+              </Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Client Visa
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              :{" "}
+              <Box>
+                <Link target="_blank" to={booking?.visa}>
+                  <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                </Link>
+              </Box>
+            </Grid>
+          </Grid>
+        </Grid>
+        <Grid item xs={6}>
+          {/* Child grid */}
+          <Grid container spacing={1}>
+            <Grid item xs={12} sx={{ fontWeight: 700, fontSize: "1.6rem" }}>
+              <Box
+                sx={{
+                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  width: "fit-content",
+                }}
+              >
+                Unit Details
+              </Box>
+            </Grid>
+            <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
+              <Box
+                sx={{
+                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  width: "fit-content",
+                }}
+              >
+                Developers Information
+              </Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Developer Name
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.developer}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Relationship Manager
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.relationshipManager}</Box>
+            </Grid>
+            <Grid
+              item
+              xs={12}
+              sx={{ fontWeight: 400, fontSize: "1.2rem", mt: 2 }}
+            >
+              Project Information
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Project Name
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.projectName}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Unit Number
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.unit}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Area SQFT
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.areaSQFT}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Total Price
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.total}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Project Details
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.propertyDetails}</Box>
+            </Grid>
+          </Grid>
+        </Grid>
+        <Grid
+          item
+          xs={12}
+          sx={{
+            fontWeight: 700,
+            fontSize: "1.6rem",
+            my: 3,
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          <Box
+            sx={{
+              borderBottom: `2px solid ${BORDER_COLOR}`,
+              width: "fit-content",
+            }}
+          >
+            Payment Details
+          </Box>
+        </Grid>
+        <Grid item xs={4}>
+          {/* Child grid */}
+          <Grid container spacing={1}>
+            <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
+              <Box
+                sx={{
+                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  width: "fit-content",
+                }}
+              >
+                Payment Plans
+              </Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Payment Plan
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.paymentPlan}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Mode of Payment
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{paymentModeObj[booking?.paymentMode]}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Token Paid
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.token ? "Yes" : "No"}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Booking Amount
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.bookingAmount}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              KickBack/PassBack
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.passback}</Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Proof of Payment
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              :{" "}
+              <Box>
+                <Link target="_blank" to={booking?.paymentProof}>
+                  <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                </Link>
+              </Box>
+            </Grid>
+          </Grid>
+        </Grid>
+        <Grid item xs={4}>
+          {/* Child grid */}
+          <Grid container spacing={1}>
+            <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
+              <Box
+                sx={{
+                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  width: "fit-content",
+                }}
+              >
+                Commission Information
+              </Box>
+            </Grid>
+            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+              Total Commission
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: "1.2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.commission}</Box>
+            </Grid>
+          </Grid>
+        </Grid>
+        <Grid item xs={4}>
+          {/* Child grid */}
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
+              <Box
+                sx={{
+                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  width: "fit-content",
+                }}
+              >
+                Agent and Their Commission
+              </Box>
+            </Grid>
+            {booking?.agents?.map((agent) => (
+              <Grid
+                item
+                xs={12}
+                key={agent?._id}
+                // sx={{
+                //   display: "flex",
+                //   alignItems: "center",
+                //   justifyContent: "space-between",
+                // }}
+              >
+                <Grid container spacing={1}>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{ fontWeight: 600, fontSize: "1.2rem" }}
+                  >
+                    {users?.find((user) => user._id === agent?._id)?.name}
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: "1.2rem",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    : <Box>{agent?.commission}</Box>
+                  </Grid>
+                </Grid>
+              </Grid>
+            ))}
+          </Grid>
+        </Grid>
+      </Grid>
+    </Box>
+  );
 };
 
 export default BookingDetails;
