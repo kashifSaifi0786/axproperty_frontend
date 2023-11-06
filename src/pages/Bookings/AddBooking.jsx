@@ -21,7 +21,7 @@ const AddBooking = () => {
   const { users } = useSelector((state) => state.users);
   const { meetings } = useSelector((state) => state.meetings);
   const [loading, setLoading] = useState(false);
-  const [agentCounts, setAgentCounts] = useState([1]);
+  const [agentCounts, setAgentCounts] = useState([]);
   //files
   const [paymentProofFile, setPaymentProofFile] = useState([]);
   const [passport, setPassport] = useState([]);
@@ -47,13 +47,7 @@ const AddBooking = () => {
     date: dayjs(Date.now()),
     inputStatus: "",
 
-    agents: [
-      {
-        _id: "",
-        commission: 0,
-        commissionPerc: 0,
-      },
-    ],
+    agents: [],
   });
 
   // useEffect(() => {}, [type, id]);
@@ -517,6 +511,28 @@ const AddBooking = () => {
                     sx={{ fontSize: "1.5rem", fontWeight: 700 }}
                   >
                     Agents
+                    <Button
+                      color="custom"
+                      onClick={() => {
+                        setFieldValue("agents", [
+                          ...values.agents,
+                          {
+                            _id: "",
+                            commission: "",
+                            commissionPerc: "",
+                          },
+                        ]);
+                        setAgentCounts((state) => [
+                          ...state,
+                          agentCounts.length + 1,
+                        ]);
+                      }}
+                      sx={{ ml: 2 }}
+                      variant="contained"
+                      size="small"
+                    >
+                      Add agent
+                    </Button>
                   </Grid>
 
                   {agentCounts.map((agent, index) => (
@@ -595,46 +611,24 @@ const AddBooking = () => {
                           <Box sx={{ color: "red" }}>{errors.commission}</Box>
                         ) : null} */}
                       </Grid>
-                      {agent === 1 ? (
-                        <Button
-                          color="custom"
-                          onClick={() => {
-                            setFieldValue("agents", [
-                              ...values.agents,
-                              {
-                                _id: "",
-                                commission: "",
-                                commissionPerc: "",
-                              },
-                            ]);
-                            setAgentCounts((state) => [
-                              ...state,
-                              agentCounts.length + 1,
-                            ]);
-                          }}
-                          variant="contained"
-                          size="small"
-                        >
-                          Add more
-                        </Button>
-                      ) : (
-                        <Button
-                          color="custom"
-                          onClick={() => {
-                            const filter = values.agents.filter(
-                              (agt, idx) => idx !== index
-                            );
-                            setFieldValue("agents", filter);
-                            setAgentCounts(
-                              agentCounts.filter((agt) => agt !== agent)
-                            );
-                          }}
-                          variant="contained"
-                          size="small"
-                        >
-                          Remove
-                        </Button>
-                      )}
+
+                      {/* Remove button */}
+                      <Button
+                        color="custom"
+                        onClick={() => {
+                          const filter = values.agents.filter(
+                            (agt, idx) => idx !== index
+                          );
+                          setFieldValue("agents", filter);
+                          setAgentCounts(
+                            agentCounts.filter((agt) => agt !== agent)
+                          );
+                        }}
+                        variant="contained"
+                        size="small"
+                      >
+                        Remove
+                      </Button>
                     </Grid>
                   ))}
                 </>

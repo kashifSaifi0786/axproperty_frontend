@@ -228,9 +228,11 @@ const BookingDetails = () => {
             >
               :{" "}
               <Box>
-                <Link target="_blank" to={booking?.passport}>
-                  <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                </Link>
+                {booking?.passport ? (
+                  <Link target="_blank" to={booking?.passport}>
+                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                  </Link>
+                ) : null}
               </Box>
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
@@ -248,9 +250,11 @@ const BookingDetails = () => {
             >
               :{" "}
               <Box>
-                <Link target="_blank" to={booking?.emiratesID}>
-                  <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                </Link>
+                {booking?.emiratesID ? (
+                  <Link target="_blank" to={booking?.emiratesID}>
+                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                  </Link>
+                ) : null}
               </Box>
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
@@ -267,11 +271,12 @@ const BookingDetails = () => {
               }}
             >
               :{" "}
-              <Box>
+              {booking?.visa ? (
                 <Link target="_blank" to={booking?.visa}>
                   <Wallpaper sx={{ fontSize: "1.3rem" }} />
                 </Link>
-              </Box>
+              ) : null}
+              <Box></Box>
             </Grid>
           </Grid>
         </Grid>
@@ -535,9 +540,11 @@ const BookingDetails = () => {
             >
               :{" "}
               <Box>
-                <Link target="_blank" to={booking?.paymentProof}>
-                  <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                </Link>
+                {booking?.paymentProof ? (
+                  <Link target="_blank" to={booking?.paymentProof}>
+                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                  </Link>
+                ) : null}
               </Box>
             </Grid>
           </Grid>

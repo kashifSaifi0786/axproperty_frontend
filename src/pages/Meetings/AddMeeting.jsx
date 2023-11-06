@@ -116,6 +116,7 @@ const AddMeeting = () => {
               // } else {
               const { data } = await API_AXIOS.post(Apis.meeting, {
                 ...values,
+                self: lead?.self,
               });
               toast.success(data);
               // }
