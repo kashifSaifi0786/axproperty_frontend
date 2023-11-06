@@ -39,6 +39,28 @@ export const MeetingSchema = Yup.object().shape({
   agents: Yup.array(),
 });
 
+export const BookingSchema = Yup.object().shape({
+  developer: Yup.string(),
+  relationshipManager: Yup.string(),
+  meeting: Yup.string().required("Meeting is required"),
+  projectName: Yup.string().required("Project Name is required"),
+  unit: Yup.number().required("Unit is required"),
+  areaSQFT: Yup.number().min(100).required("Area SQFT is required"),
+  total: Yup.number().min(1000).required("Total is required"),
+  propertyDetails: Yup.string().required("Property Details is required"),
+  paymentPlan: Yup.string().required("Payment Plan is required"),
+  paymentMode: Yup.string().required("Payment Mode is required"),
+  token: Yup.boolean().required("Token is required"),
+  bookingAmount: Yup.number().required("Booking Amount is required"),
+  passback: Yup.number().required("Passback is required"),
+  passbackPerc: Yup.number(),
+  commission: Yup.number().required("Commission is required"),
+  commissionPerc: Yup.number(),
+  date: Yup.date(),
+  inputStatus: Yup.string(),
+  agents: Yup.array(),
+});
+
 export const UserSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
   email: Yup.string().email("Invalid Email").required("Email is required"),

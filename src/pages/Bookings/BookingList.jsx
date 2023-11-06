@@ -41,7 +41,7 @@ const BookingsList = () => {
     {
       field: "token",
       headerName: "Token",
-      valueGetter: (params) => (params.row.token ? "Yes" : "No"),
+      valueGetter: (params) => (params.row.token ? "Paid" : "UnPaid"),
       minWidth: 100,
       flex: 1,
     },

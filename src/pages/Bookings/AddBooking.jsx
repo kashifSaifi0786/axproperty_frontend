@@ -11,6 +11,8 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { DatePicker } from "@mui/x-date-pickers";
 import { API_AXIOS_MULTIPART } from "../../http/interceptor";
+import { getBookigs } from "../../store/reducers/booking";
+import { BookingSchema } from "../../utils/validation";
 
 const AddBooking = () => {
   const [searchParams] = useSearchParams();
@@ -27,6 +29,8 @@ const AddBooking = () => {
   const [passport, setPassport] = useState([]);
   const [emiratesID, setEmiratesID] = useState([]);
   const [visa, setVisa] = useState([]);
+  //files error;
+  const [err, setErr] = useState({});
   const [values, setValues] = useState({
     developer: "",
     relationshipManager: "",
@@ -41,9 +45,9 @@ const AddBooking = () => {
     token: false,
     bookingAmount: 0,
     passback: 0,
-    passbackPerc: "",
+    passbackPerc: 0,
     commission: 0,
-    commissionPerc: "",
+    commissionPerc: 0,
     date: dayjs(Date.now()),
     inputStatus: "",
 
@@ -81,8 +85,31 @@ const AddBooking = () => {
         <Formik
           initialValues={values}
           enableReinitialize={true}
-          // validationSchema={MeetingSchema}
+          validationSchema={BookingSchema}
           onSubmit={async (values) => {
+            //file validation
+            if (!values.passport && passport.length === 0) {
+              setErr((err) => ({ ...err, passport: "Passport is required" }));
+              return;
+            } else {
+              setErr((err) => ({ ...err, passport: "" }));
+            }
+            if (!values.emiratesID && emiratesID.length === 0) {
+              setErr((err) => ({
+                ...err,
+                emiratesID: "Emirates ID is required",
+              }));
+              return;
+            } else {
+              setErr((err) => ({ ...err, emiratesID: "" }));
+            }
+            if (!values.visa && visa.length === 0) {
+              setErr((err) => ({ ...err, visa: "Visa is required" }));
+              return;
+            } else {
+              setErr((err) => ({ ...err, visa: "" }));
+            }
+
             setLoading(true);
             const { passbackPerc, commissionPerc, ...rest } = values;
             const formData = new FormData();
@@ -97,6 +124,7 @@ const AddBooking = () => {
                 Apis.booking,
                 formData
               );
+              dispatch(getBookigs());
               toast.success(data);
               navigate("/bookings");
             } catch (err) {
@@ -159,6 +187,7 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
                 <Grid item xs={4}>
+                  {console.log(errors)}
                   <TextField
                     label="Relationship Manager"
                     name="relationshipManager"
@@ -377,24 +406,6 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.passbackPerc}</Box>
                   ) : null}
                 </Grid>
-                {/* Needs to change here */}
-                <Grid item xs={4}>
-                  <TextField
-                    // name="clientCountry"
-                    // value={values.clientCountry}
-                    onChange={(e) => {
-                      setPaymentProofFile(e.target.files[0]);
-                    }}
-                    onBlur={handleBlur}
-                    type="file"
-                    accept=".png, .jpg, .jpeg"
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.clientCountry && touched.clientCountry ? (
-                    <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
-                  ) : null}
-                </Grid>
                 <Grid item xs={4}>
                   <TextField
                     value={values.commission}
@@ -441,14 +452,36 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.commission}</Box>
                   ) : null}
                 </Grid>
+                <Grid item xs={4} />
+                {/* Needs to change here */}
+                <Grid item xs={4}>
+                  <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
+                    Payment Proof
+                  </Box>
+                  <TextField
+                    onChange={(e) => {
+                      setPaymentProofFile(e.target.files[0]);
+                    }}
+                    onBlur={handleBlur}
+                    type="file"
+                    accept=".png, .jpg, .jpeg"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.clientCountry && touched.clientCountry ? (
+                    <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
+                  ) : null}
+                </Grid>
 
                 {/* files */}
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Client Information
                 </Grid>
                 <Grid item xs={4}>
+                  <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
+                    Passport
+                  </Box>
                   <TextField
-                    // value={values.locationMeeting}
                     onChange={(e) => setPassport(e.target.files[0])}
                     onBlur={handleBlur}
                     type="file"
@@ -456,11 +489,14 @@ const AddBooking = () => {
                     fullWidth
                     size="small"
                   />
-                  {errors.locationMeeting && touched.locationMeeting ? (
-                    <Box sx={{ color: "red" }}>{errors.locationMeeting}</Box>
+                  {err.passport ? (
+                    <Box sx={{ color: "red" }}>{err.passport}</Box>
                   ) : null}
                 </Grid>
                 <Grid item xs={4}>
+                  <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
+                    Emirates ID
+                  </Box>
                   <TextField
                     // value={values.remarks}
                     onChange={(e) => setEmiratesID(e.target.files[0])}
@@ -470,22 +506,22 @@ const AddBooking = () => {
                     fullWidth
                     size="small"
                   />
-                  {errors.remarks && touched.remarks ? (
-                    <Box sx={{ color: "red" }}>{errors.remarks}</Box>
+                  {err.emiratesID ? (
+                    <Box sx={{ color: "red" }}>{err.emiratesID}</Box>
                   ) : null}
                 </Grid>
                 <Grid item xs={4}>
+                  <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>Visa</Box>
                   <TextField
                     // value={values.remarks}
                     onChange={(e) => setVisa(e.target.files[0])}
                     onBlur={handleBlur}
-                    name="remarks"
                     type="file"
                     fullWidth
                     size="small"
                   />
-                  {errors.remarks && touched.remarks ? (
-                    <Box sx={{ color: "red" }}>{errors.remarks}</Box>
+                  {err.visa ? (
+                    <Box sx={{ color: "red" }}>{err.visa}</Box>
                   ) : null}
                 </Grid>
 

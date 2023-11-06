@@ -13,6 +13,8 @@ const Apis = {
   leadAssignById: baseUrl + "lead/leadAssignById",
   updateMeetingById: baseUrl + "meeting/updateMeetingById/",
   deleteMeetingsById: baseUrl + "meeting/deleteMeetingsById",
+  bookingApprovedById: baseUrl + "booking/bookingApprovedById",
+  bookingRejectedById: baseUrl + "booking/bookingRejectedById",
 };
 
 export default Apis;

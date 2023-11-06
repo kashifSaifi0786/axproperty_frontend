@@ -23,6 +23,7 @@ const MeetingDetails = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { meetings } = useSelector((state) => state.meetings);
+  const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
   const meeting = useSelector((state) =>
     state.meetings.meetings.find((meet) => meet._id === id)
@@ -279,6 +280,15 @@ const MeetingDetails = () => {
               <Box>{meetingStatus[meeting?.status]}</Box>
             )}
           </Grid>
+          <Grid item xs={12} sx={{ fontWeight: "bold" }}>
+            Agents
+          </Grid>
+          {console.log(meeting)}
+          {meeting?.agents?.map((agent) => (
+            <Grid key={agent} item xs={12}>
+              {users?.find((user) => user._id === agent)?.name}
+            </Grid>
+          ))}
         </Grid>
       </Box>
     </Box>

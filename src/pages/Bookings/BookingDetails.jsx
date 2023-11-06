@@ -1,18 +1,53 @@
 import { Wallpaper, WhatsApp } from "@mui/icons-material";
 import { Box, Button, Grid } from "@mui/material";
-import React from "react";
-import { useSelector } from "react-redux";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { paymentModeObj } from "../../utils/menuItems";
+import { getBookigs } from "../../store/reducers/booking";
+import { toast } from "react-toastify";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
 
 const BookingDetails = () => {
+  const dispatch = useDispatch();
   const { id } = useParams();
   const { users } = useSelector((state) => state.users);
+  const { leads } = useSelector((state) => state.leads);
+  const { auth } = useSelector((state) => state.auth);
   const booking = useSelector((state) =>
     state.bookings.bookings.find((book) => book._id === id)
   );
+  const filterLead = leads.find((lead) => lead._id === booking?.meeting?.lead);
+  // const [lead, setLead] = useState(booking?.meeting?)
 
   const BORDER_COLOR = "#FFC857";
+
+  const handleApprove = async (id) => {
+    try {
+      const { data } = await API_AXIOS.post(
+        `${Apis.bookingApprovedById}/${id}`
+      );
+
+      dispatch(getBookigs());
+      toast.success(data);
+    } catch (err) {
+      toast.error(err.response.data);
+    }
+  };
+
+  const handleReject = async (id) => {
+    try {
+      const { data } = await API_AXIOS.post(
+        `${Apis.bookingRejectedById}/${id}`
+      );
+
+      dispatch(getBookigs());
+      toast.success(data);
+    } catch (err) {
+      toast.error(err.response.data);
+    }
+  };
 
   return (
     <Box>
@@ -25,41 +60,84 @@ const BookingDetails = () => {
         }}
       >
         <Box sx={{ fontWeight: 900, fontSize: "2.1rem" }}>Bookings</Box>
-        <Box>
-          <Button
-            variant="contained"
-            color="error"
-            sx={{
-              bgcolor: "#F2D5D5",
-              border: "1px solid #AA0101",
-              py: "8px",
-              px: "45px",
-              color: "#AA0101",
-              "&:hover": {
+        {auth?.role === "sup_admin" ||
+        auth?.role === "sub_admin" ||
+        auth?.role === "sr_manager" ? (
+          booking?.status === "rejected" ? (
+            <Button
+              variant="contained"
+              color="error"
+              sx={{
                 bgcolor: "#F2D5D5",
-              },
-            }}
-          >
-            Reject
-          </Button>
-          <Button
-            variant="contained"
-            color="success"
-            sx={{
-              bgcolor: "#D5F2D6",
-              border: "1px solid #04CD18",
-              py: "8px",
-              px: "45px",
-              color: "#04CD18",
-              ml: 2,
-              "&:hover": {
+                border: "1px solid #AA0101",
+                py: "8px",
+                px: "45px",
+                color: "#AA0101",
+                "&:hover": {
+                  bgcolor: "#F2D5D5",
+                },
+              }}
+            >
+              Rejected
+            </Button>
+          ) : booking?.status === "approved" ? (
+            <Button
+              variant="contained"
+              color="success"
+              sx={{
                 bgcolor: "#D5F2D6",
-              },
-            }}
-          >
-            Approve
-          </Button>
-        </Box>
+                border: "1px solid #04CD18",
+                py: "8px",
+                px: "45px",
+                color: "#04CD18",
+                ml: 2,
+                "&:hover": {
+                  bgcolor: "#D5F2D6",
+                },
+              }}
+            >
+              Approved
+            </Button>
+          ) : (
+            <Box>
+              <Button
+                onClick={() => handleReject(booking._id)}
+                variant="contained"
+                color="error"
+                sx={{
+                  bgcolor: "#F2D5D5",
+                  border: "1px solid #AA0101",
+                  py: "8px",
+                  px: "45px",
+                  color: "#AA0101",
+                  "&:hover": {
+                    bgcolor: "#F2D5D5",
+                  },
+                }}
+              >
+                Reject
+              </Button>
+              <Button
+                onClick={() => handleApprove(booking._id)}
+                variant="contained"
+                color="success"
+                sx={{
+                  bgcolor: "#D5F2D6",
+                  border: "1px solid #04CD18",
+                  py: "8px",
+                  px: "45px",
+                  color: "#04CD18",
+                  ml: 2,
+                  "&:hover": {
+                    bgcolor: "#D5F2D6",
+                  },
+                }}
+              >
+                Approve
+              </Button>
+            </Box>
+          )
+        ) : null}
       </Box>
       {/* Main */}
 
@@ -118,7 +196,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.meeting?.lead?.name}</Box>
+              : <Box>{filterLead?.name}</Box>
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
               Client Name
@@ -133,7 +211,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.meeting?.lead?.clientName}</Box>
+              : <Box>{filterLead?.clientName}</Box>
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
               Mobile Number
@@ -148,7 +226,10 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.meeting?.lead?.clientMobile}</Box>
+              :{" "}
+              {filterLead?.clientMobile ? (
+                <Box>{filterLead?.clientMobile}</Box>
+              ) : null}
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
               Email Address
@@ -163,7 +244,10 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.meeting?.lead?.clientEmail}</Box>
+              :{" "}
+              {filterLead?.clientEmail ? (
+                <Box>{filterLead?.clientEmail}</Box>
+              ) : null}
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
               Whatsapp Link
@@ -179,17 +263,19 @@ const BookingDetails = () => {
               }}
             >
               :{" "}
-              <Box>
-                <Link target="_blank" to={booking?.meeting?.lead?.whatsapp}>
-                  <WhatsApp
-                    sx={{
-                      color: "#25d366",
-                      cursor: "pointer",
-                      fontSize: "1.3rem",
-                    }}
-                  />
-                </Link>
-              </Box>
+              {filterLead?.whatsapp ? (
+                <Box>
+                  <Link target="_blank" to={filterLead?.whatsapp}>
+                    <WhatsApp
+                      sx={{
+                        color: "#25d366",
+                        cursor: "pointer",
+                        fontSize: "1.3rem",
+                      }}
+                    />
+                  </Link>
+                </Box>
+              ) : null}
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
               Comments
@@ -204,7 +290,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.meeting?.lead?.comments}</Box>
+              : <Box>{filterLead?.comments}</Box>
             </Grid>
             <Grid
               item
