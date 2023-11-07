@@ -15,6 +15,7 @@ const Apis = {
   deleteMeetingsById: baseUrl + "meeting/deleteMeetingsById",
   bookingApprovedById: baseUrl + "booking/bookingApprovedById",
   bookingRejectedById: baseUrl + "booking/bookingRejectedById",
+  deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
 };
 
 export default Apis;

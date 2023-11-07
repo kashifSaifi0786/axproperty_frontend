@@ -7,7 +7,7 @@ import {
   MenuItem,
   TextField,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import BasicTable from "../../components/BasicTable";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../components/Lead/Header";
@@ -22,6 +22,9 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { WhatsApp } from "@mui/icons-material";
 import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
+import { io } from "socket.io-client";
+
+// const socket = io("http://localhost:5000/");
 
 const LeadList = () => {
   const dispatch = useDispatch();
@@ -30,6 +33,10 @@ const LeadList = () => {
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
+
+  // useEffect(() => {
+  //   socket.connect("123");
+  // }, []);
 
   const handleClickOpen = (lead) => {
     setOpen(true);
@@ -43,7 +50,7 @@ const LeadList = () => {
   const handleDelete = async () => {
     try {
       const { data } = await API_AXIOS.post(
-        `http://localhost:5000/api/lead/deleteLeadsByIds`,
+        Apis.deleteLeadsByIds,
         rowSelectionModel
       );
       setRowSelectionModel([]);
@@ -164,22 +171,33 @@ const LeadList = () => {
           px: 2,
         }}
       >
-        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+        {/* {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
           <IconButton color="custom" onClick={() => setOpenDelete(true)}>
             <Delete />
           </IconButton>
         )}
         <IconButton sx={{ ml: 1 }} color="custom" onClick={handleClickOpen}>
           <Assignment />
-        </IconButton>
+        </IconButton> */}
       </Box>
-      {/* <Button variant="contained" onClick={handleClickOpen} sx={{ mr: 1 }}>
-        Assign
-      </Button> */}
+
       <BasicTable
+        title={"All Leads"}
         columns={columns}
         rows={leads}
         getRowId={(row) => row._id}
+        customButtons={
+          <>
+            {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+              <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+                <Delete />
+              </IconButton>
+            )}
+            <IconButton sx={{ ml: 1 }} color="custom" onClick={handleClickOpen}>
+              <Assignment />
+            </IconButton>
+          </>
+        }
         onRowSelectionModelChange={(newRowSelectionModel) => {
           setRowSelectionModel(newRowSelectionModel);
         }}

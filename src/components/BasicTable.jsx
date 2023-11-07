@@ -1,5 +1,12 @@
+import { Delete } from "@mui/icons-material";
 import { Box } from "@mui/material";
-import { DataGrid } from "@mui/x-data-grid";
+import {
+  DataGrid,
+  GridToolbar,
+  GridToolbarContainer,
+  GridToolbarExport,
+  GridToolbarQuickFilter,
+} from "@mui/x-data-grid";
 import React from "react";
 
 // const rows = [
@@ -13,7 +20,15 @@ import React from "react";
 //   { field: "col2", headerName: "Column 2", width: 150 },
 // ];
 
-const BasicTable = ({ columns = [], rows = [], pageSize, sx, ...props }) => {
+const BasicTable = ({
+  columns = [],
+  rows = [],
+  pageSize,
+  sx,
+  title,
+  customButtons,
+  ...props
+}) => {
   return (
     <Box
       sx={{ p: "1.5rem", bgcolor: "#FCFAFA", boxShadow: 2, borderRadius: 2 }}
@@ -43,8 +58,44 @@ const BasicTable = ({ columns = [], rows = [], pageSize, sx, ...props }) => {
           },
         }}
         pageSizeOptions={[pageSize || 5]}
+        slotProps={{
+          baseButton: {
+            sx: {},
+          },
+          toolbar: {
+            title,
+            customButtons,
+          },
+        }}
+        slots={{
+          toolbar: CustomToolbar,
+        }}
       />
     </Box>
+  );
+};
+
+const CustomToolbar = ({ title, customButtons }) => {
+  return (
+    <GridToolbarContainer
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+      }}
+    >
+      <Box>
+        {title && (
+          <Box sx={{ fontWeight: 700, fontSize: "1.7rem" }}>{title}</Box>
+        )}
+      </Box>
+
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <GridToolbarExport />
+        {customButtons}
+        <GridToolbarQuickFilter variant="outlined" size="small" />
+      </Box>
+    </GridToolbarContainer>
   );
 };
 

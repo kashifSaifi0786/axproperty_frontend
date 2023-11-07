@@ -93,24 +93,21 @@ const MeetingList = () => {
   return (
     <>
       <Header />
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "end",
-          px: 2,
-        }}
-      >
-        {auth.role === "sup_admin" && (
-          <IconButton color="custom" onClick={() => setOpenDelete(true)}>
-            <Delete />
-          </IconButton>
-        )}
-      </Box>
+
       <BasicTable
+        title={"All Meetings"}
         columns={columns}
         rows={meetings}
         getRowId={(row) => row._id}
+        customButtons={
+          <>
+            {auth.role === "sup_admin" && (
+              <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+                <Delete />
+              </IconButton>
+            )}
+          </>
+        }
         onRowSelectionModelChange={(newRowSelectionModel) => {
           setRowSelectionModel(newRowSelectionModel);
         }}

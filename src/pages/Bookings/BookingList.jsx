@@ -66,6 +66,7 @@ const BookingsList = () => {
       <Header />
 
       <BasicTable
+        title={"All Bookings"}
         columns={columns}
         rows={bookings}
         getRowId={(row) => row._id}
