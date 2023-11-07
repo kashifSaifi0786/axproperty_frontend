@@ -13,7 +13,7 @@ import React from "react";
 //   { field: "col2", headerName: "Column 2", width: 150 },
 // ];
 
-const BasicTable = ({ columns = [], rows = [], pageSize, ...props }) => {
+const BasicTable = ({ columns = [], rows = [], pageSize, sx, ...props }) => {
   return (
     <Box
       sx={{ p: "1.5rem", bgcolor: "#FCFAFA", boxShadow: 2, borderRadius: 2 }}
@@ -31,6 +31,7 @@ const BasicTable = ({ columns = [], rows = [], pageSize, ...props }) => {
             color: "black",
             fontWeight: "700",
           },
+          ...sx,
         }}
         disableColumnMenu
         disableRowSelectionOnClick

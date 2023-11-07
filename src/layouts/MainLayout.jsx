@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import React, { useCallback, useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Header from "../components/Header";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,6 +11,7 @@ import { getMeetings } from "../store/reducers/meeting";
 import { getBookigs } from "../store/reducers/booking";
 
 const MainLayout = () => {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
@@ -23,8 +24,10 @@ const MainLayout = () => {
   useEffect(() => {
     if (!auth) {
       navigate("/auth/login");
+    } else if (pathname === "/") {
+      navigate("/dashboard");
     }
-  }, [auth, navigate]);
+  }, [auth, navigate, pathname]);
 
   const getData = useCallback(() => {
     if (leads.length === 0) {

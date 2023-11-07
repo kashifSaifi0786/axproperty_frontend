@@ -184,6 +184,23 @@ const LeadList = () => {
           setRowSelectionModel(newRowSelectionModel);
         }}
         rowSelectionModel={rowSelectionModel}
+        sx={{
+          "& .new": {
+            backgroundColor: "#b9d5ff91",
+            color: "#1a3e72",
+          },
+          "& .assign": {
+            backgroundColor: "#ff943975",
+            color: "#1a3e72",
+          },
+        }}
+        getRowClassName={(params) => {
+          if (params.row.status === "new") {
+            return "new";
+          } else if (params.row.status === "assign") {
+            return "assign";
+          }
+        }}
       />
       <ConfirmDialog
         open={openDelete}
