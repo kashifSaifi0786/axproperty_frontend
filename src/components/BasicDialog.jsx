@@ -11,7 +11,7 @@ export default function BasicDialog({ children, title, open, handleClose }) {
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description"
     >
-      <DialogTitle id="alert-dialog-title">{title}</DialogTitle>
+      <DialogTitle id="alert-dialog-title"> {title}</DialogTitle>
       <DialogContent>{children}</DialogContent>
     </Dialog>
   );
