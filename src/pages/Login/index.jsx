@@ -1,15 +1,29 @@
-import React from "react";
+import React, { useState } from "react";
 import AuthBack from "./AuthBack";
-import { Box, Button, TextField } from "@mui/material";
+import { Box, Button, TextField, Typography } from "@mui/material";
 import { Formik } from "formik";
 import Logo from "../../assets/AuthLogo.svg";
 import { useDispatch } from "react-redux";
+import BasicDialog from "../../components/BasicDialog";
+import EmailVarification from "./EmailVarification";
 import { userLogin } from "../../store/actions/authActions";
+import LoadButton from "../../components/LoadButton";
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [openForget, setForget] = useState(false)
+
+
+  /****************forget password ***********/
+  const handleForgetPassword = () => {
+    setForget(true);
+
+  }
+  const forgetpasswordClose = () => {
+    setForget(false);
+  }
 
   return (
     <Box sx={{ height: "100%" }}>
@@ -96,7 +110,7 @@ const Login = () => {
                     display: "flex",
                     flexDirection: "column",
                     gap: 16,
-                    alignItems: "center",
+                    //alignItems: "center",
                   }}
                 >
                   <TextField
@@ -123,17 +137,25 @@ const Login = () => {
                   {errors.password && touched.password && (
                     <div style={{ color: "red" }}>{errors.password}</div>
                   )}
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    sx={{ width: "fit-content" }}
-                  >
-                    Login
-                  </Button>
+                  <Typography onClick={handleForgetPassword} sx={{ color: "#FFC857", fontSize: "9px", fontWeight: "600", cursor: "pointer", textAlign: "left", marginTop: "-10px" }}>Forget Password?</Typography>
+
+                  <Box sx={{ textAlign: "center", marginTop: "0.5rem" }}>
+                    <LoadButton
+                      type="submit"
+                      color="custom"
+                      variant="contained"
+                      sx={{ width: "7rem", color: "#fff" }}
+                    >
+                      Login
+                    </LoadButton>
+                  </Box>
                 </form>
               )}
             </Formik>
           </Box>
+          <BasicDialog open={openForget} handleClose={forgetpasswordClose} >
+            <EmailVarification handleClose={forgetpasswordClose} />
+          </BasicDialog>
         </Box>
       </Box>
     </Box>
