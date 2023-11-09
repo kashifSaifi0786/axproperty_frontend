@@ -4,11 +4,12 @@ import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import { useDispatch, useSelector } from "react-redux";
 import { API_AXIOS } from "../../http/interceptor";
-import { getLeads } from "../../store/reducers/lead";
+import lead, { getLeads } from "../../store/reducers/lead";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import * as XLSX from "xlsx";
+import { leadType, status } from "../../utils/menuItems";
 
 const AddBulk = () => {
   const dispatch = useDispatch();
@@ -17,6 +18,7 @@ const AddBulk = () => {
   const [srManager, setSrManager] = useState("");
   const { users } = useSelector((state) => state.users);
   const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState({});
 
   const filterUsers = (value) => {
     return users
@@ -35,7 +37,6 @@ const AddBulk = () => {
       const sheetName = workbook.SheetNames[0];
       const sheet = workbook.Sheets[sheetName];
       const parsedData = XLSX.utils.sheet_to_json(sheet);
-      console.log(parsedData);
       setLeads(parsedData);
     };
   };
@@ -43,9 +44,22 @@ const AddBulk = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    const err = validation(leads, srManager);
+    if (Object.keys(err).length !== 0) {
+      setErr(err);
+      return;
+    }
+    setLoading(true);
+
+    const updatedData = leads.map((lead) => ({
+      ...lead,
+      comments: lead?.Comments,
+      type: leadType.filter((type) => type.label === lead.Type)?.[0]?.value,
+      status: status.filter((st) => st.label === lead.Status)?.[0]?.value,
+    }));
     try {
-      const { data } = await API_AXIOS.post(Apis.leads, {
-        data: leads,
+      await API_AXIOS.post(Apis.leads, {
+        data: updatedData,
         srManager,
         assign: srManager,
       });
@@ -56,6 +70,27 @@ const AddBulk = () => {
     } catch (err) {
       toast.error(err?.response?.data || err);
     }
+
+    setLoading(false);
+  };
+
+  const validation = (leads, srManager) => {
+    let err = {};
+    if (leads.length !== 0 && srManager) {
+      return {};
+    }
+    if (leads.length === 0) {
+      err = { leads: "Leads are required" };
+    } else {
+      err = { leads: null };
+    }
+    if (!srManager) {
+      err = { ...err, srManager: "Sr Manger is required" };
+    } else {
+      err = { ...err, srManager: null };
+    }
+
+    return err;
   };
 
   return (
@@ -78,6 +113,7 @@ const AddBulk = () => {
             onChange={handleFileChange}
             fullWidth
           />
+          {err.leads ? <Box sx={{ color: "red" }}>{err.leads}</Box> : null}
         </Grid>
         <Grid item xs={4}>
           <BasicSelect
@@ -88,6 +124,9 @@ const AddBulk = () => {
             handleChange={(e) => setSrManager(e.target.value)}
             items={filterUsers("sr_manager")}
           />
+          {err.srManager ? (
+            <Box sx={{ color: "red" }}>{err.srManager}</Box>
+          ) : null}
         </Grid>
         <Grid item xs={2}>
           <LoadButton

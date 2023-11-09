@@ -92,8 +92,6 @@ const Login = () => {
                 if (type === "user/login/fulfilled") {
                   navigate("/dashboard");
                 }
-                // type = user/login/fulfilled
-                //navigate using this
               }}
             >
               {({

@@ -1,24 +1,11 @@
-import { Delete } from "@mui/icons-material";
 import { Box } from "@mui/material";
 import {
   DataGrid,
-  GridToolbar,
   GridToolbarContainer,
   GridToolbarExport,
   GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
 import React from "react";
-
-// const rows = [
-//   { id: 1, col1: "Hello", col2: "World" },
-//   { id: 2, col1: "DataGridPro", col2: "is Awesome" },
-//   { id: 3, col1: "MUI", col2: "is Amazing" },
-// ];
-
-// const columns = [
-//   { field: "col1", headerName: "Column 1", width: 150 },
-//   { field: "col2", headerName: "Column 2", width: 150 },
-// ];
 
 const BasicTable = ({
   columns = [],
@@ -26,6 +13,7 @@ const BasicTable = ({
   pageSize,
   sx,
   title,
+  exportHide,
   customButtons,
   ...props
 }) => {
@@ -33,7 +21,6 @@ const BasicTable = ({
     <Box
       sx={{ p: "1.5rem", bgcolor: "#FCFAFA", boxShadow: 2, borderRadius: 2 }}
     >
-      {/* <Box>All Users</Box> */}
       <DataGrid
         checkboxSelection
         {...props}
@@ -65,6 +52,7 @@ const BasicTable = ({
           toolbar: {
             title,
             customButtons,
+            exportHide,
           },
         }}
         slots={{
@@ -75,7 +63,7 @@ const BasicTable = ({
   );
 };
 
-const CustomToolbar = ({ title, customButtons }) => {
+const CustomToolbar = ({ title, customButtons, exportHide }) => {
   return (
     <GridToolbarContainer
       sx={{
@@ -91,7 +79,7 @@ const CustomToolbar = ({ title, customButtons }) => {
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <GridToolbarExport />
+        {exportHide ? null : <GridToolbarExport />}
         {customButtons}
         <GridToolbarQuickFilter variant="outlined" size="small" />
       </Box>

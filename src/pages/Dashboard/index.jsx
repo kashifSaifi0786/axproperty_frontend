@@ -78,32 +78,36 @@ const Dashboard = () => {
       <Grid item xs={12} sx={{ fontWeight: 900, fontSize: "2.1rem" }}>
         Dashboard
       </Grid>
-      <Grid item xs={3}>
+      <Grid item xs={6} md={3}>
         <Card title={"Leads"} count={leads?.length || 0} />
       </Grid>
-      <Grid item xs={3}>
+      <Grid item xs={6} md={3}>
         <Card title={"Meetings"} count={meetings?.length || 0} />
       </Grid>
-      <Grid item xs={3}>
+      <Grid item xs={6} md={3}>
         <Card title={"Users"} count={users?.length || 0} />
       </Grid>
-      <Grid item xs={3}>
+      <Grid item xs={6} md={3}>
         <Card title={"Teams"} count={teams?.length || 0} />
       </Grid>
 
-      <Grid item xs={6}>
+      <Grid item xs={12} md={6}>
         <BasicTable
+          title={"Leads"}
           columns={leadColumns}
           rows={leads}
+          exportHide={true}
           checkboxSelection={false}
           getRowId={(row) => row._id}
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid item xs={12} md={6}>
         <BasicTable
+          title={"Meetings"}
           columns={MeetingColumns}
           rows={meetings}
           checkboxSelection={false}
+          exportHide={true}
           getRowId={(row) => row._id}
         />
       </Grid>
