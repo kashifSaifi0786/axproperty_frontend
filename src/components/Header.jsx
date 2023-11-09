@@ -1,6 +1,10 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { Box, ButtonBase, IconButton, Menu, MenuItem } from "@mui/material";
 import { Notifications, MiscellaneousServices } from "@mui/icons-material";
+import LogoutIcon from '@mui/icons-material/Logout';
+import KeyIcon from '@mui/icons-material/Key';
+import BasicDialog from "../components/BasicDialog";
+import ChangePassword from "../components/Dashboard/ChangePassword"
 import Logo from "./Logo";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +14,11 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   // const location = useLocation();
+
   const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const [openChangePassword, setopenChangePassword] = useState(false)
+
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -24,6 +32,16 @@ const Header = () => {
     dispatch(logout());
     navigate(0);
   }, [dispatch, navigate]);
+
+  /****************change password ***********/
+  const handleChangePassword = () => {
+    setopenChangePassword(true);
+
+  }
+
+  const changepasswordClose = () => {
+    setopenChangePassword(false);
+  }
 
   return (
     <Box sx={{ background: "#010006", color: "white", p: "1.5rem", mb: 1 }}>
@@ -54,8 +72,18 @@ const Header = () => {
               "aria-labelledby": "basic-button",
             }}
           >
-            {/* <MenuItem onClick={handleClose}>Change password</MenuItem> */}
-            <MenuItem onClick={handleLogout}>Logout</MenuItem>
+
+            <Box sx={{ display: "flex"}} onClick={handleChangePassword}>
+              <MenuItem><KeyIcon sx={{ color: "#FFC857" }} /></MenuItem>
+              <MenuItem >Change Password</MenuItem>
+            </Box>
+            <BasicDialog open={openChangePassword} handleClose={changepasswordClose} >
+              <ChangePassword handleClose={changepasswordClose} />
+            </BasicDialog>
+            <Box sx={{ display: "flex" }} onClick={handleLogout}>
+              <MenuItem><LogoutIcon sx={{ color: "#FFC857" }} /></MenuItem>
+              <MenuItem  >Logout</MenuItem>
+            </Box>
           </Menu>
         </Box>
       </Box>
