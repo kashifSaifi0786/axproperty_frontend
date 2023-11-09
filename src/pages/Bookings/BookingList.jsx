@@ -1,16 +1,38 @@
-import { Box, Menu, MenuItem } from "@mui/material";
-import React from "react";
+import { Box, IconButton, Menu, MenuItem } from "@mui/material";
+import React, { useState } from "react";
 import Header from "../../components/Booking/Header";
 import BasicTable from "../../components/BasicTable";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import BasicDialog from "../../components/BasicDialog";
 import { formatDate } from "../../utils/commonMethods";
-import { useSelector } from "react-redux";
-import { MoreVert } from "@mui/icons-material";
+import { useDispatch, useSelector } from "react-redux";
+import { Delete, MoreVert } from "@mui/icons-material";
 import { Link } from "react-router-dom";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import { getBookigs } from "../../store/reducers/booking";
+import { toast } from "react-toastify";
 
 const BookingsList = () => {
+  const dispatch = useDispatch();
+  const { auth } = useSelector((state) => state.auth);
   const { bookings } = useSelector((state) => state.bookings);
+  const [openDelete, setOpenDelete] = useState(false);
+  const [rowSelectionModel, setRowSelectionModel] = useState([]);
+
+  const handleDelete = async () => {
+    try {
+      const { data } = await API_AXIOS.post(
+        Apis.deleteBookingsById,
+        rowSelectionModel
+      );
+      setRowSelectionModel([]);
+      dispatch(getBookigs());
+      toast.success(data);
+      setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+  };
 
   const columns = [
     {
@@ -70,10 +92,19 @@ const BookingsList = () => {
         columns={columns}
         rows={bookings}
         getRowId={(row) => row._id}
-        // onRowSelectionModelChange={(newRowSelectionModel) => {
-        //   setRowSelectionModel(newRowSelectionModel);
-        // }}
-        // rowSelectionModel={rowSelectionModel}
+        customButtons={
+          <>
+            {auth?.role === "sup_admin" && (
+              <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+                <Delete />
+              </IconButton>
+            )}
+          </>
+        }
+        onRowSelectionModelChange={(newRowSelectionModel) => {
+          setRowSelectionModel(newRowSelectionModel);
+        }}
+        rowSelectionModel={rowSelectionModel}
       />
       <ConfirmDialog
         open={false}
@@ -82,11 +113,13 @@ const BookingsList = () => {
         handleConfirm={() => {}}
         handleClose={() => {}}
       />
-      <BasicDialog
-        open={false}
-        handleClose={() => {}}
-        title={"Assign Lead"}
-      ></BasicDialog>
+      <ConfirmDialog
+        open={openDelete}
+        title={`Are you sure, you want to multiple delete`}
+        actionButtonLabel={"Delete"}
+        handleConfirm={handleDelete}
+        handleClose={() => setOpenDelete(false)}
+      />
     </Box>
   );
 };
@@ -117,8 +150,8 @@ const More = (params) => {
         <Link to={`/bookings/${params.row._id}`}>
           <MenuItem>View Detials</MenuItem>
         </Link>
-        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-          <Link to={``}>
+        {auth?.role === "sup_admin" && (
+          <Link to={`/bookings/addBooking?type=booking&id=${params.row._id}`}>
             <MenuItem>Edit</MenuItem>
           </Link>
         )}

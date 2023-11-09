@@ -67,17 +67,21 @@ const MeetingDetails = () => {
           <Box sx={{ fontWeight: 700, fontSize: "1.7rem" }}>
             Meeting Details
           </Box>
-          <Button
-            variant="contained"
-            sx={{
-              bgcolor: "#BFBFBF",
-              color: "black",
-              fontWeight: "bold",
-              "&:hover": { bgcolor: "#BFBFBF" },
-            }}
-          >
-            Convert to Booking
-          </Button>
+          {auth?._id === meeting?.createdBy?._id ? (
+            <Link to={`/bookings/addBooking?type=meeting&id=${meeting?._id}`}>
+              <Button
+                variant="contained"
+                sx={{
+                  bgcolor: "#BFBFBF",
+                  color: "black",
+                  fontWeight: "bold",
+                  "&:hover": { bgcolor: "#BFBFBF" },
+                }}
+              >
+                Convert to Booking
+              </Button>
+            </Link>
+          ) : null}
         </Box>
 
         <Grid container spacing={4}>

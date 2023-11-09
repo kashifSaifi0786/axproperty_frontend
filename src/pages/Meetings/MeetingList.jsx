@@ -101,7 +101,7 @@ const MeetingList = () => {
         getRowId={(row) => row._id}
         customButtons={
           <>
-            {auth.role === "sup_admin" && (
+            {auth?.role === "sup_admin" && (
               <IconButton color="custom" onClick={() => setOpenDelete(true)}>
                 <Delete />
               </IconButton>
@@ -126,6 +126,7 @@ const MeetingList = () => {
 
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const { auth } = useSelector((state) => state.auth);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -149,8 +150,11 @@ const More = (params) => {
         <Link to={`/meetings/${params.row._id}`}>
           <MenuItem>View Detials</MenuItem>
         </Link>
-        {/* <MenuItem onClick={handleClose}>Edit</MenuItem>
-        <MenuItem onClick={handleClose}>Delete</MenuItem> */}
+        {auth?.role === "sup_admin" && (
+          <Link to={`/meetings/addMeeting?type=meeting&id=${params.row._id}`}>
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

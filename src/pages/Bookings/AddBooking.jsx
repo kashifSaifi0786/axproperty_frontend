@@ -20,6 +20,7 @@ const AddBooking = () => {
   const id = searchParams.get("id");
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
   const { users } = useSelector((state) => state.users);
   const { meetings } = useSelector((state) => state.meetings);
   const [loading, setLoading] = useState(false);
@@ -34,7 +35,7 @@ const AddBooking = () => {
   const [values, setValues] = useState({
     developer: "",
     relationshipManager: "",
-    meeting: "",
+    meeting: type === "meeting" ? id || "" : "",
     projectName: "",
     unit: 0,
     areaSQFT: 0,
@@ -65,11 +66,13 @@ const AddBooking = () => {
   };
 
   const modifiedMeetings = useMemo(() => {
-    return meetings.map((meet) => ({
-      value: meet._id,
-      label: meet.clientAddress,
-    }));
-  }, [meetings]);
+    return meetings
+      .filter((meet) => meet.createdBy?._id === auth?._id)
+      .map((meet) => ({
+        value: meet._id,
+        label: `${meet.lead?.clientName}(${meet.clientAddress})`,
+      }));
+  }, [meetings, auth]);
 
   return (
     <>

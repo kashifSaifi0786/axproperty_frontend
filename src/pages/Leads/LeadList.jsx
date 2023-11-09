@@ -193,9 +193,17 @@ const LeadList = () => {
                 <Delete />
               </IconButton>
             )}
-            <IconButton sx={{ ml: 1 }} color="custom" onClick={handleClickOpen}>
-              <Assignment />
-            </IconButton>
+            {(auth?.role === "sup_admin" ||
+              auth?.role === "sub_admin" ||
+              auth?.role === "sr_manager") && (
+              <IconButton
+                sx={{ ml: 1 }}
+                color="custom"
+                onClick={handleClickOpen}
+              >
+                <Assignment />
+              </IconButton>
+            )}
           </>
         }
         onRowSelectionModelChange={(newRowSelectionModel) => {
@@ -287,12 +295,12 @@ const AssignForm = ({ leads, handleClose }) => {
     return users
       ?.filter((user) =>
         type === "add"
-          ? user.role === value
-          : user.role !== value
-          ? { _id: user._id, value: user.name }
+          ? user?.role === value
+          : user?.role !== value
+          ? { _id: user?._id, value: user?.name }
           : null
       )
-      .map((user) => ({ id: user._id, label: user.name, role: user.role }));
+      .map((user) => ({ id: user?._id, label: user?.name, role: user?.role }));
   };
   const filterUsers = (value) => {
     return users
@@ -310,7 +318,7 @@ const AssignForm = ({ leads, handleClose }) => {
     });
     try {
       const { data } = await API_AXIOS.put(Apis.leadAssignById, {
-        srManager: auth.role === "sr_manager" ? auth._id : srManager,
+        srManager: auth?.role === "sr_manager" ? auth?._id : srManager,
         assign: value.id || srManager,
         leads,
       });
@@ -332,7 +340,7 @@ const AssignForm = ({ leads, handleClose }) => {
         gap: 1,
       }}
     >
-      {auth.role === "sup_admin" || auth.role === "sub_admin" ? (
+      {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
         <BasicSelect
           label={"Sr Manager"}
           items={filterUsers("sr_manager")}

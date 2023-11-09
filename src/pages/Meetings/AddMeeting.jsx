@@ -37,9 +37,11 @@ const AddMeeting = () => {
   const [lead, setLead] = useState({});
   const { auth } = useSelector((state) => state.auth);
   const { users } = useSelector((state) => state.users);
-  const leads = useSelector((state) =>
-    state.leads.leads.filter((lead) => lead.assign?._id === auth?._id)
-  );
+  const { meetings } = useSelector((state) => state.meetings);
+  const { leads } = useSelector((state) => state.leads);
+  // const leads = useSelector((state) =>
+  //   state.leads.leads.filter((lead) => lead.assign?._id === auth?._id)
+  // );
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     lead: "",
@@ -55,6 +57,14 @@ const AddMeeting = () => {
     agents: [],
   });
 
+  const selectedLeads = useMemo(() => {
+    if (auth?.role === "sup_admin") {
+      return leads;
+    } else {
+      return leads?.filter((lead) => lead.assign?._id === auth?._id);
+    }
+  }, [auth, leads]);
+
   useEffect(() => {
     if (type === "lead" && id) {
       const lead = leads.find((lead) => lead._id === id);
@@ -66,8 +76,19 @@ const AddMeeting = () => {
           agents: lead?.assign?.role === "agent" ? [lead.assign._id] : [],
         }));
       }
+    } else if (type === "meeting" && id) {
+      const meeting = meetings.find((meet) => meet._id === id);
+      if (meeting) {
+        const { createdBy, lead, ...rest } = meeting;
+        setLead(lead);
+        setValues({
+          ...rest,
+          lead: lead?._id,
+          scheduleDate: dayjs(rest.scheduleDate),
+        });
+      }
     }
-  }, [type, id, leads]);
+  }, [type, id]);
 
   const filterUsers = (value) => {
     return users
@@ -78,8 +99,8 @@ const AddMeeting = () => {
   };
 
   const modifiedLeads = useMemo(() => {
-    return leads.map((lead) => ({ value: lead._id, label: lead.name }));
-  }, [leads]);
+    return selectedLeads.map((lead) => ({ value: lead._id, label: lead.name }));
+  }, [selectedLeads]);
 
   return (
     <>
@@ -99,27 +120,22 @@ const AddMeeting = () => {
           onSubmit={async (values) => {
             setLoading(true);
             try {
-              // if (type === "meeting" && id) {
-              //   const { data } = await axios.put(
-              //     `http://localhost:5000/api/meeting/updateMeetingById/${id}`,
-              //     {
-              //       ...values,
-              //     },
-              //     {
-              //       headers: {
-              //         token: `Bearer ${localStorage.getItem("token")}`,
-              //       },
-              //     }
-              //   );
+              if (type === "meeting" && id) {
+                const { data } = await API_AXIOS.put(
+                  `${Apis.updateMeetingById}${id}`,
+                  {
+                    ...values,
+                  }
+                );
 
-              //   toast.success(data);
-              // } else {
-              const { data } = await API_AXIOS.post(Apis.meeting, {
-                ...values,
-                self: lead?.self,
-              });
-              toast.success(data);
-              // }
+                toast.success(data);
+              } else {
+                const { data } = await API_AXIOS.post(Apis.meeting, {
+                  ...values,
+                  self: lead?.self,
+                });
+                toast.success(data);
+              }
               dispatch(getMeetings());
               navigate("/meetings");
             } catch (err) {
