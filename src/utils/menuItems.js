@@ -71,10 +71,10 @@ export const meetingStatus = {
 
 export const leadType = [
   { value: "lead", label: "Lead" },
-  { value: "calling_data", label: "Calling data" },
+  { value: "calling_data", label: "Calling Data" },
 ];
 
-export const leadTypeObj = { lead: "Lead", calling_data: "Calling data" };
+export const leadTypeObj = { lead: "Lead", calling_data: "Calling Data" };
 
 export const developers = [
   { value: "Kashif", label: "Kashif" },
