@@ -178,7 +178,7 @@ const AddLead = () => {
                       >
                         <MenuItem value="+1">+1 (USA)</MenuItem>
                         <MenuItem value="+44">+44 (UK)</MenuItem>
-                        <MenuItem value="+44">+91 (IN)</MenuItem>
+                        <MenuItem value="+91">+91 (IN)</MenuItem>
                         <MenuItem value="+971">+971 (UAE)</MenuItem>
                         {/* Add more country codes as needed */}
                       </Select>

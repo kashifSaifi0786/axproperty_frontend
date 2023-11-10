@@ -1,4 +1,10 @@
-import { Dashboard, Group, Person, SupportAgent } from "@mui/icons-material";
+import {
+  Dashboard,
+  Group,
+  Groups,
+  Person,
+  SupportAgent,
+} from "@mui/icons-material";
 
 export const navItems = [
   {
@@ -26,6 +32,11 @@ export const navItems = [
     url: "/users",
     icon: <SupportAgent />,
   },
+  // {
+  //   title: "Teams",
+  //   url: "/users/teams",
+  //   icon: <Groups />,
+  // },
 ];
 
 export const userTypes = {
