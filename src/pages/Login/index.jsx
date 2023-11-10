@@ -13,17 +13,16 @@ import { useNavigate } from "react-router-dom";
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [openForget, setForget] = useState(false)
-
+  const [openForget, setForget] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   /****************forget password ***********/
   const handleForgetPassword = () => {
     setForget(true);
-
-  }
+  };
   const forgetpasswordClose = () => {
     setForget(false);
-  }
+  };
 
   return (
     <Box sx={{ height: "100%" }}>
@@ -88,7 +87,9 @@ const Login = () => {
                 return errors;
               }}
               onSubmit={async (values, { setSubmitting }) => {
+                setLoading(true);
                 const { type } = await dispatch(userLogin(values));
+                setLoading(false);
                 if (type === "user/login/fulfilled") {
                   navigate("/dashboard");
                 }
@@ -135,10 +136,23 @@ const Login = () => {
                   {errors.password && touched.password && (
                     <div style={{ color: "red" }}>{errors.password}</div>
                   )}
-                  <Typography onClick={handleForgetPassword} sx={{ color: "#FFC857", fontSize: "9px", fontWeight: "600", cursor: "pointer", textAlign: "left", marginTop: "-10px" }}>Forget Password?</Typography>
+                  <Typography
+                    onClick={handleForgetPassword}
+                    sx={{
+                      color: "#FFC857",
+                      fontSize: "9px",
+                      fontWeight: "600",
+                      cursor: "pointer",
+                      textAlign: "left",
+                      marginTop: "-10px",
+                    }}
+                  >
+                    Forget Password?
+                  </Typography>
 
                   <Box sx={{ textAlign: "center", marginTop: "0.5rem" }}>
                     <LoadButton
+                      loading={loading}
                       type="submit"
                       color="custom"
                       variant="contained"
@@ -151,7 +165,7 @@ const Login = () => {
               )}
             </Formik>
           </Box>
-          <BasicDialog open={openForget} handleClose={forgetpasswordClose} >
+          <BasicDialog open={openForget} handleClose={forgetpasswordClose}>
             <EmailVarification handleClose={forgetpasswordClose} />
           </BasicDialog>
         </Box>
