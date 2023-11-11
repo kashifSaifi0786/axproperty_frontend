@@ -176,10 +176,6 @@ const AddMeeting = () => {
                         setFieldValue("agents", []);
                       }
                       setFieldValue("self", lead?.self ? true : false);
-                      // setValues((state) => ({
-                      //   ...state,
-                      //   self: lead.self ? true : false,
-                      // }));
                     }}
                     items={modifiedLeads}
                   />

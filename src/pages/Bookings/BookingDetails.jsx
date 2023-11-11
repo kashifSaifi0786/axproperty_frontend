@@ -596,7 +596,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.token ? "Yes" : "No"}</Box>
+              : <Box>{booking?.token ? "Paid" : "UnPaid"}</Box>
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
               Booking Amount

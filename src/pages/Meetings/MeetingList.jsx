@@ -62,7 +62,7 @@ const MeetingList = () => {
       field: "self",
       headerName: "Self",
       valueGetter: (params) => (params.row.self ? "yes" : "No"),
-      minWidth: 120,
+      minWidth: 80,
       flex: 1,
     },
 

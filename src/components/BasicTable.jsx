@@ -40,11 +40,11 @@ const BasicTable = ({
         initialState={{
           pagination: {
             paginationModel: {
-              pageSize: pageSize || 5,
+              pageSize: pageSize || 20,
             },
           },
         }}
-        pageSizeOptions={[pageSize || 5]}
+        pageSizeOptions={[pageSize || 20]}
         slotProps={{
           baseButton: {
             sx: {},
