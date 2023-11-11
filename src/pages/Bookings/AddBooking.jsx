@@ -341,28 +341,35 @@ const AddBooking = () => {
                     name={"token"}
                     label={"Token"}
                     size="small"
-                    handleChange={handleChange}
+                    handleChange={(e) => {
+                      if (!e.target.value) {
+                        setFieldValue("bookingAmount", 0);
+                      }
+                      handleChange(e);
+                    }}
                     items={token}
                   />
                   {errors.token && touched.token ? (
                     <Box sx={{ color: "red" }}>{errors.token}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
-                  <TextField
-                    value={values.bookingAmount}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    label="Booking Amount"
-                    type="number"
-                    fullWidth
-                    name="bookingAmount"
-                    size="small"
-                  />
-                  {errors.bookingAmount && touched.bookingAmount ? (
-                    <Box sx={{ color: "red" }}>{errors.bookingAmount}</Box>
-                  ) : null}
-                </Grid>
+                {values.token && (
+                  <Grid item xs={4}>
+                    <TextField
+                      value={values.bookingAmount}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      label="Booking Amount"
+                      type="number"
+                      fullWidth
+                      name="bookingAmount"
+                      size="small"
+                    />
+                    {errors.bookingAmount && touched.bookingAmount ? (
+                      <Box sx={{ color: "red" }}>{errors.bookingAmount}</Box>
+                    ) : null}
+                  </Grid>
+                )}
                 <Grid item xs={4}>
                   <TextField
                     value={values.passback}
@@ -457,23 +464,27 @@ const AddBooking = () => {
                 </Grid>
                 <Grid item xs={4} />
                 {/* Needs to change here */}
-                <Grid item xs={4}>
-                  <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
-                    Payment Proof
-                  </Box>
-                  <TextField
-                    onChange={(e) => {
-                      setPaymentProofFile(e.target.files[0]);
-                    }}
-                    onBlur={handleBlur}
-                    type="file"
-                    accept=".png, .jpg, .jpeg"
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.clientCountry && touched.clientCountry ? (
-                    <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
-                  ) : null}
+                <Grid item xs={12}>
+                  <Grid container>
+                    <Grid item xs={4}>
+                      <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
+                        Payment Proof
+                      </Box>
+                      <TextField
+                        onChange={(e) => {
+                          setPaymentProofFile(e.target.files[0]);
+                        }}
+                        onBlur={handleBlur}
+                        type="file"
+                        accept=".png, .jpg, .jpeg"
+                        fullWidth
+                        size="small"
+                      />
+                      {errors.clientCountry && touched.clientCountry ? (
+                        <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
+                      ) : null}
+                    </Grid>
+                  </Grid>
                 </Grid>
 
                 {/* files */}

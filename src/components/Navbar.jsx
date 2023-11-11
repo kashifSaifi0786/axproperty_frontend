@@ -37,36 +37,59 @@ const Navbar = () => {
             gap: "2rem",
           }}
         >
-          {navItems.map((item) =>
-            pathname.includes(item.url) ? (
-              <Link to={item.url} key={item.url}>
-                <Button
-                  variant="contained"
-                  color="custom"
-                  startIcon={item.icon}
-                  sx={{ fontWeight: "bold", textTransform: "unset" }}
-                >
-                  {item.title}
-                </Button>
-              </Link>
-            ) : (
-              <Link to={item.url} key={item.url}>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    fontWeight: "bold",
-                    gap: 1,
-                    p: 1,
-                    borderRadius: 2,
-                  }}
-                >
-                  {item.icon}
-                  <Box>{item.title}</Box>
-                </Box>
-              </Link>
-            )
-          )}
+          {navItems
+            .filter((item) => {
+              if (
+                auth?.role === "agent" &&
+                (item.title === "Users" || item.title === "Teams")
+              ) {
+                return;
+              } else if (
+                (auth?.role === "sup_admin" ||
+                  auth?.role === "sub_admin" ||
+                  auth?.role === "sr_manager") &&
+                item.title === "Teams"
+              ) {
+                return;
+              } else if (
+                (auth?.role === "manager" || auth?.role === "team_lead") &&
+                item.title === "Users"
+              ) {
+                return;
+              } else {
+                return item;
+              }
+            })
+            .map((item) =>
+              pathname.includes(item.url) ? (
+                <Link to={item.url} key={item.url}>
+                  <Button
+                    variant="contained"
+                    color="custom"
+                    startIcon={item.icon}
+                    sx={{ fontWeight: "bold", textTransform: "unset" }}
+                  >
+                    {item.title}
+                  </Button>
+                </Link>
+              ) : (
+                <Link to={item.url} key={item.url}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      fontWeight: "bold",
+                      gap: 1,
+                      p: 1,
+                      borderRadius: 2,
+                    }}
+                  >
+                    {item.icon}
+                    <Box>{item.title}</Box>
+                  </Box>
+                </Link>
+              )
+            )}
         </Box>
       </Box>
     </Box>

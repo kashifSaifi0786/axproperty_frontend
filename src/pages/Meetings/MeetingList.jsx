@@ -115,7 +115,7 @@ const MeetingList = () => {
       />
       <ConfirmDialog
         open={openDelete}
-        title={`Are you sure, you want to multiple delete`}
+        title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
         handleConfirm={handleDelete}
         handleClose={() => setOpenDelete(false)}
