@@ -74,3 +74,11 @@ export const TeamSchema = Yup.object().shape({
   teamLeadId: Yup.string().required("Team Lead is required"),
   agents: Yup.array(),
 });
+
+export const ChangePasswordSchema = Yup.object().shape({
+  oldPassword: Yup.string().min(8).required("Old Password is required"),
+  newPassword: Yup.string().min(8).required("New Password is required"),
+  confirmPassword: Yup.string()
+    .oneOf([Yup.ref("newPassword"), null], "Passwords must match")
+    .required("Please confirm your password"),
+});
