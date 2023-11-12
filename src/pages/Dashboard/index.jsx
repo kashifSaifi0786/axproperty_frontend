@@ -71,7 +71,8 @@ const Dashboard = () => {
   const { leads } = useSelector((state) => state.leads);
   const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
-  const { teams } = useSelector((state) => state.teams);
+  // const { teams } = useSelector((state) => state.teams);
+  const { bookings } = useSelector((state) => state.bookings);
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
@@ -85,10 +86,10 @@ const Dashboard = () => {
         <Card title={"Meetings"} count={meetings?.length || 0} />
       </Grid>
       <Grid item xs={6} md={3}>
-        <Card title={"Users"} count={users?.length || 0} />
+        <Card title={"Bookings"} count={bookings?.length || 0} />
       </Grid>
       <Grid item xs={6} md={3}>
-        <Card title={"Teams"} count={teams?.length || 0} />
+        <Card title={"Employes"} count={users?.length || 0} />
       </Grid>
 
       <Grid item xs={12} md={6}>

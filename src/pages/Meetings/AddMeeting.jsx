@@ -20,7 +20,7 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
-import { DatePicker } from "@mui/x-date-pickers";
+import { DatePicker, DateTimePicker } from "@mui/x-date-pickers";
 import { getMeetings } from "../../store/reducers/meeting";
 
 const status = [
@@ -73,6 +73,7 @@ const AddMeeting = () => {
         setValues((state) => ({
           ...state,
           lead: lead._id,
+          self: lead.self,
           agents: lead?.assign?.role === "agent" ? [lead.assign._id] : [],
         }));
       }
@@ -176,10 +177,6 @@ const AddMeeting = () => {
                         setFieldValue("agents", []);
                       }
                       setFieldValue("self", lead?.self ? true : false);
-                      // setValues((state) => ({
-                      //   ...state,
-                      //   self: lead.self ? true : false,
-                      // }));
                     }}
                     items={modifiedLeads}
                   />
@@ -286,7 +283,7 @@ const AddMeeting = () => {
                 </Grid>
                 {values.status === "schedule" && (
                   <Grid item xs={4}>
-                    <DatePicker
+                    <DateTimePicker
                       value={values.scheduleDate}
                       disablePast
                       onChange={(newValue) =>
@@ -299,6 +296,19 @@ const AddMeeting = () => {
                         },
                       }}
                     />
+                    {/* <DatePicker
+                      value={values.scheduleDate}
+                      disablePast
+                      onChange={(newValue) =>
+                        setFieldValue("scheduleDate", newValue)
+                      }
+                      sx={{ width: "100%" }}
+                      slotProps={{
+                        field: {
+                          size: "small",
+                        },
+                      }}
+                    /> */}
                   </Grid>
                 )}
 

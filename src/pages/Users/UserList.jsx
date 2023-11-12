@@ -13,14 +13,6 @@ import { MoreVert } from "@mui/icons-material";
 
 const UserList = () => {
   const { users } = useSelector((state) => state.users);
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const open = Boolean(anchorEl);
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
 
   const columns = [
     {
@@ -60,7 +52,12 @@ const UserList = () => {
   return (
     <Box>
       <Header />
-      <BasicTable columns={columns} rows={users} getRowId={(row) => row._id} />
+      <BasicTable
+        title={"Users"}
+        columns={columns}
+        rows={users}
+        getRowId={(row) => row._id}
+      />
     </Box>
   );
 };

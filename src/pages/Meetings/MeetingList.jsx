@@ -62,7 +62,7 @@ const MeetingList = () => {
       field: "self",
       headerName: "Self",
       valueGetter: (params) => (params.row.self ? "yes" : "No"),
-      minWidth: 120,
+      minWidth: 80,
       flex: 1,
     },
 
@@ -115,7 +115,7 @@ const MeetingList = () => {
       />
       <ConfirmDialog
         open={openDelete}
-        title={`Are you sure, you want to multiple delete`}
+        title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
         handleConfirm={handleDelete}
         handleClose={() => setOpenDelete(false)}

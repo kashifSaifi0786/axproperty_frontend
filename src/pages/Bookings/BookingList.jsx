@@ -108,14 +108,14 @@ const BookingsList = () => {
       />
       <ConfirmDialog
         open={false}
-        title={`Are you sure, you want to multiple delete`}
+        title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
         handleConfirm={() => {}}
         handleClose={() => {}}
       />
       <ConfirmDialog
         open={openDelete}
-        title={`Are you sure, you want to multiple delete`}
+        title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
         handleConfirm={handleDelete}
         handleClose={() => setOpenDelete(false)}

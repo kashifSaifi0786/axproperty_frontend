@@ -59,7 +59,24 @@ const BookingDetails = () => {
           justifyContent: "space-between",
         }}
       >
-        <Box sx={{ fontWeight: 900, fontSize: "2.1rem" }}>Bookings</Box>
+        <Box sx={{ display: "flex", alignItems: "baseline", gap: 2 }}>
+          <Box sx={{ fontWeight: 900, fontSize: "2.1rem" }}>Bookings</Box>
+
+          {/* Status indicator for low level users */}
+          {auth?.role !== "sup_admin" &&
+          auth?.role !== "sub_admin" &&
+          auth?.role !== "sr_manager" ? (
+            booking?.status === "pending" ? (
+              <Box sx={{ color: "blue" }}>pending</Box>
+            ) : booking?.status === "approved" ? (
+              <Box sx={{ color: "green" }}>Approved</Box>
+            ) : booking?.status === "rejected" ? (
+              <Box sx={{ color: "red" }}>Rejected</Box>
+            ) : null
+          ) : null}
+        </Box>
+
+        {/* Approve buttons for higher level users */}
         {auth?.role === "sup_admin" ||
         auth?.role === "sub_admin" ||
         auth?.role === "sr_manager" ? (
@@ -137,59 +154,6 @@ const BookingDetails = () => {
               </Button>
             </Box>
           )
-        ) : booking?.status === "pending" ? (
-          <Button
-            variant="contained"
-            color="warning"
-            sx={{
-              bgcolor: "yellow",
-              border: "1px solid yellowGreen",
-              py: "8px",
-              px: "45px",
-              color: "green",
-              ml: 2,
-              "&:hover": {
-                bgcolor: "yellow",
-              },
-            }}
-          >
-            Pending
-          </Button>
-        ) : booking?.status === "approved" ? (
-          <Button
-            variant="contained"
-            color="success"
-            sx={{
-              bgcolor: "#D5F2D6",
-              border: "1px solid #04CD18",
-              py: "8px",
-              px: "45px",
-              color: "#04CD18",
-              ml: 2,
-              "&:hover": {
-                bgcolor: "#D5F2D6",
-              },
-            }}
-          >
-            Approved
-          </Button>
-        ) : booking?.status === "rejected" ? (
-          <Button
-            variant="contained"
-            color="error"
-            sx={{
-              bgcolor: "#F2D5D5",
-              border: "1px solid #AA0101",
-              py: "8px",
-              px: "45px",
-              color: "#AA0101",
-              "&:hover": {
-                bgcolor: "#F2D5D5",
-              },
-            }}
-          >
-            Rejected
-          </Button>
         ) : null}
       </Box>
       {/* Main */}
@@ -632,7 +596,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.token ? "Yes" : "No"}</Box>
+              : <Box>{booking?.token ? "Paid" : "UnPaid"}</Box>
             </Grid>
             <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
               Booking Amount

@@ -32,11 +32,11 @@ export const navItems = [
     url: "/users",
     icon: <SupportAgent />,
   },
-  // {
-  //   title: "Teams",
-  //   url: "/users/teams",
-  //   icon: <Groups />,
-  // },
+  {
+    title: "Teams",
+    url: "/users/teams",
+    icon: <Groups />,
+  },
 ];
 
 export const userTypes = {
@@ -93,10 +93,15 @@ export const developers = [
 ];
 
 export const paymentMode = [
-  { value: "mode_1", label: "Mode 1" },
-  { value: "mode_2", label: "Mode 2" },
+  { value: "cash", label: "Cash" },
+  { value: "cheque", label: "Cheque" },
+  { value: "bank_tranfer", label: "Bank Transfer" },
 ];
-export const paymentModeObj = { mode_1: "Mode 1", mode_2: "Mode 2" };
+export const paymentModeObj = {
+  cash: "Cash",
+  cheque: "Cheque",
+  bank_tranfer: "Bank Transfer",
+};
 
 export const token = [
   { value: true, label: "Paid" },

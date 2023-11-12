@@ -61,13 +61,19 @@ const TeamList = () => {
   return (
     <Box>
       <Header />
-      <BasicTable columns={columns} rows={teams} getRowId={(row) => row._id} />
+      <BasicTable
+        title={"Teams"}
+        columns={columns}
+        rows={teams}
+        getRowId={(row) => row._id}
+      />
     </Box>
   );
 };
 
 const More = (params) => {
   const dispatch = useDispatch();
+  const { auth } = useSelector((state) => state.auth);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const [openDialog, setOpenDialog] = useState(false);
@@ -115,10 +121,14 @@ const More = (params) => {
         {/* <Link to={`/users/teams/${params.row._id}`}>
           <MenuItem>View Detials</MenuItem>
         </Link> */}
-        <Link to={`/users/addTeam?id=${params.row._id}`}>
-          <MenuItem>Edit</MenuItem>
-        </Link>
-        <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+          <Link to={`/users/addTeam?id=${params.row._id}`}>
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
+        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+          <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+        )}
       </Menu>
       <ConfirmDialog
         open={openDialog}
