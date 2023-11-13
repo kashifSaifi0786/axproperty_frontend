@@ -14,6 +14,8 @@ const Navbar = () => {
   const { pathname } = useLocation();
   const { auth } = useSelector((state) => state.auth);
 
+
+
   return (
     <Box sx={{ p: "1.5rem", mb: 1 }}>
       <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -35,6 +37,13 @@ const Navbar = () => {
             display: "flex",
             alignItems: "center",
             gap: "2rem",
+            '@media (max-width: 900px)': {
+              display: 'block',
+              '@media (max-width: 600px)': {
+                display: 'none',
+              },
+            },
+
           }}
         >
           {navItems
@@ -91,6 +100,7 @@ const Navbar = () => {
               )
             )}
         </Box>
+
       </Box>
     </Box>
   );

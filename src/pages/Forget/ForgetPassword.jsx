@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 
 import { Box, Button, TextField, Typography } from "@mui/material";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -7,55 +7,63 @@ import Divider from '@mui/material/Divider';
 import { useNavigate } from "react-router-dom";
 
 const Forget = () => {
-     const navigate = useNavigate();
-     const initialValues = { newPassword: "", confirmPassword:"" }
-     const [formValues, setformValues] = useState(initialValues)
-     const [formError, setformError] = useState({})
- 
-     
+    const navigate = useNavigate();
+    const initialValues = { newPassword: "", confirmPassword: "" }
+    const [formValues, setformValues] = useState(initialValues)
+    const [formError, setformError] = useState({})
 
-     const handleforgetChange = (e) => {
-         const { name, value } = e.target
-         setformValues({ ...formValues, [name]: value })
-     }
- 
-     const handleForget_password = (e) => {
-         e.preventDefault()
-         const errors = validate(formValues)
-         if (!Object.keys(formError).length === 0) {
-            
-              
-         }else{
-             setformError(errors)
-             
-         }
- 
-     }
- 
 
-     const validate = (values) => {
-         const errors = {}
-         
-         if (!values.newPassword) {
-             errors.newPassword = "email required"
-         }
-         if(!values.confirmPassword){
+
+    const handleforgetChange = (e) => {
+        const { name, value } = e.target
+        setformValues({ ...formValues, [name]: value })
+    }
+
+    const handleForget_password = (e) => {
+        e.preventDefault()
+        const errors = validate(formValues)
+        if (!Object.keys(formError).length === 0) {
+
+
+        } else {
+            setformError(errors)
+
+        }
+
+    }
+
+
+    const validate = (values) => {
+        const errors = {}
+
+        if (!values.newPassword) {
+            errors.newPassword = "email required"
+        }
+        if (!values.confirmPassword) {
             errors.confirmPassword = "required confirm password"
-         }else if (values.newPassword !==  values.confirmPassword){
+        } else if (values.newPassword !== values.confirmPassword) {
             errors.confirmPassword = "confirm password not match"
 
-         }
-        
-         return errors
-     }
+        }
 
-     const handleBack = ()=>{
+        return errors
+    }
+
+    const handleBack = () => {
         navigate("/auth/Login")
-     }
+    }
 
     return (
         <>
-            <Box sx={{ textAlign: "center", border: "1px solid #FFC857", width: "25rem", margin: "auto", mt: 6, padding: "1.7rem", borderRadius: "6px", position: "absolute", marginLeft: "27rem" }}>
+            <Box sx={{
+                textAlign: "center", border: "1px solid #FFC857", width: "25rem", margin: "auto", mt: 6, padding: "1.7rem", borderRadius: "6px", position: "absolute", marginLeft: "27rem",
+                '@media (max-width: 900px)': {
+                    marginLeft: "0rem !important",
+                    '@media (max-width: 600px)': {
+                        marginLeft: "0rem !important",
+                    },
+                },
+            }}>
                 <Box onClick={handleBack} sx={{ display: "flex" }}>
                     <Typography sx={{ textAlign: "left", cursor: "pointer" }}> <ArrowBackIcon /></Typography>
                     <Box><Typography sx={{ fontSize: "9px", margin: "6px", color: "black", fontWeight: "600" }}>Back
@@ -75,8 +83,8 @@ const Forget = () => {
                             size="small"
                             placeholder="Enter New Password"
                             name="newPassword"
-                             value={formValues.newPassword}
-                             onChange={handleforgetChange}
+                            value={formValues.newPassword}
+                            onChange={handleforgetChange}
                             fullWidth
                             variant="outlined" />
                         <Typography sx={{ color: "red", textAlign: "left", fontSize: "11px" }}>{formError.newPassword}</Typography>
@@ -87,8 +95,8 @@ const Forget = () => {
                             fullWidth
                             placeholder="confirm Your Password"
                             name="confirmPassword"
-                             value={formValues.confirmPassword}
-                             onChange={handleforgetChange}
+                            value={formValues.confirmPassword}
+                            onChange={handleforgetChange}
                             variant="outlined" />
                         <Typography sx={{ color: "red", textAlign: "left", fontSize: "11px" }}>{formError.confirmPassword}</Typography>
                         <Button
