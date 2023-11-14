@@ -3,6 +3,7 @@ import React from "react";
 import Card from "../../components/Dashboard/Card";
 import BasicTable from "../../components/BasicTable";
 import { formatDate } from "../../utils/commonMethods";
+import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { statusObj } from "../../utils/menuItems";
 
@@ -76,17 +77,24 @@ const Dashboard = () => {
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
-      <Grid item xs={12} sx={{ fontWeight: 900, fontSize: "2.1rem" }}>
+      <Grid item xs={12}
+        sx={{
+          fontWeight: 900,
+          fontSize: {xs: "1.5rem", md: "2.1rem"},
+          
+        }}>
         Dashboard
       </Grid>
       <Grid item xs={6} md={3}>
-        <Card title={"Leads"} count={leads?.length || 0} />
+        <Link to="/leads"><Card title={"Leads"} count={leads?.length || 0} /></Link>
       </Grid>
       <Grid item xs={6} md={3}>
-        <Card title={"Meetings"} count={meetings?.length || 0} />
+        <Link to="/meetings"> <Card title={"Meetings"} count={meetings?.length || 0} /></Link>
+
       </Grid>
       <Grid item xs={6} md={3}>
-        <Card title={"Bookings"} count={bookings?.length || 0} />
+        <Link to="/bookings"> <Card title={"Bookings"} count={bookings?.length || 0} /></Link>
+
       </Grid>
       <Grid item xs={6} md={3}>
         <Card title={"Employes"} count={users?.length || 0} />

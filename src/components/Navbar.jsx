@@ -21,7 +21,13 @@ const Navbar = () => {
       <Box sx={{ display: "flex", alignItems: "center" }}>
         <Box>
           <Box sx={{ display: "flex", alignItems: "end", gap: 1 }}>
-            <Box sx={{ fontWeight: "bold", fontSize: "2.1rem" }}>
+            <Box sx={{
+              fontWeight: "bold",
+              fontSize: "2.1rem",
+              '@media(max-width: 600px)': {
+                fontSize: '1.5rem !important',
+              },
+            }}>
               {auth?.name || "NA"}
             </Box>
             <Box sx={{ color: "#BFBFBF", fontSize: 20 }}>
@@ -38,7 +44,7 @@ const Navbar = () => {
             alignItems: "center",
             gap: "2rem",
             '@media (max-width: 900px)': {
-              display: 'block',
+              display: 'none',
               '@media (max-width: 600px)': {
                 display: 'none',
               },
