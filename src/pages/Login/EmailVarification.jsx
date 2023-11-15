@@ -3,48 +3,14 @@ import { Box, Button, TextField, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import Divider from "@mui/material/Divider";
 //import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
 import { Formik } from "formik";
 import { toast } from "react-toastify";
 import axios from "axios";
 import Apis from "../../utils/apis";
+import LoadButton from "../../components/LoadButton";
 
 const EmailVarification = ({ handleClose }) => {
-  const navigate = useNavigate();
-
-  // const initialValues = { email: "" }
-  // const [formValues, setformValues] = useState(initialValues)
-  // const [formError, setformError] = useState({})
-
-  // const handleEmailChange = (e) => {
-  //     const { name, value } = e.target
-  //     setformValues({ ...formValues, [name]: value })
-  // }
-
-  // const handleVarification_Email = (e) => {
-  //     e.preventDefault()
-  //     const errors = validate(formValues)
-  //     if (Object.keys(errors)?.length === 0) {
-  //         navigate("/auth/forget")
-  //     }else{
-  //         setformError(errors)
-
-  //     }
-
-  // }
-
-  // const validate = (values) => {
-  //     const errors = {}
-  //     const regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
-  //     if (!values.email) {
-  //         errors.email = "Email required"
-
-  //     }else if (!regex.test(values.email)){
-  //         errors.email =  "Email is not valide"
-  //     }
-
-  //     return errors
-  // }
+  const [loading, setLoading] = useState(false);
 
   return (
     <>
@@ -81,6 +47,7 @@ const EmailVarification = ({ handleClose }) => {
               return errors;
             }}
             onSubmit={async (values) => {
+              setLoading(true);
               try {
                 const { data } = await axios.post(
                   `${Apis.users}/forgetPassword`,
@@ -91,6 +58,7 @@ const EmailVarification = ({ handleClose }) => {
               } catch (err) {
                 toast.error(err.response.data);
               }
+              setLoading(false);
             }}
           >
             {({ values, errors, handleChange, handleSubmit }) => (
@@ -112,20 +80,15 @@ const EmailVarification = ({ handleClose }) => {
                   {errors.email}
                 </Typography>
 
-                <Button
+                <LoadButton
                   type="submit"
-                  color="custom"
+                  loading={loading}
                   variant="contained"
-                  sx={{
-                    mt: "2rem",
-                    backgroundColor: "#FFC857",
-                    color: "#fff",
-                    borderRadius: "5px",
-                    width: "11rem",
-                  }}
+                  color="custom"
+                  sx={{ mt: 2 }}
                 >
                   Submit
-                </Button>
+                </LoadButton>
               </form>
             )}
           </Formik>
