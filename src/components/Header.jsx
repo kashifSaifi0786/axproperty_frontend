@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { Box, IconButton, Menu, Button, Typography } from "@mui/material";
+import { Box, IconButton, Menu, Button, Typography,MenuItem } from "@mui/material";
 import { Notifications, MiscellaneousServices } from "@mui/icons-material";
 import LogoutIcon from '@mui/icons-material/Logout';
 import KeyIcon from '@mui/icons-material/Key';
@@ -7,7 +7,7 @@ import BasicDialog from "../components/BasicDialog";
 import ChangePassword from "../components/Dashboard/ChangePassword"
 import Logo from "./Logo";
 import { useDispatch } from "react-redux";
-import { Link} from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useNavigate, useLocation } from "react-router-dom";
 import { logout } from "../store/reducers/auth";
 import { navItems } from "../utils/menuItems";
@@ -98,22 +98,22 @@ const Header = () => {
             }}
           >
 
+            <Box sx={{ display: "flex" }} onClick={handleChangePassword}>
+              <MenuItem><KeyIcon sx={{ color: "#FFC857" }} /></MenuItem>
+              <MenuItem >Change Password</MenuItem>
+            </Box>
             <BasicDialog open={openChangePassword} handleClose={changepasswordClose} >
               <ChangePassword handleClose={changepasswordClose} />
             </BasicDialog>
-            <Box sx={{ display: "flex", gap: 1, color: "black", padding: "9px 7px", cursor: "pointer" }} onClick={handleChangePassword}>
-              <Typography><KeyIcon /></Typography>
-              <Typography sx={{ fontWeight: "700" }}>Change Password</Typography>
-            </Box>
-            <Box sx={{ display: "flex", gap: 1, color: "black", padding: "0rem 7px", cursor: "pointer" }} onClick={handleLogout}>
-              <Typography><LogoutIcon /></Typography>
-              <Typography sx={{ fontWeight: "700" }}>Logout</Typography>
+            <Box sx={{ display: "flex" }} onClick={handleLogout}>
+              <MenuItem><LogoutIcon sx={{ color: "#FFC857" }} /></MenuItem>
+              <MenuItem  >Logout</MenuItem>
             </Box>
           </Menu>
         </Box>
       </Box>
 
-    
+
       <Box sx={{
         display: {
           xs: 'block',
@@ -148,7 +148,7 @@ const Header = () => {
 
           },
         }}
-      
+
       >
         <AppBar
           sx={{
@@ -182,7 +182,7 @@ const Header = () => {
           gap: "20px",
           p: "0rem 1rem",
           fontSize: "10px",
-         
+
 
         }}>
           <Box
@@ -230,7 +230,7 @@ const Header = () => {
                       sx={{
                         fontWeight: "bold",
                         textTransform: "unset",
-                       
+
                       }}
                     >
                       {item.title}
@@ -278,7 +278,7 @@ const Header = () => {
                 marginTop: "5px",
                 '@media(max-width: 600px)': {
                   fontSize: '10px !important',
-                 
+
                 },
               },
             }}>Change Password</Typography>
@@ -300,7 +300,7 @@ const Header = () => {
                 fontSize: '10px !important',
                 '@media(max-width: 600px)': {
                   fontSize: '10px !important',
-                 
+
                 },
               },
             }}>Logout</Typography>
