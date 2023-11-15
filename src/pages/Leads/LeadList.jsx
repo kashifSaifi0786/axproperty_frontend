@@ -7,7 +7,7 @@ import {
   MenuItem,
   TextField,
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import BasicTable from "../../components/BasicTable";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../components/Lead/Header";
@@ -39,12 +39,24 @@ const LeadList = () => {
   // }, []);
 
   const handleClickOpen = (lead) => {
+    if (rowSelectionModel.length === 0) {
+      toast.success("Please select at least 1 Lead");
+      return;
+    }
     setOpen(true);
   };
 
   const handleClose = () => {
     setRowSelectionModel([]);
     setOpen(false);
+  };
+
+  const handleOpenDelete = () => {
+    if (rowSelectionModel.length === 0) {
+      toast.success("Please select at least 1 Lead");
+      return;
+    }
+    setOpenDelete(true);
   };
 
   const handleDelete = async () => {
@@ -189,7 +201,7 @@ const LeadList = () => {
         customButtons={
           <>
             {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-              <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+              <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
             )}
@@ -233,7 +245,10 @@ const LeadList = () => {
         title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
         handleConfirm={handleDelete}
-        handleClose={() => setOpenDelete(false)}
+        handleClose={() => {
+          handleClose();
+          setOpenDelete(false);
+        }}
       />
       <BasicDialog open={open} handleClose={handleClose} title={"Assign Lead"}>
         <AssignForm handleClose={handleClose} leads={rowSelectionModel} />
@@ -281,6 +296,7 @@ const More = (params) => {
 const AssignForm = ({ leads, handleClose }) => {
   const dispatch = useDispatch();
   const { users } = useSelector((state) => state.users);
+  const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
   const [srManager, setSrManager] = useState("");
   const [value, setValue] = React.useState("");
@@ -291,17 +307,57 @@ const AssignForm = ({ leads, handleClose }) => {
     setSrManager(e.target.value);
   };
 
-  const filterUsersAuto = (value, type) => {
-    return users
-      ?.filter((user) =>
-        type === "add"
-          ? user?.role === value
-          : user?.role !== value
-          ? { _id: user?._id, value: user?.name }
-          : null
-      )
-      .map((user) => ({ id: user?._id, label: user?.name, role: user?.role }));
-  };
+  const filterUsersAuto = useCallback(
+    (value, type) => {
+      if (auth?.role === "sup_admin" || auth?.role === "sub_admin") {
+        let ids = [];
+        const filteredTeam = teams?.filter(
+          (team) => team.srManager?._id === srManager
+        );
+        filteredTeam?.forEach((team) => {
+          ids.push(team.manager?._id);
+          ids.push(team.teamLead?._id);
+
+          team.agents?.forEach((agent) => ids.push(agent?._id));
+        });
+
+        return users
+          ?.filter((user) => ids.includes(user._id))
+          .map((user) => ({
+            id: user?._id,
+            label: user?.name,
+            role: user?.role,
+          }));
+      }
+
+      return users
+        ?.filter((user) =>
+          type === "add"
+            ? user?.role === value
+            : user?.role !== value
+            ? { _id: user?._id, value: user?.name }
+            : null
+        )
+        .map((user) => ({
+          id: user?._id,
+          label: user?.name,
+          role: user?.role,
+        }));
+    },
+    [users, auth, teams, srManager]
+  );
+  // const filterUsersAuto = (value, type) => {
+  //   return users
+  //     ?.filter((user) =>
+  //       type === "add"
+  //         ? user?.role === value
+  //         : user?.role !== value
+  //         ? { _id: user?._id, value: user?.name }
+  //         : null
+  //     )
+  //     .map((user) => ({ id: user?._id, label: user?.name, role: user?.role }));
+  // };
+
   const filterUsers = (value) => {
     return users
       ?.filter((user) =>
@@ -378,7 +434,6 @@ const AssignForm = ({ leads, handleClose }) => {
           </Box>
         )}
         isOptionEqualToValue={(option, value) => {
-          console.log(option);
           return value.id === option.id || value.id === "";
         }}
         size="small"

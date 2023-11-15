@@ -284,15 +284,23 @@ const MeetingDetails = () => {
               <Box>{meetingStatus[meeting?.status]}</Box>
             )}
           </Grid>
-          <Grid item xs={12} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
             Agents
           </Grid>
-          {console.log(meeting)}
-          {meeting?.agents?.map((agent) => (
-            <Grid key={agent} item xs={12}>
-              {users?.find((user) => user._id === agent)?.name}
-            </Grid>
-          ))}
+          <Grid
+            item
+            xs={10}
+            sx={{ display: "flex", alignItems: "center", gap: 2 }}
+          >
+            :
+            {meeting?.agents?.map((agent) => (
+              <Box key={agent}>
+                {/* <Grid key={agent} item xs={12}> */}
+                {users?.find((user) => user._id === agent)?.name}
+                {/* </Grid> */}
+              </Box>
+            ))}
+          </Grid>
         </Grid>
       </Box>
     </Box>
