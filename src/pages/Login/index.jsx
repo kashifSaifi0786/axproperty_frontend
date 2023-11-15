@@ -27,7 +27,7 @@ const Login = () => {
 
 
   return (
-    <Box sx={{ height: "100%"}}>
+    <Box sx={{ height: "100%" }}>
       <AuthBack />
       <Box
         sx={{
