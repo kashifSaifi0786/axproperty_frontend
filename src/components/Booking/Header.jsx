@@ -12,7 +12,7 @@ const Header = () => {
         mb: 2,
       }}
     >
-      <Box sx={{ fontWeight: 900, fontSize: "2rem" }}>Bookings</Box>
+      <Box sx={{ fontWeight: 900, fontSize: {xs: "1.5rem", md: "2rem"}   }}>Bookings</Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <Link to={"/bookings/addBooking"}>
           <Button variant="contained" color="custom">

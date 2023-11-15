@@ -74,7 +74,11 @@ const CustomToolbar = ({ title, customButtons, exportHide }) => {
     >
       <Box>
         {title && (
-          <Box sx={{ fontWeight: 700, fontSize: "1.7rem" }}>{title}</Box>
+          <Box sx={{
+            fontWeight: 700,
+            fontSize: {xs: "1rem", md: "1.7rem"},
+           
+          }}>{title}</Box>
         )}
       </Box>
 

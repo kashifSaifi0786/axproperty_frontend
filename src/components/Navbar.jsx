@@ -14,12 +14,20 @@ const Navbar = () => {
   const { pathname } = useLocation();
   const { auth } = useSelector((state) => state.auth);
 
+
+
   return (
     <Box sx={{ p: "1.5rem", mb: 1 }}>
       <Box sx={{ display: "flex", alignItems: "center" }}>
         <Box>
           <Box sx={{ display: "flex", alignItems: "end", gap: 1 }}>
-            <Box sx={{ fontWeight: "bold", fontSize: "2.1rem" }}>
+            <Box sx={{
+              fontWeight: "bold",
+              fontSize: "2.1rem",
+              '@media(max-width: 600px)': {
+                fontSize: '1.5rem !important',
+              },
+            }}>
               {auth?.name || "NA"}
             </Box>
             <Box sx={{ color: "#BFBFBF", fontSize: 20 }}>
@@ -35,6 +43,13 @@ const Navbar = () => {
             display: "flex",
             alignItems: "center",
             gap: "2rem",
+            '@media (max-width: 900px)': {
+              display: 'none',
+              '@media (max-width: 600px)': {
+                display: 'none',
+              },
+            },
+
           }}
         >
           {navItems
@@ -91,6 +106,7 @@ const Navbar = () => {
               )
             )}
         </Box>
+
       </Box>
     </Box>
   );

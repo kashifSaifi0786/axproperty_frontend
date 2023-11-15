@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { Box, ButtonBase, IconButton, Menu, MenuItem } from "@mui/material";
+import { Box, IconButton, Menu, Button, Typography,MenuItem } from "@mui/material";
 import { Notifications, MiscellaneousServices } from "@mui/icons-material";
 import LogoutIcon from '@mui/icons-material/Logout';
 import KeyIcon from '@mui/icons-material/Key';
@@ -7,24 +7,47 @@ import BasicDialog from "../components/BasicDialog";
 import ChangePassword from "../components/Dashboard/ChangePassword"
 import Logo from "./Logo";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { logout } from "../store/reducers/auth";
+import { navItems } from "../utils/menuItems";
+import { useSelector } from "react-redux";
+import Dialog from '@mui/material/Dialog';
+import AppBar from "@mui/material/AppBar";
+import Toolbar from "@mui/material/Toolbar";
+import CloseIcon from "@mui/icons-material/Close";
+import MenuIcon from '@mui/icons-material/Menu';
+import Slide from "@mui/material/Slide";
+
+
+
+const Transition = React.forwardRef(function Transition(props, ref) {
+  return <Slide direction="left" ref={ref} {...props} />;
+});
 
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  // const location = useLocation();
-
+  const { auth } = useSelector((state) => state.auth);
+  const { pathname } = useLocation();
   const [anchorEl, setAnchorEl] = React.useState(null);
-
   const [openChangePassword, setopenChangePassword] = useState(false)
-
   const open = Boolean(anchorEl);
+  const [opendilog, setOpendilog] = React.useState(false);
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
   const handleClose = () => {
     setAnchorEl(null);
+  };
+
+  const handleClickOpendilog = () => {
+    setOpendilog(true);
+  };
+
+  const handleClosedilog = () => {
+    setOpendilog(false);
   };
 
   const handleLogout = useCallback(() => {
@@ -38,23 +61,25 @@ const Header = () => {
     setopenChangePassword(true);
 
   }
-
   const changepasswordClose = () => {
     setopenChangePassword(false);
   }
+
+
 
   return (
     <Box sx={{ background: "#010006", color: "white", p: "1.5rem", mb: 1 }}>
       <Box
         sx={{
-          display: "flex",
+          display: { xs: 'none', md: 'flex', },
           alignItems: "center",
           justifyContent: "space-between",
+
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <Logo />
-          <Box sx={{ fontWeight: "bold", fontSize: "1.5rem" }}>AXP Connect</Box>
+          <Link to="/dashboard"> <Logo /></Link>
+          <Link to="/dashboard"> <Box sx={{ fontWeight: "bold", fontSize: "1.5rem" }}>AXP Connect</Box></Link>
         </Box>
 
         <Box>
@@ -73,7 +98,7 @@ const Header = () => {
             }}
           >
 
-            <Box sx={{ display: "flex"}} onClick={handleChangePassword}>
+            <Box sx={{ display: "flex" }} onClick={handleChangePassword}>
               <MenuItem><KeyIcon sx={{ color: "#FFC857" }} /></MenuItem>
               <MenuItem >Change Password</MenuItem>
             </Box>
@@ -87,6 +112,202 @@ const Header = () => {
           </Menu>
         </Box>
       </Box>
+
+
+      <Box sx={{
+        display: {
+          xs: 'block',
+          md: 'none'
+        }
+      }}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", textAlign: "center" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+            <Link to="/dashboard"> <Logo /></Link>
+            <Link to="/dashboard"> <Box sx={{ fontWeight: "bold", fontSize: "1.5rem" }}>AXP Connect</Box></Link>
+          </Box>
+          <Box sx={{ marginTop: "7px" }}>
+            <MenuIcon onClick={handleClickOpendilog}
+              sx={{
+                color: "#fff !important",
+                cursor: "pointer",
+                fontSize: "25px",
+              }}
+            />
+          </Box>
+        </Box>
+      </Box>
+      <Dialog
+        fullScreen
+        open={opendilog}
+        onClose={handleClosedilog}
+        TransitionComponent={Transition}
+        sx={{
+          backgroundImage: "none",
+          "& .MuiPaper-root": {
+            backgroundColor: "#fff",
+
+          },
+        }}
+
+      >
+        <AppBar
+          sx={{
+            position: "relative",
+            backgroundColor: "#eeeee8",
+            boxShadow: "none",
+          }}
+        >
+
+          <Toolbar
+            sx={{
+              backgroundColor: "black",
+              height: "5.5rem !important",
+              boxShadow: "none",
+              justifyContent: "right",
+            }}
+          >
+
+            <IconButton
+              edge="start"
+              color="inherit"
+              onClick={handleClosedilog}
+              aria-label="close"
+            >
+              <CloseIcon />
+            </IconButton>
+          </Toolbar>
+        </AppBar>
+        <Box sx={{
+          textAlign: "left",
+          gap: "20px",
+          p: "0rem 1rem",
+          fontSize: "10px",
+
+
+        }}>
+          <Box
+            sx={{
+              ml: "auto",
+              alignItems: "center",
+              gap: "1rem",
+              padding: "2rem 12px",
+              display: "none",
+              display: { xs: 'block' },
+            }}
+          >
+            {navItems
+              .filter((item) => {
+                if (
+                  auth?.role === "agent" &&
+                  (item.title === "Users" || item.title === "Teams")
+                ) {
+                  return;
+                } else if (
+                  (auth?.role === "sup_admin" ||
+                    auth?.role === "sub_admin" ||
+                    auth?.role === "sr_manager") &&
+                  item.title === "Teams"
+                ) {
+                  return;
+                } else if (
+                  (auth?.role === "manager" || auth?.role === "team_lead") &&
+                  item.title === "Users"
+                ) {
+                  return;
+                } else {
+                  return item;
+                }
+              })
+              .map((item) =>
+                pathname.includes(item.url) ? (
+                  <Link to={item.url} key={item.url}
+
+                  >
+                    <Button
+                      variant="contained"
+                      color="custom"
+                      startIcon={item.icon}
+                      sx={{
+                        fontWeight: "bold",
+                        textTransform: "unset",
+
+                      }}
+                    >
+                      {item.title}
+                    </Button>
+                  </Link>
+                ) : (
+                  <Link to={item.url} key={item.url} onClick={handleClosedilog}>
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        fontWeight: "bold",
+                        gap: 1,
+                        p: 1,
+                        borderRadius: 2,
+                      }}
+                    >
+                      {item.icon}
+                      <Box>{item.title}</Box>
+                    </Box>
+                  </Link>
+                )
+              )}
+          </Box>
+          <BasicDialog open={openChangePassword} handleClose={changepasswordClose} >
+            <ChangePassword handleClose={changepasswordClose} />
+          </BasicDialog>
+          <Box sx={{
+            display: "flex",
+            gap: 1,
+            color: "black",
+            cursor: "pointer",
+            padding: "0rem 22px",
+            marginTop: "-26px",
+            lineHeight: "2.5",
+            fontSize: "12px",
+
+          }} onClick={handleChangePassword}>
+            <Typography><KeyIcon /></Typography>
+            <Typography sx={{
+              fontWeight: "700",
+              '@media(max-width: 900px)': {
+                fontSize: '10px !important',
+                marginTop: "5px",
+                '@media(max-width: 600px)': {
+                  fontSize: '10px !important',
+
+                },
+              },
+            }}>Change Password</Typography>
+          </Box>
+          <Box sx={{
+            display: "flex",
+            gap: 1,
+            color: "black",
+            cursor: "pointer",
+            padding: "4px 22px",
+            fontSize: "12px",
+
+          }} onClick={handleLogout}>
+            <Typography><LogoutIcon /></Typography>
+            <Typography sx={{
+              fontWeight: "700",
+              marginTop: "4px",
+              '@media(max-width: 900px)': {
+                fontSize: '10px !important',
+                '@media(max-width: 600px)': {
+                  fontSize: '10px !important',
+
+                },
+              },
+            }}>Logout</Typography>
+          </Box>
+        </Box>
+      </Dialog>
+
     </Box>
   );
 };

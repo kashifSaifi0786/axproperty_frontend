@@ -14,24 +14,45 @@ const Header = () => {
         mb: 2,
       }}
     >
-      <Box sx={{ fontWeight: 900, fontSize: "2rem" }}>Users</Box>
+      <Box sx={{ fontWeight: 900, fontSize: {xs: "1.5rem", md: "2rem"} }}>Users</Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
           <>
-            <Link to={"/users/addUser"}>
-              <Button variant="contained" color="custom">
+            <Link to={"/users/addUser"} >
+              <Button variant="contained" color="custom"
+              sx={{
+                '@media(max-width: 600px)': {
+                  fontSize: '10px', 
+                  padding: '8px 12px', 
+                },
+              }}
+               >
                 Add User
               </Button>
             </Link>
             <Link to={"/users/addTeam"}>
-              <Button variant="contained" color="custom">
+              <Button variant="contained" color="custom"
+              sx={{
+                '@media(max-width: 600px)': {
+                  fontSize: '10px', 
+                  padding: '8px 12px', 
+                },
+              }}
+              >
                 Add Team
               </Button>
             </Link>
           </>
         )}
         <Link to={"/users/teams"}>
-          <Button variant="contained" color="custom">
+          <Button variant="contained" color="custom" 
+          sx={{
+            '@media(max-width: 600px)': {
+              fontSize: '10px', 
+              padding: '8px 12px', 
+            },
+          }}
+          >
             View Teams
           </Button>
         </Link>
