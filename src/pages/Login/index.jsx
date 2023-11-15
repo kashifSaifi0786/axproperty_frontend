@@ -24,16 +24,20 @@ const Login = () => {
     setForget(false);
   };
 
+
+
   return (
-    <Box sx={{ height: "100%", backgroundColor: "green"}}>
+    <Box sx={{ height: "100%"}}>
       <AuthBack />
       <Box
         sx={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "green",
           height: "100%",
+          '@media(max-width: 600px)':{
+              width: "137%"
+          }
          
         }}
       >
@@ -58,6 +62,7 @@ const Login = () => {
               flexDirection: "column",
               gap: 2,
               alignItems: "center",
+
             }}
           >
             <img
@@ -66,9 +71,14 @@ const Login = () => {
               style={{
                 height: "80px",
                 width: "120px",
+
               }}
             />
-            <Box sx={{ fontWeight: "bold", fontSize: "1.5rem", my: 1 }}>
+            <Box sx={{
+               fontWeight: "bold", 
+               fontSize: "1.5rem", 
+               my: 1 
+               }}>
               Login
             </Box>
 
@@ -111,7 +121,10 @@ const Login = () => {
                     display: "flex",
                     flexDirection: "column",
                     gap: 16,
+                    
                     //alignItems: "center",
+
+
                   }}
                 >
                   <TextField

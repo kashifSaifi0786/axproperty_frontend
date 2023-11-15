@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { Box, IconButton, Menu, Button, Typography,MenuItem } from "@mui/material";
+import { Box, IconButton, Menu, Button, Typography, MenuItem } from "@mui/material";
 import { Notifications, MiscellaneousServices } from "@mui/icons-material";
 import LogoutIcon from '@mui/icons-material/Logout';
 import KeyIcon from '@mui/icons-material/Key';
@@ -22,7 +22,17 @@ import Slide from "@mui/material/Slide";
 
 
 const Transition = React.forwardRef(function Transition(props, ref) {
-  return <Slide direction="left" ref={ref} {...props} />;
+  return <Slide direction="left" ref={ref} {...props}
+    sx={{
+      width: "70%",
+      '@media(max-width: 900px)': {
+        marginLeft: "15rem",
+        '@media(max-width: 600px)': {
+          marginLeft: "8.1rem"
+        }
+      }
+    }}
+  />;
 });
 
 const Header = () => {
@@ -145,7 +155,6 @@ const Header = () => {
           backgroundImage: "none",
           "& .MuiPaper-root": {
             backgroundColor: "#fff",
-
           },
         }}
 
@@ -155,6 +164,7 @@ const Header = () => {
             position: "relative",
             backgroundColor: "#eeeee8",
             boxShadow: "none",
+
           }}
         >
 
@@ -182,8 +192,6 @@ const Header = () => {
           gap: "20px",
           p: "0rem 1rem",
           fontSize: "10px",
-
-
         }}>
           <Box
             sx={{
