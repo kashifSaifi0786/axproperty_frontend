@@ -82,3 +82,10 @@ export const ChangePasswordSchema = Yup.object().shape({
     .oneOf([Yup.ref("newPassword"), null], "Passwords must match")
     .required("Please confirm your password"),
 });
+
+export const ForgetChangeSchema = Yup.object().shape({
+  password: Yup.string().min(8).required("New Password is required"),
+  confirmPassword: Yup.string()
+    .oneOf([Yup.ref("password"), null], "Passwords must match")
+    .required("Please confirm your password"),
+});

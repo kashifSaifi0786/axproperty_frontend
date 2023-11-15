@@ -25,16 +25,14 @@ const Login = () => {
   };
 
   return (
-    <Box sx={{ height: "100%", backgroundColor: "green"}}>
+    <Box sx={{ height: "100%" }}>
       <AuthBack />
       <Box
         sx={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "green",
           height: "100%",
-         
         }}
       >
         <Box sx={{ position: "relative" }}>
