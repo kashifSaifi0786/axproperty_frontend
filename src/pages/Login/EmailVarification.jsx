@@ -25,7 +25,7 @@ const EmailVarification = ({ handleClose }) => {
           variant="h5"
           sx={{ textAlign: "center", fontWeight: "600" }}
         >
-          Email Varification
+          Email Verification
         </Typography>
         <Divider
           sx={{ backgroundColor: "#FFC857", width: "13rem", margin: "auto" }}

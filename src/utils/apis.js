@@ -17,7 +17,8 @@ const Apis = {
   bookingRejectedById: baseUrl + "booking/bookingRejectedById",
   deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
   deleteBookingsById: baseUrl + "booking/deleteBookingsById",
-  changePassword: baseUrl + 'user/changePassword'
+  changePassword: baseUrl + "user/changePassword",
+  setPassword: baseUrl + "user/setPassword",
 };
 
 export default Apis;
