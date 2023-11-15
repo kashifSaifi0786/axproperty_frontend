@@ -12,7 +12,8 @@ import "./App.css";
 import { Box } from "@mui/material";
 
 //lazy loading
-const Login = Loadable(lazy(() => import("./pages/Login")));
+import Login from "./pages/Login";
+// const Login = Loadable(lazy(() => import("./pages/Login")));
 const Forget = Loadable(lazy(() => import("./pages/Forget/ForgetPassword")));
 const Dashboard = Loadable(lazy(() => import("./pages/Dashboard")));
 const UserList = Loadable(lazy(() => import("./pages/Users/UserList")));

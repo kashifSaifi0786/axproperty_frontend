@@ -382,7 +382,7 @@ const AssignForm = ({ leads, handleClose }) => {
           return value.id === option.id || value.id === "";
         }}
         size="small"
-        renderInput={(params) => <TextField {...params} label="Controllable" />}
+        renderInput={(params) => <TextField {...params} label="Users" />}
       />
 
       <Button onClick={handleSubmit}>Save</Button>

@@ -21,14 +21,6 @@ const MainLayout = () => {
   const { meetings } = useSelector((state) => state.meetings);
   const { bookings } = useSelector((state) => state.bookings);
 
-  useEffect(() => {
-    if (!auth) {
-      navigate("/auth/login");
-    } else if (pathname === "/") {
-      navigate("/dashboard");
-    }
-  }, [auth, navigate, pathname]);
-
   const getData = useCallback(() => {
     if (leads.length === 0) {
       dispatch(getLeads());
@@ -48,8 +40,19 @@ const MainLayout = () => {
   }, [dispatch]);
 
   useEffect(() => {
+    if (!auth) {
+      navigate("/auth/login");
+      return;
+    } else if (pathname === "/") {
+      navigate("/dashboard");
+    }
     getData();
-  }, [getData]);
+  }, [auth, navigate, pathname, getData]);
+
+  if (!auth) {
+    navigate("/auth/login");
+    return null;
+  }
 
   return (
     <Box>
