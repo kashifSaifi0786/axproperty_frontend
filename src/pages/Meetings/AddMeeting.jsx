@@ -8,6 +8,7 @@ import {
   OutlinedInput,
   Select,
   TextField,
+  Typography
 } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
@@ -22,6 +23,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { DatePicker, DateTimePicker } from "@mui/x-date-pickers";
 import { getMeetings } from "../../store/reducers/meeting";
+import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 
 const status = [
   { value: "schedule", label: "Meeting Schedule" },
@@ -105,6 +107,8 @@ const AddMeeting = () => {
 
   return (
     <>
+       <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Meetings</Typography>
+       <Typography ><Breadcrumbs /></Typography>
       <Box
         sx={{
           p: "2.8rem",
@@ -112,6 +116,7 @@ const AddMeeting = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
+          marginTop: "1rem"
         }}
       >
         <Formik

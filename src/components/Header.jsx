@@ -191,7 +191,7 @@ const Header = () => {
           textAlign: "left",
           gap: "20px",
           p: "0rem 1rem",
-          fontSize: "10px",
+          fontSize: "14px",
         }}>
           <Box
             sx={{
@@ -275,17 +275,17 @@ const Header = () => {
             padding: "0rem 22px",
             marginTop: "-26px",
             lineHeight: "2.5",
-            fontSize: "12px",
+            fontSize: "14px",
 
           }} onClick={handleChangePassword}>
             <Typography><KeyIcon /></Typography>
             <Typography sx={{
               fontWeight: "700",
               '@media(max-width: 900px)': {
-                fontSize: '10px !important',
+                fontSize: '14px !important',
                 marginTop: "5px",
                 '@media(max-width: 600px)': {
-                  fontSize: '10px !important',
+                  fontSize: '14px !important',
 
                 },
               },
@@ -297,7 +297,7 @@ const Header = () => {
             color: "black",
             cursor: "pointer",
             padding: "4px 22px",
-            fontSize: "12px",
+            fontSize: "14px",
 
           }} onClick={handleLogout}>
             <Typography><LogoutIcon /></Typography>
@@ -305,9 +305,9 @@ const Header = () => {
               fontWeight: "700",
               marginTop: "4px",
               '@media(max-width: 900px)': {
-                fontSize: '10px !important',
+                fontSize: '14px !important',
                 '@media(max-width: 600px)': {
-                  fontSize: '10px !important',
+                  fontSize: '14px !important',
 
                 },
               },

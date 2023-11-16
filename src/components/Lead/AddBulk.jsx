@@ -97,6 +97,7 @@ const AddBulk = () => {
     <Box
       sx={{
         p: "2.8rem",
+        marginTop: "1rem",
         border: "1px solid",
         borderColor: "custom.main",
         borderRadius: 2,

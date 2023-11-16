@@ -85,28 +85,28 @@ const MeetingDetails = () => {
         </Box>
 
         <Grid container spacing={4}>
-          <Grid item xs={12} sx={{ fontWeight: 300, fontSize: "1.3rem" }}>
+          <Grid item xs={12} sx={{ fontWeight: 600, fontSize: "1.3rem" }}>
             Client Details
           </Grid>
 
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4}  sx={{ fontWeight: "600" }}>
             Name
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             : <Box>{meeting?.lead?.clientName}</Box>
           </Grid>
           {meeting?.lead?.clientMobile && (
             <>
-              <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+              <Grid item xs={4} sx={{ fontWeight: "600" }}>
                 Mobile Number
               </Grid>
               <Grid
                 item
-                xs={10}
+                xs={8}
                 sx={{ display: "flex", alignItems: "center", gap: 2 }}
               >
                 : <Box>{meeting?.lead?.clientMobile}</Box>
@@ -115,12 +115,13 @@ const MeetingDetails = () => {
           )}
           {meeting?.lead?.clientEmail && (
             <>
-              <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+              <Grid item xs={4}  sx={{ fontWeight: "600" }}>
                 Email Address
               </Grid>
               <Grid
                 item
-                xs={10}
+                xs={8}
+              
                 sx={{ display: "flex", alignItems: "center", gap: 2 }}
               >
                 : <Box>{meeting?.lead?.clientEmail}</Box>
@@ -129,12 +130,12 @@ const MeetingDetails = () => {
           )}
           {meeting?.lead?.whatsapp && (
             <>
-              <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+              <Grid item xs={4} sx={{ fontWeight: "600" }}>
                 WhatsApp Link
               </Grid>
               <Grid
                 item
-                xs={10}
+                xs={8}
                 sx={{ display: "flex", alignItems: "center", gap: 2 }}
               >
                 :{" "}
@@ -148,67 +149,68 @@ const MeetingDetails = () => {
             </>
           )}
 
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4} sx={{ fontWeight: "600" }}>
             Address
           </Grid>
           <Grid
             item
-            xs={2}
+            xs={4}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             : <Box>{meeting?.clientAddress}</Box>
           </Grid>
-          <Grid item xs={8}></Grid>
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4}></Grid>
+          <Grid item xs={4} sx={{ fontWeight: "600" }}>
             City
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             : <Box>{meeting?.clientCity}</Box>
           </Grid>
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4} sx={{ fontWeight: "600" }}>
             Country
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :<Box>{meeting?.clientCountry}</Box>
           </Grid>
-          <Grid item xs={12} sx={{ fontWeight: 300, fontSize: "1.3rem" }}>
+          <Grid item xs={12} sx={{ fontWeight: 600, fontSize: "1.3rem" }}>
             Meeting Information
           </Grid>
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4} sx={{ fontWeight: "600" }}>
             Product Pitch
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :<Box>{meeting?.productPitch}</Box>
           </Grid>
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={3} md={4} sx={{ fontWeight: "600" }}>
             Created By
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={9}
+            md={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :<Box>{meeting?.createdBy?.name}</Box>
             <span>({userTypes[meeting?.createdBy?.role]})</span>
           </Grid>
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4} sx={{ fontWeight: "600" }}>
             Date
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :
@@ -230,12 +232,12 @@ const MeetingDetails = () => {
               <Box>{formatDate(meeting?.scheduleDate)}</Box>
             )}
           </Grid>
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4} sx={{ fontWeight: "600" }}>
             Remarks
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :
@@ -251,12 +253,12 @@ const MeetingDetails = () => {
               <Box>{meeting?.remarks}</Box>
             )}
           </Grid>
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4} sx={{ fontWeight: "600" }}>
             Status
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :
@@ -284,12 +286,12 @@ const MeetingDetails = () => {
               <Box>{meetingStatus[meeting?.status]}</Box>
             )}
           </Grid>
-          <Grid item xs={2} sx={{ fontWeight: "bold" }}>
+          <Grid item xs={4} sx={{ fontWeight: "600" }}>
             Agents
           </Grid>
           <Grid
             item
-            xs={10}
+            xs={8}
             sx={{ display: "flex", alignItems: "center", gap: 2 }}
           >
             :

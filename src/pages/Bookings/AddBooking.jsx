@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Box, Button, Grid, TextField } from "@mui/material";
+import { Box, Button, Grid, TextField,Typography } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import { developers, paymentMode, token } from "../../utils/menuItems";
@@ -13,6 +13,7 @@ import { DatePicker } from "@mui/x-date-pickers";
 import { API_AXIOS_MULTIPART } from "../../http/interceptor";
 import { getBookigs } from "../../store/reducers/booking";
 import { BookingSchema } from "../../utils/validation";
+import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 
 const AddBooking = () => {
   const [searchParams] = useSearchParams();
@@ -97,6 +98,8 @@ const AddBooking = () => {
 
   return (
     <>
+      <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Bookings</Typography>
+       <Typography ><Breadcrumbs /></Typography>
       <Box
         sx={{
           p: "2.8rem",
@@ -104,6 +107,8 @@ const AddBooking = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
+          marginTop: "1rem"
+
         }}
       >
         <Formik

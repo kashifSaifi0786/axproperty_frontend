@@ -1,4 +1,4 @@
-import { Box, Grid, MenuItem, Select, TextField } from "@mui/material";
+import { Box, Grid, MenuItem, Select, TextField, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
@@ -12,6 +12,7 @@ import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import AddBulk from "../../components/Lead/AddBulk";
 import { leadType } from "../../utils/menuItems";
+import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 
 const AddLead = () => {
   const [searchParams] = useSearchParams();
@@ -62,7 +63,9 @@ const AddLead = () => {
   };
 
   return (
-    <>
+    <> 
+      <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Leads</Typography>
+       <Typography ><Breadcrumbs /></Typography>
       {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
         <AddBulk />
       ) : null}
@@ -73,6 +76,7 @@ const AddLead = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
+         
         }}
       >
         <Formik
