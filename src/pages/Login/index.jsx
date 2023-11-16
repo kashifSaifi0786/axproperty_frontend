@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AuthBack from "./AuthBack";
-import { Box, Button, TextField, Typography } from "@mui/material";
+import { Box, TextField, Typography } from "@mui/material";
 import { Formik } from "formik";
 import Logo from "../../assets/AuthLogo.svg";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import BasicDialog from "../../components/BasicDialog";
 import EmailVarification from "./EmailVarification";
 import { userLogin } from "../../store/actions/authActions";
@@ -13,8 +13,15 @@ import { useNavigate } from "react-router-dom";
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
   const [openForget, setForget] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (auth) {
+      navigate("/dashboard");
+    }
+  }, [auth, navigate]);
 
   /****************forget password ***********/
   const handleForgetPassword = () => {

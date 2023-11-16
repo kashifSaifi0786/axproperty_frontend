@@ -517,7 +517,10 @@ const AddBooking = () => {
                     Passport
                   </Box>
                   <TextField
-                    onChange={(e) => setPassport(e.target.files[0])}
+                    onChange={(e) => {
+                      setErr((err) => ({ ...err, passport: "" }));
+                      setPassport(e.target.files[0]);
+                    }}
                     onBlur={handleBlur}
                     type="file"
                     accept=".png, .jpg, .jpeg"
@@ -534,7 +537,10 @@ const AddBooking = () => {
                   </Box>
                   <TextField
                     // value={values.remarks}
-                    onChange={(e) => setEmiratesID(e.target.files[0])}
+                    onChange={(e) => {
+                      setErr((err) => ({ ...err, emiratesID: "" }));
+                      setEmiratesID(e.target.files[0]);
+                    }}
                     onBlur={handleBlur}
                     name="remarks"
                     type="file"
@@ -549,7 +555,10 @@ const AddBooking = () => {
                   <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>Visa</Box>
                   <TextField
                     // value={values.remarks}
-                    onChange={(e) => setVisa(e.target.files[0])}
+                    onChange={(e) => {
+                      setErr((err) => ({ ...err, visa: "" }));
+                      setVisa(e.target.files[0]);
+                    }}
                     onBlur={handleBlur}
                     type="file"
                     fullWidth

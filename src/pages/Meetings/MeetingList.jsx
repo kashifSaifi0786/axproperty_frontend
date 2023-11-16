@@ -35,6 +35,14 @@ const MeetingList = () => {
     }
   };
 
+  const handleOpen = () => {
+    if (rowSelectionModel.length === 0) {
+      toast.success("Please select atleast 1 Meeting");
+      return;
+    }
+    setOpenDelete(true);
+  };
+
   const columns = [
     { field: "_id", headerName: "ID", minWidth: 150, flex: 1 },
 
@@ -102,7 +110,7 @@ const MeetingList = () => {
         customButtons={
           <>
             {auth?.role === "sup_admin" && (
-              <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+              <IconButton color="custom" onClick={handleOpen}>
                 <Delete />
               </IconButton>
             )}

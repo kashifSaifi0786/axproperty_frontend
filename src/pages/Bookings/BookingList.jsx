@@ -34,6 +34,14 @@ const BookingsList = () => {
     }
   };
 
+  const handleOpenDelete = () => {
+    if (rowSelectionModel.length === 0) {
+      toast.success("Please select atleast 1 Booking");
+      return;
+    }
+    setOpenDelete(true);
+  };
+
   const columns = [
     {
       field: "projectName",
@@ -95,7 +103,7 @@ const BookingsList = () => {
         customButtons={
           <>
             {auth?.role === "sup_admin" && (
-              <IconButton color="custom" onClick={() => setOpenDelete(true)}>
+              <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
             )}
