@@ -76,6 +76,9 @@ const AddLead = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
+          '@media(max-width: 600px)':{
+             p: "18px"
+          }
          
         }}
       >
@@ -140,7 +143,7 @@ const AddLead = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Lead Information
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={6}>
                   <TextField
                     label="Name"
                     name="name"
@@ -154,7 +157,7 @@ const AddLead = () => {
                     <Box sx={{ color: "red" }}>{errors.name}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={6}>
                   <TextField
                     label="Client Name"
                     name="clientName"
@@ -168,7 +171,7 @@ const AddLead = () => {
                     <Box sx={{ color: "red" }}>{errors.clientName}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} md={6}>
                   <>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <Select
@@ -206,7 +209,7 @@ const AddLead = () => {
                     ) : null}
                   </>
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={6}>
                   <TextField
                     value={values.clientEmail}
                     onChange={handleChange}
@@ -220,7 +223,7 @@ const AddLead = () => {
                     <Box sx={{ color: "red" }}>{errors.clientEmail}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={6}>
                   <BasicSelect
                     name="type"
                     label={"Lead Type"}
@@ -234,7 +237,7 @@ const AddLead = () => {
                     <Box sx={{ color: "red" }}>{errors.type}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={6}>
                   <TextField
                     value={values.whatsapp}
                     onChange={handleChange}
@@ -265,7 +268,7 @@ const AddLead = () => {
                       Assign To
                     </Grid>
 
-                    <Grid item xs={4}>
+                    <Grid item xs={6} md={6}>
                       <BasicSelect
                         name="srManager"
                         label={"Sr Manager"}
@@ -281,7 +284,7 @@ const AddLead = () => {
                     </Grid>
                   </>
                 )}
-                <Grid item xs={4}>
+                <Grid item xs={6} md={6}>
                   {/* <BasicSelect
             name="agents"
             label={"Agents"}

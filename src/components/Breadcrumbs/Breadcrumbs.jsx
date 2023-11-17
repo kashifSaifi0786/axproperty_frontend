@@ -4,11 +4,9 @@ import { Link, useLocation } from "react-router-dom";
 
 const Breadcrumbs = () => {
   const location = useLocation();
-  console.log("location", location)
   let breadcrumbs = [];
   const pathSegments = location.pathname.split("/").filter((segment) => segment !== "");
   pathSegments.forEach((segment, index) => {
-    
     const path = `/${pathSegments.slice(0, index + 1).join("/")}`;
     const isLast = index === pathSegments.length - 1;
     const isCurrent = path === location.pathname;

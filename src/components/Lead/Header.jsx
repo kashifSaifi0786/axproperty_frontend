@@ -5,6 +5,7 @@ import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 
 const Header = () => {
   return (
+  <>
     <Box
       sx={{
         display: "flex",
@@ -14,16 +15,26 @@ const Header = () => {
       }}
     >
       <Box sx={{ fontWeight: 900, fontSize: { xs: "1.5rem", md: "2rem" } }}>Leads
-        <Breadcrumbs />
+      <Breadcrumbs />
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <Link to={"/leads/addLead"}>
-          <Button variant="contained" color="custom">
+        <Link to={"/leads/addLead"}
+        >
+          <Button variant="contained" color="custom"
+            sx={{
+              '@media(max-width: 600px)':{
+                  fontSize: "13px",  
+                  padding: "5px 20px"
+              }
+            }}
+          >
             Add Leads
           </Button>
         </Link>
       </Box>
     </Box>
+     
+  </>
   );
 };
 

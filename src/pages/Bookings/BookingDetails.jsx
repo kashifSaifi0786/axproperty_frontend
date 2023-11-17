@@ -60,7 +60,9 @@ const BookingDetails = () => {
         }}
       >
         <Box sx={{ display: "flex", alignItems: "baseline", gap: 2 }}>
-          <Box sx={{ fontWeight: 900, fontSize: "2.1rem" }}>Bookings</Box>
+          <Box sx={{ fontWeight: 900, fontSize: "2.1rem", '@media(max-width: 600px)':{
+                fontSize: "1.5rem"
+          } }}>Bookings</Box>
 
           {/* Status indicator for low level users */}
           {auth?.role !== "sup_admin" &&
@@ -93,6 +95,10 @@ const BookingDetails = () => {
                 "&:hover": {
                   bgcolor: "#F2D5D5",
                 },
+                '@media(max-width: 600px)':{
+                  py: "2px",
+                  px: "20px"
+              }
               }}
             >
               Rejected
@@ -111,6 +117,10 @@ const BookingDetails = () => {
                 "&:hover": {
                   bgcolor: "#D5F2D6",
                 },
+                '@media(max-width: 600px)':{
+                  py: "2px",
+                  px: "20px"
+              }
               }}
             >
               Approved
@@ -130,6 +140,10 @@ const BookingDetails = () => {
                   "&:hover": {
                     bgcolor: "#F2D5D5",
                   },
+                  '@media(max-width: 600px)':{
+                    py: "2px",
+                    px: "20px"
+                }
                 }}
               >
                 Reject
@@ -148,6 +162,10 @@ const BookingDetails = () => {
                   "&:hover": {
                     bgcolor: "#D5F2D6",
                   },
+                  '@media(max-width: 600px)':{
+                      py: "2px",
+                      px: "20px"
+                  }
                 }}
               >
                 Approve
@@ -168,9 +186,14 @@ const BookingDetails = () => {
           py: "1.8rem",
           px: "1.8rem",
           borderRadius: 2,
+          '@media(max-width: 600px)':{
+              py: "1rem",
+              px: "1rem"
+          }
         }}
       >
-        <Grid item xs={6}>
+       
+       <Grid item xs={12} md={6}>
           {/* Child grid */}
           <Grid container spacing={1}>
             <Grid
@@ -178,12 +201,13 @@ const BookingDetails = () => {
               xs={12}
               sx={{
                 fontWeight: 700,
+                my: {xs: "0.5rem", md: "inherit"},
                 fontSize: "1.6rem",
               }}
             >
               <Box
                 sx={{
-                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
                   width: "fit-content",
                 }}
               >
@@ -193,14 +217,14 @@ const BookingDetails = () => {
             <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
               <Box
                 sx={{
-                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
                   width: "fit-content",
                 }}
               >
                 Client Information
               </Box>
             </Grid>
-            <Grid item xs={6} sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
+            <Grid item xs={6}  sx={{ fontWeight: 600, fontSize: "1.2rem" }}>
               Name
             </Grid>
             <Grid
@@ -383,14 +407,15 @@ const BookingDetails = () => {
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={6}>
+        <Grid item xs={12} md={6}>
           {/* Child grid */}
           <Grid container spacing={1}>
             <Grid item xs={12} sx={{ fontWeight: 700, fontSize: "1.6rem" }}>
-              <Box
+            <Box
                 sx={{
-                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
                   width: "fit-content",
+                  py: {xs: "0.5rem", md: "0rem"}
                 }}
               >
                 Unit Details
@@ -399,7 +424,7 @@ const BookingDetails = () => {
             <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
               <Box
                 sx={{
-                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
                   width: "fit-content",
                 }}
               >
@@ -520,33 +545,37 @@ const BookingDetails = () => {
             </Grid>
           </Grid>
         </Grid>
+       
+
         <Grid
           item
           xs={12}
           sx={{
             fontWeight: 700,
             fontSize: "1.6rem",
-            my: 3,
+            my: {xs: 2, md: 3},
             display: "flex",
-            justifyContent: "center",
+            justifyContent: {xs: "inherit", md: "center"},
+
           }}
         >
           <Box
             sx={{
-              borderBottom: `2px solid ${BORDER_COLOR}`,
+              borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
               width: "fit-content",
+              
             }}
           >
             Payment Details
           </Box>
         </Grid>
-        <Grid item xs={4}>
+        <Grid item xs={12} md={4}>
           {/* Child grid */}
           <Grid container spacing={1}>
             <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
               <Box
                 sx={{
-                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
                   width: "fit-content",
                 }}
               >
@@ -652,13 +681,13 @@ const BookingDetails = () => {
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={4}>
+        <Grid item xs={12} md={4}>
           {/* Child grid */}
           <Grid container spacing={1}>
             <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
               <Box
                 sx={{
-                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
                   width: "fit-content",
                 }}
               >
@@ -682,7 +711,7 @@ const BookingDetails = () => {
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={4}>
+        <Grid item xs={12} md={4}>
           {/* Child grid */}
           <Grid
             container
@@ -696,7 +725,7 @@ const BookingDetails = () => {
             <Grid item xs={12} sx={{ fontWeight: 400, fontSize: "1.2rem" }}>
               <Box
                 sx={{
-                  borderBottom: `2px solid ${BORDER_COLOR}`,
+                  borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
                   width: "fit-content",
                 }}
               >

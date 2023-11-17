@@ -107,7 +107,10 @@ const AddBooking = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
-          marginTop: "1rem"
+          marginTop: "1rem",
+          '@media(max-width: 600px)':{
+             p: "18px"
+          }
 
         }}
       >
@@ -202,7 +205,7 @@ const AddBooking = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Developer Information
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <BasicSelect
                     name="developer"
                     label={"Developer"}
@@ -215,7 +218,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.developer}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   {console.log(errors)}
                   <TextField
                     label="Relationship Manager"
@@ -235,7 +238,7 @@ const AddBooking = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Unit Information
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <BasicSelect
                     name="meeting"
                     label={"Meeting"}
@@ -260,7 +263,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.meeting}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     label="Project Name"
                     name="projectName"
@@ -274,7 +277,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.projectName}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     label="Unit Number"
                     name="unit"
@@ -289,7 +292,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.unit}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     label="Area SQFt"
                     name="areaSQFT"
@@ -305,7 +308,7 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
                 {/* Total */}
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     label="Total"
                     name="total"
@@ -320,7 +323,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.total}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     label="Property Details"
                     name="propertyDetails"
@@ -334,7 +337,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.propertyDetails}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     label="Payment Plan"
                     name="paymentPlan"
@@ -361,7 +364,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.paymentMode}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <BasicSelect
                     value={values.token}
                     name={"token"}
@@ -380,7 +383,7 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
                 {values.token && (
-                  <Grid item xs={4}>
+                  <Grid item xs={6} md={4}>
                     <TextField
                       value={values.bookingAmount}
                       onChange={handleChange}
@@ -396,7 +399,7 @@ const AddBooking = () => {
                     ) : null}
                   </Grid>
                 )}
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     value={values.passback}
                     onChange={(e) => {
@@ -419,7 +422,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.passback}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     value={values.passbackPerc}
                     onChange={(e) => {
@@ -442,7 +445,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.passbackPerc}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     value={values.commission}
                     onChange={(e) => {
@@ -465,7 +468,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
                   ) : null} */}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <TextField
                     value={values.commissionPerc}
                     onChange={(e) => {
@@ -488,11 +491,11 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.commission}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4} />
+                <Grid item xs={6} md={4}/>
                 {/* Needs to change here */}
-                <Grid item xs={12}>
+                <Grid item xs={12} >
                   <Grid container>
-                    <Grid item xs={4}>
+                    <Grid item xs={12} md={4}>
                       <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
                         Payment Proof
                       </Box>
@@ -517,7 +520,7 @@ const AddBooking = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Client Information
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
                     Passport
                   </Box>
@@ -536,7 +539,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{err.passport}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
                     Emirates ID
                   </Box>
@@ -556,7 +559,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{err.emiratesID}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>Visa</Box>
                   <TextField
                     // value={values.remarks}
@@ -574,7 +577,7 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
 
-                <Grid item xs={4}>
+                <Grid item xs={6} md={4}>
                   <DatePicker
                     value={values.date}
                     disablePast
