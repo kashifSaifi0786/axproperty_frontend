@@ -9,17 +9,21 @@ const AuthBack = () => {
         position: "absolute",
         top: 0,
         left: 0,
-        height: "100vh",
-        width: "100%",
+        height: "98%",
+        width: "90%",
+        textAlign: "center",
         zIndex: -1,
-        '@media(max-width: 600px)':{
-          width: "137%"
+        '@media(max-width: 900px)':{
+          width: "139%",
+          '@media(max-width: 600px)':{
+            width: "139%"
+          }
         }
       }}
     >
       <img
         src={AuthImg}
-        style={{ backgroundRepeat: "no-repeat", height: "100%", width: "100%" }}
+        style={{ backgroundRepeat: "no-repeat", backgroundPosition: "center !important", backgroundSize: "cover", height: "100%", width: "110%" }}
         alt="background"
       />
     </Box>

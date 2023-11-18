@@ -25,12 +25,15 @@ const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="left" ref={ref} {...props}
     sx={{
       width: "70%",
-      '@media(max-width: 900px)': {
-        marginLeft: "15rem",
-        '@media(max-width: 600px)': {
-          marginLeft: "8.1rem"
-        }
-      }
+      '@media(max-width: 1200px)': {
+        marginLeft: "16rem",
+       '@media(max-width: 900px)': {
+         marginLeft: "17rem",
+       },
+       '@media(max-width: 600px)': {
+         marginLeft: "11rem"
+       }
+     }
     }}
   />;
 });
@@ -183,7 +186,7 @@ const Header = () => {
               onClick={handleClosedilog}
               aria-label="close"
             >
-              <CloseIcon />
+              <CloseIcon  sx={{marginRight: "4rem"}}/>
             </IconButton>
           </Toolbar>
         </AppBar>

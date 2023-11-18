@@ -54,7 +54,7 @@ const LeadDetails = () => {
     <Box>
       {/* <Header /> */}
       <Box sx={{ bgcolor: "#FCFAFA", p: "1.8rem", '@media(max-width: 600px)':{
-         p: "0px "
+         padding: "0px"
       } }}>
         <Box
           sx={{
@@ -92,7 +92,7 @@ const LeadDetails = () => {
             sx={{
               fontWeight: "600",
               '@media(max-width: 600px)': {
-                fontSize: "11px",
+                fontSize: "12px",
               }
             }}>
             Name
@@ -103,7 +103,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "11px",
+                fontSize: "12px",
               
               }
             }}
@@ -112,7 +112,7 @@ const LeadDetails = () => {
           </Grid>
           <Grid item xs={4} md={2} sx={{
             fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "11px",
+              fontSize: "12px",
             }
           }}>
             Client Name
@@ -123,7 +123,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "11px"
+                fontSize: "12px"
               }
             }}
           >
@@ -133,7 +133,7 @@ const LeadDetails = () => {
             <>
               <Grid item xs={4} md={2} sx={{
                 fontWeight: "600", '@media(max-width: 600px)': {
-                  fontSize: "11px"
+                  fontSize: "12px"
                 }
               }}>
                 Mobile Number
@@ -144,7 +144,7 @@ const LeadDetails = () => {
                 md={10}
                 sx={{
                   display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                    fontSize: "11px"
+                    fontSize: "12px"
                   }
                 }}
               >
@@ -156,7 +156,7 @@ const LeadDetails = () => {
             <>
               <Grid item xs={4} md={2} sx={{
                 fontWeight: "600", '@media(max-width: 600px)': {
-                  fontSize: "11px"
+                  fontSize: "12px"
                 }
               }}>
                 Email Address
@@ -167,7 +167,7 @@ const LeadDetails = () => {
                 md={10}
                 sx={{
                   display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                    fontSize: "11px"
+                    fontSize: "12px"
                   }
                 }}
               >
@@ -179,7 +179,7 @@ const LeadDetails = () => {
             <>
               <Grid item xs={4} md={2} sx={{
                 fontWeight: "600", '@media(max-width: 600px)': {
-                  fontSize: "11px"
+                  fontSize: "12px"
                 }
               }}>
                 WhatsApp Link
@@ -190,7 +190,7 @@ const LeadDetails = () => {
                 md={10}
                 sx={{
                   display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                    fontSize: "11px"
+                    fontSize: "12px"
                   }
                 }}
               >
@@ -201,7 +201,7 @@ const LeadDetails = () => {
                 <Link target="_blank" to={lead?.whatsapp}>
                   <WhatsApp sx={{
                     color: "#25d366", cursor: "pointer", '@media(max-width: 600px)': {
-                      fontSize: "11px"
+                      fontSize: "12px"
                     }
                   }} />
                 </Link>
@@ -211,7 +211,7 @@ const LeadDetails = () => {
 
           <Grid item xs={4} md={2} sx={{
             fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "11px"
+              fontSize: "12px"
             }
           }}>
             Type
@@ -222,7 +222,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "11px"
+                fontSize: "12px"
               }
             }}
           >
@@ -231,7 +231,7 @@ const LeadDetails = () => {
 
           <Grid item xs={4} md={2} sx={{
             fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "11px"
+              fontSize: "12px"
             }
           }}>
             Status
@@ -242,7 +242,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "11px"
+                fontSize: "12px"
               }
             }}
           >
@@ -263,7 +263,7 @@ const LeadDetails = () => {
 
           <Grid item xs={4} md={2} sx={{
             fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "11px"
+              fontSize: "12px"
             }
           }}>
             Status Information
@@ -274,7 +274,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "11px"
+                fontSize: "12px"
               }
             }}
           >
@@ -292,7 +292,7 @@ const LeadDetails = () => {
           </Grid>
           <Grid item xs={4} md={2} sx={{
             fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "11px"
+              fontSize: "12px"
             }
           }}>
             Comments
@@ -303,7 +303,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "11px"
+                fontSize: "12px"
               }
             }}
           >
@@ -337,7 +337,7 @@ const LeadDetails = () => {
           </Grid>
           <Grid item xs={4} md={2} sx={{
             fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "11px"
+              fontSize: "12px"
             }
           }}>
             Assigned To
@@ -348,7 +348,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "11px"
+                fontSize: "12px"
               }
             }}
           >
@@ -356,7 +356,7 @@ const LeadDetails = () => {
           </Grid>
           <Grid item xs={4} md={2} sx={{
             fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "11px"
+              fontSize: "12px"
             }
           }}>
             Role
@@ -367,7 +367,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "11px"
+                fontSize: "12px"
               }
             }}
           >

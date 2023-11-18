@@ -34,16 +34,19 @@ const Login = () => {
 
 
   return (
-    <Box sx={{ height: "100%" }}>
+    <Box sx={{ height: "100vh" }}>
       <AuthBack />
       <Box
         sx={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          height: "100%",
-          '@media(max-width: 600px)':{
-              width: "137%"
+          height: "98%",
+          '@media(max-width: 900px)':{
+              width: "149%",
+              '@media(max-width: 600px)':{
+                width: "149%",
+            }
           }
          
         }}
@@ -89,7 +92,7 @@ const Login = () => {
               Login
             </Box>
 
-            {/* form starts */}
+            
             <Formik
               initialValues={{ email: "", password: "" }}
               validate={(values) => {
@@ -129,7 +132,7 @@ const Login = () => {
                     flexDirection: "column",
                     gap: 16,
                     
-                    //alignItems: "center",
+                    
 
 
                   }}
