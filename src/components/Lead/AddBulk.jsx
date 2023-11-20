@@ -109,7 +109,7 @@ const AddBulk = () => {
       }}
     >
       <Grid container spacing={4}>
-        <Grid item xs={6} md={4}>
+        <Grid item xs={12} sm={4}>
           <TextField
             type="file"
             size="small"
@@ -119,7 +119,7 @@ const AddBulk = () => {
           />
           {err.leads ? <Box sx={{ color: "red" }}>{err.leads}</Box> : null}
         </Grid>
-        <Grid item xs={6} md={4}>
+        <Grid item xs={12} sm={4}>
           <BasicSelect
             name="srManager"
             label={"Sr Manager"}

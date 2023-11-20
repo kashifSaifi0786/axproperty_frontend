@@ -1,4 +1,4 @@
-import { Box, Button, Grid, TextField } from "@mui/material";
+import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -53,9 +53,15 @@ const MeetingDetails = () => {
     }
   };
 
+
+  const handleCoductedButton = () => {
+    console.log("hi")
+
+  }
+
   return (
     <Box>
-      <Box sx={{ bgcolor: "#FCFAFA", p: {xs: "0rem", md: "1.8rem"} }}>
+      <Box sx={{ bgcolor: "#FCFAFA", p: { xs: "0rem", md: "1.8rem" } }}>
         <Box
           sx={{
             display: "flex",
@@ -304,7 +310,8 @@ const MeetingDetails = () => {
             :<Box>{meeting?.createdBy?.name}</Box>
             <span>({userTypes[meeting?.createdBy?.role]})</span>
           </Grid>
-          <Grid item xs={4} md={2} sx={{
+
+          {/* <Grid item xs={4} md={2} sx={{
             fontWeight: "600", "@media(max-width: 600px)": {
               fontSize: "12px"
             }
@@ -376,8 +383,8 @@ const MeetingDetails = () => {
             }
           }}>
             Status
-          </Grid>
-          <Grid
+          </Grid> */}
+          {/* <Grid
             item
             xs={8}
             md={10}
@@ -411,7 +418,8 @@ const MeetingDetails = () => {
             ) : (
               <Box>{meetingStatus[meeting?.status]}</Box>
             )}
-          </Grid>
+          </Grid> */}
+
           <Grid item xs={4} md={2} sx={{
             fontWeight: "600", "@media(max-width: 600px)": {
               fontSize: "12px"
@@ -438,6 +446,116 @@ const MeetingDetails = () => {
               </Box>
             ))}
           </Grid>
+
+          {/********** meeting details new change*/}
+          {meeting?.length !== 0 && meetings !== null ? meetings.map((data, index) => {
+            const isLastMeeting = index === meetings.length - 1
+            return (
+              <Grid item key={index} xs={12} >
+                <Grid container spacing={4} >
+                  {meetings.length !== null ?
+                    <Grid item xs={12} sx={{ fontWeight: 600, fontSize: "1.3rem" }}>
+                      meeting{index + 1}
+                    </Grid> : null}
+
+                  <Grid
+                    item
+                    xs={4}
+                    md={2}
+                    sx={{
+                      fontWeight: "600", "@media(max-width: 600px)": {
+                        fontSize: "12px"
+                      }
+                    }}>
+                    Date
+                  </Grid>
+                  <Grid
+                    item
+                    xs={8}
+                    md={10}
+                    sx={{
+                      display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
+                        fontSize: "12px"
+                      }
+                    }}
+                  >
+
+                    :<Typography>{formatDate(data?.scheduleDate)}</Typography>
+                  </Grid>
+                  <Grid item xs={4} md={2} sx={{
+                    fontWeight: "600", "@media(max-width: 600px)": {
+                      fontSize: "12px"
+                    }
+                  }}>
+                    remarks
+                  </Grid>
+                  <Grid
+                    item
+                    xs={8}
+                    md={10}
+                    sx={{
+                      display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
+                        fontSize: "12px"
+                      }
+                    }}
+                  >
+
+                    :<Typography>{data?.remarks}</Typography>
+                  </Grid>
+                  <Grid
+                    item
+                    xs={4} md={2}
+                    sx={{
+                      fontWeight: "600", "@media(max-width: 600px)": {
+                        fontSize: "12px"
+                      }
+                    }}>
+                    Status
+                  </Grid>
+                  <Grid
+                    item
+                    xs={8}
+                    md={10}
+                    sx={{
+                      display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
+                        fontSize: "12px"
+                      }
+                    }}
+                  >
+
+                    :<Typography>{meetingStatus[data?.status]}</Typography>
+                  </Grid>
+                  {isLastMeeting && (
+                    <Box
+                      sx={{
+                        marginLeft: "66rem",
+                        marginTop: "-2rem",
+                        '@media(max-width: 900px)': {
+                          marginLeft: "35rem",
+                          '@media(max-width: 600px)': {
+                            marginLeft: "3rem",
+                            marginTop: "2rem"
+                          }
+                        }
+                      }}
+                    >
+                      <Button
+                        sx={{ ml: "auto" }}
+                        variant="contained"
+                        color="custom"
+                        onClick={handleCoductedButton}>
+                        Conducted
+                      </Button>
+                    </Box>
+                  )}
+                </Grid>
+
+              </Grid>
+
+
+            )
+          }) : null}
+
         </Grid>
       </Box>
     </Box>

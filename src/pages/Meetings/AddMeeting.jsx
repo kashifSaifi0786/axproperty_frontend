@@ -167,7 +167,7 @@ const AddMeeting = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Meeting Details
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     name="lead"
                     label={"Lead"}
@@ -192,7 +192,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.lead}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Product Pitch"
                     name="productPitch"
@@ -206,7 +206,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.productPitch}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Client Address"
                     name="clientAddress"
@@ -220,7 +220,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.clientAddress}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.clientCity}
                     onChange={handleChange}
@@ -234,7 +234,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.clientCity}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.clientCountry}
                     onChange={handleChange}
@@ -248,7 +248,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.locationMeeting}
                     onChange={handleChange}
@@ -262,7 +262,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.locationMeeting}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.remarks}
                     onChange={handleChange}
@@ -276,7 +276,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.remarks}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     value={values.status}
                     name={"status"}
@@ -290,7 +290,7 @@ const AddMeeting = () => {
                   ) : null}
                 </Grid>
                 {values.status === "schedule" && (
-                  <Grid item xs={6} md={4}>
+                  <Grid item xs={6} sm={4} md={6}>
                     <DateTimePicker
                       value={values.scheduleDate}
                       disablePast
@@ -324,14 +324,14 @@ const AddMeeting = () => {
                   <>
                     <Grid
                       item
-                      xs={6}
-                      md={4}
+                      xs={12}
+                      md={12}
                       sx={{ fontSize: "1.5rem", fontWeight: 700 }}
                     >
                       Agents
                     </Grid>
 
-                    <Grid item xs={6} md={4}>
+                    <Grid item xs={12} sm={6} md={4}>
                       <FormControl sx={{ width: "100%" }} size="small">
                         <InputLabel id="demo-multiple-chip-label">
                           Agents

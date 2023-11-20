@@ -65,7 +65,7 @@ const AddLead = () => {
   return (
     <> 
       <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Leads</Typography>
-       <Typography ><Breadcrumbs /></Typography>
+       <Breadcrumbs />
       {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
         <AddBulk />
       ) : null}
@@ -143,7 +143,7 @@ const AddLead = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Lead Information
                 </Grid>
-                <Grid item xs={6} md={6}>
+                <Grid item xs={12} sm={6}>
                   <TextField
                     label="Name"
                     name="name"
@@ -157,7 +157,7 @@ const AddLead = () => {
                     <Box sx={{ color: "red" }}>{errors.name}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={6}>
+                <Grid item xs={12} sm={6}>
                   <TextField
                     label="Client Name"
                     name="clientName"
@@ -209,7 +209,7 @@ const AddLead = () => {
                     ) : null}
                   </>
                 </Grid>
-                <Grid item xs={6} md={6}>
+                <Grid item xs={12} sm={6}>
                   <TextField
                     value={values.clientEmail}
                     onChange={handleChange}
@@ -223,7 +223,7 @@ const AddLead = () => {
                     <Box sx={{ color: "red" }}>{errors.clientEmail}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={6}>
+                <Grid item xs={12} sm={6}>
                   <BasicSelect
                     name="type"
                     label={"Lead Type"}
@@ -237,7 +237,7 @@ const AddLead = () => {
                     <Box sx={{ color: "red" }}>{errors.type}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={6} md={6}>
+                <Grid item xs={12} sm={6}>
                   <TextField
                     value={values.whatsapp}
                     onChange={handleChange}
@@ -268,7 +268,7 @@ const AddLead = () => {
                       Assign To
                     </Grid>
 
-                    <Grid item xs={6} md={6}>
+                    <Grid item xs={12} sm={6}>
                       <BasicSelect
                         name="srManager"
                         label={"Sr Manager"}

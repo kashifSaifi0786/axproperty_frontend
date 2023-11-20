@@ -27,13 +27,13 @@ const Transition = React.forwardRef(function Transition(props, ref) {
       width: "70%",
       '@media(max-width: 1200px)': {
         marginLeft: "16rem",
-       '@media(max-width: 900px)': {
-         marginLeft: "17rem",
-       },
-       '@media(max-width: 600px)': {
-         marginLeft: "11rem"
-       }
-     }
+        '@media(max-width: 900px)': {
+          marginLeft: "17rem",
+        },
+        '@media(max-width: 600px)': {
+          marginLeft: "11rem"
+        }
+      }
     }}
   />;
 });
@@ -186,24 +186,23 @@ const Header = () => {
               onClick={handleClosedilog}
               aria-label="close"
             >
-              <CloseIcon  sx={{marginRight: "4rem"}}/>
+              <CloseIcon sx={{ marginRight: "4rem" }} />
             </IconButton>
           </Toolbar>
         </AppBar>
         <Box sx={{
           textAlign: "left",
-          gap: "20px",
-          p: "0rem 1rem",
+          gap: "20px !important",
+           p: "0rem 1rem",
           fontSize: "14px",
         }}>
           <Box
             sx={{
               ml: "auto",
-              alignItems: "center",
-              gap: "1rem",
+              flexDirection: "column",
+              gap: "10px",
               padding: "2rem 12px",
-              display: "none",
-              display: { xs: 'block' },
+              display: { xs: 'flex', md: "none" },
             }}
           >
             {navItems
@@ -239,6 +238,9 @@ const Header = () => {
                       color="custom"
                       startIcon={item.icon}
                       sx={{
+                        width: "70%",
+                        flexDirection: "row",
+                        justifyContent: "flex-start",
                         fontWeight: "bold",
                         textTransform: "unset",
 
@@ -276,7 +278,7 @@ const Header = () => {
             color: "black",
             cursor: "pointer",
             padding: "0rem 22px",
-            marginTop: "-26px",
+            marginTop: "-23px",
             lineHeight: "2.5",
             fontSize: "14px",
 
@@ -300,6 +302,7 @@ const Header = () => {
             color: "black",
             cursor: "pointer",
             padding: "4px 22px",
+            marginTop: "9px",
             fontSize: "14px",
 
           }} onClick={handleLogout}>

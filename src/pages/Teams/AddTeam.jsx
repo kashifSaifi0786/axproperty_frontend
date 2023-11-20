@@ -172,7 +172,7 @@ const AddTeam = () => {
                     <Box sx={{ color: "red" }}>{errors.teamLeadId}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={12}  md={4}>
+                <Grid item xs={12} sm={6}  md={4}>
                   <FormControl size="small" fullWidth>
                     <InputLabel id="demo-multiple-chip-label">
                       Agents
