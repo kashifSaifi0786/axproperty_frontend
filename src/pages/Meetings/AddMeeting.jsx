@@ -108,7 +108,7 @@ const AddMeeting = () => {
   return (
     <>
        <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Meetings</Typography>
-       <Typography ><Breadcrumbs /></Typography>
+       <Breadcrumbs />
       <Box
         sx={{
           p: "2.8rem",
