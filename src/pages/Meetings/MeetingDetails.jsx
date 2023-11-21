@@ -24,7 +24,7 @@ const MeetingDetails = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [openreschedule, setRescheduleopen] = useState(false)
+  const [openreschedule, setRescheduleopen] = useState(false);
   const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
@@ -56,20 +56,17 @@ const MeetingDetails = () => {
     }
   };
 
-
-  const handleCoductedButton = () => {
-    console.log("hi")
-
-  }
+  const handleCoductedButton = (id) => {
+    console.log(id);
+  };
 
   const rescheduleopen = () => {
-    setRescheduleopen(true)
-  }
+    setRescheduleopen(true);
+  };
 
   const rescheduleClose = () => {
     setRescheduleopen(false);
-  }
-
+  };
 
   return (
     <Box>
@@ -82,7 +79,12 @@ const MeetingDetails = () => {
             mb: 2,
           }}
         >
-          <Box sx={{ fontWeight: 700, fontSize: { xs: "1rem", sm: "1.5rem", md: "1.7rem" } }}>
+          <Box
+            sx={{
+              fontWeight: 700,
+              fontSize: { xs: "1rem", sm: "1.5rem", md: "1.7rem" },
+            }}
+          >
             Meeting Details
           </Box>
           {auth?._id === meeting?.createdBy?._id ? (
@@ -102,18 +104,22 @@ const MeetingDetails = () => {
           ) : null}
         </Box>
 
-        <Grid container spacing={{xs: 2, md: 4}} >
+        <Grid container spacing={{ xs: 2, md: 4 }}>
           <Grid item xs={12} sx={{ fontWeight: 600, fontSize: "1.3rem" }}>
             Client Details
           </Grid>
 
-          <Grid item xs={6} md={2}
+          <Grid
+            item
+            xs={6}
+            md={2}
             sx={{
               fontWeight: "600",
               "@media(max-width: 600px)": {
-                fontSize: "13px"
-              }
-            }}>
+                fontSize: "13px",
+              },
+            }}
+          >
             Name
           </Grid>
           <Grid
@@ -125,21 +131,25 @@ const MeetingDetails = () => {
               alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
-                fontSize: "13px"
-              }
+                fontSize: "13px",
+              },
             }}
           >
             : <Box>{meeting?.lead?.clientName}</Box>
           </Grid>
           {meeting?.lead?.clientMobile && (
             <>
-              <Grid item xs={6} md={2}
+              <Grid
+                item
+                xs={6}
+                md={2}
                 sx={{
                   fontWeight: "600",
                   "@media(max-width: 600px)": {
-                    fontSize: "13px"
-                  }
-                }}>
+                    fontSize: "13px",
+                  },
+                }}
+              >
                 Mobile Number
               </Grid>
               <Grid
@@ -152,9 +162,7 @@ const MeetingDetails = () => {
                   gap: 2,
                   "@media(max-width: 600px)": {
                     fontSize: "13px",
-
-                  }
-
+                  },
                 }}
               >
                 : <Box>{meeting?.lead?.clientMobile}</Box>
@@ -163,13 +171,17 @@ const MeetingDetails = () => {
           )}
           {meeting?.lead?.clientEmail && (
             <>
-              <Grid item xs={6} md={2}
+              <Grid
+                item
+                xs={6}
+                md={2}
                 sx={{
                   fontWeight: "600",
                   "@media(max-width: 600px)": {
-                    fontSize: "13px"
-                  }
-                }}>
+                    fontSize: "13px",
+                  },
+                }}
+              >
                 Email Address
               </Grid>
               <Grid
@@ -181,8 +193,8 @@ const MeetingDetails = () => {
                   alignItems: "center",
                   gap: 2,
                   "@media(max-width: 600px)": {
-                    fontSize: "13px"
-                  }
+                    fontSize: "13px",
+                  },
                 }}
               >
                 : <Box>{meeting?.lead?.clientEmail}</Box>
@@ -191,13 +203,17 @@ const MeetingDetails = () => {
           )}
           {meeting?.lead?.whatsapp && (
             <>
-              <Grid item xs={6} md={2}
+              <Grid
+                item
+                xs={6}
+                md={2}
                 sx={{
                   fontWeight: "600",
                   "@media(max-width: 600px)": {
-                    fontSize: "13px"
-                  }
-                }}>
+                    fontSize: "13px",
+                  },
+                }}
+              >
                 WhatsApp Link
               </Grid>
               <Grid
@@ -205,9 +221,12 @@ const MeetingDetails = () => {
                 xs={6}
                 md={10}
                 sx={{
-                  display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                    fontSize: "13px"
-                  }
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                  "@media(max-width: 600px)": {
+                    fontSize: "13px",
+                  },
                 }}
               >
                 :{" "}
@@ -221,11 +240,17 @@ const MeetingDetails = () => {
             </>
           )}
 
-          <Grid item xs={6} md={2} sx={{
-            fontWeight: "600", "@media(max-width: 600px)": {
-              fontSize: "13px"
-            }
-          }}>
+          <Grid
+            item
+            xs={6}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
+            }}
+          >
             Address
           </Grid>
           <Grid
@@ -233,19 +258,28 @@ const MeetingDetails = () => {
             xs={6}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                fontSize: "13px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
             }}
           >
             : <Box>{meeting?.clientAddress}</Box>
           </Grid>
           {/* <Grid item xs={12}></Grid> */}
-          <Grid item xs={6} md={2} sx={{
-            fontWeight: "600", "@media(max-width: 600px)": {
-              fontSize: "13px"
-            }
-          }}>
+          <Grid
+            item
+            xs={6}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
+            }}
+          >
             City
           </Grid>
           <Grid
@@ -253,18 +287,27 @@ const MeetingDetails = () => {
             xs={6}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                fontSize: "13px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
             }}
           >
             : <Box>{meeting?.clientCity}</Box>
           </Grid>
-          <Grid item xs={6} md={2} sx={{
-            fontWeight: "600", "@media(max-width: 600px)": {
-              fontSize: "13px"
-            }
-          }}>
+          <Grid
+            item
+            xs={6}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
+            }}
+          >
             Country
           </Grid>
           <Grid
@@ -272,9 +315,12 @@ const MeetingDetails = () => {
             xs={6}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                fontSize: "13px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
             }}
           >
             :<Box>{meeting?.clientCountry}</Box>
@@ -282,11 +328,17 @@ const MeetingDetails = () => {
           <Grid item xs={12} sx={{ fontWeight: 600, fontSize: "1.3rem" }}>
             Meeting Information
           </Grid>
-          <Grid item xs={6} md={2} sx={{
-            fontWeight: "600", "@media(max-width: 600px)": {
-              fontSize: "13px"
-            }
-          }}>
+          <Grid
+            item
+            xs={6}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
+            }}
+          >
             Product Pitch
           </Grid>
           <Grid
@@ -294,29 +346,40 @@ const MeetingDetails = () => {
             xs={6}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                fontSize: "13px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
             }}
           >
             :<Box>{meeting?.productPitch}</Box>
           </Grid>
-          <Grid item xs={6} md={2} sx={{
-            fontWeight: "600", "@media(max-width: 600px)": {
-              fontSize: "13px"
-            }
-          }}>
+          <Grid
+            item
+            xs={6}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
+            }}
+          >
             Created By
           </Grid>
           <Grid
             item
             xs={6}
             md={10}
-
             sx={{
-              display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                fontSize: "13px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
             }}
           >
             :<Box>{meeting?.createdBy?.name}</Box>
@@ -432,11 +495,17 @@ const MeetingDetails = () => {
             )}
           </Grid> */}
 
-          <Grid item xs={6} md={2} sx={{
-            fontWeight: "600", "@media(max-width: 600px)": {
-              fontSize: "13px"
-            }
-          }}>
+          <Grid
+            item
+            xs={6}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
+            }}
+          >
             Agents
           </Grid>
           <Grid
@@ -444,9 +513,12 @@ const MeetingDetails = () => {
             xs={6}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                fontSize: "13px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "13px",
+              },
             }}
           >
             :
@@ -460,30 +532,40 @@ const MeetingDetails = () => {
           </Grid>
 
           {/**************RescheduleOpen*****************/}
-          <BasicDialog open={openreschedule} handleClose={rescheduleClose} >
-            <Reschedule handleClose={rescheduleClose} title="Resechedule Meeting" />
+          <BasicDialog open={openreschedule} handleClose={rescheduleClose}>
+            <Reschedule
+              handleClose={rescheduleClose}
+              title="Resechedule Meeting"
+            />
           </BasicDialog>
 
           {/********** meeting details new change*/}
-          {meeting?.length !== 0 && meetings !== null ? meetings.map((data, index) => {
-            const isLastMeeting = index === meetings.length - 1
+          {meeting?.meetings?.map((data, index) => {
+            const isLastMeeting = index === meeting?.meetings?.length - 1;
             return (
-              <Grid item key={index} xs={12} >
-                <Grid container spacing={4} >
-                  {meetings.length !== null ?
-                    <Grid item xs={12} sx={{ fontWeight: 600, fontSize: "1.3rem" }}>
+              <Grid item key={index} xs={12}>
+                <Grid container spacing={4}>
+                  {meetings.length !== null ? (
+                    <Grid
+                      item
+                      xs={12}
+                      sx={{ fontWeight: 600, fontSize: "1.3rem" }}
+                    >
                       Meeting {index + 1}
-                    </Grid> : null}
+                    </Grid>
+                  ) : null}
 
                   <Grid
                     item
                     xs={6}
                     md={2}
                     sx={{
-                      fontWeight: "600", "@media(max-width: 600px)": {
-                        fontSize: "13px"
-                      }
-                    }}>
+                      fontWeight: "600",
+                      "@media(max-width: 600px)": {
+                        fontSize: "13px",
+                      },
+                    }}
+                  >
                     Date
                   </Grid>
                   <Grid
@@ -491,19 +573,27 @@ const MeetingDetails = () => {
                     xs={6}
                     md={10}
                     sx={{
-                      display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                        fontSize: "13px"
-                      }
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                      "@media(max-width: 600px)": {
+                        fontSize: "13px",
+                      },
                     }}
                   >
-
                     :<Typography>{formatDate(data?.scheduleDate)}</Typography>
                   </Grid>
-                  <Grid item xs={6} md={2} sx={{
-                    fontWeight: "600", "@media(max-width: 600px)": {
-                      fontSize: "13px"
-                    }
-                  }}>
+                  <Grid
+                    item
+                    xs={6}
+                    md={2}
+                    sx={{
+                      fontWeight: "600",
+                      "@media(max-width: 600px)": {
+                        fontSize: "13px",
+                      },
+                    }}
+                  >
                     remarks
                   </Grid>
                   <Grid
@@ -511,22 +601,27 @@ const MeetingDetails = () => {
                     xs={6}
                     md={10}
                     sx={{
-                      display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                        fontSize: "13px"
-                      }
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                      "@media(max-width: 600px)": {
+                        fontSize: "13px",
+                      },
                     }}
                   >
-
                     :<Typography>{data?.remarks}</Typography>
                   </Grid>
                   <Grid
                     item
-                    xs={6} md={2}
+                    xs={6}
+                    md={2}
                     sx={{
-                      fontWeight: "600", "@media(max-width: 600px)": {
-                        fontSize: "13px"
-                      }
-                    }}>
+                      fontWeight: "600",
+                      "@media(max-width: 600px)": {
+                        fontSize: "13px",
+                      },
+                    }}
+                  >
                     Status
                   </Grid>
                   <Grid
@@ -534,12 +629,14 @@ const MeetingDetails = () => {
                     xs={6}
                     md={10}
                     sx={{
-                      display: "flex", alignItems: "center", gap: 2, "@media(max-width: 600px)": {
-                        fontSize: "13px"
-                      }
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                      "@media(max-width: 600px)": {
+                        fontSize: "13px",
+                      },
                     }}
                   >
-
                     :<Typography>{meetingStatus[data?.status]}</Typography>
                   </Grid>
                   {isLastMeeting && (
@@ -547,19 +644,19 @@ const MeetingDetails = () => {
                       sx={{
                         marginLeft: "60rem",
                         marginTop: "-2rem",
-                        gap: 2
-                        , display: "flex",
-                        '@media(max-width: 1200px)': {
+                        gap: 2,
+                        display: "flex",
+                        "@media(max-width: 1200px)": {
                           marginLeft: "44rem",
-                          '@media(max-width: 900px)': {
+                          "@media(max-width: 900px)": {
                             marginLeft: "3rem",
                             marginTop: "2rem",
-                            '@media(max-width: 600px)': {
-                            marginLeft: "3rem",
-                            marginTop: "2rem"
-                          }
-                          }
-                        }
+                            "@media(max-width: 600px)": {
+                              marginLeft: "3rem",
+                              marginTop: "2rem",
+                            },
+                          },
+                        },
                       }}
                     >
                       <Button
@@ -571,24 +668,24 @@ const MeetingDetails = () => {
                           fontWeight: "bold",
                           "&:hover": { bgcolor: "#BFBFBF" },
                         }}
-                        onClick={rescheduleopen}>
+                        onClick={rescheduleopen}
+                      >
                         Reschedule
                       </Button>
                       <Button
                         sx={{ ml: "auto" }}
                         variant="contained"
                         color="custom"
-                        onClick={handleCoductedButton}>
+                        onClick={() => handleCoductedButton(data?._id)}
+                      >
                         Conducted
                       </Button>
                     </Box>
                   )}
                 </Grid>
-
               </Grid>
-            )
-          }) : null}
-
+            );
+          })}
         </Grid>
       </Box>
     </Box>
