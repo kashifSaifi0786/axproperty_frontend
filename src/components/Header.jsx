@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { Box, IconButton, Menu, Button, Typography,MenuItem } from "@mui/material";
+import { Box, IconButton, Menu, Button, Typography, MenuItem } from "@mui/material";
 import { Notifications, MiscellaneousServices } from "@mui/icons-material";
 import LogoutIcon from '@mui/icons-material/Logout';
 import KeyIcon from '@mui/icons-material/Key';
@@ -22,7 +22,20 @@ import Slide from "@mui/material/Slide";
 
 
 const Transition = React.forwardRef(function Transition(props, ref) {
-  return <Slide direction="left" ref={ref} {...props} />;
+  return <Slide direction="left" ref={ref} {...props}
+    sx={{
+      width: "70%",
+      '@media(max-width: 1200px)': {
+        marginLeft: "16rem",
+        '@media(max-width: 900px)': {
+          marginLeft: "17rem",
+        },
+        '@media(max-width: 600px)': {
+          marginLeft: "11rem"
+        }
+      }
+    }}
+  />;
 });
 
 const Header = () => {
@@ -145,7 +158,6 @@ const Header = () => {
           backgroundImage: "none",
           "& .MuiPaper-root": {
             backgroundColor: "#fff",
-
           },
         }}
 
@@ -155,6 +167,7 @@ const Header = () => {
             position: "relative",
             backgroundColor: "#eeeee8",
             boxShadow: "none",
+
           }}
         >
 
@@ -173,26 +186,23 @@ const Header = () => {
               onClick={handleClosedilog}
               aria-label="close"
             >
-              <CloseIcon />
+              <CloseIcon sx={{ marginRight: "4rem" }} />
             </IconButton>
           </Toolbar>
         </AppBar>
         <Box sx={{
           textAlign: "left",
-          gap: "20px",
-          p: "0rem 1rem",
-          fontSize: "10px",
-
-
+          gap: "20px !important",
+           p: "0rem 1rem",
+          fontSize: "14px",
         }}>
           <Box
             sx={{
               ml: "auto",
-              alignItems: "center",
-              gap: "1rem",
+              flexDirection: "column",
+              gap: "10px",
               padding: "2rem 12px",
-              display: "none",
-              display: { xs: 'block' },
+              display: { xs: 'flex', md: "none" },
             }}
           >
             {navItems
@@ -228,6 +238,9 @@ const Header = () => {
                       color="custom"
                       startIcon={item.icon}
                       sx={{
+                        width: "70%",
+                        flexDirection: "row",
+                        justifyContent: "flex-start",
                         fontWeight: "bold",
                         textTransform: "unset",
 
@@ -265,19 +278,19 @@ const Header = () => {
             color: "black",
             cursor: "pointer",
             padding: "0rem 22px",
-            marginTop: "-26px",
+            marginTop: "-23px",
             lineHeight: "2.5",
-            fontSize: "12px",
+            fontSize: "14px",
 
           }} onClick={handleChangePassword}>
             <Typography><KeyIcon /></Typography>
             <Typography sx={{
               fontWeight: "700",
               '@media(max-width: 900px)': {
-                fontSize: '10px !important',
+                fontSize: '14px !important',
                 marginTop: "5px",
                 '@media(max-width: 600px)': {
-                  fontSize: '10px !important',
+                  fontSize: '14px !important',
 
                 },
               },
@@ -289,7 +302,8 @@ const Header = () => {
             color: "black",
             cursor: "pointer",
             padding: "4px 22px",
-            fontSize: "12px",
+            marginTop: "9px",
+            fontSize: "14px",
 
           }} onClick={handleLogout}>
             <Typography><LogoutIcon /></Typography>
@@ -297,9 +311,9 @@ const Header = () => {
               fontWeight: "700",
               marginTop: "4px",
               '@media(max-width: 900px)': {
-                fontSize: '10px !important',
+                fontSize: '14px !important',
                 '@media(max-width: 600px)': {
-                  fontSize: '10px !important',
+                  fontSize: '14px !important',
 
                 },
               },

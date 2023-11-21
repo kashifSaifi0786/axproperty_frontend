@@ -209,7 +209,7 @@ const LeadList = () => {
               auth?.role === "sub_admin" ||
               auth?.role === "sr_manager") && (
               <IconButton
-                sx={{ ml: 1 }}
+                sx={{ ml: {xs: "0px", md: 1} }}
                 color="custom"
                 onClick={handleClickOpen}
               >

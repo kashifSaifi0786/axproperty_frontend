@@ -97,15 +97,19 @@ const AddBulk = () => {
     <Box
       sx={{
         p: "2.8rem",
+        marginTop: "1rem",
         border: "1px solid",
         borderColor: "custom.main",
         borderRadius: 2,
         bgcolor: "#FCFAFA",
         mb: "1rem",
+        '@media(max-width: 600px)': {
+          p: "18px"
+        }
       }}
     >
       <Grid container spacing={4}>
-        <Grid item xs={4}>
+        <Grid item xs={12} sm={4}>
           <TextField
             type="file"
             size="small"
@@ -115,7 +119,7 @@ const AddBulk = () => {
           />
           {err.leads ? <Box sx={{ color: "red" }}>{err.leads}</Box> : null}
         </Grid>
-        <Grid item xs={4}>
+        <Grid item xs={12} sm={4}>
           <BasicSelect
             name="srManager"
             label={"Sr Manager"}

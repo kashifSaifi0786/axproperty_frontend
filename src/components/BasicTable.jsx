@@ -19,7 +19,7 @@ const BasicTable = ({
 }) => {
   return (
     <Box
-      sx={{ p: "1.5rem", bgcolor: "#FCFAFA", boxShadow: 2, borderRadius: 2 }}
+      sx={{ p: {xs: "0.5rem", md: "1.5rem"}, bgcolor: "#FCFAFA", boxShadow: 2, borderRadius: 2 }}
     >
       <DataGrid
         checkboxSelection

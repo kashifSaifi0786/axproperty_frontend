@@ -12,6 +12,7 @@ import Apis from "../../utils/apis";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
+
 const AddUser = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -31,6 +32,9 @@ const AddUser = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
+          '@media(max-width: 600px)':{
+            p: "18px"
+          }
         }}
       >
         <Formik
@@ -61,7 +65,7 @@ const AddUser = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   User Information
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Name"
                     name="name"
@@ -75,7 +79,7 @@ const AddUser = () => {
                     <Box sx={{ color: "red" }}>{errors.name}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Email Address"
                     name="email"
@@ -89,7 +93,7 @@ const AddUser = () => {
                     <Box sx={{ color: "red" }}>{errors.email}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     name="role"
                     label={"Role"}
@@ -102,7 +106,7 @@ const AddUser = () => {
                     <Box sx={{ color: "red" }}>{errors.role}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} md={4}>
                   <Button type="submit" variant="contained" color="custom">
                     Create User
                   </Button>

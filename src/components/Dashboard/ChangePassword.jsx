@@ -22,7 +22,7 @@ const ChangePassword = ({ handleClose }) => {
 
   return (
     <>
-      <Box sx={{ width: "20rem" }}>
+      <Box sx={{ width: {xs: "15rem", sm: "20rem"}}}>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography
             sx={{

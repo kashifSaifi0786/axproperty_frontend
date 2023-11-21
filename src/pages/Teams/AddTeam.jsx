@@ -70,6 +70,9 @@ const AddTeam = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
+          '@media(max-width: 600px)':{
+            p: "18px"
+          }
         }}
       >
         <Formik
@@ -113,7 +116,7 @@ const AddTeam = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Team Information
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Name"
                     name="name"
@@ -127,7 +130,7 @@ const AddTeam = () => {
                     <Box sx={{ color: "red" }}>{errors.name}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12}sm={6} md={4}>
                   <BasicSelect
                     label={"Sr Manager"}
                     name={"srManagerId"}
@@ -141,7 +144,7 @@ const AddTeam = () => {
                     <Box sx={{ color: "red" }}>{errors.srManagerId}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12}sm={6} md={4}>
                   <BasicSelect
                     label={"Manager"}
                     name={"managerId"}
@@ -155,7 +158,7 @@ const AddTeam = () => {
                     <Box sx={{ color: "red" }}>{errors.managerId}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     label={"Team Lead"}
                     name={"teamLeadId"}
@@ -169,7 +172,7 @@ const AddTeam = () => {
                     <Box sx={{ color: "red" }}>{errors.teamLeadId}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6}  md={4}>
                   <FormControl size="small" fullWidth>
                     <InputLabel id="demo-multiple-chip-label">
                       Agents

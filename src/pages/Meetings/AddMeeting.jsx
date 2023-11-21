@@ -8,6 +8,7 @@ import {
   OutlinedInput,
   Select,
   TextField,
+  Typography
 } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
@@ -22,6 +23,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { DatePicker, DateTimePicker } from "@mui/x-date-pickers";
 import { getMeetings } from "../../store/reducers/meeting";
+import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 
 const status = [
   { value: "schedule", label: "Meeting Schedule" },
@@ -105,6 +107,8 @@ const AddMeeting = () => {
 
   return (
     <>
+       <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Meetings</Typography>
+       <Breadcrumbs />
       <Box
         sx={{
           p: "2.8rem",
@@ -112,6 +116,10 @@ const AddMeeting = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
+          marginTop: "1rem",
+          '@media(max-width: 600px)':{
+            p: "18px"
+          }
         }}
       >
         <Formik
@@ -159,7 +167,7 @@ const AddMeeting = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Meeting Details
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     name="lead"
                     label={"Lead"}
@@ -184,7 +192,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.lead}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Product Pitch"
                     name="productPitch"
@@ -198,7 +206,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.productPitch}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Client Address"
                     name="clientAddress"
@@ -212,7 +220,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.clientAddress}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.clientCity}
                     onChange={handleChange}
@@ -226,7 +234,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.clientCity}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.clientCountry}
                     onChange={handleChange}
@@ -240,7 +248,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.locationMeeting}
                     onChange={handleChange}
@@ -254,7 +262,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.locationMeeting}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.remarks}
                     onChange={handleChange}
@@ -268,7 +276,7 @@ const AddMeeting = () => {
                     <Box sx={{ color: "red" }}>{errors.remarks}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     value={values.status}
                     name={"status"}
@@ -282,7 +290,7 @@ const AddMeeting = () => {
                   ) : null}
                 </Grid>
                 {values.status === "schedule" && (
-                  <Grid item xs={4}>
+                  <Grid item  xs={12} sm={6} md={4}>
                     <DateTimePicker
                       value={values.scheduleDate}
                       disablePast
@@ -317,12 +325,13 @@ const AddMeeting = () => {
                     <Grid
                       item
                       xs={12}
+                      md={12}
                       sx={{ fontSize: "1.5rem", fontWeight: 700 }}
                     >
                       Agents
                     </Grid>
 
-                    <Grid item xs={4}>
+                    <Grid item xs={12} sm={6} md={4}>
                       <FormControl sx={{ width: "100%" }} size="small">
                         <InputLabel id="demo-multiple-chip-label">
                           Agents
