@@ -54,7 +54,7 @@ const AddMeeting = () => {
     status: "",
     self: false,
     scheduleDate: dayjs(Date.now()),
-    locationMeeting: "",
+    location: "",
     remarks: "",
     agents: [],
   });
@@ -82,12 +82,16 @@ const AddMeeting = () => {
     } else if (type === "meeting" && id) {
       const meeting = meetings.find((meet) => meet._id === id);
       if (meeting) {
-        const { createdBy, lead, ...rest } = meeting;
+        const { createdBy, lead, meetings: meets, ...rest } = meeting;
+        const firstMeet = meets[0] || {};
         setLead(lead);
         setValues({
           ...rest,
           lead: lead?._id,
-          scheduleDate: dayjs(rest.scheduleDate),
+          location: firstMeet.location,
+          remarks: firstMeet.remarks,
+          status: firstMeet.status,
+          scheduleDate: dayjs(firstMeet?.scheduleDate),
         });
       }
     }
@@ -178,7 +182,6 @@ const AddMeeting = () => {
                       const lead =
                         leads.find((lead) => lead._id === e.target.value) || {};
                       setLead(lead);
-                      console.log(lead);
                       if (lead?.assign?.role === "agent") {
                         setFieldValue("agents", [lead.assign._id]);
                       } else {
@@ -250,16 +253,16 @@ const AddMeeting = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
-                    value={values.locationMeeting}
+                    value={values.location}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    name="locationMeeting"
+                    name="location"
                     label="Meeting Location"
                     fullWidth
                     size="small"
                   />
-                  {errors.locationMeeting && touched.locationMeeting ? (
-                    <Box sx={{ color: "red" }}>{errors.locationMeeting}</Box>
+                  {errors.location && touched.location ? (
+                    <Box sx={{ color: "red" }}>{errors.location}</Box>
                   ) : null}
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
