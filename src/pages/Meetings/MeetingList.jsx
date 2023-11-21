@@ -84,7 +84,10 @@ const MeetingList = () => {
     {
       field: "status",
       headerName: "Status",
-      valueGetter: (params) => meetingStatus[params.row.status],
+      valueGetter: (params) => {
+        const lastIndex = params.row.meetings?.length - 1;
+        return meetingStatus[params.row.meetings[lastIndex]?.status];
+      },
       minWidth: 120,
       flex: 1,
     },
