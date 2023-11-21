@@ -31,15 +31,24 @@ const Login = () => {
     setForget(false);
   };
 
+
+
   return (
-    <Box sx={{ height: "100%" }}>
+    <Box sx={{ height: "100vh" }}>
       <AuthBack />
       <Box
         sx={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          height: "100%",
+          height: "98%",
+          '@media(max-width: 900px)':{
+              width: "149%",
+              '@media(max-width: 600px)':{
+                width: "149%",
+            }
+          }
+         
         }}
       >
         <Box sx={{ position: "relative" }}>
@@ -63,6 +72,7 @@ const Login = () => {
               flexDirection: "column",
               gap: 2,
               alignItems: "center",
+
             }}
           >
             <img
@@ -71,13 +81,18 @@ const Login = () => {
               style={{
                 height: "80px",
                 width: "120px",
+
               }}
             />
-            <Box sx={{ fontWeight: "bold", fontSize: "1.5rem", my: 1 }}>
+            <Box sx={{
+               fontWeight: "bold", 
+               fontSize: "1.5rem", 
+               my: 1 
+               }}>
               Login
             </Box>
 
-            {/* form starts */}
+            
             <Formik
               initialValues={{ email: "", password: "" }}
               validate={(values) => {
@@ -116,7 +131,10 @@ const Login = () => {
                     display: "flex",
                     flexDirection: "column",
                     gap: 16,
-                    //alignItems: "center",
+                    
+                    
+
+
                   }}
                 >
                   <TextField

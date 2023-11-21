@@ -89,3 +89,10 @@ export const ForgetChangeSchema = Yup.object().shape({
     .oneOf([Yup.ref("password"), null], "Passwords must match")
     .required("Please confirm your password"),
 });
+
+export const RescheduleSchema = Yup.object().shape({
+  scheduleDate: Yup.string().required("Date and Time is required"),
+  location: Yup.string().required("Location is required"),
+  remarks: Yup.string().required("Remarks is required"),
+  
+});
