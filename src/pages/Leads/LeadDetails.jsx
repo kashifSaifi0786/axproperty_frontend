@@ -53,9 +53,9 @@ const LeadDetails = () => {
   return (
     <Box>
       {/* <Header /> */}
-      <Box sx={{ bgcolor: "#FCFAFA", p: "1.8rem", '@media(max-width: 600px)':{
-         padding: "0px"
-      } }}>
+      <Box sx={{ bgcolor: "#FCFAFA", p: {xs: "1rem", md: "1.8rem"}
+        
+      } }>
         <Box
           sx={{
             display: "flex",
@@ -64,7 +64,7 @@ const LeadDetails = () => {
             mb: 2,
           }}
         >
-          <Box sx={{ fontWeight: 700, fontSize: "1.7rem" }}>
+          <Box sx={{ fontWeight: 700, fontSize:{xs: "1rem", md:"1.7rem"} }}>
             Lead Information
           </Box>
           {auth?._id === lead?.assign?._id && (
@@ -84,7 +84,7 @@ const LeadDetails = () => {
           )}
         </Box>
 
-        <Grid container spacing={4}>
+        <Grid container spacing= {{xs: 2, md: 4}}>
           <Grid item xs={12} sx={{ fontWeight: 300, fontSize: "1.3rem" }}>
             Client Details
           </Grid>
@@ -254,7 +254,7 @@ const LeadDetails = () => {
                 handleChange={handleChange}
                 items={status}
                 size={"small"}
-                sx={{ minWidth: "225px" }}
+                sx={{ minWidth: "200px" }}
               />
             ) : (
               <Box>{statusObj[lead?.status]}</Box>
@@ -284,6 +284,7 @@ const LeadDetails = () => {
                 name="statusInfo"
                 value={values.statusInfo}
                 size="small"
+                sx={{ minWidth: "200px" }}
                 onChange={handleChange}
               />
             ) : (
@@ -313,6 +314,7 @@ const LeadDetails = () => {
                 sx={{
                   width: "100%",
                   display: "flex",
+                  gap: 2,
                   alignItems: "center",
                   justifyContent: "space-between",
                 }}
@@ -321,6 +323,7 @@ const LeadDetails = () => {
                   name="comments"
                   value={values.comments}
                   size="small"
+                  sx={{minWidth: "110px"}}
                   onChange={handleChange}
                 />
                 <Button
