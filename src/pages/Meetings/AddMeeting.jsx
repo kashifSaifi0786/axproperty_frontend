@@ -9,7 +9,7 @@ import {
   Select,
   TextField,
   Typography,
-  Autocomplete
+  Autocomplete,
 } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
@@ -22,7 +22,7 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
-import { DatePicker, DateTimePicker } from "@mui/x-date-pickers";
+import { DateTimePicker } from "@mui/x-date-pickers";
 import { getMeetings } from "../../store/reducers/meeting";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 
@@ -107,17 +107,17 @@ const AddMeeting = () => {
       .map((user) => ({ value: user._id, label: user.name }));
   };
 
-
-
   const modifiedLeads = useMemo(() => {
     return selectedLeads.map((lead) => ({ value: lead._id, label: lead.name }));
   }, [selectedLeads]);
 
-
-
   return (
     <>
-      <Typography sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}>Meetings</Typography>
+      <Typography
+        sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}
+      >
+        Meetings
+      </Typography>
       <Breadcrumbs />
       <Box
         sx={{
@@ -127,9 +127,9 @@ const AddMeeting = () => {
           borderRadius: 2,
           bgcolor: "#FCFAFA",
           marginTop: "1rem",
-          '@media(max-width: 600px)': {
-            p: "18px"
-          }
+          "@media(max-width: 600px)": {
+            p: "18px",
+          },
         }}
       >
         <Formik
@@ -178,7 +178,7 @@ const AddMeeting = () => {
                   Meeting Details
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  {/* <BasicSelect
+                  <BasicSelect
                     name="lead"
                     label={"Lead"}
                     size="small"
@@ -196,8 +196,8 @@ const AddMeeting = () => {
                       setFieldValue("self", lead?.self ? true : false);
                     }}
                     items={modifiedLeads}
-                  /> */}
-                  <Autocomplete
+                  />
+                  {/* <Autocomplete
                     size="small"
                     value={modifiedLeads.find((lead) => lead.value === values.lead) || null}
                     onChange={(event, newValue) => {
@@ -228,7 +228,7 @@ const AddMeeting = () => {
                     }}
                     renderInput={(params) => <TextField {...params} label="Leads" />}
 
-                  />
+                  /> */}
 
                   {errors.lead && touched.lead ? (
                     <Box sx={{ color: "red" }}>{errors.lead}</Box>

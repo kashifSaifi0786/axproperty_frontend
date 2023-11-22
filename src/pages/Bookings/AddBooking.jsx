@@ -1,5 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Box, Button, Grid, TextField, Typography, Autocomplete } from "@mui/material";
+import {
+  Box,
+  Button,
+  Grid,
+  TextField,
+  Typography,
+  Autocomplete,
+} from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import { developers, paymentMode, token } from "../../utils/menuItems";
@@ -100,7 +107,11 @@ const AddBooking = () => {
 
   return (
     <>
-      <Typography sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}>Bookings</Typography>
+      <Typography
+        sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}
+      >
+        Bookings
+      </Typography>
       <Breadcrumbs />
       <Box
         sx={{
@@ -110,10 +121,9 @@ const AddBooking = () => {
           borderRadius: 2,
           bgcolor: "#FCFAFA",
           marginTop: "1rem",
-          '@media(max-width: 600px)': {
-            p: "18px"
-          }
-
+          "@media(max-width: 600px)": {
+            p: "18px",
+          },
         }}
       >
         <Formik
@@ -240,7 +250,7 @@ const AddBooking = () => {
                   Unit Information
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                   {/* <BasicSelect
+                  <BasicSelect
                     name="meeting"
                     label={"Meeting"}
                     size="small"
@@ -259,9 +269,8 @@ const AddBooking = () => {
                       // setFieldValue("self", lead?.self ? true : false);
                     }}
                     items={modifiedMeetings}
-                    
-                  />  */}
-                  <Autocomplete
+                  />
+                  {/* <Autocomplete
                     size="small"
                     value={modifiedMeetings.find((meeting) => meeting.value === values.meeting) || null}
                     onChange={(event, newValue) => {
@@ -292,7 +301,7 @@ const AddBooking = () => {
                     }}
                     renderInput={(params) => <TextField {...params} label="Meeting" />}
 
-                  />
+                  /> */}
                   {errors.meeting && touched.meeting ? (
                     <Box sx={{ color: "red" }}>{errors.meeting}</Box>
                   ) : null}
@@ -527,7 +536,7 @@ const AddBooking = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={4} />
                 {/* Needs to change here */}
-                <Grid item xs={12} >
+                <Grid item xs={12}>
                   <Grid container>
                     <Grid item xs={12} sm={6} md={4}>
                       <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
@@ -661,7 +670,6 @@ const AddBooking = () => {
                     <Grid
                       item
                       xs={12}
-
                       key={agent}
                       sx={{
                         display: "flex",
@@ -684,10 +692,8 @@ const AddBooking = () => {
                               );
                             }}
                             items={filterUsers("agent")}
-                          // sx={{ width: 380 }}
+                            // sx={{ width: 380 }}
                           />
-
-
                         </Grid>
                         <Grid item xs={12} sm={6} md={3}>
                           <TextField
@@ -757,7 +763,6 @@ const AddBooking = () => {
                             Remove
                           </Button>
                         </Grid>
-
                       </Grid>
                     </Grid>
                   ))}
