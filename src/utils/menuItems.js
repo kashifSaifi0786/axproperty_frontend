@@ -76,8 +76,9 @@ export const statusObj = {
 };
 
 export const meetingStatus = {
-  schedule: "Meeting Schedule",
+  schedule: "Meeting Scheduled",
   conducted: "Meeting Conducted",
+  reschedule: "Meeting Rescheduled",
 };
 
 export const leadType = [

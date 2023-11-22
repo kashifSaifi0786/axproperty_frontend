@@ -11,13 +11,14 @@ import Apis from "../../utils/apis";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { getMeetings } from "../../store/reducers/meeting";
+import dayjs from "dayjs";
 
 const Reschedule = ({ title, handleClose, id }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
-    scheduleDate: "",
+    scheduleDate: dayjs(Date.now()),
     location: "",
     remarks: "",
   });

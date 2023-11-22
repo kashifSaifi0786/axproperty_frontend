@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Header from "../../components/Meeting/Header";
 import BasicTable from "../../components/BasicTable";
 import { Delete, MoreVert } from "@mui/icons-material";
-import { Box, IconButton, Menu, MenuItem } from "@mui/material";
+import { IconButton, Menu, MenuItem } from "@mui/material";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { formatDate } from "../../utils/commonMethods";
