@@ -1,22 +1,19 @@
 import { Box, Button, Grid, Typography } from "@mui/material";
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { Link, useParams } from "react-router-dom";
 import { formatDate } from "../../utils/commonMethods";
-import { toast } from "react-toastify";
-import { API_AXIOS } from "../../http/interceptor";
-import Apis from "../../utils/apis";
-import { getMeetings } from "../../store/reducers/meeting";
 import { WhatsApp } from "@mui/icons-material";
 import { meetingStatus, userTypes } from "../../utils/menuItems";
 import BasicDialog from "../../components/BasicDialog";
 import Reschedule from "../../components/Meeting/Reschedule";
+import Conduct from "../../components/Meeting/Conduct";
 
 const MeetingDetails = () => {
   const { id } = useParams();
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
   const [openreschedule, setRescheduleopen] = useState(false);
+  const [openConduct, setOpenConduct] = useState(false);
+  const [followUpId, setFollowUpId] = useState("");
   const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
@@ -24,26 +21,22 @@ const MeetingDetails = () => {
     state.meetings.meetings.find((meet) => meet._id === id)
   );
 
-  const handleCoduct = async (followUpId) => {
-    try {
-      const { data } = await API_AXIOS.post(`${Apis.meetingConduct}/${id}`, {
-        followUpId,
-      });
-
-      navigate("/meetings");
-      dispatch(getMeetings());
-      toast.success(data);
-    } catch (err) {
-      toast.error(err.response.data);
-    }
-  };
-
   const rescheduleopen = () => {
     setRescheduleopen(true);
   };
 
   const rescheduleClose = () => {
     setRescheduleopen(false);
+  };
+
+  const handleConductOpen = (id) => {
+    setOpenConduct(true);
+    setFollowUpId(id);
+  };
+
+  const handleConductClose = () => {
+    setOpenConduct(false);
+    setFollowUpId("");
   };
 
   return (
@@ -404,6 +397,16 @@ const MeetingDetails = () => {
             />
           </BasicDialog>
 
+          {/* Conduct popup */}
+
+          <BasicDialog open={openConduct} handleClose={handleConductClose}>
+            <Conduct
+              id={id}
+              followUpId={followUpId}
+              handleClose={handleConductClose}
+            />
+          </BasicDialog>
+
           {/********** meeting details new change*/}
           {meeting?.meetings?.map((data, index) => {
             const isLastMeeting = index === meeting?.meetings?.length - 1;
@@ -552,7 +555,7 @@ const MeetingDetails = () => {
                             sx={{ ml: { xs: "auto", md: 1 } }}
                             variant="contained"
                             color="custom"
-                            onClick={() => handleCoduct(data?._id)}
+                            onClick={() => handleConductOpen(data?._id)}
                           >
                             Conduct
                           </Button>
