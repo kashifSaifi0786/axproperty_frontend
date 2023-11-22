@@ -21,6 +21,7 @@ const Apis = {
   setPassword: baseUrl + "user/setPassword",
   meetingReschedule: baseUrl + "meeting/reScheduleMeetingById",
   meetingConduct: baseUrl + "meeting/conductById",
+  notificationSeenById: baseUrl + "user/notificationSeenById"
 };
 
 export default Apis;

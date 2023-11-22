@@ -5,6 +5,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import KeyIcon from '@mui/icons-material/Key';
 import BasicDialog from "../components/BasicDialog";
 import ChangePassword from "../components/Dashboard/ChangePassword"
+import Notification from "./Notification";
 import Logo from "./Logo";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
@@ -31,7 +32,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
           marginLeft: "17rem",
         },
         '@media(max-width: 600px)': {
-          marginLeft: "11rem"
+          marginLeft: "9rem"
         }
       }
     }}
@@ -45,6 +46,7 @@ const Header = () => {
   const { pathname } = useLocation();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [openChangePassword, setopenChangePassword] = useState(false)
+  const [openNotification, setopenNotification] = useState(false)
   const open = Boolean(anchorEl);
   const [opendilog, setOpendilog] = React.useState(false);
 
@@ -77,6 +79,16 @@ const Header = () => {
   const changepasswordClose = () => {
     setopenChangePassword(false);
   }
+  /******************Notification ************/
+
+  const handleNotification = () => {
+    setopenNotification(true)
+  }
+
+  const handleNotificationClose = () => {
+    setopenNotification(false)
+
+  }
 
 
 
@@ -96,7 +108,10 @@ const Header = () => {
         </Box>
 
         <Box>
-          <Notifications sx={{ width: 30, height: 30, cursor: "pointer" }} />
+          <Notifications onClick={handleNotification} sx={{ width: 30, height: 30, cursor: "pointer" }} />
+          <BasicDialog open={openNotification} handleClose={handleNotificationClose} >
+            <Notification handleClose={handleNotificationClose} />
+          </BasicDialog>
           <MiscellaneousServices
             onClick={handleClick}
             sx={{ width: 30, height: 30, ml: 2, cursor: "pointer" }}
@@ -138,14 +153,17 @@ const Header = () => {
             <Link to="/dashboard"> <Logo /></Link>
             <Link to="/dashboard"> <Box sx={{ fontWeight: "bold", fontSize: "1.5rem" }}>AXP Connect</Box></Link>
           </Box>
-          <Box sx={{ marginTop: "7px" }}>
-            <MenuIcon onClick={handleClickOpendilog}
-              sx={{
-                color: "#fff !important",
-                cursor: "pointer",
-                fontSize: "25px",
-              }}
-            />
+          <Box sx={{display: "flex", gap: 2}}>
+            <Notifications onClick={handleNotification} sx={{ width: 30, height: 30, cursor: "pointer", marginTop: "7px" }} />
+            <Box sx={{ marginTop: "7px" }}>
+              <MenuIcon onClick={handleClickOpendilog}
+                sx={{
+                  color: "#fff !important",
+                  cursor: "pointer",
+                  fontSize: "25px",
+                }}
+              />
+            </Box>
           </Box>
         </Box>
       </Box>
@@ -193,7 +211,7 @@ const Header = () => {
         <Box sx={{
           textAlign: "left",
           gap: "20px !important",
-           p: "0rem 1rem",
+          p: "0rem 1rem",
           fontSize: "14px",
         }}>
           <Box

@@ -35,7 +35,7 @@ export const MeetingSchema = Yup.object().shape({
   status: Yup.string().required("Status is required"),
   scheduleDate: Yup.date(),
   location: Yup.string().required("Meeting Location is required"),
-  remarks: Yup.string(),
+  remarks: Yup.string().required("Remarks is required"),
   agents: Yup.array(),
 });
 

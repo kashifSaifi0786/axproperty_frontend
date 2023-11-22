@@ -1,5 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Box, Button, Grid, TextField,Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Grid,
+  TextField,
+  Typography,
+  Autocomplete,
+} from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import { developers, paymentMode, token } from "../../utils/menuItems";
@@ -27,6 +34,8 @@ const AddBooking = () => {
   const { bookings } = useSelector((state) => state.bookings);
   const [loading, setLoading] = useState(false);
   const [agentCounts, setAgentCounts] = useState([]);
+  //autocompelete
+  const [inputValue, setInputValue] = React.useState("");
   //files
   const [paymentProofFile, setPaymentProofFile] = useState([]);
   const [passport, setPassport] = useState([]);
@@ -98,8 +107,12 @@ const AddBooking = () => {
 
   return (
     <>
-      <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Bookings</Typography>
-       <Typography ><Breadcrumbs /></Typography>
+      <Typography
+        sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}
+      >
+        Bookings
+      </Typography>
+      <Breadcrumbs />
       <Box
         sx={{
           p: "2.8rem",
@@ -108,10 +121,9 @@ const AddBooking = () => {
           borderRadius: 2,
           bgcolor: "#FCFAFA",
           marginTop: "1rem",
-          '@media(max-width: 600px)':{
-             p: "18px"
-          }
-
+          "@media(max-width: 600px)": {
+            p: "18px",
+          },
         }}
       >
         <Formik
@@ -219,7 +231,6 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  {console.log(errors)}
                   <TextField
                     label="Relationship Manager"
                     name="relationshipManager"
@@ -259,6 +270,38 @@ const AddBooking = () => {
                     }}
                     items={modifiedMeetings}
                   />
+                  {/* <Autocomplete
+                    size="small"
+                    value={modifiedMeetings.find((meeting) => meeting.value === values.meeting) || null}
+                    onChange={(event, newValue) => {
+                      setFieldValue("meeting", newValue?.value || "");
+                    }}
+                    inputValue={inputValue}
+                    onInputChange={(event, newInputValue) => {
+                      setInputValue(newInputValue);
+                    }}
+                    id="combo-box-demo"
+                    options={modifiedMeetings}
+                    renderOption={(props, option) => (
+                      <Box
+                        component="li"
+                        sx={{
+                          display: "flex",
+                          alignItems: "end",
+                          justifyContent: "space-between",
+                        }}
+                        {...props}
+                      >
+                        <Box>{option.label}</Box>
+
+                      </Box>
+                    )}
+                    isOptionEqualToValue={(option, value) => {
+                      return value.id === option.id || value.id === "";
+                    }}
+                    renderInput={(params) => <TextField {...params} label="Meeting" />}
+
+                  /> */}
                   {errors.meeting && touched.meeting ? (
                     <Box sx={{ color: "red" }}>{errors.meeting}</Box>
                   ) : null}
@@ -491,9 +534,9 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.commission}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={12} sm={6} md={4}/>
+                <Grid item xs={12} sm={6} md={4} />
                 {/* Needs to change here */}
-                <Grid item xs={12} >
+                <Grid item xs={12}>
                   <Grid container>
                     <Grid item xs={12} sm={6} md={4}>
                       <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
@@ -635,88 +678,92 @@ const AddBooking = () => {
                       }}
                     >
                       {console.log(values.agents)}
-                      <Grid item xs={3}>
-                        <BasicSelect
-                          value={values.agents[index]?._id}
-                          name={"agents"}
-                          label={"Agents"}
-                          size="small"
-                          handleChange={(e) => {
-                            setFieldValue(
-                              `agents[${index}]._id`,
-                              e.target.value
-                            );
-                          }}
-                          items={filterUsers("agent")}
-                          // sx={{ width: 380 }}
-                        />
-                      </Grid>
-                      <Grid item xs={3}>
-                        <TextField
-                          value={values.agents[index]?.commission}
-                          onChange={(e) => {
-                            setFieldValue(
-                              `agents[${index}].commissionPerc`,
-                              !e.target.value
-                                ? 0
-                                : (e.target.value / values.commission) * 100
-                            );
-                            setFieldValue(e.target.name, e.target.value);
-                          }}
-                          onBlur={handleBlur}
-                          name={`agents[${index}].commission`}
-                          label="Commission"
-                          type="number"
-                          fullWidth
-                          size="small"
-                        />
-                        {/* {errors.commission && touched.commission ? (
+                      <Grid container spacing={4}>
+                        <Grid item xs={12} sm={6} md={3}>
+                          <BasicSelect
+                            value={values.agents[index]?._id}
+                            name={"agents"}
+                            label={"Agents"}
+                            size="small"
+                            handleChange={(e) => {
+                              setFieldValue(
+                                `agents[${index}]._id`,
+                                e.target.value
+                              );
+                            }}
+                            items={filterUsers("agent")}
+                            // sx={{ width: 380 }}
+                          />
+                        </Grid>
+                        <Grid item xs={12} sm={6} md={3}>
+                          <TextField
+                            value={values.agents[index]?.commission}
+                            onChange={(e) => {
+                              setFieldValue(
+                                `agents[${index}].commissionPerc`,
+                                !e.target.value
+                                  ? 0
+                                  : (e.target.value / values.commission) * 100
+                              );
+                              setFieldValue(e.target.name, e.target.value);
+                            }}
+                            onBlur={handleBlur}
+                            name={`agents[${index}].commission`}
+                            label="Commission"
+                            type="number"
+                            fullWidth
+                            size="small"
+                          />
+                          {/* {errors.commission && touched.commission ? (
                           <Box sx={{ color: "red" }}>
                             {errors.clientCountry}
                           </Box>
                         ) : null} */}
-                      </Grid>
-                      <Grid item xs={3}>
-                        <TextField
-                          value={values.agents[index]?.commissionPerc}
-                          onChange={(e) => {
-                            setFieldValue(
-                              `agents[${index}].commission`,
-                              !e.target.value === 0
-                                ? 0
-                                : (e.target.value / 100) * values.commission
-                            );
-                            setFieldValue(e.target.name, e.target.value);
-                          }}
-                          onBlur={handleBlur}
-                          name={`agents[${index}].commissionPerc`}
-                          label="Commssion %"
-                          type="number"
-                          fullWidth
-                          size="small"
-                        />
-                        {/* {errors.commission && touched.commission ? (
+                        </Grid>
+                        <Grid item xs={12} sm={6} md={3}>
+                          <TextField
+                            value={values.agents[index]?.commissionPerc}
+                            onChange={(e) => {
+                              setFieldValue(
+                                `agents[${index}].commission`,
+                                !e.target.value === 0
+                                  ? 0
+                                  : (e.target.value / 100) * values.commission
+                              );
+                              setFieldValue(e.target.name, e.target.value);
+                            }}
+                            onBlur={handleBlur}
+                            name={`agents[${index}].commissionPerc`}
+                            label="Commssion %"
+                            type="number"
+                            fullWidth
+                            size="small"
+                          />
+                          {/* {errors.commission && touched.commission ? (
                           <Box sx={{ color: "red" }}>{errors.commission}</Box>
                         ) : null} */}
-                      </Grid>
+                        </Grid>
 
-                      {/* Remove button */}
-                      <Button
-                        color="custom"
-                        onClick={() => {
-                          const filter = values.agents.filter(
-                            (agt, idx) => idx !== index
-                          );
-                          setFieldValue("agents", filter);
-                          setAgentCounts(
-                            agentCounts.filter((agt) => agt !== agent)
-                          );
-                        }}
-                        variant="contained"
-                        size="small"
-                      >
-                        Remove
-                      </Button>
+                        {/* Remove button */}
+                        <Grid item xs={12} sm={6} md={3}>
+                          <Button
+                            color="custom"
+                            onClick={() => {
+                              const filter = values.agents.filter(
+                                (agt, idx) => idx !== index
+                              );
+                              setFieldValue("agents", filter);
+                              setAgentCounts(
+                                agentCounts.filter((agt) => agt !== agent)
+                              );
+                            }}
+                            variant="contained"
+                            size="small"
+                          >
+                            Remove
+                          </Button>
+                        </Grid>
+                      </Grid>
                     </Grid>
                   ))}
                 </>

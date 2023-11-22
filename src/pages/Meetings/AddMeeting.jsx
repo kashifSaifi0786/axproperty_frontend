@@ -8,7 +8,8 @@ import {
   OutlinedInput,
   Select,
   TextField,
-  Typography
+  Typography,
+  Autocomplete,
 } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
@@ -21,7 +22,7 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
-import { DatePicker, DateTimePicker } from "@mui/x-date-pickers";
+import { DateTimePicker } from "@mui/x-date-pickers";
 import { getMeetings } from "../../store/reducers/meeting";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 
@@ -41,6 +42,7 @@ const AddMeeting = () => {
   const { users } = useSelector((state) => state.users);
   const { meetings } = useSelector((state) => state.meetings);
   const { leads } = useSelector((state) => state.leads);
+  const [inputValue, setInputValue] = React.useState("");
   // const leads = useSelector((state) =>
   //   state.leads.leads.filter((lead) => lead.assign?._id === auth?._id)
   // );
@@ -111,8 +113,12 @@ const AddMeeting = () => {
 
   return (
     <>
-       <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Meetings</Typography>
-       <Breadcrumbs />
+      <Typography
+        sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}
+      >
+        Meetings
+      </Typography>
+      <Breadcrumbs />
       <Box
         sx={{
           p: "2.8rem",
@@ -121,9 +127,9 @@ const AddMeeting = () => {
           borderRadius: 2,
           bgcolor: "#FCFAFA",
           marginTop: "1rem",
-          '@media(max-width: 600px)':{
-            p: "18px"
-          }
+          "@media(max-width: 600px)": {
+            p: "18px",
+          },
         }}
       >
         <Formik
@@ -191,6 +197,39 @@ const AddMeeting = () => {
                     }}
                     items={modifiedLeads}
                   />
+                  {/* <Autocomplete
+                    size="small"
+                    value={modifiedLeads.find((lead) => lead.value === values.lead) || null}
+                    onChange={(event, newValue) => {
+                      setFieldValue("lead", newValue?.value || "");
+                    }}
+                    inputValue={inputValue}
+                    onInputChange={(event, newInputValue) => {
+                      setInputValue(newInputValue);
+                    }}
+                    id="combo-box-demo"
+                    options={modifiedLeads}
+                    renderOption={(props, option) => (
+                      <Box
+                        component="li"
+                        sx={{
+                          display: "flex",
+                          alignItems: "end",
+                          justifyContent: "space-between",
+                        }}
+                        {...props}
+                      >
+                        <Box>{option.label}</Box>
+                        
+                      </Box>
+                    )}
+                    isOptionEqualToValue={(option, value) => {
+                      return value.id === option.id || value.id === "";
+                    }}
+                    renderInput={(params) => <TextField {...params} label="Leads" />}
+
+                  /> */}
+
                   {errors.lead && touched.lead ? (
                     <Box sx={{ color: "red" }}>{errors.lead}</Box>
                   ) : null}
@@ -293,7 +332,7 @@ const AddMeeting = () => {
                   ) : null}
                 </Grid>
                 {values.status === "schedule" && (
-                  <Grid item  xs={12} sm={6} md={4}>
+                  <Grid item xs={12} sm={6} md={4}>
                     <DateTimePicker
                       value={values.scheduleDate}
                       disablePast
