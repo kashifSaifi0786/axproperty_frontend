@@ -8,7 +8,8 @@ import {
   OutlinedInput,
   Select,
   TextField,
-  Typography
+  Typography,
+  Autocomplete
 } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
@@ -41,6 +42,8 @@ const AddMeeting = () => {
   const { users } = useSelector((state) => state.users);
   const { meetings } = useSelector((state) => state.meetings);
   const { leads } = useSelector((state) => state.leads);
+  const [value, setValue] = React.useState("");
+  const [inputValue, setInputValue] = React.useState("");
   // const leads = useSelector((state) =>
   //   state.leads.leads.filter((lead) => lead.assign?._id === auth?._id)
   // );
@@ -101,14 +104,18 @@ const AddMeeting = () => {
       .map((user) => ({ value: user._id, label: user.name }));
   };
 
+
+
   const modifiedLeads = useMemo(() => {
     return selectedLeads.map((lead) => ({ value: lead._id, label: lead.name }));
   }, [selectedLeads]);
 
+
+
   return (
     <>
-       <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Meetings</Typography>
-       <Breadcrumbs />
+      <Typography sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}>Meetings</Typography>
+      <Breadcrumbs />
       <Box
         sx={{
           p: "2.8rem",
@@ -117,7 +124,7 @@ const AddMeeting = () => {
           borderRadius: 2,
           bgcolor: "#FCFAFA",
           marginTop: "1rem",
-          '@media(max-width: 600px)':{
+          '@media(max-width: 600px)': {
             p: "18px"
           }
         }}
@@ -127,30 +134,31 @@ const AddMeeting = () => {
           enableReinitialize={true}
           validationSchema={MeetingSchema}
           onSubmit={async (values) => {
-            setLoading(true);
-            try {
-              if (type === "meeting" && id) {
-                const { data } = await API_AXIOS.put(
-                  `${Apis.updateMeetingById}${id}`,
-                  {
-                    ...values,
-                  }
-                );
+            console.log("values", values)
+            // setLoading(true);
+            // try {
+            //   if (type === "meeting" && id) {
+            //     const { data } = await API_AXIOS.put(
+            //       `${Apis.updateMeetingById}${id}`,
+            //       {
+            //         ...values,
+            //       }
+            //     );
 
-                toast.success(data);
-              } else {
-                const { data } = await API_AXIOS.post(Apis.meeting, {
-                  ...values,
-                  self: lead?.self,
-                });
-                toast.success(data);
-              }
-              dispatch(getMeetings());
-              navigate("/meetings");
-            } catch (err) {
-              toast.error(err.response.data || "Something went wrong");
-            }
-            setLoading(false);
+            //     toast.success(data);
+            //   } else {
+            //     const { data } = await API_AXIOS.post(Apis.meeting, {
+            //       ...values,
+            //       self: lead?.self,
+            //     });
+            //     toast.success(data);
+            //   }
+            //   dispatch(getMeetings());
+            //   navigate("/meetings");
+            // } catch (err) {
+            //   toast.error(err.response.data || "Something went wrong");
+            // }
+            // setLoading(false);
           }}
         >
           {({
@@ -168,7 +176,7 @@ const AddMeeting = () => {
                   Meeting Details
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  <BasicSelect
+                  {/* <BasicSelect
                     name="lead"
                     label={"Lead"}
                     size="small"
@@ -187,7 +195,41 @@ const AddMeeting = () => {
                       setFieldValue("self", lead?.self ? true : false);
                     }}
                     items={modifiedLeads}
+                  /> */}
+                  <Autocomplete
+                    size="small"
+                    value={value}
+                    onChange={(event, newValue) => {
+                      console.log("newValue", newValue)
+                      setValue(newValue);
+                    }}
+                    inputValue={inputValue}
+                    onInputChange={(event, newInputValue) => {
+                      setInputValue(newInputValue);
+                    }}
+                    id="combo-box-demo"
+                    options={modifiedLeads}
+                    renderOption={(props, option) => (
+                      <Box
+                        component="li"
+                        sx={{
+                          display: "flex",
+                          alignItems: "end",
+                          justifyContent: "space-between",
+                        }}
+                        {...props}
+                      >
+                        <Box>{option.label}</Box>
+                        
+                      </Box>
+                    )}
+                    isOptionEqualToValue={(option, value) => {
+                      return value.id === option.id || value.id === "";
+                    }}
+                    renderInput={(params) => <TextField {...params} label="Leads" />}
+
                   />
+
                   {errors.lead && touched.lead ? (
                     <Box sx={{ color: "red" }}>{errors.lead}</Box>
                   ) : null}
@@ -290,7 +332,7 @@ const AddMeeting = () => {
                   ) : null}
                 </Grid>
                 {values.status === "schedule" && (
-                  <Grid item  xs={12} sm={6} md={4}>
+                  <Grid item xs={12} sm={6} md={4}>
                     <DateTimePicker
                       value={values.scheduleDate}
                       disablePast
