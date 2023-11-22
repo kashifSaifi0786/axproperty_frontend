@@ -42,7 +42,6 @@ const AddMeeting = () => {
   const { users } = useSelector((state) => state.users);
   const { meetings } = useSelector((state) => state.meetings);
   const { leads } = useSelector((state) => state.leads);
-  const [value, setValue] = React.useState("");
   const [inputValue, setInputValue] = React.useState("");
   // const leads = useSelector((state) =>
   //   state.leads.leads.filter((lead) => lead.assign?._id === auth?._id)
@@ -138,31 +137,30 @@ const AddMeeting = () => {
           enableReinitialize={true}
           validationSchema={MeetingSchema}
           onSubmit={async (values) => {
-            console.log("values", values)
-            // setLoading(true);
-            // try {
-            //   if (type === "meeting" && id) {
-            //     const { data } = await API_AXIOS.put(
-            //       `${Apis.updateMeetingById}${id}`,
-            //       {
-            //         ...values,
-            //       }
-            //     );
+            setLoading(true);
+            try {
+              if (type === "meeting" && id) {
+                const { data } = await API_AXIOS.put(
+                  `${Apis.updateMeetingById}${id}`,
+                  {
+                    ...values,
+                  }
+                );
 
-            //     toast.success(data);
-            //   } else {
-            //     const { data } = await API_AXIOS.post(Apis.meeting, {
-            //       ...values,
-            //       self: lead?.self,
-            //     });
-            //     toast.success(data);
-            //   }
-            //   dispatch(getMeetings());
-            //   navigate("/meetings");
-            // } catch (err) {
-            //   toast.error(err.response.data || "Something went wrong");
-            // }
-            // setLoading(false);
+                toast.success(data);
+              } else {
+                const { data } = await API_AXIOS.post(Apis.meeting, {
+                  ...values,
+                  self: lead?.self,
+                });
+                toast.success(data);
+              }
+              dispatch(getMeetings());
+              navigate("/meetings");
+            } catch (err) {
+              toast.error(err.response.data || "Something went wrong");
+            }
+            setLoading(false);
           }}
         >
           {({
@@ -201,10 +199,9 @@ const AddMeeting = () => {
                   /> */}
                   <Autocomplete
                     size="small"
-                    value={value}
+                    value={modifiedLeads.find((lead) => lead.value === values.lead) || null}
                     onChange={(event, newValue) => {
-                      console.log("newValue", newValue)
-                      setValue(newValue);
+                      setFieldValue("lead", newValue?.value || "");
                     }}
                     inputValue={inputValue}
                     onInputChange={(event, newInputValue) => {

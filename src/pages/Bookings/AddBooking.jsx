@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Box, Button, Grid, TextField, Typography } from "@mui/material";
+import { Box, Button, Grid, TextField, Typography, Autocomplete } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import { developers, paymentMode, token } from "../../utils/menuItems";
@@ -27,6 +27,8 @@ const AddBooking = () => {
   const { bookings } = useSelector((state) => state.bookings);
   const [loading, setLoading] = useState(false);
   const [agentCounts, setAgentCounts] = useState([]);
+  //autocompelete
+  const [inputValue, setInputValue] = React.useState("");
   //files
   const [paymentProofFile, setPaymentProofFile] = useState([]);
   const [passport, setPassport] = useState([]);
@@ -99,7 +101,7 @@ const AddBooking = () => {
   return (
     <>
       <Typography sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}>Bookings</Typography>
-      <Typography ><Breadcrumbs /></Typography>
+      <Breadcrumbs />
       <Box
         sx={{
           p: "2.8rem",
@@ -219,7 +221,6 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  {console.log(errors)}
                   <TextField
                     label="Relationship Manager"
                     name="relationshipManager"
@@ -239,7 +240,7 @@ const AddBooking = () => {
                   Unit Information
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  <BasicSelect
+                   {/* <BasicSelect
                     name="meeting"
                     label={"Meeting"}
                     size="small"
@@ -258,6 +259,39 @@ const AddBooking = () => {
                       // setFieldValue("self", lead?.self ? true : false);
                     }}
                     items={modifiedMeetings}
+                    
+                  />  */}
+                  <Autocomplete
+                    size="small"
+                    value={modifiedMeetings.find((meeting) => meeting.value === values.meeting) || null}
+                    onChange={(event, newValue) => {
+                      setFieldValue("meeting", newValue?.value || "");
+                    }}
+                    inputValue={inputValue}
+                    onInputChange={(event, newInputValue) => {
+                      setInputValue(newInputValue);
+                    }}
+                    id="combo-box-demo"
+                    options={modifiedMeetings}
+                    renderOption={(props, option) => (
+                      <Box
+                        component="li"
+                        sx={{
+                          display: "flex",
+                          alignItems: "end",
+                          justifyContent: "space-between",
+                        }}
+                        {...props}
+                      >
+                        <Box>{option.label}</Box>
+
+                      </Box>
+                    )}
+                    isOptionEqualToValue={(option, value) => {
+                      return value.id === option.id || value.id === "";
+                    }}
+                    renderInput={(params) => <TextField {...params} label="Meeting" />}
+
                   />
                   {errors.meeting && touched.meeting ? (
                     <Box sx={{ color: "red" }}>{errors.meeting}</Box>
@@ -652,6 +686,8 @@ const AddBooking = () => {
                             items={filterUsers("agent")}
                           // sx={{ width: 380 }}
                           />
+
+
                         </Grid>
                         <Grid item xs={12} sm={6} md={3}>
                           <TextField
