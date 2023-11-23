@@ -156,7 +156,7 @@ const More = (params) => {
         }}
       >
         <Link to={`/bookings/${params.row._id}`}>
-          <MenuItem>View Detials</MenuItem>
+          <MenuItem>View Details</MenuItem>
         </Link>
         {auth?.role === "sup_admin" && (
           <Link to={`/bookings/addBooking?type=booking&id=${params.row._id}`}>

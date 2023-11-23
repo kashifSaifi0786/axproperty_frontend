@@ -11,6 +11,9 @@ const Breadcrumbs = () => {
     const isLast = index === pathSegments.length - 1;
     const isCurrent = path === location.pathname;
 
+    
+    const displaySegment = isLast && segment.length > 10 ? "Details" : segment;
+
     const linkStyle = {
       textDecoration: "none",
       color: "#FFC857",
@@ -21,7 +24,7 @@ const Breadcrumbs = () => {
     breadcrumbs.push(
       <React.Fragment key={path}>
         <Link to={path} style={linkStyle}>
-          {isLast ? segment.charAt(0).toUpperCase() + segment.slice(1) : segment}
+          {isLast ? displaySegment.charAt(0).toUpperCase() + displaySegment.slice(1) : displaySegment}
         </Link>
         {!isLast && <span style={{ margin: "0 0.5rem", color: "#FFC857" }}>&gt;&gt;</span>}
       </React.Fragment>
