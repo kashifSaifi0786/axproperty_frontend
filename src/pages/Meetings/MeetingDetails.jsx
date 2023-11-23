@@ -8,6 +8,7 @@ import { meetingStatus, userTypes } from "../../utils/menuItems";
 import BasicDialog from "../../components/BasicDialog";
 import Reschedule from "../../components/Meeting/Reschedule";
 import Conduct from "../../components/Meeting/Conduct";
+import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 
 const MeetingDetails = () => {
   const { id } = useParams();
@@ -52,12 +53,16 @@ const MeetingDetails = () => {
         >
           <Box
             sx={{
-              fontWeight: 700,
-              fontSize: { xs: "1rem", sm: "1.5rem", md: "1.7rem" },
+              fontWeight: 900,
+              fontSize: { xs: "1rem", sm: "1.5rem", md: "2.1rem" },
             }}
           >
-            Meeting Details
+              Meeting Details
+             <Breadcrumbs /> 
           </Box>
+          
+          
+           
           {auth?._id === meeting?.createdBy?._id ? (
             <Link to={`/bookings/addBooking?type=meeting&id=${meeting?._id}`}>
               <Button
@@ -67,6 +72,9 @@ const MeetingDetails = () => {
                   color: "black",
                   fontWeight: "bold",
                   "&:hover": { bgcolor: "#BFBFBF" },
+                  "@media(max-width: 600px)":{
+                    width: "8rem"
+                  }
                 }}
               >
                 Convert to Booking
@@ -82,7 +90,7 @@ const MeetingDetails = () => {
 
           <Grid
             item
-            xs={6}
+            xs={4}
             md={2}
             sx={{
               fontWeight: "600",
@@ -95,7 +103,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={8}
             md={10}
             sx={{
               display: "flex",
@@ -112,7 +120,7 @@ const MeetingDetails = () => {
             <>
               <Grid
                 item
-                xs={6}
+                xs={4}
                 md={2}
                 sx={{
                   fontWeight: "600",
@@ -125,7 +133,7 @@ const MeetingDetails = () => {
               </Grid>
               <Grid
                 item
-                xs={6}
+                xs={8}
                 md={10}
                 sx={{
                   display: "flex",
@@ -144,7 +152,7 @@ const MeetingDetails = () => {
             <>
               <Grid
                 item
-                xs={6}
+                xs={4}
                 md={2}
                 sx={{
                   fontWeight: "600",
@@ -157,7 +165,7 @@ const MeetingDetails = () => {
               </Grid>
               <Grid
                 item
-                xs={6}
+                xs={8}
                 md={10}
                 sx={{
                   display: "flex",
@@ -176,7 +184,7 @@ const MeetingDetails = () => {
             <>
               <Grid
                 item
-                xs={6}
+                xs={4}
                 md={2}
                 sx={{
                   fontWeight: "600",
@@ -189,7 +197,7 @@ const MeetingDetails = () => {
               </Grid>
               <Grid
                 item
-                xs={6}
+                xs={8}
                 md={10}
                 sx={{
                   display: "flex",
@@ -210,7 +218,7 @@ const MeetingDetails = () => {
 
           <Grid
             item
-            xs={6}
+            xs={4}
             md={2}
             sx={{
               fontWeight: "600",
@@ -223,7 +231,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={8}
             md={10}
             sx={{
               display: "flex",
@@ -239,7 +247,7 @@ const MeetingDetails = () => {
           {/* <Grid item xs={12}></Grid> */}
           <Grid
             item
-            xs={6}
+            xs={4}
             md={2}
             sx={{
               fontWeight: "600",
@@ -252,7 +260,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={8}
             md={10}
             sx={{
               display: "flex",
@@ -267,7 +275,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={4}
             md={2}
             sx={{
               fontWeight: "600",
@@ -280,7 +288,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={8}
             md={10}
             sx={{
               display: "flex",
@@ -298,7 +306,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={4}
             md={2}
             sx={{
               fontWeight: "600",
@@ -311,7 +319,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={8}
             md={10}
             sx={{
               display: "flex",
@@ -326,7 +334,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={4}
             md={2}
             sx={{
               fontWeight: "600",
@@ -339,7 +347,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={8}
             md={10}
             sx={{
               display: "flex",
@@ -356,7 +364,7 @@ const MeetingDetails = () => {
 
           <Grid
             item
-            xs={6}
+            xs={4}
             md={2}
             sx={{
               fontWeight: "600",
@@ -369,7 +377,7 @@ const MeetingDetails = () => {
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={8}
             md={10}
             sx={{
               display: "flex",
@@ -425,7 +433,7 @@ const MeetingDetails = () => {
 
                   <Grid
                     item
-                    xs={6}
+                    xs={4}
                     md={2}
                     sx={{
                       fontWeight: "600",
@@ -438,7 +446,7 @@ const MeetingDetails = () => {
                   </Grid>
                   <Grid
                     item
-                    xs={6}
+                    xs={8}
                     md={10}
                     sx={{
                       display: "flex",
@@ -453,7 +461,7 @@ const MeetingDetails = () => {
                   </Grid>
                   <Grid
                     item
-                    xs={6}
+                    xs={4}
                     md={2}
                     sx={{
                       fontWeight: "600",
@@ -466,7 +474,7 @@ const MeetingDetails = () => {
                   </Grid>
                   <Grid
                     item
-                    xs={6}
+                    xs={8}
                     md={10}
                     sx={{
                       display: "flex",
@@ -481,7 +489,7 @@ const MeetingDetails = () => {
                   </Grid>
                   <Grid
                     item
-                    xs={6}
+                    xs={4}
                     md={2}
                     sx={{
                       fontWeight: "600",
@@ -494,7 +502,7 @@ const MeetingDetails = () => {
                   </Grid>
                   <Grid
                     item
-                    xs={6}
+                    xs={8}
                     md={10}
                     sx={{
                       display: "flex",
@@ -509,7 +517,7 @@ const MeetingDetails = () => {
                   </Grid>
                   <Grid
                     item
-                    xs={6}
+                    xs={4}
                     md={2}
                     sx={{
                       fontWeight: "600",
@@ -522,7 +530,8 @@ const MeetingDetails = () => {
                   </Grid>
                   <Grid
                     item
-                    xs={6}
+                    xs={8}
+                    md={6}
                     sx={{
                       display: "flex",
                       alignItems: "center",

@@ -8,6 +8,7 @@ import { getBookigs } from "../../store/reducers/booking";
 import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
+import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 
 const BookingDetails = () => {
   const dispatch = useDispatch();
@@ -51,7 +52,7 @@ const BookingDetails = () => {
 
   return (
     <Box>
-      {/*Header  */}
+      
       <Box
         sx={{
           display: "flex",
@@ -60,9 +61,17 @@ const BookingDetails = () => {
         }}
       >
         <Box sx={{ display: "flex", alignItems: "baseline", gap: 2 }}>
-          <Box sx={{ fontWeight: 900, fontSize: "2.1rem", '@media(max-width: 600px)':{
-                fontSize: "1.5rem"
-          } }}>Bookings</Box>
+          <Box 
+          sx={{ fontWeight: 900,
+           fontSize: "2.1rem", 
+           '@media(max-width: 600px)':{
+              fontSize: "1.5rem"
+          } 
+          }}>Bookings
+          <Breadcrumbs />
+          </Box>
+          
+          
 
           {/* Status indicator for low level users */}
           {auth?.role !== "sup_admin" &&
@@ -572,7 +581,7 @@ const BookingDetails = () => {
         <Grid item xs={12} md={4}>
           {/* Child grid */}
           <Grid container spacing={1}>
-            <Grid item xs={12} sx={{ fontWeight: 400, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"} }}>
+            <Grid item xs={12} sx={{ fontWeight: {xs: 700, sm: 400, md: 400}, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"} }}>
               <Box
                 sx={{
                   borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
@@ -684,7 +693,7 @@ const BookingDetails = () => {
         <Grid item xs={12} md={4}>
           {/* Child grid */}
           <Grid container spacing={1}>
-            <Grid item xs={12} sx={{ fontWeight: 400, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"} }}>
+            <Grid item xs={12} sx={{ fontWeight: {xs: 700, sm: 400, md: 400}, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"} }}>
               <Box
                 sx={{
                   borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
@@ -722,7 +731,7 @@ const BookingDetails = () => {
               justifyContent: "space-between",
             }}
           >
-            <Grid item xs={12} sx={{ fontWeight: 400, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"} }}>
+            <Grid item xs={12} sx={{fontWeight: {xs: 700, sm: 400, md: 400}, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"} }}>
               <Box
                 sx={{
                   borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},

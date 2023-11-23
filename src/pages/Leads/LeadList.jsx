@@ -281,7 +281,7 @@ const More = (params) => {
         }}
       >
         <Link to={`/leads/${params.row._id}`}>
-          <MenuItem>View Detials</MenuItem>
+          <MenuItem>View Details</MenuItem>
         </Link>
         {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
           <Link to={`/leads/addLead?id=${params.row._id}`}>

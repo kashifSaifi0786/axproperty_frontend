@@ -33,6 +33,8 @@ const Login = () => {
 
 
 
+
+
   return (
     <Box sx={{ height: "100vh" }}>
       <AuthBack />
@@ -41,14 +43,7 @@ const Login = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          height: "98%",
-          '@media(max-width: 900px)':{
-              width: "149%",
-              '@media(max-width: 600px)':{
-                width: "149%",
-            }
-          }
-         
+          height: "100%",
         }}
       >
         <Box sx={{ position: "relative" }}>
@@ -56,7 +51,7 @@ const Login = () => {
             sx={{
               position: "absolute",
               bgcolor: "white",
-              top: -6,
+              top: -15,
               left: -76,
               height: "380px",
               width: "380px",
@@ -64,6 +59,15 @@ const Login = () => {
               boxShadow: "2px 3px 14px 0px #00000026",
               borderRadius: 3,
               zIndex: -1,
+              '@media(max-width: 600px)': {
+                marginTop: "-4rem",
+                width: "270px",
+                height: "270px",
+                position: "absolute",
+                zIndex: -1,
+                marginLeft: "3.2rem"
+
+              }
             }}
           ></Box>
           <Box
@@ -72,27 +76,58 @@ const Login = () => {
               flexDirection: "column",
               gap: 2,
               alignItems: "center",
+              '@media(max-width: 600px)': {
+                marginTop: "-100px",
+                display: "flex",
+                flexDirection: "column",
+              }
 
             }}
           >
-            <img
+            {/* <img
               src={Logo}
               alt="Logo"
               style={{
                 height: "80px",
                 width: "120px",
+                "@media(max-width: 536px)": {
+                  height: "40px",
+                  width: "60px",
+
+                }
 
               }}
-            />
+             
+            /> */}
+            <Typography
+              sx={{
+                height: "80px",
+                width: "120px",
+                "@media(max-width: 600px)": {
+                  height: "40px",
+                  width: "60px",
+
+                }
+
+              }}
+              component={"img"}
+              src={Logo}
+            >
+
+            </Typography>
             <Box sx={{
-               fontWeight: "bold", 
-               fontSize: "1.5rem", 
-               my: 1 
-               }}>
+              fontWeight: "bold",
+              fontSize: "1.5rem",
+              my: 1,
+              '@media(max-width: 600px)': {
+                my: 0,
+                fontSize: "1rem"
+              }
+            }}>
               Login
             </Box>
 
-            
+
             <Formik
               initialValues={{ email: "", password: "" }}
               validate={(values) => {
@@ -131,10 +166,6 @@ const Login = () => {
                     display: "flex",
                     flexDirection: "column",
                     gap: 16,
-                    
-                    
-
-
                   }}
                 >
                   <TextField

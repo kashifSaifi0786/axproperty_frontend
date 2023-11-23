@@ -52,7 +52,7 @@ const LeadDetails = () => {
 
   return (
     <Box>
-      {/* <Header /> */}
+      <Header />
       <Box sx={{ bgcolor: "#FCFAFA", p: {xs: "1rem", md: "1.8rem"}
         
       } }>

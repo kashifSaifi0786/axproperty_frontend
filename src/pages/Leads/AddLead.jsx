@@ -65,13 +65,14 @@ const AddLead = () => {
   return (
     <> 
       <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Leads</Typography>
-       <Breadcrumbs />
+       <Breadcrumbs/>
       {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
         <AddBulk />
       ) : null}
       <Box
         sx={{
           p: "2.8rem",
+          marginTop: "1rem",
           border: "1px solid",
           borderColor: "custom.main",
           borderRadius: 2,
