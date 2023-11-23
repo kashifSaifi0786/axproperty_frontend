@@ -13,12 +13,6 @@ const AuthBack = () => {
         width: "90%",
         textAlign: "center",
         zIndex: -1,
-        '@media(max-width: 900px)':{
-          width: "139%",
-          '@media(max-width: 600px)':{
-            width: "139%"
-          }
-        }
       }}
     >
       <img
