@@ -2,7 +2,7 @@ import { Box, Button, Grid, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
-import { formatDate } from "../../utils/commonMethods";
+import { formatDate, formatTime } from "../../utils/commonMethods";
 import { WhatsApp } from "@mui/icons-material";
 import { meetingStatus, userTypes } from "../../utils/menuItems";
 import BasicDialog from "../../components/BasicDialog";
@@ -449,7 +449,10 @@ const MeetingDetails = () => {
                       },
                     }}
                   >
-                    :<Typography>{formatDate(data?.scheduleDate)}</Typography>
+                    :
+                    <Typography>{`${formatDate(
+                      data?.scheduleDate
+                    )}, ${formatTime(data?.scheduleDate)}`}</Typography>
                   </Grid>
                   <Grid
                     item
