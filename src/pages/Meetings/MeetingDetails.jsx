@@ -9,9 +9,11 @@ import BasicDialog from "../../components/BasicDialog";
 import Reschedule from "../../components/Meeting/Reschedule";
 import Conduct from "../../components/Meeting/Conduct";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+import dayjs from "dayjs";
 
 const MeetingDetails = () => {
   const { id } = useParams();
+  const todayDate = dayjs(Date.now()).format("DD/MM/YYYY");
   const [openreschedule, setRescheduleopen] = useState(false);
   const [openConduct, setOpenConduct] = useState(false);
   const [followUpId, setFollowUpId] = useState("");
@@ -57,12 +59,10 @@ const MeetingDetails = () => {
               fontSize: { xs: "1rem", sm: "1.5rem", md: "2.1rem" },
             }}
           >
-              Meeting Details
-             <Breadcrumbs /> 
+            Meeting Details
+            <Breadcrumbs />
           </Box>
-          
-          
-           
+
           {auth?._id === meeting?.createdBy?._id ? (
             <Link to={`/bookings/addBooking?type=meeting&id=${meeting?._id}`}>
               <Button
@@ -72,9 +72,9 @@ const MeetingDetails = () => {
                   color: "black",
                   fontWeight: "bold",
                   "&:hover": { bgcolor: "#BFBFBF" },
-                  "@media(max-width: 600px)":{
-                    width: "8rem"
-                  }
+                  "@media(max-width: 600px)": {
+                    width: "8rem",
+                  },
                 }}
               >
                 Convert to Booking
@@ -562,16 +562,17 @@ const MeetingDetails = () => {
                         >
                           Reschedule
                         </Button>
-                        {data?.status !== "conducted" && (
-                          <Button
-                            sx={{ ml: { xs: "auto", md: 1 } }}
-                            variant="contained"
-                            color="custom"
-                            onClick={() => handleConductOpen(data?._id)}
-                          >
-                            Conduct
-                          </Button>
-                        )}
+                        {data?.status !== "conducted" &&
+                          formatDate(data?.scheduleDate) === todayDate && (
+                            <Button
+                              sx={{ ml: { xs: "auto", md: 1 } }}
+                              variant="contained"
+                              color="custom"
+                              onClick={() => handleConductOpen(data?._id)}
+                            >
+                              Conduct
+                            </Button>
+                          )}
                       </Box>
                     )}
                   </Grid>
