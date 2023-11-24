@@ -32,9 +32,6 @@ const Login = () => {
   };
 
 
-
-
-
   return (
     <Box sx={{ height: "100vh" }}>
       <AuthBack />
@@ -65,7 +62,7 @@ const Login = () => {
                 height: "270px",
                 position: "absolute",
                 zIndex: -1,
-                marginLeft: "3.2rem"
+                marginLeft: "4.2rem"
 
               }
             }}
@@ -120,7 +117,7 @@ const Login = () => {
               fontSize: "1.5rem",
               my: 1,
               '@media(max-width: 600px)': {
-                my: 0,
+                my: 0.5,
                 fontSize: "1rem"
               }
             }}>
@@ -206,7 +203,9 @@ const Login = () => {
                     Forget Password?
                   </Typography>
 
-                  <Box sx={{ textAlign: "center", marginTop: "0.5rem" }}>
+                  <Box sx={{ textAlign: "center", marginTop: "0.5rem", '@media(max-width: 600px)':{
+                         marginTop: "0.2rem"
+                  } }}>
                     <LoadButton
                       loading={loading}
                       type="submit"

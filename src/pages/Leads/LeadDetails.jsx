@@ -201,7 +201,7 @@ const LeadDetails = () => {
                 <Link target="_blank" to={lead?.whatsapp}>
                   <WhatsApp sx={{
                     color: "#25d366", cursor: "pointer", '@media(max-width: 600px)': {
-                      fontSize: "12px"
+                      fontSize: "23px"
                     }
                   }} />
                 </Link>

@@ -30,7 +30,9 @@ const EmailVarification = ({ handleClose }) => {
         <Divider
           sx={{ backgroundColor: "#FFC857", width: "13rem", margin: "auto" }}
         />
-        <Box sx={{ textAlign: "center ", marginTop: "1rem", width: "21rem" }}>
+        <Box sx={{ textAlign: "center ", marginTop: "1rem", width: "21rem", "@media(max-width: 600px)":{
+             width: "17rem", textAlign: "center"
+        } }}>
           <Formik
             initialValues={{
               email: "",
@@ -64,7 +66,9 @@ const EmailVarification = ({ handleClose }) => {
             {({ values, errors, handleChange, handleSubmit }) => (
               <form onSubmit={handleSubmit}>
                 <TextField
-                  sx={{ marginTop: "2rem" }}
+                  sx={{ marginTop: "2rem", "@media(max-width: 600px)":{
+                        marginTop: "1rem"
+                  } }}
                   label="Email"
                   size="small"
                   placeholder="Enter Email Address"
@@ -73,6 +77,7 @@ const EmailVarification = ({ handleClose }) => {
                   onChange={handleChange}
                   fullWidth
                   variant="outlined"
+                
                 />
                 <Typography
                   sx={{ color: "red", textAlign: "left", fontSize: "11px" }}
