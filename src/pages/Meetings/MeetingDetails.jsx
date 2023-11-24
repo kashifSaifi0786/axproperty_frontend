@@ -56,11 +56,9 @@ const MeetingDetails = () => {
           <Box
             sx={{
               fontWeight: 900,
-              fontSize: { xs: "0.8rem", sm: "1.5rem", md: "2.1rem" },
+              fontSize: { xs: "1.5rem", md: "2.1rem" },
             }}
           >
-            Meeting Details
-            <Breadcrumbs />
             Meeting Details
             <Breadcrumbs />
           </Box>
