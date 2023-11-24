@@ -162,7 +162,7 @@ const Login = () => {
                   style={{
                     display: "flex",
                     flexDirection: "column",
-                    gap: 16,
+                     gap: 16,
                   }}
                 >
                   <TextField
@@ -175,7 +175,10 @@ const Login = () => {
                     value={values.email}
                   />
                   {errors.email && touched.email && (
-                    <div style={{ color: "red" }}>{errors.email}</div>
+                    <Typography sx={{ color: "red", "@media(max-width: 600px)":{
+                        fontSize: "10px",
+                        marginTop: "-0.9rem"
+                    } }}>{errors.email}</Typography>
                   )}
                   <TextField
                     type="password"
@@ -187,7 +190,10 @@ const Login = () => {
                     value={values.password}
                   />
                   {errors.password && touched.password && (
-                    <div style={{ color: "red" }}>{errors.password}</div>
+                    <Typography sx={{ color: "red", "@media(max-width: 600px)":{
+                        fontSize: "10px",
+                        marginTop: "-0.9rem"
+                    } }}>{errors.password}</Typography>
                   )}
                   <Typography
                     onClick={handleForgetPassword}
