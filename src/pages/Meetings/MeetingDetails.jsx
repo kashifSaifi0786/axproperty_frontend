@@ -9,9 +9,11 @@ import BasicDialog from "../../components/BasicDialog";
 import Reschedule from "../../components/Meeting/Reschedule";
 import Conduct from "../../components/Meeting/Conduct";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+import dayjs from "dayjs";
 
 const MeetingDetails = () => {
   const { id } = useParams();
+  const todayDate = dayjs(Date.now()).format("DD/MM/YYYY");
   const [openreschedule, setRescheduleopen] = useState(false);
   const [openConduct, setOpenConduct] = useState(false);
   const [followUpId, setFollowUpId] = useState("");
@@ -59,9 +61,9 @@ const MeetingDetails = () => {
           >
             Meeting Details
             <Breadcrumbs />
+            Meeting Details
+            <Breadcrumbs />
           </Box>
-
-
 
           {auth?._id === meeting?.createdBy?._id ? (
             <Link to={`/bookings/addBooking?type=meeting&id=${meeting?._id}`}>
@@ -76,8 +78,8 @@ const MeetingDetails = () => {
                     width: "118px",
                     height: "40px",
                     padding: "3px",
-                    fontSize: "11px"
-                  }
+                    fontSize: "11px",
+                  },
                 }}
               >
                 Convert to Booking
@@ -455,19 +457,18 @@ const MeetingDetails = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: 2,
-
                     }}
                   >
-
                     :
-                    <Typography  sx={{
+                    <Typography
+                      sx={{
                         "@media(max-width: 600px)": {
                           fontSize: "0.8rem ",
                         },
-                      }}>{`${formatDate(
+                      }}
+                    >{`${formatDate(data?.scheduleDate)}, ${formatTime(
                       data?.scheduleDate
-                    )}, ${formatTime(data?.scheduleDate)}`}</Typography>
-
+                    )}`}</Typography>
                   </Grid>
                   <Grid
                     item
@@ -490,14 +491,18 @@ const MeetingDetails = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: 2,
-                      
                     }}
                   >
-                    :<Typography  sx={{
+                    :
+                    <Typography
+                      sx={{
                         "@media(max-width: 600px)": {
                           fontSize: "0.8rem ",
                         },
-                      }}>{data?.location}</Typography>
+                      }}
+                    >
+                      {data?.location}
+                    </Typography>
                   </Grid>
                   <Grid
                     item
@@ -520,14 +525,18 @@ const MeetingDetails = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: 2,
-                     
                     }}
                   >
-                    :<Typography  sx={{
+                    :
+                    <Typography
+                      sx={{
                         "@media(max-width: 600px)": {
                           fontSize: "0.8rem ",
                         },
-                      }}>{data?.remarks}</Typography>
+                      }}
+                    >
+                      {data?.remarks}
+                    </Typography>
                   </Grid>
                   <Grid
                     item
@@ -550,14 +559,18 @@ const MeetingDetails = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: 2,
-                     
                     }}
                   >
-                    :<Typography  sx={{
+                    :
+                    <Typography
+                      sx={{
                         "@media(max-width: 600px)": {
                           fontSize: "0.8rem ",
                         },
-                      }}>{meetingStatus[data?.status]}</Typography>
+                      }}
+                    >
+                      {meetingStatus[data?.status]}
+                    </Typography>
                   </Grid>
                   <Grid item xs={12} md={4}>
                     {isLastMeeting && auth?._id === meeting?.createdBy?._id && (
@@ -575,16 +588,17 @@ const MeetingDetails = () => {
                         >
                           Reschedule
                         </Button>
-                        {data?.status !== "conducted" && (
-                          <Button
-                            sx={{ ml: { xs: "auto", md: 1 } }}
-                            variant="contained"
-                            color="custom"
-                            onClick={() => handleConductOpen(data?._id)}
-                          >
-                            Conduct
-                          </Button>
-                        )}
+                        {data?.status !== "conducted" &&
+                          formatDate(data?.scheduleDate) === todayDate && (
+                            <Button
+                              sx={{ ml: { xs: "auto", md: 1 } }}
+                              variant="contained"
+                              color="custom"
+                              onClick={() => handleConductOpen(data?._id)}
+                            >
+                              Conduct
+                            </Button>
+                          )}
                       </Box>
                     )}
                   </Grid>
@@ -594,7 +608,7 @@ const MeetingDetails = () => {
           })}
         </Grid>
       </Box>
-    </Box >
+    </Box>
   );
 };
 
