@@ -47,7 +47,9 @@ const MainLayout = () => {
       navigate("/dashboard");
     }
     getData();
-  }, [auth, navigate, pathname, getData]);
+
+    //remove pathname from dependencies due to extra api calls
+  }, [auth, navigate, getData]);
 
   if (!auth) {
     navigate("/auth/login");

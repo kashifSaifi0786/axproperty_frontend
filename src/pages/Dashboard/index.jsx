@@ -5,7 +5,7 @@ import BasicTable from "../../components/BasicTable";
 import { formatDate } from "../../utils/commonMethods";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { statusObj } from "../../utils/menuItems";
+import { meetingStatus, statusObj } from "../../utils/menuItems";
 
 const leadColumns = [
   {
@@ -63,6 +63,10 @@ const MeetingColumns = [
   {
     field: "status",
     headerName: "Status",
+    valueGetter: (params) => {
+      const lastIndex = params.row.meetings?.length - 1;
+      return meetingStatus[params.row.meetings[lastIndex]?.status];
+    },
     minWidth: 120,
     flex: 1,
   },
@@ -77,24 +81,32 @@ const Dashboard = () => {
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
-      <Grid item xs={12}
+      <Grid
+        item
+        xs={12}
         sx={{
           fontWeight: 900,
-          fontSize: {xs: "1.5rem", md: "2.1rem"},
-          
-        }}>
+          fontSize: { xs: "1.5rem", md: "2.1rem" },
+        }}
+      >
         Dashboard
       </Grid>
       <Grid item xs={6} md={3}>
-        <Link to="/leads"><Card title={"Leads"} count={leads?.length || 0} /></Link>
+        <Link to="/leads">
+          <Card title={"Leads"} count={leads?.length || 0} />
+        </Link>
       </Grid>
       <Grid item xs={6} md={3}>
-        <Link to="/meetings"> <Card title={"Meetings"} count={meetings?.length || 0} /></Link>
-
+        <Link to="/meetings">
+          {" "}
+          <Card title={"Meetings"} count={meetings?.length || 0} />
+        </Link>
       </Grid>
       <Grid item xs={6} md={3}>
-        <Link to="/bookings"> <Card title={"Bookings"} count={bookings?.length || 0} /></Link>
-
+        <Link to="/bookings">
+          {" "}
+          <Card title={"Bookings"} count={bookings?.length || 0} />
+        </Link>
       </Grid>
       <Grid item xs={6} md={3}>
         <Card title={"Employes"} count={users?.length || 0} />

@@ -12,6 +12,9 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
+    setNotifications: (state, { payload }) => {
+      state.auth.notifications = payload;
+    },
     logout: (state) => {
       localStorage.removeItem("token");
       state.auth = null;
@@ -31,6 +34,6 @@ const authSlice = createSlice({
   },
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, setNotifications } = authSlice.actions;
 
 export default authSlice.reducer;
