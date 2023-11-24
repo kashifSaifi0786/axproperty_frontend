@@ -693,7 +693,7 @@ const BookingDetails = () => {
         <Grid item xs={12} md={4}>
           {/* Child grid */}
           <Grid container spacing={1}>
-            <Grid item xs={12} sx={{ fontWeight: {xs: 700, sm: 400, md: 400}, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"} }}>
+            <Grid item xs={12} sx={{ fontWeight: {xs: 700, sm: 400, md: 400}, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"}, marginTop:{xs: "5px"} }}>
               <Box
                 sx={{
                   borderBottom: {xs: `1px solid ${BORDER_COLOR}`, md: `2px solid ${BORDER_COLOR}`},
@@ -703,7 +703,7 @@ const BookingDetails = () => {
                 Commission Information
               </Box>
             </Grid>
-            <Grid item xs={4} sm={4} md={6} sx={{ fontWeight: 600, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"} }}>
+            <Grid item xs={4} sm={4} md={6} sx={{ fontWeight: 600, fontSize: {xs: "12px", sm: "1rem", md: "1.2rem"}, p:{xs: "9px"} }}>
               Total Commission
             </Grid>
             <Grid

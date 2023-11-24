@@ -54,15 +54,15 @@ const MeetingDetails = () => {
           <Box
             sx={{
               fontWeight: 900,
-              fontSize: { xs: "1rem", sm: "1.5rem", md: "2.1rem" },
+              fontSize: { xs: "0.8rem", sm: "1.5rem", md: "2.1rem" },
             }}
           >
-              Meeting Details
-             <Breadcrumbs /> 
+            Meeting Details
+            <Breadcrumbs />
           </Box>
-          
-          
-           
+
+
+
           {auth?._id === meeting?.createdBy?._id ? (
             <Link to={`/bookings/addBooking?type=meeting&id=${meeting?._id}`}>
               <Button
@@ -72,8 +72,11 @@ const MeetingDetails = () => {
                   color: "black",
                   fontWeight: "bold",
                   "&:hover": { bgcolor: "#BFBFBF" },
-                  "@media(max-width: 600px)":{
-                    width: "8rem"
+                  "@media(max-width: 600px)": {
+                    width: "118px",
+                    height: "40px",
+                    padding: "3px",
+                    fontSize: "11px"
                   }
                 }}
               >
@@ -95,7 +98,7 @@ const MeetingDetails = () => {
             sx={{
               fontWeight: "600",
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -110,7 +113,7 @@ const MeetingDetails = () => {
               alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -125,7 +128,7 @@ const MeetingDetails = () => {
                 sx={{
                   fontWeight: "600",
                   "@media(max-width: 600px)": {
-                    fontSize: "13px",
+                    fontSize: "0.8rem",
                   },
                 }}
               >
@@ -140,7 +143,7 @@ const MeetingDetails = () => {
                   alignItems: "center",
                   gap: 2,
                   "@media(max-width: 600px)": {
-                    fontSize: "13px",
+                    fontSize: "0.8rem",
                   },
                 }}
               >
@@ -157,7 +160,7 @@ const MeetingDetails = () => {
                 sx={{
                   fontWeight: "600",
                   "@media(max-width: 600px)": {
-                    fontSize: "13px",
+                    fontSize: "0.8rem",
                   },
                 }}
               >
@@ -172,7 +175,7 @@ const MeetingDetails = () => {
                   alignItems: "center",
                   gap: 2,
                   "@media(max-width: 600px)": {
-                    fontSize: "13px",
+                    fontSize: "0.8rem",
                   },
                 }}
               >
@@ -189,7 +192,7 @@ const MeetingDetails = () => {
                 sx={{
                   fontWeight: "600",
                   "@media(max-width: 600px)": {
-                    fontSize: "13px",
+                    fontSize: "0.8rem",
                   },
                 }}
               >
@@ -204,7 +207,7 @@ const MeetingDetails = () => {
                   alignItems: "center",
                   gap: 2,
                   "@media(max-width: 600px)": {
-                    fontSize: "13px",
+                    fontSize: "0.8rem",
                   },
                 }}
               >
@@ -223,7 +226,7 @@ const MeetingDetails = () => {
             sx={{
               fontWeight: "600",
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -238,7 +241,7 @@ const MeetingDetails = () => {
               alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -252,7 +255,7 @@ const MeetingDetails = () => {
             sx={{
               fontWeight: "600",
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -267,7 +270,7 @@ const MeetingDetails = () => {
               alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -280,7 +283,7 @@ const MeetingDetails = () => {
             sx={{
               fontWeight: "600",
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -295,7 +298,7 @@ const MeetingDetails = () => {
               alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -311,7 +314,7 @@ const MeetingDetails = () => {
             sx={{
               fontWeight: "600",
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -326,7 +329,7 @@ const MeetingDetails = () => {
               alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -339,7 +342,7 @@ const MeetingDetails = () => {
             sx={{
               fontWeight: "600",
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -354,7 +357,7 @@ const MeetingDetails = () => {
               alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -369,7 +372,7 @@ const MeetingDetails = () => {
             sx={{
               fontWeight: "600",
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -384,7 +387,7 @@ const MeetingDetails = () => {
               alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
-                fontSize: "13px",
+                fontSize: "0.8rem",
               },
             }}
           >
@@ -420,7 +423,7 @@ const MeetingDetails = () => {
             const isLastMeeting = index === meeting?.meetings?.length - 1;
             return (
               <Grid item key={index} xs={12}>
-                <Grid container spacing={4}>
+                <Grid container spacing={2}>
                   {meetings.length !== null ? (
                     <Grid
                       item
@@ -438,7 +441,7 @@ const MeetingDetails = () => {
                     sx={{
                       fontWeight: "600",
                       "@media(max-width: 600px)": {
-                        fontSize: "13px",
+                        fontSize: "0.8rem",
                       },
                     }}
                   >
@@ -452,12 +455,16 @@ const MeetingDetails = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: 2,
-                      "@media(max-width: 600px)": {
-                        fontSize: "13px",
-                      },
+
                     }}
                   >
-                    :<Typography>{formatDate(data?.scheduleDate)}</Typography>
+                    :<Typography
+                      sx={{
+                        "@media(max-width: 600px)": {
+                          fontSize: "0.8rem ",
+                        },
+                      }}
+                    >{formatDate(data?.scheduleDate)}</Typography>
                   </Grid>
                   <Grid
                     item
@@ -466,7 +473,7 @@ const MeetingDetails = () => {
                     sx={{
                       fontWeight: "600",
                       "@media(max-width: 600px)": {
-                        fontSize: "13px",
+                        fontSize: "0.8rem",
                       },
                     }}
                   >
@@ -480,12 +487,14 @@ const MeetingDetails = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: 2,
-                      "@media(max-width: 600px)": {
-                        fontSize: "13px",
-                      },
+                      
                     }}
                   >
-                    :<Typography>{data?.location}</Typography>
+                    :<Typography  sx={{
+                        "@media(max-width: 600px)": {
+                          fontSize: "0.8rem ",
+                        },
+                      }}>{data?.location}</Typography>
                   </Grid>
                   <Grid
                     item
@@ -494,7 +503,7 @@ const MeetingDetails = () => {
                     sx={{
                       fontWeight: "600",
                       "@media(max-width: 600px)": {
-                        fontSize: "13px",
+                        fontSize: "0.8rem",
                       },
                     }}
                   >
@@ -508,12 +517,14 @@ const MeetingDetails = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: 2,
-                      "@media(max-width: 600px)": {
-                        fontSize: "13px",
-                      },
+                     
                     }}
                   >
-                    :<Typography>{data?.remarks}</Typography>
+                    :<Typography  sx={{
+                        "@media(max-width: 600px)": {
+                          fontSize: "0.8rem ",
+                        },
+                      }}>{data?.remarks}</Typography>
                   </Grid>
                   <Grid
                     item
@@ -522,7 +533,7 @@ const MeetingDetails = () => {
                     sx={{
                       fontWeight: "600",
                       "@media(max-width: 600px)": {
-                        fontSize: "13px",
+                        fontSize: "0.8rem",
                       },
                     }}
                   >
@@ -536,12 +547,14 @@ const MeetingDetails = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: 2,
-                      "@media(max-width: 600px)": {
-                        fontSize: "13px",
-                      },
+                     
                     }}
                   >
-                    :<Typography>{meetingStatus[data?.status]}</Typography>
+                    :<Typography  sx={{
+                        "@media(max-width: 600px)": {
+                          fontSize: "0.8rem ",
+                        },
+                      }}>{meetingStatus[data?.status]}</Typography>
                   </Grid>
                   <Grid item xs={12} md={4}>
                     {isLastMeeting && auth?._id === meeting?.createdBy?._id && (
@@ -578,7 +591,7 @@ const MeetingDetails = () => {
           })}
         </Grid>
       </Box>
-    </Box>
+    </Box >
   );
 };
 
