@@ -7,21 +7,37 @@ import { toast } from "react-toastify";
 import { formatTime } from "../utils/commonMethods";
 import { FiberManualRecord } from "@mui/icons-material";
 import { setNotifications } from "../store/reducers/auth";
+import { useNavigate } from "react-router-dom";
 
-const Notification = () => {
+const Notification = ({handleClose}) => {
   const { auth } = useSelector((state) => state.auth);
+  const navigate = useNavigate()
   const dispatch = useDispatch();
 
-  const notificationSeen = async (notifyId) => {
+  
+   
+  const notificationSeen = async (notifyId, type, dataId) => {
     try {
       const { data } = await API_AXIOS.post(
         `${Apis.notificationSeenById}/${auth?._id}`,
-        { notifyId }
+        { notifyId, type, dataId }
       );
       toast.success(data);
+      /******check notification type **********/
+      if (type === 'lead') {
+        navigate(`/leads/${dataId}`)
+      } else if (type === 'meeting' ) {
+        navigate(`/meetings/${dataId}`)
+      } else if (type === 'booking') {
+        navigate(`/booking/${dataId}`)
+      }
+     
       getNotifications();
+      handleClose()
+      
+     
     } catch (err) {
-      toast.error(err.response.data);
+      toast.error(err?.response?.data);
     }
   };
 
@@ -38,7 +54,7 @@ const Notification = () => {
 
   return (
     <>
-      {auth?.Notifications?.length > 0 ? (
+      {auth?.notifications?.length > 0 ? (
         <Box
           sx={{
             borderRadius: "5px #FFC857",
@@ -55,10 +71,10 @@ const Notification = () => {
               }}
             />
           </Box>
-          {auth?.notifications?.map((message, index) => (
-            <React.Fragment key={message?._id}>
+          {auth?.notifications?.map((notification, index) => (
+            <React.Fragment key={notification?._id}>
               <Box
-                onClick={() => notificationSeen(message?._id)}
+                onClick={() => notificationSeen(notification?._id, notification?.type, notification?.dataId)}
                 key={index}
                 sx={{
                   display: "flex",
@@ -88,9 +104,9 @@ const Notification = () => {
                       textAlign: "center",
                     }}
                   >
-                    {message?.type?.charAt(0)?.toUpperCase()}
+                    {notification?.type?.charAt(0)?.toUpperCase()}
                   </Typography>
-                  {!message?.seen && (
+                  {!notification?.seen && (
                     <FiberManualRecord
                       sx={{
                         color: "green",
@@ -111,7 +127,7 @@ const Notification = () => {
                       color: "#000000",
                     }}
                   >
-                    {message?.type}
+                    {notification?.type}
                   </Typography>
                   <Box
                     sx={{
@@ -124,7 +140,7 @@ const Notification = () => {
                     <Typography
                       sx={{ fontSize: { xs: "8px", sm: "18px", md: "14px" } }}
                     >
-                      {message?.message}
+                      {notification?.message}
                     </Typography>
                     <Typography
                       sx={{
@@ -134,7 +150,7 @@ const Notification = () => {
                         color: "#000000",
                       }}
                     >
-                      {formatTime(message?.time)}
+                      {formatTime(notification?.time)}
                     </Typography>
                   </Box>
                 </Box>
