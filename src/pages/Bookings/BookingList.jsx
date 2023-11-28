@@ -158,11 +158,12 @@ const More = (params) => {
         <Link to={`/bookings/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
-        {auth?.role === "sup_admin" && (
-          <Link to={`/bookings/addBooking?type=booking&id=${params.row._id}`}>
-            <MenuItem>Edit</MenuItem>
-          </Link>
-        )}
+        {(auth?.role === "sup_admin" || params.row.createdBy === auth?._id) &&
+          params.row.status !== "approved" && (
+            <Link to={`/bookings/addBooking?type=booking&id=${params.row._id}`}>
+              <MenuItem>Edit</MenuItem>
+            </Link>
+          )}
       </Menu>
     </>
   );
