@@ -16,9 +16,9 @@ const UserList = () => {
 
   const columns = [
     {
-      field: "_id",
+      field: "customId",
       headerName: "Id",
-      minWidth: 150,
+      minWidth: 120,
       flex: 1,
     },
     {
