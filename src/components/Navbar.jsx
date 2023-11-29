@@ -25,7 +25,7 @@ const Navbar = () => {
               fontWeight: "bold",
               fontSize: "2.1rem",
               '@media(max-width: 600px)': {
-                fontSize: '1.5rem !important',
+                fontSize: '1.1rem !important',
               },
             }}>
               {auth?.name || "NA"}
@@ -34,7 +34,7 @@ const Navbar = () => {
               {types[auth?.role] || "NA"}
             </Box>
           </Box>
-          <Box sx={{ fontSize: 18 }}>{auth?.email || "NA"}</Box>
+          <Box sx={{ fontSize: 15 }}>{auth?.email || "NA"}</Box>
         </Box>
 
         <Box
