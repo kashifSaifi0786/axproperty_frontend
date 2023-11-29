@@ -11,30 +11,27 @@ import { useNavigate } from "react-router-dom";
 
 const Notification = ({ onClose }) => {
   const { auth } = useSelector((state) => state.auth);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   let lastDisplayedDate = null;
-
-
-
 
   const notificationSeen = async (notifyId, type) => {
     try {
       const { data } = await API_AXIOS.post(
         `${Apis.notificationSeenById}/${auth?._id}`,
-        { notifyId, type }
+        { notifyId }
       );
       // toast.success(data);
       /******check notification type **********/
-      if (type === 'Lead') {
-        navigate("/leads")
-      } else if (type === 'Meeting') {
-        navigate("/meetings")
-      } else if (type === 'Booking') {
-        navigate("/bookings")
+      if (type === "Lead") {
+        navigate("/leads");
+      } else if (type === "Meeting") {
+        navigate("/meetings");
+      } else if (type === "Booking") {
+        navigate("/bookings");
       }
       getNotifications();
-      onClose()
+      onClose();
     } catch (err) {
       toast.error(err?.response?.data);
     }
@@ -51,154 +48,164 @@ const Notification = ({ onClose }) => {
     }
   }, [auth, dispatch]);
 
-
   const formatNotificationDate = (notificationDateStr) => {
     const notificationDateTime = new Date(
-      notificationDateStr.split('/').reverse().join('-') + 'T00:00:00'
+      notificationDateStr.split("/").reverse().join("-") + "T00:00:00"
     );
     const currentDate = new Date();
     const timeDifference = currentDate - notificationDateTime;
     const oneDayInMilliseconds = 24 * 60 * 60 * 1000;
 
-
     if (timeDifference < oneDayInMilliseconds) {
-      return 'Today';
+      return "Today";
     } else if (timeDifference < 2 * oneDayInMilliseconds) {
-      return 'Yesterday';
+      return "Yesterday";
     } else {
       return notificationDateTime.toLocaleDateString();
     }
   };
-  
 
   return (
-    <Box sx={{p: {xs: "1rem 1rem", sm: "2rem 2rem"}}}>
-      {auth?.notifications?.length > 0 ? auth?.notifications?.map((notification, index) => {
-        const currentDate = formatDate(notification?.time);
-        const shouldDisplayDate = currentDate !== lastDisplayedDate;
-        lastDisplayedDate = currentDate;
-        return (
-          <Box
-            sx={{
-              borderRadius: "5px #FFC857",
-              p: { xs: "0rem 1rem ", sm: "0rem 1rem" },
-              // pb: {sm/""}
-              
-            }}
-          >
-            {shouldDisplayDate && (
-              <>
-                <Box sx={{ textAlign: "center" }}>
-                  <Typography sx={{ color: "#000000", fontSize: "1rem", fontWeight: "700" }}>
-                    {formatNotificationDate(currentDate)}
-                  </Typography>
-                  <Divider
-                    sx={{
-                      backgroundColor: "#FFC857",
-                      width: "70%",
-                      margin: "0 auto",
-                    }}
-                  />
-                </Box>
-              </>
-            )}
-            <React.Fragment key={notification?._id}>
-              <Box
-                onClick={() => notificationSeen(notification?._id, notification?.type)}
-                key={index}
-                sx={{
-                  display: "flex",
-                  gap: 2,
-                  cursor: "pointer",
-                  marginTop: "1rem",
-                  p: { xs: "2px", sm: "1px" },
-                }}
-              >
-                <Box
-                  sx={{
-                    position: "relative",
-                    borderRadius: "50%",
-                    width: "46px",
-                    height: "46px",
-                    backgroundColor: "#BFBFBF",
-                    justifyContent: "center",
-                    "@media(max-width: 600px)": {
-                      width: "25px",
-                      height: "25px",
-                    },
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      color: "#fff",
-                      fontSize: { xs: "15px", sm: "2rem", md: "1.8rem" },
-                      textAlign: "center",
-                    }}
-                  >
-                    {notification?.type?.charAt(0)?.toUpperCase()}
-                  </Typography>
-                  {!notification?.seen && (
-                    <FiberManualRecord
+    <Box sx={{ p: { xs: "1rem 1rem", sm: "2rem 2rem" } }}>
+      {auth?.notifications?.length > 0 ? (
+        auth?.notifications?.map((notification, index) => {
+          const currentDate = formatDate(notification?.time);
+          const shouldDisplayDate = currentDate !== lastDisplayedDate;
+          lastDisplayedDate = currentDate;
+          return (
+            <Box
+              key={notification?._id}
+              sx={{
+                borderRadius: "5px #FFC857",
+                p: { xs: "0rem 1rem ", sm: "0rem 1rem" },
+              }}
+            >
+              {shouldDisplayDate && (
+                <>
+                  <Box sx={{ textAlign: "center" }}>
+                    <Typography
                       sx={{
-                        color: "green",
-                        fontSize: "0.8rem",
-                        position: "absolute",
-                        top: 0,
-                        right: 0,
+                        color: "#000000",
+                        fontSize: "1rem",
+                        fontWeight: "700",
+                      }}
+                    >
+                      {formatNotificationDate(currentDate)}
+                    </Typography>
+                    <Divider
+                      sx={{
+                        backgroundColor: "#FFC857",
+                        width: "70%",
+                        margin: "0 auto",
                       }}
                     />
-                  )}
-                </Box>
-                <Box sx={{ flex: 1 }}>
-                  <Typography
-                    sx={{
-                      fontSize: { xs: "14px", sm: "18px", md: "1rem" },
-                      fontWeight: "700",
-                      lineHeight: "25.78px",
-                      color: "#000000",
-                    }}
-                  >
-                    {notification?.type}
-                  </Typography>
+                  </Box>
+                </>
+              )}
+              <React.Fragment key={notification?._id}>
+                <Box
+                  onClick={() =>
+                    notificationSeen(notification?._id, notification?.type)
+                  }
+                  key={index}
+                  sx={{
+                    display: "flex",
+                    gap: 2,
+                    cursor: "pointer",
+                    marginTop: "1rem",
+                    p: { xs: "2px", sm: "1px" },
+                  }}
+                >
                   <Box
                     sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      gap: 4,
-                      textAlign: "center",
+                      position: "relative",
+                      borderRadius: "50%",
+                      width: "46px",
+                      height: "46px",
+                      backgroundColor: "#BFBFBF",
+                      justifyContent: "center",
+                      "@media(max-width: 600px)": {
+                        width: "25px",
+                        height: "25px",
+                      },
                     }}
                   >
                     <Typography
-                      sx={{ fontSize: { xs: "12px", sm: "18px", md: "14px" } }}
+                      sx={{
+                        color: "#fff",
+                        fontSize: { xs: "15px", sm: "2rem", md: "1.8rem" },
+                        textAlign: "center",
+                      }}
                     >
-                      {notification?.message}
+                      {notification?.type?.charAt(0)?.toUpperCase()}
                     </Typography>
+                    {!notification?.seen && (
+                      <FiberManualRecord
+                        sx={{
+                          color: "green",
+                          fontSize: "0.8rem",
+                          position: "absolute",
+                          top: 0,
+                          right: 0,
+                        }}
+                      />
+                    )}
+                  </Box>
+                  <Box sx={{ flex: 1 }}>
                     <Typography
                       sx={{
-                        lineHeight: "16.41px",
-                        fontSize: "11px",
+                        fontSize: { xs: "14px", sm: "18px", md: "1rem" },
                         fontWeight: "700",
+                        lineHeight: "25.78px",
                         color: "#000000",
                       }}
                     >
-                      {formatTime(notification?.time)}
+                      {notification?.type}
                     </Typography>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: 4,
+                        textAlign: "center",
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontSize: { xs: "12px", sm: "18px", md: "14px" },
+                        }}
+                      >
+                        {notification?.message}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          lineHeight: "16.41px",
+                          fontSize: "11px",
+                          fontWeight: "700",
+                          color: "#000000",
+                        }}
+                      >
+                        {formatTime(notification?.time)}
+                      </Typography>
+                    </Box>
                   </Box>
                 </Box>
-              </Box>
-              <Divider sx={{ backgroundColor: "#131313", marginTop: "0.6rem" }} />
-            </React.Fragment>
-
-          </Box>
-        )
-
-      }) : (
+                <Divider
+                  sx={{ backgroundColor: "#131313", marginTop: "0.6rem" }}
+                />
+              </React.Fragment>
+            </Box>
+          );
+        })
+      ) : (
         <Box
           sx={{
             textAlign: "center",
           }}
         >
-          <Typography sx={{ fontSize: "1.1rem", fontWeight: 550, textAlign: "center" }}>
+          <Typography
+            sx={{ fontSize: "1.1rem", fontWeight: 550, textAlign: "center" }}
+          >
             Empty
           </Typography>
         </Box>
