@@ -244,7 +244,7 @@ const AddLead = () => {
                     onChange={handleChange}
                     onBlur={handleBlur}
                     name="whatsapp"
-                    label="WhatsApp Link"
+                    label="WhatsApp Number"
                     placeholder="Please enter whatsapp number with country code"
                     fullWidth
                     size="small"

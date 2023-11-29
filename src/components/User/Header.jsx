@@ -15,9 +15,15 @@ const Header = () => {
         mb: 2,
       }}
     >
-      <Box sx={{ fontWeight: 900, fontSize: { xs: "1.5rem", md: "2rem" }, marginTop: { xs: "5px", md: "15px" } }}>Users
+
+      {(auth?.role === "manager" || auth?.role === "team_lead") ? (
+        <Box sx={{ fontWeight: 900, fontSize: { xs: "1.5rem", md: "2rem" }, marginTop: { xs: "5px", md: "15px" } }}>Teams
+          {/* <Breadcrumbs /> */}
+        </Box>
+
+      ) : (<Box sx={{ fontWeight: 900, fontSize: { xs: "1.5rem", md: "2rem" }, marginTop: { xs: "5px", md: "15px" } }}>Users
         <Breadcrumbs />
-      </Box>
+      </Box>)}
       <Box
         sx={{
           display: "flex",
@@ -26,8 +32,8 @@ const Header = () => {
           '@media(max-width: 600px)': {
             marginBottom: "10px",
             marginLeft: "-23px"
-            
-          
+
+
           }
         }}>
         {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
