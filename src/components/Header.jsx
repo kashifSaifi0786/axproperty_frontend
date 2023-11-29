@@ -45,9 +45,10 @@ const Header = () => {
   const { auth } = useSelector((state) => state.auth);
   const { pathname } = useLocation();
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [notificationopen, setNotificationOpen] = React.useState(null);
   const [openChangePassword, setopenChangePassword] = useState(false)
-  const [openNotification, setopenNotification] = useState(false)
   const open = Boolean(anchorEl);
+  const openNotification = Boolean(notificationopen)
   const [opendilog, setOpendilog] = React.useState(false);
 
   const handleClick = (event) => {
@@ -56,6 +57,16 @@ const Header = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  /********notification Menu *******/
+  const handleClickNotification = (event) => {
+    setNotificationOpen(event.currentTarget);
+  };
+  const handleCloseNotification = () => {
+    setNotificationOpen(null);
+  };
+
+
 
   const handleClickOpendilog = () => {
     setOpendilog(true);
@@ -79,19 +90,7 @@ const Header = () => {
   const changepasswordClose = () => {
     setopenChangePassword(false);
   }
-  /******************Notification ************/
-
-  const handleNotification = () => {
-    setopenNotification(true)
-  }
-
-  const handleNotificationClose = () => {
-    setopenNotification(false)
-
-  }
-
-
-
+  
   return (
     <Box sx={{ background: "#010006", color: "white", p: "1.5rem", mb: 1 }}>
       <Box
@@ -108,10 +107,28 @@ const Header = () => {
         </Box>
 
         <Box>
-          <Notifications onClick={handleNotification} sx={{ width: 30, height: 30, cursor: "pointer" }} />
-          <BasicDialog open={openNotification} handleClose={handleNotificationClose} >
-            <Notification handleClose={handleNotificationClose} />
-          </BasicDialog>
+          <Notifications onClick={handleClickNotification} sx={{ width: 30, height: 30, cursor: "pointer" }} />
+          <Menu
+            id="basic-menu"
+            anchorEl={notificationopen}
+            open={openNotification}
+            onClose={handleCloseNotification}
+            transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+            MenuListProps={{
+              'aria-labelledby': 'basic-menu',
+            }}
+            PaperProps={{
+              style: {
+                 width: 500,
+                
+              },
+              
+            }}
+           
+          >
+            <Notification onClose={handleCloseNotification} />
+          </Menu>
           <MiscellaneousServices
             onClick={handleClick}
             sx={{ width: 30, height: 30, ml: 2, cursor: "pointer" }}
@@ -153,8 +170,8 @@ const Header = () => {
             <Link to="/dashboard"> <Logo /></Link>
             <Link to="/dashboard"> <Box sx={{ fontWeight: "bold", fontSize: "1.5rem" }}>AXP Connect</Box></Link>
           </Box>
-          <Box sx={{display: "flex", gap: 2}}>
-            <Notifications onClick={handleNotification} sx={{ width: 30, height: 30, cursor: "pointer", marginTop: "7px" }} />
+          <Box sx={{ display: "flex", gap: 2 }}>
+            <Notifications onClick={handleClickNotification} sx={{ width: 30, height: 30, cursor: "pointer", marginTop: "7px" }} />
             <Box sx={{ marginTop: "7px" }}>
               <MenuIcon onClick={handleClickOpendilog}
                 sx={{

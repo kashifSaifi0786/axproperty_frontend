@@ -1,41 +1,40 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { Box, Typography, Divider } from "@mui/material";
 import { API_AXIOS } from "../http/interceptor";
 import Apis from "../utils/apis";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import { formatTime } from "../utils/commonMethods";
+import { formatTime, formatDate } from "../utils/commonMethods";
 import { FiberManualRecord } from "@mui/icons-material";
 import { setNotifications } from "../store/reducers/auth";
 import { useNavigate } from "react-router-dom";
 
-const Notification = ({handleClose}) => {
+const Notification = ({ onClose }) => {
   const { auth } = useSelector((state) => state.auth);
   const navigate = useNavigate()
   const dispatch = useDispatch();
+  let lastDisplayedDate = null;
 
-  
-   
-  const notificationSeen = async (notifyId, type, dataId) => {
+
+
+
+  const notificationSeen = async (notifyId, type) => {
     try {
       const { data } = await API_AXIOS.post(
         `${Apis.notificationSeenById}/${auth?._id}`,
-        { notifyId, type, dataId }
+        { notifyId, type }
       );
-      toast.success(data);
+      // toast.success(data);
       /******check notification type **********/
-      if (type === 'lead') {
-        navigate(`/leads/${dataId}`)
-      } else if (type === 'meeting' ) {
-        navigate(`/meetings/${dataId}`)
-      } else if (type === 'booking') {
-        navigate(`/booking/${dataId}`)
+      if (type === 'Lead') {
+        navigate("/leads")
+      } else if (type === 'Meeting') {
+        navigate("/meetings")
+      } else if (type === 'Booking') {
+        navigate("/bookings")
       }
-     
       getNotifications();
-      handleClose()
-      
-     
+      onClose()
     } catch (err) {
       toast.error(err?.response?.data);
     }
@@ -52,35 +51,67 @@ const Notification = ({handleClose}) => {
     }
   }, [auth, dispatch]);
 
+
+  const formatNotificationDate = (notificationDateStr) => {
+    const notificationDateTime = new Date(
+      notificationDateStr.split('/').reverse().join('-') + 'T00:00:00'
+    );
+    const currentDate = new Date();
+    const timeDifference = currentDate - notificationDateTime;
+    const oneDayInMilliseconds = 24 * 60 * 60 * 1000;
+
+
+    if (timeDifference < oneDayInMilliseconds) {
+      return 'Today';
+    } else if (timeDifference < 2 * oneDayInMilliseconds) {
+      return 'Yesterday';
+    } else {
+      return notificationDateTime.toLocaleDateString();
+    }
+  };
+  
+
   return (
-    <>
-      {auth?.notifications?.length > 0 ? (
-        <Box
-          sx={{
-            borderRadius: "5px #FFC857",
-            p: { xs: "2px", sm: "1rem" },
-          }}
-        >
-          <Box sx={{ textAlign: "center" }}>
-            <Typography sx={{ color: "#000000" }}>Notifications</Typography>
-            <Divider
-              sx={{
-                backgroundColor: "#FFC857",
-                width: "70%",
-                margin: "0 auto",
-              }}
-            />
-          </Box>
-          {auth?.notifications?.map((notification, index) => (
+    <Box sx={{p: {xs: "1rem 1rem", sm: "2rem 2rem"}}}>
+      {auth?.notifications?.length > 0 ? auth?.notifications?.map((notification, index) => {
+        const currentDate = formatDate(notification?.time);
+        const shouldDisplayDate = currentDate !== lastDisplayedDate;
+        lastDisplayedDate = currentDate;
+        return (
+          <Box
+            sx={{
+              borderRadius: "5px #FFC857",
+              p: { xs: "0rem 1rem ", sm: "0rem 1rem" },
+              // pb: {sm/""}
+              
+            }}
+          >
+            {shouldDisplayDate && (
+              <>
+                <Box sx={{ textAlign: "center" }}>
+                  <Typography sx={{ color: "#000000", fontSize: "1rem", fontWeight: "700" }}>
+                    {formatNotificationDate(currentDate)}
+                  </Typography>
+                  <Divider
+                    sx={{
+                      backgroundColor: "#FFC857",
+                      width: "70%",
+                      margin: "0 auto",
+                    }}
+                  />
+                </Box>
+              </>
+            )}
             <React.Fragment key={notification?._id}>
               <Box
-                onClick={() => notificationSeen(notification?._id, notification?.type, notification?.dataId)}
+                onClick={() => notificationSeen(notification?._id, notification?.type)}
                 key={index}
                 sx={{
                   display: "flex",
                   gap: 2,
                   cursor: "pointer",
-                  p: { xs: "2px", sm: "1rem" },
+                  marginTop: "1rem",
+                  p: { xs: "2px", sm: "1px" },
                 }}
               >
                 <Box
@@ -121,7 +152,7 @@ const Notification = ({handleClose}) => {
                 <Box sx={{ flex: 1 }}>
                   <Typography
                     sx={{
-                      fontSize: { xs: "10px", sm: "18px", md: "1rem" },
+                      fontSize: { xs: "14px", sm: "18px", md: "1rem" },
                       fontWeight: "700",
                       lineHeight: "25.78px",
                       color: "#000000",
@@ -138,7 +169,7 @@ const Notification = ({handleClose}) => {
                     }}
                   >
                     <Typography
-                      sx={{ fontSize: { xs: "8px", sm: "18px", md: "14px" } }}
+                      sx={{ fontSize: { xs: "12px", sm: "18px", md: "14px" } }}
                     >
                       {notification?.message}
                     </Typography>
@@ -155,26 +186,24 @@ const Notification = ({handleClose}) => {
                   </Box>
                 </Box>
               </Box>
-              <Divider sx={{ backgroundColor: "#131313" }} />
+              <Divider sx={{ backgroundColor: "#131313", marginTop: "0.6rem" }} />
             </React.Fragment>
-          ))}
-        </Box>
-      ) : (
+
+          </Box>
+        )
+
+      }) : (
         <Box
           sx={{
-            width: "20rem",
             textAlign: "center",
-            "@media(max-width: 600px)": {
-              width: "15rem",
-            },
           }}
         >
-          <Typography sx={{ fontSize: "1.2rem", fontWeight: 700 }}>
+          <Typography sx={{ fontSize: "1.1rem", fontWeight: 550, textAlign: "center" }}>
             Empty
           </Typography>
         </Box>
       )}
-    </>
+    </Box>
   );
 };
 
