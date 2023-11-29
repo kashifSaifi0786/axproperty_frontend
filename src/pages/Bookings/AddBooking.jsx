@@ -62,6 +62,10 @@ const AddBooking = () => {
     commissionPerc: 0,
     date: dayjs(Date.now()),
     inputStatus: "",
+    paymentProof: "",
+    passport: "",
+    emiratesID: "",
+    visa: "",
 
     agents: [],
   });
@@ -77,7 +81,14 @@ const AddBooking = () => {
           date: dayjs(rest.date),
           commissionPerc: (rest?.commission / rest?.total) * 100,
           passbackPerc: (rest?.passback / rest?.total) * 100,
+          agents: booking.agents?.map((ag) => ({
+            _id: ag._id,
+            commission: ag.commission,
+            commissionPerc: (ag.commission / booking.commission) * 100,
+          })),
         });
+        console.log(booking.agents);
+        setAgentCounts(booking.agents?.map((ag, index) => index + 1));
       }
     }
   }, [type, id, bookings]);
@@ -164,42 +175,25 @@ const AddBooking = () => {
             formData.append("visa", visa);
 
             try {
-              const { data } = await API_AXIOS_MULTIPART.post(
-                Apis.booking,
-                formData
-              );
+              if (type === "booking" && id) {
+                const { data } = await API_AXIOS_MULTIPART.post(
+                  `${Apis.booking}/updateBookingById/${values._id}`,
+                  formData
+                );
+                toast.success(data);
+              } else {
+                const { data } = await API_AXIOS_MULTIPART.post(
+                  Apis.booking,
+                  formData
+                );
+                toast.success(data);
+              }
               dispatch(getBookigs());
-              toast.success(data);
               navigate("/bookings");
             } catch (err) {
               toast.error(err.response.data || "Something went wrong");
             }
-            // try {
-            // if (type === "meeting" && id) {
-            //   const { data } = await axios.put(
-            //     `http://localhost:5000/api/meeting/updateMeetingById/${id}`,
-            //     {
-            //       ...values,
-            //     },
-            //     {
-            //       headers: {
-            //         token: `Bearer ${localStorage.getItem("token")}`,
-            //       },
-            //     }
-            //   );
 
-            //   toast.success(data);
-            // } else {
-            //     const { data } = await API_AXIOS.post(Apis.meeting, {
-            //       ...values,
-            //     });
-            //     toast.success(data);
-            //     // }
-            //     dispatch(getMeetings());
-            //     navigate("/meetings");
-            //   } catch (err) {
-            //     toast.error(err.response.data || "Something went wrong");
-            //   }
             setLoading(false);
           }}
         >
@@ -563,6 +557,7 @@ const AddBooking = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Client Information
                 </Grid>
+                {console.log(values)}
                 <Grid item xs={12} sm={6} md={4}>
                   <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
                     Passport
@@ -681,7 +676,7 @@ const AddBooking = () => {
                       <Grid container spacing={4}>
                         <Grid item xs={12} sm={6} md={3}>
                           <BasicSelect
-                            value={values.agents[index]?._id}
+                            value={values.agents[index]?._id || ""}
                             name={"agents"}
                             label={"Agents"}
                             size="small"
