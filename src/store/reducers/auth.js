@@ -13,7 +13,11 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     setNotifications: (state, { payload }) => {
+      const userInfo = JSON.parse(localStorage.getItem("info"));
+
+      userInfo.notifications = payload;
       state.auth.notifications = payload;
+      localStorage.setItem("info", JSON.stringify(userInfo));
     },
     logout: (state) => {
       localStorage.removeItem("token");
