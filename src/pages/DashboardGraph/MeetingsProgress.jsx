@@ -1,50 +1,103 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Box, Typography, CircularProgress } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import { useSelector } from "react-redux";
+import dayjs from "dayjs";
+
+/********circular Progress size***********/
+let radius = 50;
+const diameter = radius * 2;
+let strokeWidth = 7;
 
 const meeting = [
-  { value: "Monthly", label: "Monthly" },
-  { value: "Weekly", label: "Weekly" },
-  { value: "Yearly", label: "Yearly" },
+  { value: "weekly", label: "Weekly" },
+  { value: "monthly", label: "Monthly" },
+  { value: "yearly", label: "Yearly" },
 ];
 
 const MeetingsProgress = () => {
-  const [selectedValue, setSelectedValue] = useState("");
+  const [selectedValue, setSelectedValue] = useState("weekly");
   const [scheduledPercentage, setScheduledPercentage] = useState(0);
   const [conductedPercentage, setConductedPercentage] = useState(0);
   const [reScheduledPercentage, setReScheduledPercentage] = useState(0);
-  // const [monthly, setMonthly] = useState(0);
-  // const [weekly, setWeekly] = useState(0);
-  // const [yearly, setYearly] = useState(0);
+
   const { meetings } = useSelector((state) => state.meetings);
 
   const handleSelectChange = (event) => {
     setSelectedValue(event.target.value);
+    // meetingCalculate(event.target.value);
   };
 
-  
-   
+  const meetingCalculate = useCallback(
+    (type) => {
+      const date = dayjs(Date.now());
+      const totalMeetings = meetings?.filter((meet) => {
+        if (
+          type === "weekly" &&
+          date.diff(dayjs(meet.scheduleDate), "week") === 0
+        ) {
+          return meet;
+        }
+        if (
+          type === "monthly" &&
+          date.diff(dayjs(meet.scheduleDate), "month") === 0
+        ) {
+          return meet;
+        }
+        if (
+          type === "yearly" &&
+          date.diff(dayjs(meet.scheduleDate), "year") === 0
+        ) {
+          return meet;
+        }
+        return false;
+      });
+
+      const scheduled = totalMeetings?.filter(
+        (meet) =>
+          meet?.meetings?.length > 0 &&
+          meet?.meetings[meet?.meetings?.length - 1]?.status === "schedule"
+      );
+      const schedulePerc = (
+        (scheduled?.length / totalMeetings?.length) *
+        100
+      )?.toFixed(2);
+
+      const conducted = totalMeetings.filter(
+        (meet) =>
+          meet?.meetings?.length > 0 &&
+          meet?.meetings[meet?.meetings?.length - 1]?.status === "conducted"
+      );
+      const conductedPerc = (
+        (conducted?.length / totalMeetings?.length) *
+        100
+      )?.toFixed(2);
+
+      const reschedule = totalMeetings.filter(
+        (meet) =>
+          meet?.meetings?.length > 0 &&
+          meet?.meetings[meet?.meetings?.length - 1]?.status === "reschedule"
+      );
+      const reschedulePerc = (
+        (reschedule?.length / totalMeetings?.length) *
+        100
+      )?.toFixed(2);
+
+      setScheduledPercentage(isNaN(schedulePerc) ? 0 : parseInt(schedulePerc));
+      setConductedPercentage(
+        isNaN(conductedPerc) ? 0 : parseInt(conductedPerc)
+      );
+      setReScheduledPercentage(
+        isNaN(reschedulePerc) ? 0 : parseInt(reschedulePerc)
+      );
+    },
+    [meetings]
+  );
 
   useEffect(() => {
-    const scheduled = meetings.filter(item => item?.meetings?.length > 0 && item?.meetings[item?.meetings?.length - 1]?.status === 'schedule');
-    const conducted = meetings.filter(item => item?.meetings?.length > 0 && item?.meetings[item?.meetings?.length - 1]?.status === 'conducted');
-    const reschedule = meetings.filter(item => item?.meetings?.length > 0 && item?.meetings[item?.meetings?.length - 1]?.status === 'reschedule');
-    
+    meetingCalculate(selectedValue);
+  }, [meetingCalculate, selectedValue]);
 
-    setScheduledPercentage(((scheduled?.length / meetings?.length) * 100).toFixed(2));
-    setConductedPercentage(((conducted?.length / meetings?.length) * 100).toFixed(2));
-    setReScheduledPercentage(((reschedule?.length / meetings?.length) * 100).toFixed(2));
-  }, [meetings]);
-
-  
-  /********circular Progress size***********/
-  let radius = 50;
-  const diameter = radius * 2;
-  let strokeWidth = 7;
-
-   
-  
   return (
     <>
       <Box
@@ -73,8 +126,8 @@ const MeetingsProgress = () => {
             Meetings
           </Typography>
           <BasicSelect
-            name="Monthly"
-            label={"Monthly"}
+            name="selectedValue"
+            label={"Meeting"}
             handleChange={handleSelectChange}
             size="small"
             value={selectedValue}

@@ -1,58 +1,87 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Box, Typography, CircularProgress } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import { useSelector } from "react-redux";
+import dayjs from "dayjs";
 
+/********circular Progress size***********/
+
+let radius = 50;
+const diameter = radius * 2;
+
+let strokeWidth = 7;
 
 const booking = [
-  { value: "Monthly", label: "Monthly" },
   { value: "weekly", label: "Weekly" },
-  { value: "Yearly", label: "Yearly" },
+  { value: "monthly", label: "Monthly" },
+  { value: "yearly", label: "Yearly" },
 ];
 
 const BookingsGraph = () => {
-  const [values, setValues] = useState("");
+  const [selectedValue, setSelectedValue] = useState("weekly");
   const [approvedPercentage, setApprovedPercentage] = useState(0);
   const [pendingPercentage, setPendingPercentage] = useState(0);
   const [rejectedPercentage, setRejectedPercentage] = useState(0);
-  // const [monthly, setMonthly] = useState(0);
-  // const [weekly, setWeekly] = useState(0);
-  // const [yearly, setYearly] = useState(0);
+
   const { bookings } = useSelector((state) => state.bookings);
 
-  
+  const bookingCalculate = useCallback(
+    (type) => {
+      const date = dayjs(Date.now());
+      const totalBookings = bookings?.filter((meet) => {
+        if (
+          type === "weekly" &&
+          date.diff(dayjs(meet.createdAt), "week") === 0
+        ) {
+          return meet;
+        }
+        if (
+          type === "monthly" &&
+          date.diff(dayjs(meet.createdAt), "month") === 0
+        ) {
+          return meet;
+        }
+        if (
+          type === "yearly" &&
+          date.diff(dayjs(meet.createdAt), "year") === 0
+        ) {
+          return meet;
+        }
+        return false;
+      });
 
-  
+      const approved = totalBookings?.filter(
+        (booking) => booking?.status === "approved"
+      )?.length;
+      const approvedPerc = ((approved / totalBookings?.length) * 100)?.toFixed(
+        2
+      );
 
+      const pending = totalBookings?.filter(
+        (booking) => booking?.status === "pending"
+      )?.length;
+      const pendingPerc = ((pending / totalBookings?.length) * 100)?.toFixed(2);
+      const rejected = totalBookings?.filter(
+        (booking) => booking?.status === "rejected"
+      )?.length;
+      const rejectedPerc = ((rejected / totalBookings?.length) * 100)?.toFixed(
+        2
+      );
 
-
+      setApprovedPercentage(isNaN(approvedPerc) ? 0 : parseInt(approvedPerc));
+      setPendingPercentage(isNaN(pendingPerc) ? 0 : parseInt(pendingPerc));
+      setRejectedPercentage(isNaN(rejectedPerc) ? 0 : parseInt(rejectedPerc));
+    },
+    [bookings]
+  );
 
   useEffect(() => {
-    const approved = bookings?.filter(
-      (booking) => booking?.status === "approved"
-    )?.length;
-    const pending = bookings?.filter(
-      (booking) => booking?.status === "pending"
-    )?.length;
-    const rejected = bookings?.filter(
-      (booking) => booking?.status === "rejected"
-    )?.length;
-
-    setApprovedPercentage(((approved / bookings?.length) * 100).toFixed(2));
-    setPendingPercentage(((pending / bookings?.length) * 100).toFixed(2));
-    setRejectedPercentage(((rejected / bookings?.length) * 100).toFixed(2));
-  }, [bookings]);
+    bookingCalculate(selectedValue);
+  }, [bookingCalculate, selectedValue]);
 
   const handleChange = (event) => {
-    setValues(event.target.value);
+    setSelectedValue(event.target.value);
   };
-
-  /********circular Progress size***********/
-
-  let radius = 50;
-  const diameter = radius * 2;
-
-  let strokeWidth = 7;
 
   return (
     <>
@@ -82,9 +111,9 @@ const BookingsGraph = () => {
             Bookings
           </Typography>
           <BasicSelect
-            name={"monthly"}
-            label={"Monthly"}
-            value={values}
+            name={"selectedValue"}
+            label={"Booking"}
+            value={selectedValue}
             handleChange={handleChange}
             size="small"
             items={booking}
@@ -140,7 +169,7 @@ const BookingsGraph = () => {
             <Box position="relative" display="inline-flex">
               <CircularProgress
                 variant="determinate"
-                value={pendingPercentage}
+                value={rejectedPercentage}
                 thickness={strokeWidth}
                 size={diameter}
                 style={{ color: "#CF0000" }}
@@ -160,7 +189,7 @@ const BookingsGraph = () => {
                     fontWeight: "600",
                     fontSize: { xs: "15px", sm: "22.4px" },
                   }}
-                >{`${pendingPercentage || 0}%`}</div>
+                >{`${rejectedPercentage || 0}%`}</div>
               </Box>
             </Box>
             <Typography
@@ -179,7 +208,7 @@ const BookingsGraph = () => {
             <Box position="relative" display="inline-flex">
               <CircularProgress
                 variant="determinate"
-                value={rejectedPercentage}
+                value={pendingPercentage}
                 thickness={strokeWidth}
                 size={diameter}
                 style={{ color: "#FEDB32" }}
@@ -200,7 +229,7 @@ const BookingsGraph = () => {
                     fontWeight: "600",
                     fontSize: { xs: "15px", sm: "20.18px" },
                   }}
-                >{`${rejectedPercentage || 0}%`}</div>
+                >{`${pendingPercentage || 0}%`}</div>
               </Box>
             </Box>
             <Typography
