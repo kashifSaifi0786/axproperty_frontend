@@ -42,10 +42,10 @@ const AddMeeting = () => {
   const { users } = useSelector((state) => state.users);
   const { meetings } = useSelector((state) => state.meetings);
   const { leads } = useSelector((state) => state.leads);
+  //below two status used for autocomplete
+  const [leadVal, setLeadVal] = useState(null);
   const [inputValue, setInputValue] = React.useState("");
-  // const leads = useSelector((state) =>
-  //   state.leads.leads.filter((lead) => lead.assign?._id === auth?._id)
-  // );
+
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     lead: "",
@@ -69,11 +69,16 @@ const AddMeeting = () => {
     }
   }, [auth, leads]);
 
+  const modifiedLeads = useMemo(() => {
+    return selectedLeads.map((lead) => ({ id: lead._id, label: lead.name }));
+  }, [selectedLeads]);
+
   useEffect(() => {
     if (type === "lead" && id) {
       const lead = leads.find((lead) => lead._id === id);
       if (lead) {
         setLead(lead);
+        setLeadVal({ id: lead._id, label: lead.name });
         setValues((state) => ({
           ...state,
           lead: lead._id,
@@ -87,6 +92,7 @@ const AddMeeting = () => {
         const { createdBy, lead, meetings: meets, ...rest } = meeting;
         const firstMeet = meets[0] || {};
         setLead(lead);
+        setLeadVal({ id: lead?._id, label: lead?.name });
         setValues({
           ...rest,
           lead: lead?._id,
@@ -106,10 +112,6 @@ const AddMeeting = () => {
       )
       .map((user) => ({ value: user._id, label: user.name }));
   };
-
-  const modifiedLeads = useMemo(() => {
-    return selectedLeads.map((lead) => ({ value: lead._id, label: lead.name }));
-  }, [selectedLeads]);
 
   return (
     <>
@@ -178,7 +180,7 @@ const AddMeeting = () => {
                   Meeting Details
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  <BasicSelect
+                  {/* <BasicSelect
                     name="lead"
                     label={"Lead"}
                     size="small"
@@ -196,40 +198,36 @@ const AddMeeting = () => {
                       setFieldValue("self", lead?.self ? true : false);
                     }}
                     items={modifiedLeads}
-                  />
-                  {/* <Autocomplete
-                    size="small"
-                    value={modifiedLeads.find((lead) => lead.value === values.lead) || null}
+                  /> */}
+                  <Autocomplete
+                    value={leadVal}
                     onChange={(event, newValue) => {
-                      setFieldValue("lead", newValue?.value || "");
+                      setLeadVal(newValue);
+                      setFieldValue("lead", newValue?.id || "");
+                      const lead =
+                        leads.find((lead) => lead._id === newValue?.id) || {};
+                      setLead(lead);
+                      if (lead?.assign?.role === "agent") {
+                        setFieldValue("agents", [lead.assign._id]);
+                      } else {
+                        setFieldValue("agents", []);
+                      }
+                      setFieldValue("self", lead?.self ? true : false);
                     }}
                     inputValue={inputValue}
                     onInputChange={(event, newInputValue) => {
                       setInputValue(newInputValue);
                     }}
-                    id="combo-box-demo"
+                    id="controllable-states-demo"
                     options={modifiedLeads}
-                    renderOption={(props, option) => (
-                      <Box
-                        component="li"
-                        sx={{
-                          display: "flex",
-                          alignItems: "end",
-                          justifyContent: "space-between",
-                        }}
-                        {...props}
-                      >
-                        <Box>{option.label}</Box>
-                        
-                      </Box>
-                    )}
                     isOptionEqualToValue={(option, value) => {
-                      return value.id === option.id || value.id === "";
+                      return value?.id === option.id || value?.id === "";
                     }}
-                    renderInput={(params) => <TextField {...params} label="Leads" />}
-
-                  /> */}
-
+                    size="small"
+                    renderInput={(params) => (
+                      <TextField {...params} label="Lead" />
+                    )}
+                  />
                   {errors.lead && touched.lead ? (
                     <Box sx={{ color: "red" }}>{errors.lead}</Box>
                   ) : null}

@@ -123,6 +123,30 @@ const MeetingList = () => {
           setRowSelectionModel(newRowSelectionModel);
         }}
         rowSelectionModel={rowSelectionModel}
+        sx={{
+          "& .schedule": {
+            backgroundColor: "#b9d5ff91",
+            color: "#1a3e72",
+          },
+          "& .reschedule": {
+            backgroundColor: "#ff943975",
+            color: "#1a3e72",
+          },
+          "& .conducted": {
+            backgroundColor: "#ECFFDC",
+            color: "#1a3e72",
+          },
+        }}
+        getRowClassName={(params) => {
+          const lastIndex = params.row.meetings?.length - 1;
+          if (params.row.meetings[lastIndex]?.status === "schedule") {
+            return "schedule";
+          } else if (params.row.meetings[lastIndex]?.status === "reschedule") {
+            return "reschedule";
+          } else if (params.row.meetings[lastIndex]?.status === "conducted") {
+            return "conducted";
+          }
+        }}
       />
       <ConfirmDialog
         open={openDelete}

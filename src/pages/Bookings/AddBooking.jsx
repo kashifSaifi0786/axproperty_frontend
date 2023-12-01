@@ -35,6 +35,16 @@ const AddBooking = () => {
   const [loading, setLoading] = useState(false);
   const [agentCounts, setAgentCounts] = useState([]);
   //autocompelete
+  const [meetingVal, setMeetingVal] = useState(
+    type === "meeting"
+      ? meetings
+          ?.filter((meet) => meet._id === id)
+          ?.map((meet) => ({
+            id: meet._id,
+            label: `${meet.lead?.clientName}(${meet.clientAddress})`,
+          }))[0] || null
+      : null
+  );
   const [inputValue, setInputValue] = React.useState("");
   //files
   const [paymentProofFile, setPaymentProofFile] = useState([]);
@@ -104,14 +114,14 @@ const AddBooking = () => {
   const modifiedMeetings = useMemo(() => {
     if (auth?.role === "sup_admin") {
       return meetings.map((meet) => ({
-        value: meet._id,
+        id: meet._id,
         label: `${meet.lead?.clientName}(${meet.clientAddress})`,
       }));
     }
     return meetings
       .filter((meet) => meet.createdBy?._id === auth?._id)
       .map((meet) => ({
-        value: meet._id,
+        id: meet._id,
         label: `${meet.lead?.clientName}(${meet.clientAddress})`,
       }));
   }, [meetings, auth]);
@@ -244,7 +254,7 @@ const AddBooking = () => {
                   Unit Information
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  <BasicSelect
+                  {/* <BasicSelect
                     name="meeting"
                     label={"Meeting"}
                     size="small"
@@ -263,18 +273,18 @@ const AddBooking = () => {
                       // setFieldValue("self", lead?.self ? true : false);
                     }}
                     items={modifiedMeetings}
-                  />
-                  {/* <Autocomplete
-                    size="small"
-                    value={modifiedMeetings.find((meeting) => meeting.value === values.meeting) || null}
+                  /> */}
+                  <Autocomplete
+                    value={meetingVal}
                     onChange={(event, newValue) => {
-                      setFieldValue("meeting", newValue?.value || "");
+                      setMeetingVal(newValue);
+                      setFieldValue("meeting", newValue?.id || "");
                     }}
                     inputValue={inputValue}
                     onInputChange={(event, newInputValue) => {
                       setInputValue(newInputValue);
                     }}
-                    id="combo-box-demo"
+                    id="controllable-states-demo"
                     options={modifiedMeetings}
                     renderOption={(props, option) => (
                       <Box
@@ -285,17 +295,19 @@ const AddBooking = () => {
                           justifyContent: "space-between",
                         }}
                         {...props}
+                        key={option.id}
                       >
-                        <Box>{option.label}</Box>
-
+                        {option.label}
                       </Box>
                     )}
                     isOptionEqualToValue={(option, value) => {
-                      return value.id === option.id || value.id === "";
+                      return value?.id === option.id || value?.id === "";
                     }}
-                    renderInput={(params) => <TextField {...params} label="Meeting" />}
-
-                  /> */}
+                    size="small"
+                    renderInput={(params) => (
+                      <TextField {...params} label="Meeting" />
+                    )}
+                  />
                   {errors.meeting && touched.meeting ? (
                     <Box sx={{ color: "red" }}>{errors.meeting}</Box>
                   ) : null}
@@ -557,7 +569,6 @@ const AddBooking = () => {
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Client Information
                 </Grid>
-                {console.log(values)}
                 <Grid item xs={12} sm={6} md={4}>
                   <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
                     Passport
