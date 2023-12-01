@@ -6,6 +6,9 @@ import { formatDate } from "../../utils/commonMethods";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { meetingStatus, statusObj } from "../../utils/menuItems";
+import BookingsProgress from "../DashboardGraph/BookingsProgress";
+import MeetingsProgress from "../DashboardGraph/MeetingsProgress";
+import CommissionGraph from "../DashboardGraph/CommissionGraph";
 
 const leadColumns = [
   {
@@ -110,6 +113,22 @@ const Dashboard = () => {
       </Grid>
       <Grid item xs={6} md={3}>
         <Card title={"Employes"} count={users?.length || 0} />
+      </Grid>
+
+      <Grid item xs={12} md={6}>
+        <Grid container rowSpacing={4} columnSpacing={2}>
+          <Grid item xs={12} md={12}>
+            <BookingsProgress />
+          </Grid>
+          <Grid item xs={12} md={12}>
+            <MeetingsProgress />
+          </Grid>
+
+        </Grid>
+
+      </Grid>
+      <Grid item xs={12} md={6}>
+        <CommissionGraph />
       </Grid>
 
       <Grid item xs={12} md={6}>
