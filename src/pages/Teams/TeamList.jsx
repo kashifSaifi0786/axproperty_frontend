@@ -1,4 +1,4 @@
-import { Box, Menu, MenuItem,Typography } from "@mui/material";
+import { Box, Menu, MenuItem, Typography } from "@mui/material";
 import React, { useState } from "react";
 import Header from "../../components/User/Header";
 import BasicTable from "../../components/BasicTable";
@@ -14,9 +14,7 @@ import { getTeams } from "../../store/reducers/team";
 const TeamList = () => {
   const { teams } = useSelector((state) => state.teams);
 
- 
   const columns = [
-    { field: "_id", headerName: "ID", minWidth: 150, flex: 1 },
     {
       field: "name",
       headerName: "Name",
@@ -146,7 +144,6 @@ const ViewAgentsName = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
 
-
   const handleViewAgent = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -154,14 +151,17 @@ const ViewAgentsName = (params) => {
     setAnchorEl(null);
   };
 
-
-
   return (
     <>
       <Box sx={{ cursor: "pointer", display: "flex", gap: 1 }}>
         <p>{params.row.agents.length}</p>
-        <Box onClick={handleViewAgent}  sx={{ borderBottom: "1.4px dotted black"}}> View</Box>
-        
+        <Box
+          onClick={handleViewAgent}
+          sx={{ borderBottom: "1.4px dotted black" }}
+        >
+          {" "}
+          View
+        </Box>
       </Box>
       <Menu
         id="basic-menu"
@@ -177,24 +177,21 @@ const ViewAgentsName = (params) => {
             return (
               <>
                 <Box key={index} sx={{ display: "flex", gap: 1 }}>
-                  <Typography sx={{fontSize: "1rem"}}>{index + 1}.</Typography>
-                  <Typography sx={{ fontSize: "1rem", fontWeight: 500}} > {agent?.name}</Typography>
+                  <Typography sx={{ fontSize: "1rem" }}>
+                    {index + 1}.
+                  </Typography>
+                  <Typography sx={{ fontSize: "1rem", fontWeight: 500 }}>
+                    {" "}
+                    {agent?.name}
+                  </Typography>
                 </Box>
               </>
-            )
+            );
           })}
-
         </Box>
-
-
       </Menu>
-
     </>
   );
-
-
-}
-
-
+};
 
 export default TeamList;

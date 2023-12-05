@@ -44,8 +44,6 @@ const MeetingList = () => {
   };
 
   const columns = [
-    { field: "_id", headerName: "ID", minWidth: 150, flex: 1 },
-
     {
       field: "clientName",
       headerName: "Client Name",
