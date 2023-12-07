@@ -101,7 +101,7 @@ const CommissionGraph = () => {
             <Typography
               sx={{ fontSize: { xs: "12px", sm: "16px" }, color: "#000000" }}
             >
-              {totalPrice}
+              {totalPrice ? totalPrice : null}
             </Typography>
           </Box>
         </Box>
