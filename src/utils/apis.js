@@ -23,6 +23,7 @@ const Apis = {
   meetingConduct: baseUrl + "meeting/conductById",
   notificationSeenById: baseUrl + "user/notificationSeenById",
   getNotificationById: baseUrl + "user/getNotificationById",
+  getCommissionData: baseUrl + "booking/getCommissionData",
 };
 
 export default Apis;

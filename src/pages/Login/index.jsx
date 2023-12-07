@@ -31,7 +31,6 @@ const Login = () => {
     setForget(false);
   };
 
-
   return (
     <Box sx={{ height: "100vh" }}>
       <AuthBack />
@@ -56,15 +55,14 @@ const Login = () => {
               boxShadow: "2px 3px 14px 0px #00000026",
               borderRadius: 3,
               zIndex: -1,
-              '@media(max-width: 600px)': {
+              "@media(max-width: 600px)": {
                 marginTop: "-4rem",
                 width: "270px",
                 height: "270px",
                 position: "absolute",
                 zIndex: -1,
-                marginLeft: "4.2rem"
-
-              }
+                marginLeft: "4.2rem",
+              },
             }}
           ></Box>
           <Box
@@ -73,12 +71,11 @@ const Login = () => {
               flexDirection: "column",
               gap: 2,
               alignItems: "center",
-              '@media(max-width: 600px)': {
+              "@media(max-width: 600px)": {
                 marginTop: "-100px",
                 display: "flex",
                 flexDirection: "column",
-              }
-
+              },
             }}
           >
             {/* <img
@@ -103,27 +100,24 @@ const Login = () => {
                 "@media(max-width: 600px)": {
                   height: "40px",
                   width: "60px",
-
-                }
-
+                },
               }}
               component={"img"}
               src={Logo}
+            ></Typography>
+            <Box
+              sx={{
+                fontWeight: "bold",
+                fontSize: "1.5rem",
+                my: 1,
+                "@media(max-width: 600px)": {
+                  my: 0.5,
+                  fontSize: "1rem",
+                },
+              }}
             >
-
-            </Typography>
-            <Box sx={{
-              fontWeight: "bold",
-              fontSize: "1.5rem",
-              my: 1,
-              '@media(max-width: 600px)': {
-                my: 0.5,
-                fontSize: "1rem"
-              }
-            }}>
               Login
             </Box>
-
 
             <Formik
               initialValues={{ email: "", password: "" }}
@@ -162,7 +156,7 @@ const Login = () => {
                   style={{
                     display: "flex",
                     flexDirection: "column",
-                     gap: 16,
+                    gap: 16,
                   }}
                 >
                   <TextField
@@ -175,10 +169,17 @@ const Login = () => {
                     value={values.email}
                   />
                   {errors.email && touched.email && (
-                    <Typography sx={{ color: "red", "@media(max-width: 600px)":{
-                        fontSize: "10px",
-                        marginTop: "-0.9rem"
-                    } }}>{errors.email}</Typography>
+                    <Typography
+                      sx={{
+                        color: "red",
+                        "@media(max-width: 600px)": {
+                          fontSize: "10px",
+                          marginTop: "-0.9rem",
+                        },
+                      }}
+                    >
+                      {errors.email}
+                    </Typography>
                   )}
                   <TextField
                     type="password"
@@ -190,10 +191,17 @@ const Login = () => {
                     value={values.password}
                   />
                   {errors.password && touched.password && (
-                    <Typography sx={{ color: "red", "@media(max-width: 600px)":{
-                        fontSize: "10px",
-                        marginTop: "-0.9rem"
-                    } }}>{errors.password}</Typography>
+                    <Typography
+                      sx={{
+                        color: "red",
+                        "@media(max-width: 600px)": {
+                          fontSize: "10px",
+                          marginTop: "-0.9rem",
+                        },
+                      }}
+                    >
+                      {errors.password}
+                    </Typography>
                   )}
                   <Typography
                     onClick={handleForgetPassword}
@@ -209,9 +217,15 @@ const Login = () => {
                     Forget Password?
                   </Typography>
 
-                  <Box sx={{ textAlign: "center", marginTop: "0.5rem", '@media(max-width: 600px)':{
-                         marginTop: "0.2rem"
-                  } }}>
+                  <Box
+                    sx={{
+                      textAlign: "center",
+                      marginTop: "0.5rem",
+                      "@media(max-width: 600px)": {
+                        marginTop: "0.2rem",
+                      },
+                    }}
+                  >
                     <LoadButton
                       loading={loading}
                       type="submit"
