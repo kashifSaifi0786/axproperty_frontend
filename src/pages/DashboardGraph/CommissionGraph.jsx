@@ -137,8 +137,6 @@ const CommissionGraph = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontWeight: "bold",
-                fontSize: "2rem",
               }}
             >
               No Data Found
