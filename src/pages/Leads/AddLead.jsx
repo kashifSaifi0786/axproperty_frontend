@@ -1,4 +1,11 @@
-import { Box, Grid, MenuItem, Select, TextField, Typography } from "@mui/material";
+import {
+  Box,
+  Grid,
+  MenuItem,
+  Select,
+  TextField,
+  Typography,
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
@@ -63,9 +70,13 @@ const AddLead = () => {
   };
 
   return (
-    <> 
-      <Typography sx={{fontSize: "30px",fontWeight: "800", lineHeight: "39.84px"}}>Leads</Typography>
-       <Breadcrumbs/>
+    <>
+      <Typography
+        sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}
+      >
+        Leads
+      </Typography>
+      <Breadcrumbs />
       {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
         <AddBulk />
       ) : null}
@@ -77,10 +88,9 @@ const AddLead = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
-          '@media(max-width: 600px)':{
-             p: "18px"
-          }
-         
+          "@media(max-width: 600px)": {
+            p: "18px",
+          },
         }}
       >
         <Formik
@@ -184,10 +194,10 @@ const AddLead = () => {
                         name="code"
                         sx={{ minWidth: "4rem" }}
                       >
-                        <MenuItem value="+1">+1 (USA)</MenuItem>
-                        <MenuItem value="+44">+44 (UK)</MenuItem>
-                        <MenuItem value="+91">+91 (IN)</MenuItem>
-                        <MenuItem value="+971">+971 (UAE)</MenuItem>
+                        <MenuItem value="1">+1 (USA)</MenuItem>
+                        <MenuItem value="44">+44 (UK)</MenuItem>
+                        <MenuItem value="91">+91 (IN)</MenuItem>
+                        <MenuItem value="971">+971 (UAE)</MenuItem>
                         {/* Add more country codes as needed */}
                       </Select>
                       <TextField

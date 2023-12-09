@@ -83,12 +83,14 @@ const MeetingsProgress = () => {
         100
       )?.toFixed(2);
 
-      setScheduledPercentage(isNaN(schedulePerc) ? 0 : parseInt(schedulePerc));
+      setScheduledPercentage(
+        isNaN(schedulePerc) ? 0 : parseFloat(schedulePerc)
+      );
       setConductedPercentage(
-        isNaN(conductedPerc) ? 0 : parseInt(conductedPerc)
+        isNaN(conductedPerc) ? 0 : parseFloat(conductedPerc)
       );
       setReScheduledPercentage(
-        isNaN(reschedulePerc) ? 0 : parseInt(reschedulePerc)
+        isNaN(reschedulePerc) ? 0 : parseFloat(reschedulePerc)
       );
     },
     [meetings]
