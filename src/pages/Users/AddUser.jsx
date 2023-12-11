@@ -6,20 +6,23 @@ import { userTypeArr } from "../../utils/menuItems";
 import { Formik } from "formik";
 import { UserSchema } from "../../utils/validation";
 import { API_AXIOS } from "../../http/interceptor";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getUsers } from "../../store/reducers/user";
 import Apis from "../../utils/apis";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-
 const AddUser = () => {
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get("id");
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { users } = useSelector((state) => state.users);
+  const user = users.find((user) => user._id === id) || {};
   const [values, setValues] = useState({
-    name: "",
-    email: "",
-    role: "",
+    name: user?.name || "",
+    email: user?.email || "",
+    role: user?.role || "",
   });
 
   return (
@@ -32,9 +35,9 @@ const AddUser = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
-          '@media(max-width: 600px)':{
-            p: "18px"
-          }
+          "@media(max-width: 600px)": {
+            p: "18px",
+          },
         }}
       >
         <Formik
@@ -42,9 +45,19 @@ const AddUser = () => {
           validationSchema={UserSchema}
           onSubmit={async (values) => {
             try {
-              const { data } = await API_AXIOS.post(Apis.users, values);
+              if (id) {
+                const { data } = await API_AXIOS.post(
+                  `${Apis.userUpdateById}/${id}`,
+                  values
+                );
 
-              toast.success("User created successfully");
+                toast.success(data);
+              } else {
+                await API_AXIOS.post(Apis.users, values);
+
+                toast.success("User created successfully");
+              }
+
               dispatch(getUsers());
               navigate("/users");
             } catch (err) {

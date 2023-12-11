@@ -84,6 +84,9 @@ const LeadList = () => {
     {
       field: "clientName",
       headerName: "Client Name",
+      renderCell: (params) => (
+        <Link to={`/leads/${params.row._id}`}>{params.row.clientName}</Link>
+      ),
       minWidth: 120,
       flex: 1,
     },
@@ -209,7 +212,7 @@ const LeadList = () => {
               auth?.role === "sub_admin" ||
               auth?.role === "sr_manager") && (
               <IconButton
-                sx={{ ml: {xs: "0px", md: 1} }}
+                sx={{ ml: { xs: "0px", md: 1 } }}
                 color="custom"
                 onClick={handleClickOpen}
               >
