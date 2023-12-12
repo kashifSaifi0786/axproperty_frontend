@@ -147,6 +147,8 @@ const LeadList = () => {
     {
       field: "assign",
       headerName: "Assigned",
+      valueFormatter: ({ value }) =>
+        `${value?.name}(${userTypes[value?.role]})`,
       renderCell: (params) => (
         <Box>
           {params.row.assign?.name}

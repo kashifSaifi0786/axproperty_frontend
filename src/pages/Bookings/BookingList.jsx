@@ -82,6 +82,18 @@ const BookingsList = () => {
       flex: 1,
     },
     {
+      field: "commission",
+      headerName: "Total Commission",
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      minWidth: 100,
+      flex: 1,
+    },
+    {
       field: "action",
       headerName: "Action",
       renderCell: (params) => <More {...params} />,

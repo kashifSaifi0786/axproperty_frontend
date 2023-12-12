@@ -175,17 +175,13 @@ const ViewAgentsName = (params) => {
         <Box sx={{ padding: "1rem" }}>
           {params?.formattedValue.map((agent, index) => {
             return (
-              <>
-                <Box key={index} sx={{ display: "flex", gap: 1 }}>
-                  <Typography sx={{ fontSize: "1rem" }}>
-                    {index + 1}.
-                  </Typography>
-                  <Typography sx={{ fontSize: "1rem", fontWeight: 500 }}>
-                    {" "}
-                    {agent?.name}
-                  </Typography>
-                </Box>
-              </>
+              <Box key={agent?._id} sx={{ display: "flex", gap: 1 }}>
+                <Typography sx={{ fontSize: "1rem" }}>{index + 1}.</Typography>
+                <Typography sx={{ fontSize: "1rem", fontWeight: 500 }}>
+                  {" "}
+                  {agent?.name}
+                </Typography>
+              </Box>
             );
           })}
         </Box>
