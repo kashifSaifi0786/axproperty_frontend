@@ -2,6 +2,7 @@ import {
   Autocomplete,
   Box,
   Button,
+  CircularProgress,
   IconButton,
   Menu,
   MenuItem,
@@ -32,6 +33,7 @@ const LeadList = () => {
   const { auth } = useSelector((state) => state.auth);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
 
   // useEffect(() => {
@@ -60,6 +62,7 @@ const LeadList = () => {
   };
 
   const handleDelete = async () => {
+    setLoading(true);
     try {
       const { data } = await API_AXIOS.post(
         Apis.deleteLeadsByIds,
@@ -72,6 +75,7 @@ const LeadList = () => {
     } catch (err) {
       toast.error(err?.response?.data || err);
     }
+    setLoading(false);
   };
 
   const columns = [
@@ -250,6 +254,7 @@ const LeadList = () => {
         title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
         handleConfirm={handleDelete}
+        loading={loading}
         handleClose={() => {
           handleClose();
           setOpenDelete(false);
@@ -303,6 +308,7 @@ const AssignForm = ({ leads, handleClose }) => {
   const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
+  const [loading, setLoading] = useState(false);
   const [srManager, setSrManager] = useState("");
   const [value, setValue] = React.useState("");
   const [inputValue, setInputValue] = React.useState("");
@@ -377,6 +383,7 @@ const AssignForm = ({ leads, handleClose }) => {
       assign: value?.id || srManager,
       data: leads,
     });
+    setLoading(true);
     try {
       const { data } = await API_AXIOS.put(Apis.leadAssignById, {
         srManager: auth?.role === "sr_manager" ? auth?._id : srManager,
@@ -390,6 +397,7 @@ const AssignForm = ({ leads, handleClose }) => {
     } catch (err) {
       toast.error(err?.response?.data || err);
     }
+    setLoading(false);
   };
 
   return (
@@ -445,7 +453,9 @@ const AssignForm = ({ leads, handleClose }) => {
         renderInput={(params) => <TextField {...params} label="Users" />}
       />
 
-      <Button onClick={handleSubmit}>Save</Button>
+      <Button disabled={loading} onClick={handleSubmit}>
+        {loading ? <CircularProgress size={24} /> : "Save"}
+      </Button>
     </Box>
   );
 };
