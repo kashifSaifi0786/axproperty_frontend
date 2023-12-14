@@ -17,9 +17,11 @@ const BookingsList = () => {
   const { auth } = useSelector((state) => state.auth);
   const { bookings } = useSelector((state) => state.bookings);
   const [openDelete, setOpenDelete] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
 
   const handleDelete = async () => {
+    setLoading(true);
     try {
       const { data } = await API_AXIOS.post(
         Apis.deleteBookingsById,
@@ -32,6 +34,7 @@ const BookingsList = () => {
     } catch (err) {
       toast.error(err?.response?.data || err);
     }
+    setLoading(false);
   };
 
   const handleOpenDelete = () => {
@@ -127,18 +130,12 @@ const BookingsList = () => {
         rowSelectionModel={rowSelectionModel}
       />
       <ConfirmDialog
-        open={false}
-        title={`Are you sure, you want to delete`}
-        actionButtonLabel={"Delete"}
-        handleConfirm={() => {}}
-        handleClose={() => {}}
-      />
-      <ConfirmDialog
         open={openDelete}
         title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
         handleConfirm={handleDelete}
         handleClose={() => setOpenDelete(false)}
+        loading={loading}
       />
     </Box>
   );

@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Box, Typography, Divider } from "@mui/material";
 import { API_AXIOS } from "../http/interceptor";
 import Apis from "../utils/apis";
@@ -8,12 +8,21 @@ import { formatTime, formatDate } from "../utils/commonMethods";
 import { FiberManualRecord } from "@mui/icons-material";
 import { setNotifications } from "../store/reducers/auth";
 import { useNavigate } from "react-router-dom";
+import { io } from "socket.io-client";
+
+// const socket = io("http://localhost:5000");
 
 const Notification = ({ onClose }) => {
   const { auth } = useSelector((state) => state.auth);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   let lastDisplayedDate = null;
+
+  // useEffect(() => {
+  //   socket.connect();
+  //   console.log("hii");
+  //   socket.on("notify", getNotifications);
+  // }, []);
 
   const notificationSeen = async (notifyId, type) => {
     try {
