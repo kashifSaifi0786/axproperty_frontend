@@ -17,10 +17,12 @@ const MeetingList = () => {
   const dispatch = useDispatch();
   const { meetings } = useSelector((state) => state.meetings);
   const { auth } = useSelector((state) => state.auth);
+  const [loading, setLoading] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
 
   const handleDelete = async () => {
+    setLoading(true);
     try {
       const { data } = await API_AXIOS.post(
         Apis.deleteMeetingsById,
@@ -33,6 +35,7 @@ const MeetingList = () => {
     } catch (err) {
       toast.error(err?.response?.data || err);
     }
+    setLoading(false);
   };
 
   const handleOpen = () => {
@@ -150,6 +153,7 @@ const MeetingList = () => {
         open={openDelete}
         title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
+        loading={loading}
         handleConfirm={handleDelete}
         handleClose={() => setOpenDelete(false)}
       />

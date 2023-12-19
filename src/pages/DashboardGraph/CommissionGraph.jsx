@@ -3,7 +3,6 @@ import { Box, Typography } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import {
   Bar,
-  CartesianGrid,
   ResponsiveContainer,
   BarChart,
   Tooltip,
@@ -101,7 +100,7 @@ const CommissionGraph = () => {
             <Typography
               sx={{ fontSize: { xs: "12px", sm: "16px" }, color: "#000000" }}
             >
-              {totalPrice ? totalPrice : null}
+              {totalPrice ? `${totalPrice} AED` : null}
             </Typography>
           </Box>
         </Box>
@@ -113,7 +112,6 @@ const CommissionGraph = () => {
                 data={data[selectedValue] || []}
                 dot={false}
               >
-                <CartesianGrid />
                 <XAxis
                   dataKey={
                     selectedValue === "lastWeekDailyCommission"
@@ -123,13 +121,12 @@ const CommissionGraph = () => {
                       : "year"
                   }
                 />
-                <YAxis axisLine={false} />
+                <YAxis />
                 <Tooltip />
                 <Bar
                   dataKey={"totalCommission"}
                   fill="#363062"
-                  radius={[20, 20, 0, 0]}
-                  maxBarSize={20}
+                  maxBarSize={28}
                 />
               </BarChart>
             </ResponsiveContainer>
@@ -140,8 +137,6 @@ const CommissionGraph = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontWeight: "bold",
-                fontSize: "2rem",
               }}
             >
               No Data Found

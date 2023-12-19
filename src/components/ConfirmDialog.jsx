@@ -1,6 +1,6 @@
 import React from "react";
 import BasicDialog from "./BasicDialog";
-import { Box, Button } from "@mui/material";
+import { Box, Button, CircularProgress } from "@mui/material";
 
 const ConfirmDialog = ({
   open,
@@ -8,6 +8,7 @@ const ConfirmDialog = ({
   handleConfirm,
   handleClose,
   actionButtonLabel,
+  loading,
 }) => {
   return (
     <BasicDialog open={open} handleClose={handleClose}>
@@ -22,8 +23,13 @@ const ConfirmDialog = ({
             justifyContent: "space-between",
           }}
         >
-          <Button variant="contained" color="error" onClick={handleConfirm}>
-            {actionButtonLabel}
+          <Button
+            variant="contained"
+            color="error"
+            onClick={handleConfirm}
+            disabled={loading}
+          >
+            {loading ? <CircularProgress size={25} /> : actionButtonLabel}
           </Button>
           <Button variant="contained" onClick={handleClose}>
             Cancel

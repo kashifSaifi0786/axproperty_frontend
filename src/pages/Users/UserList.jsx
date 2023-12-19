@@ -10,6 +10,7 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { MoreVert } from "@mui/icons-material";
+import { Link } from "react-router-dom";
 
 const UserList = () => {
   const { users } = useSelector((state) => state.users);
@@ -64,6 +65,7 @@ const UserList = () => {
 
 const More = (params) => {
   const dispatch = useDispatch();
+  const { auth } = useSelector((state) => state.auth);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const [openDialog, setOpenDialog] = useState(false);
@@ -95,6 +97,10 @@ const More = (params) => {
     }
   };
 
+  if (auth?.role !== "sup_admin" && auth?.role !== "sub_admin") {
+    return null;
+  }
+
   return (
     <>
       <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
@@ -108,6 +114,10 @@ const More = (params) => {
         }}
       >
         <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+
+        <MenuItem>
+          <Link to={`/users/addUser?id=${params.row?._id}`}>Edit</Link>
+        </MenuItem>
       </Menu>
       <ConfirmDialog
         open={openDialog}

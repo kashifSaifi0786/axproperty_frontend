@@ -68,9 +68,9 @@ const BookingsGraph = () => {
         2
       );
 
-      setApprovedPercentage(isNaN(approvedPerc) ? 0 : parseInt(approvedPerc));
-      setPendingPercentage(isNaN(pendingPerc) ? 0 : parseInt(pendingPerc));
-      setRejectedPercentage(isNaN(rejectedPerc) ? 0 : parseInt(rejectedPerc));
+      setApprovedPercentage(isNaN(approvedPerc) ? 0 : parseFloat(approvedPerc));
+      setPendingPercentage(isNaN(pendingPerc) ? 0 : parseFloat(pendingPerc));
+      setRejectedPercentage(isNaN(rejectedPerc) ? 0 : parseFloat(rejectedPerc));
     },
     [bookings]
   );

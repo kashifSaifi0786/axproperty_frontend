@@ -37,8 +37,8 @@ const LeadDetails = () => {
 
   const handleSubmit = async () => {
     try {
-      const { data } = await API_AXIOS.put(
-        `${Apis.leadUpdateById}${lead._id}`,
+      const { data } = await API_AXIOS.post(
+        `${Apis.statusUpdateById}${lead._id}`,
         values
       );
 
@@ -53,9 +53,7 @@ const LeadDetails = () => {
   return (
     <Box>
       <Header />
-      <Box sx={{ bgcolor: "#FCFAFA", p: {xs: "1rem", md: "1.8rem"}
-        
-      } }>
+      <Box sx={{ bgcolor: "#FCFAFA", p: { xs: "1rem", md: "1.8rem" } }}>
         <Box
           sx={{
             display: "flex",
@@ -64,7 +62,7 @@ const LeadDetails = () => {
             mb: 2,
           }}
         >
-          <Box sx={{ fontWeight: 700, fontSize:{xs: "1rem", md:"1.7rem"} }}>
+          <Box sx={{ fontWeight: 700, fontSize: { xs: "1rem", md: "1.7rem" } }}>
             Lead Information
           </Box>
           {auth?._id === lead?.assign?._id && (
@@ -84,17 +82,21 @@ const LeadDetails = () => {
           )}
         </Box>
 
-        <Grid container spacing= {{xs: 2, md: 4}}>
+        <Grid container spacing={{ xs: 2, md: 4 }}>
           <Grid item xs={12} sx={{ fontWeight: 300, fontSize: "1.3rem" }}>
             Client Details
           </Grid>
-          <Grid item xs={4} md={2}
+          <Grid
+            item
+            xs={4}
+            md={2}
             sx={{
               fontWeight: "600",
-              '@media(max-width: 600px)': {
+              "@media(max-width: 600px)": {
                 fontSize: "12px",
-              }
-            }}>
+              },
+            }}
+          >
             Name
           </Grid>
           <Grid
@@ -102,19 +104,27 @@ const LeadDetails = () => {
             xs={8}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
                 fontSize: "12px",
-              
-              }
+              },
             }}
           >
             : <Box>{lead?.name}</Box>
           </Grid>
-          <Grid item xs={4} md={2} sx={{
-            fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "12px",
-            }
-          }}>
+          <Grid
+            item
+            xs={4}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
+            }}
+          >
             Client Name
           </Grid>
           <Grid
@@ -122,20 +132,29 @@ const LeadDetails = () => {
             xs={8}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "12px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
             }}
           >
             : <Box>{lead?.clientName}</Box>
           </Grid>
           {lead?.clientMobile && (
             <>
-              <Grid item xs={4} md={2} sx={{
-                fontWeight: "600", '@media(max-width: 600px)': {
-                  fontSize: "12px"
-                }
-              }}>
+              <Grid
+                item
+                xs={4}
+                md={2}
+                sx={{
+                  fontWeight: "600",
+                  "@media(max-width: 600px)": {
+                    fontSize: "12px",
+                  },
+                }}
+              >
                 Mobile Number
               </Grid>
               <Grid
@@ -143,9 +162,12 @@ const LeadDetails = () => {
                 xs={8}
                 md={10}
                 sx={{
-                  display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                    fontSize: "12px"
-                  }
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                  "@media(max-width: 600px)": {
+                    fontSize: "12px",
+                  },
                 }}
               >
                 : <Box>{lead?.clientMobile}</Box>
@@ -154,11 +176,17 @@ const LeadDetails = () => {
           )}
           {lead?.clientEmail && (
             <>
-              <Grid item xs={4} md={2} sx={{
-                fontWeight: "600", '@media(max-width: 600px)': {
-                  fontSize: "12px"
-                }
-              }}>
+              <Grid
+                item
+                xs={4}
+                md={2}
+                sx={{
+                  fontWeight: "600",
+                  "@media(max-width: 600px)": {
+                    fontSize: "12px",
+                  },
+                }}
+              >
                 Email Address
               </Grid>
               <Grid
@@ -166,9 +194,12 @@ const LeadDetails = () => {
                 xs={8}
                 md={10}
                 sx={{
-                  display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                    fontSize: "12px"
-                  }
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                  "@media(max-width: 600px)": {
+                    fontSize: "12px",
+                  },
                 }}
               >
                 : <Box>{lead?.clientEmail}</Box>
@@ -177,11 +208,17 @@ const LeadDetails = () => {
           )}
           {lead?.whatsapp && (
             <>
-              <Grid item xs={4} md={2} sx={{
-                fontWeight: "600", '@media(max-width: 600px)': {
-                  fontSize: "12px"
-                }
-              }}>
+              <Grid
+                item
+                xs={4}
+                md={2}
+                sx={{
+                  fontWeight: "600",
+                  "@media(max-width: 600px)": {
+                    fontSize: "12px",
+                  },
+                }}
+              >
                 WhatsApp Link
               </Grid>
               <Grid
@@ -189,9 +226,12 @@ const LeadDetails = () => {
                 xs={8}
                 md={10}
                 sx={{
-                  display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                    fontSize: "12px"
-                  }
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                  "@media(max-width: 600px)": {
+                    fontSize: "12px",
+                  },
                 }}
               >
                 :{" "}
@@ -199,21 +239,31 @@ const LeadDetails = () => {
                   <Box sx={{ color: "#25d366" }}>{lead?.whatsapp}</Box>
                 </Link> */}
                 <Link target="_blank" to={lead?.whatsapp}>
-                  <WhatsApp sx={{
-                    color: "#25d366", cursor: "pointer", '@media(max-width: 600px)': {
-                      fontSize: "23px"
-                    }
-                  }} />
+                  <WhatsApp
+                    sx={{
+                      color: "#25d366",
+                      cursor: "pointer",
+                      "@media(max-width: 600px)": {
+                        fontSize: "23px",
+                      },
+                    }}
+                  />
                 </Link>
               </Grid>
             </>
           )}
 
-          <Grid item xs={4} md={2} sx={{
-            fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "12px"
-            }
-          }}>
+          <Grid
+            item
+            xs={4}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
+            }}
+          >
             Type
           </Grid>
           <Grid
@@ -221,19 +271,28 @@ const LeadDetails = () => {
             xs={8}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "12px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
             }}
           >
             : <Box>{leadTypeObj[lead?.type]}</Box>
           </Grid>
 
-          <Grid item xs={4} md={2} sx={{
-            fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "12px"
-            }
-          }}>
+          <Grid
+            item
+            xs={4}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
+            }}
+          >
             Status
           </Grid>
           <Grid
@@ -241,13 +300,16 @@ const LeadDetails = () => {
             xs={8}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "12px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
             }}
           >
             :
-            {lead?.assign?._id === auth?._id ? (
+            {auth?.role === "sup_admin" || lead?.assign?._id === auth?._id ? (
               <BasicSelect
                 name={"status"}
                 value={values.status}
@@ -261,11 +323,17 @@ const LeadDetails = () => {
             )}
           </Grid>
 
-          <Grid item xs={4} md={2} sx={{
-            fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "12px"
-            }
-          }}>
+          <Grid
+            item
+            xs={4}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
+            }}
+          >
             Status Information
           </Grid>
           <Grid
@@ -273,13 +341,16 @@ const LeadDetails = () => {
             xs={8}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "12px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
             }}
           >
             :{" "}
-            {lead?.assign?._id === auth?._id ? (
+            {auth?.role === "sup_admin" || lead?.assign?._id === auth?._id ? (
               <TextField
                 name="statusInfo"
                 value={values.statusInfo}
@@ -291,11 +362,17 @@ const LeadDetails = () => {
               <Box>{lead?.statusInfo}</Box>
             )}
           </Grid>
-          <Grid item xs={4} md={2} sx={{
-            fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "12px"
-            }
-          }}>
+          <Grid
+            item
+            xs={4}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
+            }}
+          >
             Comments
           </Grid>
           <Grid
@@ -303,13 +380,16 @@ const LeadDetails = () => {
             xs={8}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "12px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
             }}
           >
             :
-            {lead?.assign?._id === auth?._id ? (
+            {auth?.role === "sup_admin" || lead?.assign?._id === auth?._id ? (
               <Box
                 sx={{
                   width: "100%",
@@ -323,7 +403,7 @@ const LeadDetails = () => {
                   name="comments"
                   value={values.comments}
                   size="small"
-                  sx={{minWidth: "110px"}}
+                  sx={{ minWidth: "110px" }}
                   onChange={handleChange}
                 />
                 <Button
@@ -338,11 +418,17 @@ const LeadDetails = () => {
               <Box>{lead?.comments}</Box>
             )}
           </Grid>
-          <Grid item xs={4} md={2} sx={{
-            fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "12px"
-            }
-          }}>
+          <Grid
+            item
+            xs={4}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
+            }}
+          >
             Assigned To
           </Grid>
           <Grid
@@ -350,18 +436,27 @@ const LeadDetails = () => {
             xs={8}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "12px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
             }}
           >
             : <Box>{lead?.assign?.name}</Box>
           </Grid>
-          <Grid item xs={4} md={2} sx={{
-            fontWeight: "600", '@media(max-width: 600px)': {
-              fontSize: "12px"
-            }
-          }}>
+          <Grid
+            item
+            xs={4}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
+            }}
+          >
             Role
           </Grid>
           <Grid
@@ -369,9 +464,12 @@ const LeadDetails = () => {
             xs={8}
             md={10}
             sx={{
-              display: "flex", alignItems: "center", gap: 2, '@media(max-width: 600px)': {
-                fontSize: "12px"
-              }
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
             }}
           >
             : <Box>{userTypes[lead?.assign?.role]}</Box>
