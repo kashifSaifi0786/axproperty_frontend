@@ -209,7 +209,7 @@ const LeadList = () => {
               auth?.role === "sub_admin" ||
               auth?.role === "sr_manager") && (
               <IconButton
-                sx={{ ml: {xs: "0px", md: 1} }}
+                sx={{ ml: { xs: "0px", md: 1 } }}
                 color="custom"
                 onClick={handleClickOpen}
               >
@@ -329,21 +329,58 @@ const AssignForm = ({ leads, handleClose }) => {
             role: user?.role,
           }));
       }
+       else if (auth?.role === "sr_manager") {
+        let allUsers_Team = [];
+        teams?.forEach((team) => {
+          team.agents?.forEach((agent) => {
+            allUsers_Team.push({
+              _id: agent._id,
+              name: agent.name,
+              role: agent.role,
+            });
+          });
 
-      return users
-        ?.filter((user) =>
-          type === "add"
-            ? user?.role === value
-            : user?.role !== value
-            ? { _id: user?._id, value: user?.name }
-            : null
-        )
-        .map((user) => ({
-          id: user?._id,
-          label: user?.name,
-          role: user?.role,
-        }));
+          if (team?.srManager) {
+            allUsers_Team.push({
+              _id: team.srManager._id,
+              name: team.srManager.name,
+              role: team.srManager.role,
+            });
+          }
+
+          if (team?.teamLead) {
+            allUsers_Team.push({
+              _id: team.teamLead._id,
+              name: team.teamLead.name,
+              role: team.teamLead.role,
+            });
+          }
+
+          if (team?.manager) {
+            allUsers_Team.push({
+              _id: team.manager._id,
+              name: team.manager.name,
+              role: team.manager.role,
+            });
+          }
+        });
+        const filteredUsers = allUsers_Team
+          ?.filter((user) =>
+            type === "add"
+              ? user?.role === value
+              : user?.role !== value
+              ? { _id: user?._id, value: user?.name }
+              : null
+          )
+          .map((user) => ({
+            id: user?._id,
+            label: user?.name,
+            role: user?.role,
+          }));
+        return filteredUsers;
+      }
     },
+
     [users, auth, teams, srManager]
   );
   // const filterUsersAuto = (value, type) => {
