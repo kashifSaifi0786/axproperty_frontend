@@ -52,7 +52,12 @@ const MeetingList = () => {
     {
       field: "clientName",
       headerName: "Client Name",
-      valueGetter: (params) => params.row.lead?.clientName,
+      // valueGetter: (params) => params.row.lead?.clientName,
+      renderCell: (params) => (
+        <Link to={`/meetings/${params.row._id}`}>
+          {params.row.lead?.clientName}
+        </Link>
+      ),
       minWidth: 120,
       flex: 1,
     },

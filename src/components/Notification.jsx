@@ -8,7 +8,7 @@ import { formatTime, formatDate } from "../utils/commonMethods";
 import { FiberManualRecord } from "@mui/icons-material";
 import { setNotifications } from "../store/reducers/auth";
 import { useNavigate } from "react-router-dom";
-import { io } from "socket.io-client";
+// import { io } from "socket.io-client";
 
 // const socket = io("http://localhost:5000");
 

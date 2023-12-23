@@ -52,6 +52,9 @@ const BookingsList = () => {
     {
       field: "projectName",
       headerName: "Project Name",
+      renderCell: (params) => (
+        <Link to={`/bookings/${params.row._id}`}>{params.row.projectName}</Link>
+      ),
       minWidth: 100,
       flex: 1,
     },
