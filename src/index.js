@@ -17,7 +17,7 @@ root.render(
   <React.StrictMode>
     <ReduxProvider store={store}>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
-        <ToastContainer theme="colored" />
+        <ToastContainer theme="colored" autoClose={1000} />
         <ThemeProvider theme={theme}>
           <App />
         </ThemeProvider>
