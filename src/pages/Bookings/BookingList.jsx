@@ -1,5 +1,5 @@
 import { Box, IconButton, Menu, MenuItem } from "@mui/material";
-import React, { useState } from "react";
+import React, { useState,useMemo } from "react";
 import Header from "../../components/Booking/Header";
 import BasicTable from "../../components/BasicTable";
 import ConfirmDialog from "../../components/ConfirmDialog";
@@ -16,10 +16,13 @@ const BookingsList = () => {
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
   const { bookings } = useSelector((state) => state.bookings);
+  const {advanceSearch} = useSelector((state)=> state.advanceSearch)
+  const {type, exist} = useSelector((state)=> state.query)
   const [openDelete, setOpenDelete] = useState(false);
   const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
 
+  
   const handleDelete = async () => {
     setLoading(true);
     try {
@@ -106,6 +109,16 @@ const BookingsList = () => {
     },
   ];
 
+  const advanceSearchBooking = useMemo(() => {
+    if (exist === true &&  type === "booking") {
+      return advanceSearch
+      
+    }else{
+      return bookings;
+    }
+   
+  }, [advanceSearch, bookings, exist, type]);
+
   return (
     <Box>
       <Header />
@@ -113,7 +126,7 @@ const BookingsList = () => {
       <BasicTable
         title={"All Bookings"}
         columns={columns}
-        rows={bookings}
+        rows={advanceSearchBooking}
         getRowId={(row) => row._id}
         customButtons={
           <>

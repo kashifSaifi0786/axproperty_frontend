@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useMemo } from "react";
 import Header from "../../components/Meeting/Header";
 import BasicTable from "../../components/BasicTable";
 import { Delete, MoreVert } from "@mui/icons-material";
@@ -16,6 +16,8 @@ import { meetingStatus } from "../../utils/menuItems";
 const MeetingList = () => {
   const dispatch = useDispatch();
   const { meetings } = useSelector((state) => state.meetings);
+  const {advanceSearch} = useSelector((state)=> state.advanceSearch)
+  const {type, exist} = useSelector((state)=> state.query)
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
@@ -102,6 +104,18 @@ const MeetingList = () => {
     },
   ];
 
+
+  const advanceSearchMeeting = useMemo(() => {
+    if (exist === true &&  type === "meeting") {
+      return advanceSearch
+      
+    }else{
+      return meetings;
+    }
+   
+  }, [advanceSearch, meetings, exist, type]);
+
+
   return (
     <>
       <Header />
@@ -109,7 +123,7 @@ const MeetingList = () => {
       <BasicTable
         title={"All Meetings"}
         columns={columns}
-        rows={meetings}
+        rows={advanceSearchMeeting}
         getRowId={(row) => row._id}
         customButtons={
           <>
