@@ -9,6 +9,11 @@ import { getUsers } from "../store/reducers/user";
 import { getTeams } from "../store/reducers/team";
 import { getMeetings } from "../store/reducers/meeting";
 import { getBookigs } from "../store/reducers/booking";
+import { io } from "socket.io-client";
+import { API_AXIOS } from "../http/interceptor";
+import Apis from "../utils/apis";
+import { setNotifications } from "../store/reducers/auth";
+// import { socket } from "../socket";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
@@ -38,6 +43,123 @@ const MainLayout = () => {
       dispatch(getBookigs());
     }
   }, [dispatch]);
+
+  const getNotifications = useCallback(async () => {
+    try {
+      const { data } = await API_AXIOS.get(
+        `${Apis.getNotificationById}/${auth?._id}`
+      );
+      dispatch(setNotifications(data));
+    } catch (err) {
+      console.log(err.response.data);
+    }
+  }, [auth, dispatch]);
+
+  // useEffect(() => {
+  //   const socket = io("http://localhost:5000", { reconnection: true });
+  //   socket.connect();
+
+  //   socket.on("Add Lead", (data) => {
+  //     console.log("Add Lead");
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getLeads());
+  //     getNotifications();
+  //   });
+  //   socket.on("Assign Lead", (data) => {
+  //     console.log("Assign Lead");
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getLeads());
+  //     getNotifications();
+  //   });
+  //   socket.on("Update Lead", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getLeads());
+  //     getNotifications();
+  //     console.log("Update Lead");
+  //   });
+  //   socket.on("Delete Lead", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getLeads());
+  //     console.log("Delete Lead");
+  //   });
+  //   socket.on("Add Meeting", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getMeetings());
+  //     getNotifications();
+  //     console.log("Add Meeting");
+  //   });
+  //   socket.on("Update Meeting", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getMeetings());
+  //     getNotifications();
+  //     console.log("Update Meeting");
+  //   });
+  //   socket.on("Delete Meeting", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getMeetings());
+  //     console.log("Delete Meeting");
+  //   });
+  //   socket.on("Add Booking", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getBookigs());
+  //     getNotifications();
+  //     console.log("Add Booking");
+  //   });
+  //   socket.on("Update Booking", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getBookigs());
+  //     getNotifications();
+  //     console.log("Update Booking");
+  //   });
+  //   socket.on("Delete Booking", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getBookigs());
+  //     console.log("Delete Booking");
+  //   });
+  //   socket.on("Approve Booking", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getBookigs());
+  //     getNotifications();
+  //     console.log("Approve Booking");
+  //   });
+  //   socket.on("Reject Booking", (data) => {
+  //     if (data && data.includes(auth && auth._id)) {
+  //       return;
+  //     }
+  //     dispatch(getBookigs());
+  //     getNotifications();
+  //     console.log("Reject Booking");
+  //   });
+
+  //   return () => {
+  //     if (socket.connected) {
+  //       console.log("disconnect");
+  //       socket.disconnect();
+  //     }
+  //   };
+  // }, []);
 
   useEffect(() => {
     if (!auth) {

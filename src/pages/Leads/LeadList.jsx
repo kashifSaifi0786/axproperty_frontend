@@ -339,8 +339,7 @@ const AssignForm = ({ leads, handleClose }) => {
             label: user?.name,
             role: user?.role,
           }));
-      }
-       else if (auth?.role === "sr_manager") {
+      } else if (auth?.role === "sr_manager") {
         let allUsers_Team = [];
         teams?.forEach((team) => {
           team.agents?.forEach((agent) => {

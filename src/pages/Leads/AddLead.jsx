@@ -33,7 +33,7 @@ const AddLead = () => {
   const [values, setValues] = useState({
     name: "",
     mobile: "",
-    code: "+971",
+    code: "971",
     clientName: "",
     clientEmail: "",
     type: "",

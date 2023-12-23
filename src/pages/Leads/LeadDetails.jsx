@@ -170,7 +170,10 @@ const LeadDetails = () => {
                   },
                 }}
               >
-                : <Box>{lead?.clientMobile}</Box>
+                :{" "}
+                <Link to={`tel:${lead?.clientMobile}`}>
+                  {lead?.clientMobile}
+                </Link>
               </Grid>
             </>
           )}
@@ -202,7 +205,10 @@ const LeadDetails = () => {
                   },
                 }}
               >
-                : <Box>{lead?.clientEmail}</Box>
+                :{" "}
+                <Link to={`mailto:${lead?.clientEmail}`}>
+                  {lead?.clientEmail}{" "}
+                </Link>
               </Grid>
             </>
           )}
