@@ -64,9 +64,6 @@ const Header = () => {
   const [opendilog, setOpendilog] = React.useState(false);
   const [openAdvanceSearch, setOpenAdvanceSearch] = useState(false);
 
-
-  
-
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -103,7 +100,7 @@ const Header = () => {
   const changepasswordClose = () => {
     setopenChangePassword(false);
   };
- 
+
   /****************Advance Search ***********/
   const handleAdvanceSearch = () => {
     setOpenAdvanceSearch(true);

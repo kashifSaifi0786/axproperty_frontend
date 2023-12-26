@@ -82,21 +82,21 @@ export const meetingStatus = {
 };
 
 export const meeting = [
-  { value: "conducted", label: "conducted" },
-  { value: "schedule", label: "schedule" },
-  { value: "reschedule", label: "reschedule" },
+  { value: "conducted", label: "Conducted" },
+  { value: "schedule", label: "Schedule" },
+  { value: "reschedule", label: "Reschedule" },
 ];
 
 export const booking = [
-  { value: "approved", label: "approved" },
-  { value: "pending", label: "pending" },
-  { value: "rejected", label: "rejected" },
+  { value: "approved", label: "Approved" },
+  { value: "pending", label: "Pending" },
+  { value: "rejected", label: "Rejected" },
 ]
 
 export const selectCatagory = [
-  { value: "lead", label: "lead" },
-  { value: "meeting", label: "meeting" },
-  { value: "booking", label: "booking" },
+  { value: "lead", label: "Lead" },
+  { value: "meeting", label: "Meeting" },
+  { value: "booking", label: "Booking" },
 ]
 
 export const leadType = [

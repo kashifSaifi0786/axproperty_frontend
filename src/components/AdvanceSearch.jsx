@@ -294,6 +294,7 @@ const AdvanceSearch = ({ handleClose, title }) => {
                     />
                   </Grid>
                 )}
+                {auth?.role !== "agent" && 
                 <Grid item xs={12} sm={6} md={4}>
                   <Typography
                     sx={{
@@ -313,6 +314,7 @@ const AdvanceSearch = ({ handleClose, title }) => {
                     items={filterUsers("agent")}
                   />
                 </Grid>
+                }
                 <Grid item xs={12}>
                   <LoadButton
                     loading={loading}
