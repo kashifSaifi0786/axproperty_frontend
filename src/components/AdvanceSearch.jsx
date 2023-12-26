@@ -62,8 +62,6 @@ const AdvanceSearch = ({ handleClose, title }) => {
       .map((user) => ({ value: user._id, label: user.name }));
   };
 
-
-
   return (
     <Box>
       <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -115,7 +113,7 @@ const AdvanceSearch = ({ handleClose, title }) => {
             setLoading(true);
             try {
               let apiEndpoint;
-              let  routeType;
+              let routeType;
               switch (catagory) {
                 case "lead":
                   apiEndpoint = Apis.filterLeads;
@@ -135,7 +133,7 @@ const AdvanceSearch = ({ handleClose, title }) => {
               const { type } = await dispatch(
                 getAdvanceSearch({ apiEndpoint, values })
               );
-              dispatch(setQuery({values, type: catagory}))
+              dispatch(setQuery({ values, type: catagory }));
               setLoading(false);
               if (type === `lead/filterLeads/fulfilled`) {
                 navigate(`/${routeType}`);
@@ -188,7 +186,7 @@ const AdvanceSearch = ({ handleClose, title }) => {
                     End Date
                   </Typography>
                   <DatePicker
-                    value={values.startDate}
+                    value={values.endDate}
                     onChange={(newValue) => setFieldValue("endDate", newValue)}
                     sx={{ width: "100%" }}
                     placeholder="start"
@@ -253,8 +251,8 @@ const AdvanceSearch = ({ handleClose, title }) => {
 
                 {(auth?.role === "sub_admin" ||
                   (auth?.role !== "manager" &&
-                  auth?.role !== "agent" &&
-                  auth?.role !== "team_lead")) && (
+                    auth?.role !== "agent" &&
+                    auth?.role !== "team_lead")) && (
                   <Grid item xs={12} sm={6} md={4}>
                     <Typography
                       sx={{
@@ -275,28 +273,27 @@ const AdvanceSearch = ({ handleClose, title }) => {
                     />
                   </Grid>
                 )}
-                {(auth?.role !== "agent" && auth?.role !== "team_lead") &&
-                <Grid item xs={12} sm={6} md={4}>
-                  <Typography
-                    sx={{
-                      fontSize: 18,
-                      mb: 1,
-                      fontWeight: 500,
-                      color: "#000000",
-                    }}
-                  >
-                    Team Lead
-                  </Typography>
-                  <BasicSelect
-                    value={values.teamLead}
-                    name={"teamLead"}
-                    size="small"
-                    handleChange={handleChange}
-                    items={filterUsers("team_lead")}
-                  />
-                </Grid>
-
-                }
+                {auth?.role !== "agent" && auth?.role !== "team_lead" && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <Typography
+                      sx={{
+                        fontSize: 18,
+                        mb: 1,
+                        fontWeight: 500,
+                        color: "#000000",
+                      }}
+                    >
+                      Team Lead
+                    </Typography>
+                    <BasicSelect
+                      value={values.teamLead}
+                      name={"teamLead"}
+                      size="small"
+                      handleChange={handleChange}
+                      items={filterUsers("team_lead")}
+                    />
+                  </Grid>
+                )}
                 <Grid item xs={12} sm={6} md={4}>
                   <Typography
                     sx={{
