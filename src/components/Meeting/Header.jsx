@@ -1,11 +1,10 @@
+import React from "react";
 import { Box, Button } from "@mui/material";
-import React, {useState} from "react";
 import { Link } from "react-router-dom";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-
+import CloseAdvance from "../CloseAdvance";
 
 const Header = () => {
-  
   return (
     <Box
       sx={{
@@ -20,14 +19,13 @@ const Header = () => {
         <Breadcrumbs />
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        
+        <CloseAdvance />
         <Link to={"/meetings/addMeeting"}>
           <Button variant="contained" color="custom">
             Add Meetings
           </Button>
         </Link>
       </Box>
-      
     </Box>
   );
 };

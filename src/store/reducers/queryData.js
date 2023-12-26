@@ -22,7 +22,11 @@ export const getAdvanceSearch = createAsyncThunk(
 export const advanceSearchSlice = createSlice({
   name: "advanceSearch",
   initialState,
-  reducers: {},
+  reducers: {
+    clearAdvanceSearch: (state) => {
+      state.advanceSearch = [];
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(getAdvanceSearch.pending, (state) => {
       state.advanceSearchLoading = true;
@@ -37,4 +41,5 @@ export const advanceSearchSlice = createSlice({
   },
 });
 
+export const { clearAdvanceSearch } = advanceSearchSlice.actions;
 export default advanceSearchSlice.reducer;

@@ -17,7 +17,7 @@ const querySlice = createSlice({
     },
     clearQuery: (state) => {
       state.query = null;
-      state.query = false;
+      state.exist = false;
       state.type = "";
     },
   },
