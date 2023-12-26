@@ -64,9 +64,6 @@ const Header = () => {
   const [opendilog, setOpendilog] = React.useState(false);
   const [openAdvanceSearch, setOpenAdvanceSearch] = useState(false);
 
-
-  
-
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -103,7 +100,7 @@ const Header = () => {
   const changepasswordClose = () => {
     setopenChangePassword(false);
   };
- 
+
   /****************Advance Search ***********/
   const handleAdvanceSearch = () => {
     setOpenAdvanceSearch(true);
@@ -208,6 +205,9 @@ const Header = () => {
           "& .MuiPaper-root": {
             borderRadius: "11.7px",
             border: "1px solid #FFC857",
+          },
+          "& .MuiDialogContent-root::-webkit-scrollbar": {
+            display: "none",
           },
         }}
         open={openAdvanceSearch}
