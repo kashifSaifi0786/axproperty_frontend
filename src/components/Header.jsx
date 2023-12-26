@@ -206,6 +206,9 @@ const Header = () => {
             borderRadius: "11.7px",
             border: "1px solid #FFC857",
           },
+          "& .MuiDialogContent-root::-webkit-scrollbar": {
+            display: "none",
+          },
         }}
         open={openAdvanceSearch}
         handleClose={handleAdvanceSearchClose}
