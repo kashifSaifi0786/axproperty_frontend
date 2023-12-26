@@ -26,6 +26,9 @@ const Apis = {
   notificationSeenById: baseUrl + "user/notificationSeenById",
   getNotificationById: baseUrl + "user/getNotificationById",
   getCommissionData: baseUrl + "booking/getCommissionData",
+  filterLeads: baseUrl + 'lead/filterLeads',
+  filterMeetings: baseUrl + 'meeting/filterMeetings',
+  filterBookings: baseUrl + 'booking/filterBookings'
 };
 
 export default Apis;

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Header from "../../components/Meeting/Header";
 import BasicTable from "../../components/BasicTable";
 import { Delete, MoreVert } from "@mui/icons-material";
@@ -16,6 +16,8 @@ import { meetingStatus } from "../../utils/menuItems";
 const MeetingList = () => {
   const dispatch = useDispatch();
   const { meetings } = useSelector((state) => state.meetings);
+  const { advanceSearch } = useSelector((state) => state.advanceSearch);
+  const { type, exist } = useSelector((state) => state.query);
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
@@ -91,8 +93,11 @@ const MeetingList = () => {
       field: "status",
       headerName: "Status",
       valueGetter: (params) => {
-        const lastIndex = params.row.meetings?.length - 1;
-        return meetingStatus[params.row.meetings[lastIndex]?.status];
+        const meetings = params.row.meetings;
+        const lastIndex = meetings?.length - 1;
+        return meetingStatus[
+          meetings?.length > 0 ? meetings[lastIndex]?.status : ""
+        ];
       },
       minWidth: 120,
       flex: 1,
@@ -107,6 +112,14 @@ const MeetingList = () => {
     },
   ];
 
+  const advanceSearchMeeting = useMemo(() => {
+    if (exist === true && type === "meeting") {
+      return advanceSearch;
+    } else {
+      return meetings;
+    }
+  }, [advanceSearch, meetings, exist, type]);
+
   return (
     <>
       <Header />
@@ -114,7 +127,7 @@ const MeetingList = () => {
       <BasicTable
         title={"All Meetings"}
         columns={columns}
-        rows={meetings}
+        rows={advanceSearchMeeting}
         getRowId={(row) => row._id}
         customButtons={
           <>
@@ -144,12 +157,23 @@ const MeetingList = () => {
           },
         }}
         getRowClassName={(params) => {
-          const lastIndex = params.row.meetings?.length - 1;
-          if (params.row.meetings[lastIndex]?.status === "schedule") {
+          const meetings = params.row?.meetings;
+          const lastIndex = meetings?.length > 0 ? meetings.length - 1 : 0;
+
+          if (
+            meetings?.length > 0 &&
+            meetings[lastIndex]?.status === "schedule"
+          ) {
             return "schedule";
-          } else if (params.row.meetings[lastIndex]?.status === "reschedule") {
+          } else if (
+            meetings?.length > 0 &&
+            meetings[lastIndex]?.status === "reschedule"
+          ) {
             return "reschedule";
-          } else if (params.row.meetings[lastIndex]?.status === "conducted") {
+          } else if (
+            meetings?.length > 0 &&
+            meetings[lastIndex]?.status === "conducted"
+          ) {
             return "conducted";
           }
         }}

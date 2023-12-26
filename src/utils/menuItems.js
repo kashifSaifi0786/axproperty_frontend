@@ -81,6 +81,24 @@ export const meetingStatus = {
   reschedule: "Meeting Rescheduled",
 };
 
+export const meeting = [
+  { value: "conducted", label: "Conducted" },
+  { value: "schedule", label: "Schedule" },
+  { value: "reschedule", label: "Reschedule" },
+];
+
+export const booking = [
+  { value: "approved", label: "Approved" },
+  { value: "pending", label: "Pending" },
+  { value: "rejected", label: "Rejected" },
+]
+
+export const selectCatagory = [
+  { value: "lead", label: "Lead" },
+  { value: "meeting", label: "Meeting" },
+  { value: "booking", label: "Booking" },
+]
+
 export const leadType = [
   { value: "lead", label: "Lead" },
   { value: "calling_data", label: "Calling Data" },
