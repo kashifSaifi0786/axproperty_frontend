@@ -121,7 +121,7 @@ const More = (params) => {
       </Menu>
       <ConfirmDialog
         open={openDialog}
-        title={`Are you sure, you want to delete ${params.row.email}`}
+       title={`Are you sure, you want to delete ${params.row.email}`}
         actionButtonLabel={"Delete"}
         handleConfirm={() => handleDelete(params.row._id)}
         handleClose={closeDialog}
