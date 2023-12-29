@@ -50,13 +50,14 @@ const AddBulk = () => {
       return;
     }
     setLoading(true);
-
     const updatedData = leads.map((lead) => ({
       ...lead,
       comments: lead?.Comments,
       type: leadType.filter((type) => type.label === lead.Type)?.[0]?.value,
       status: status.filter((st) => st.label === lead.Status)?.[0]?.value,
+      whatsapp: `https://wa.me/${lead.clientMobile.replace("-", "")}`,
     }));
+
     try {
       await API_AXIOS.post(Apis.leads, {
         data: updatedData,
@@ -103,9 +104,9 @@ const AddBulk = () => {
         borderRadius: 2,
         bgcolor: "#FCFAFA",
         mb: "1rem",
-        '@media(max-width: 600px)': {
-          p: "18px"
-        }
+        "@media(max-width: 600px)": {
+          p: "18px",
+        },
       }}
     >
       <Grid container spacing={4}>

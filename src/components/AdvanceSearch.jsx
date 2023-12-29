@@ -25,17 +25,18 @@ const AdvanceSearch = ({ handleClose, title }) => {
   const [loading, setLoading] = useState(false);
   const { auth } = useSelector((state) => state.auth);
   const { users } = useSelector((state) => state.users);
-  const [catagory, setCatagory] = useState("lead");
+  const { query, type } = useSelector((state) => state.query);
+  const [catagory, setCatagory] = useState(type ? type : "lead");
 
   const [values, setValues] = useState({
-    type: "",
-    status: "",
-    startDate: dayjs(Date.now()),
-    endDate: dayjs(Date.now()),
-    srManager: "",
-    manager: "",
-    teamLead: "",
-    agent: "",
+    type: query?.type ? query?.type : "",
+    status: query?.status ? query?.status : "",
+    startDate: query?.startDate ? dayjs(query?.startDate) : dayjs(Date.now()),
+    endDate: query?.startDate ? dayjs(query?.endDate) : dayjs(Date.now()),
+    srManager: query?.srManager ? query?.srManager : "",
+    manager: query?.manager ? query?.manager : "",
+    teamLead: query?.teamLead ? query?.teamLead : "",
+    agent: query?.agent ? query?.agent : "",
   });
 
   const handleCatagory = (e) => {
@@ -294,27 +295,27 @@ const AdvanceSearch = ({ handleClose, title }) => {
                     />
                   </Grid>
                 )}
-                {auth?.role !== "agent" && 
-                <Grid item xs={12} sm={6} md={4}>
-                  <Typography
-                    sx={{
-                      fontSize: 18,
-                      mb: 1,
-                      fontWeight: 500,
-                      color: "#000000",
-                    }}
-                  >
-                    Agents
-                  </Typography>
-                  <BasicSelect
-                    value={values.agent}
-                    name={"agent"}
-                    size="small"
-                    handleChange={handleChange}
-                    items={filterUsers("agent")}
-                  />
-                </Grid>
-                }
+                {auth?.role !== "agent" && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <Typography
+                      sx={{
+                        fontSize: 18,
+                        mb: 1,
+                        fontWeight: 500,
+                        color: "#000000",
+                      }}
+                    >
+                      Agents
+                    </Typography>
+                    <BasicSelect
+                      value={values.agent}
+                      name={"agent"}
+                      size="small"
+                      handleChange={handleChange}
+                      items={filterUsers("agent")}
+                    />
+                  </Grid>
+                )}
                 <Grid item xs={12}>
                   <LoadButton
                     loading={loading}

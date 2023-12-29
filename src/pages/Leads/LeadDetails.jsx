@@ -171,7 +171,7 @@ const LeadDetails = () => {
                 }}
               >
                 :{" "}
-                <Link to={`tel:${lead?.clientMobile}`}>
+                <Link to={`tel:+${lead?.clientMobile}`}>
                   {lead?.clientMobile}
                 </Link>
               </Grid>
