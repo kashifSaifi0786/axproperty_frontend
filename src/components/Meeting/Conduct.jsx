@@ -9,12 +9,16 @@ import { useDispatch } from "react-redux";
 import { getMeetings } from "../../store/reducers/meeting";
 import { toast } from "react-toastify";
 
-const Conduct = ({ id, followUpId, handleClose }) => {
+
+const Conduct = ({ id, followUpId, token, handleClose }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [remarks, setRemarks] = useState("");
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
+
+
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,6 +33,7 @@ const Conduct = ({ id, followUpId, handleClose }) => {
       const { data } = await API_AXIOS.post(`${Apis.meetingConduct}/${id}`, {
         followUpId,
         remarks,
+        token
       });
 
       navigate("/meetings");
@@ -40,16 +45,19 @@ const Conduct = ({ id, followUpId, handleClose }) => {
     setLoading(false);
   };
 
+
   return (
     <>
-      <Typography sx={{ textAlign: "right" }}>
-        <Close onClick={handleClose} sx={{ cursor: "pointer" }} />
-      </Typography>
-      <Typography
-        sx={{ textAlign: "center", fontSize: "20px", fontWeight: 700 }}
-      >
-        Conduct Meeting
-      </Typography>
+      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Typography
+          sx={{ textAlign: "center", fontSize: "20px", fontWeight: 700 }}
+        >
+          Conduct Meeting
+        </Typography>
+        <Typography>
+          <Close onClick={handleClose} sx={{ cursor: "pointer" }} />
+        </Typography>
+      </Box>
       <Box
         sx={{
           padding: "16px 0px",
@@ -62,7 +70,8 @@ const Conduct = ({ id, followUpId, handleClose }) => {
           },
         }}
       >
-        <TextField
+       
+        <TextField  
           sx={{ marginTop: "2rem" }}
           label="Remarks"
           size="small"
