@@ -74,9 +74,7 @@ const BookingDetails = () => {
           </Box>
 
           {/* Status indicator for low level users */}
-          {auth?.role !== "sup_admin" &&
-          auth?.role !== "sub_admin" &&
-          auth?.role !== "sr_manager" ? (
+          {auth?.role !== "sup_admin" && auth?.role !== "sr_manager" ? (
             booking?.status === "pending" ? (
               <Box sx={{ color: "blue" }}>pending</Box>
             ) : booking?.status === "approved" ? (
@@ -88,9 +86,7 @@ const BookingDetails = () => {
         </Box>
 
         {/* Approve buttons for higher level users */}
-        {auth?.role === "sup_admin" ||
-        auth?.role === "sub_admin" ||
-        auth?.role === "sr_manager" ? (
+        {auth?.role === "sup_admin" || auth?.role === "sr_manager" ? (
           booking?.status === "rejected" ? (
             <Button
               variant="contained"
