@@ -28,7 +28,9 @@ const Apis = {
   getCommissionData: baseUrl + "booking/getCommissionData",
   filterLeads: baseUrl + 'lead/filterLeads',
   filterMeetings: baseUrl + 'meeting/filterMeetings',
-  filterBookings: baseUrl + 'booking/filterBookings'
+  filterBookings: baseUrl + 'booking/filterBookings',
+  meetingOtpVerify: baseUrl + 'meeting/meetingOtpVerify',
+  meetingOtpGenerate: baseUrl + 'meeting/meetingOtpGenerate'
 };
 
 export default Apis;

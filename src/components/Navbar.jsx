@@ -58,19 +58,19 @@ const Navbar = () => {
                 auth?.role === "agent" &&
                 (item.title === "Users" || item.title === "Teams")
               ) {
-                return;
+                return false;
               } else if (
                 (auth?.role === "sup_admin" ||
                   auth?.role === "sub_admin" ||
                   auth?.role === "sr_manager") &&
                 item.title === "Teams"
               ) {
-                return;
+                return false;
               } else if (
                 (auth?.role === "manager" || auth?.role === "team_lead") &&
                 item.title === "Users"
               ) {
-                return;
+                return false;
               } else {
                 return item;
               }

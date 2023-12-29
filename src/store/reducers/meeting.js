@@ -1,5 +1,4 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 

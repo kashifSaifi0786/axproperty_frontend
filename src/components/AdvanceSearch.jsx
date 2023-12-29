@@ -6,7 +6,13 @@ import { DatePicker } from "@mui/x-date-pickers";
 import LoadButton from "./LoadButton";
 import { useDispatch, useSelector } from "react-redux";
 import { Formik } from "formik";
-import { leadType, meeting, booking, selectCatagory } from "../utils/menuItems";
+import {
+  leadType,
+  status,
+  meeting,
+  booking,
+  selectCatagory,
+} from "../utils/menuItems";
 import Apis from "../utils/apis";
 import dayjs from "dayjs";
 import { getAdvanceSearch } from "../store/reducers/queryData";
@@ -228,6 +234,25 @@ const AdvanceSearch = ({ handleClose, title }) => {
                     items={selectOptions[catagory] || []}
                   />
                 </Grid>
+                {catagory === "lead" && <Grid item xs={12} sm={6} md={4}>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    Status
+                  </Typography>
+                  <BasicSelect
+                    value={values.status}
+                    name={"status"}
+                    size="small"
+                    handleChange={handleChange}
+                    items={status}
+                  />
+                </Grid>}
                 {(auth?.role === "sup_admin" || auth?.role === "agents") && (
                   <Grid item xs={12} sm={6} md={4}>
                     <Typography

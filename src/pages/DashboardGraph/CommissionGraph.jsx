@@ -26,7 +26,6 @@ const CommissionGraph = () => {
     try {
       const { data } = await API_AXIOS.get(Apis.getCommissionData);
       setData(data);
-      console.log(data);
     } catch (err) {
       console.log(err);
     }

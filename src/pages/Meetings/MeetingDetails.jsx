@@ -7,16 +7,21 @@ import { WhatsApp } from "@mui/icons-material";
 import { meetingStatus, userTypes } from "../../utils/menuItems";
 import BasicDialog from "../../components/BasicDialog";
 import Reschedule from "../../components/Meeting/Reschedule";
-import Conduct from "../../components/Meeting/Conduct";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+import Conduct from "../../components/Meeting/Conduct";
 import dayjs from "dayjs";
+import OtpVerify from "../../components/Meeting/OtpVerify";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
 
 const MeetingDetails = () => {
   const { id } = useParams();
-  const todayDate = dayjs(Date.now()).format("DD/MM/YYYY");
-  const [openreschedule, setRescheduleopen] = useState(false);
   const [openConduct, setOpenConduct] = useState(false);
   const [followUpId, setFollowUpId] = useState("");
+  const [token, setToken] = useState("");
+  const todayDate = dayjs(Date.now()).format("DD/MM/YYYY");
+  const [openreschedule, setRescheduleopen] = useState(false);
+  const [openOtpVerify, setOpenOtpVerify] = useState(false)
   const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
@@ -32,15 +37,33 @@ const MeetingDetails = () => {
     setRescheduleopen(false);
   };
 
-  const handleConductOpen = (id) => {
+  const handleConductOpen = ( token) => {
     setOpenConduct(true);
-    setFollowUpId(id);
+    setToken(token)
+
   };
 
   const handleConductClose = () => {
     setOpenConduct(false);
     setFollowUpId("");
   };
+
+
+
+  const handleOtpVerifyOpen = async(_id)=>{
+     try{
+      await API_AXIOS.post(`${Apis.meetingOtpGenerate}/${id}`)
+       setFollowUpId(_id)
+       setOpenOtpVerify(true)
+       
+     }catch(err){
+      console.log("err", err)
+     }
+   
+  }
+  const handleOtpVerifyClose = ()=>{
+    setOpenOtpVerify(false)
+  }
 
   return (
     <Box>
@@ -408,13 +431,24 @@ const MeetingDetails = () => {
             />
           </BasicDialog>
 
-          {/* Conduct popup */}
-
-          <BasicDialog open={openConduct} handleClose={handleConductClose}>
+          {/***************** Conduct popup *****************/}
+           <BasicDialog open={openConduct} handleClose={handleConductClose}>
             <Conduct
               id={id}
               followUpId={followUpId}
+              token={token}
               handleClose={handleConductClose}
+            />
+          </BasicDialog>
+             
+            {/* ************** Otp Verify *************/}
+          <BasicDialog open={openOtpVerify} handleClose={handleOtpVerifyClose}>
+            <OtpVerify
+               id={id}
+               handleClose={handleOtpVerifyClose}
+               handleOpenConduct={handleConductOpen}
+               handleConductClose={handleConductClose}
+              
             />
           </BasicDialog>
 
@@ -592,7 +626,7 @@ const MeetingDetails = () => {
                               sx={{ ml: { xs: "auto", md: 1 } }}
                               variant="contained"
                               color="custom"
-                              onClick={() => handleConductOpen(data?._id)}
+                              onClick={() => handleOtpVerifyOpen(data?._id)}
                             >
                               Conduct
                             </Button>
