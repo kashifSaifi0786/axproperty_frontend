@@ -71,7 +71,7 @@ export const TeamSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
   srManagerId: Yup.string().required("Sr Manager is required"),
   managerId: Yup.string().required("Manager is required"),
-  teamLeadId: Yup.string().required("Team Lead is required"),
+  teamLeadId: Yup.string(),
   agents: Yup.array(),
 });
 
@@ -94,5 +94,4 @@ export const RescheduleSchema = Yup.object().shape({
   scheduleDate: Yup.string().required("Date and Time is required"),
   location: Yup.string().required("Location is required"),
   remarks: Yup.string().required("Remarks is required"),
-  
 });
