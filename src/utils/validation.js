@@ -45,8 +45,12 @@ export const BookingSchema = Yup.object().shape({
   meeting: Yup.string().required("Meeting is required"),
   projectName: Yup.string().required("Project Name is required"),
   unit: Yup.number().required("Unit is required"),
-  areaSQFT: Yup.number().min(100).required("Area SQFT is required"),
-  total: Yup.number().min(1000).required("Total is required"),
+  areaSQFT: Yup.number()
+    .min(100, "Area SQFT is required")
+    .required("Area SQFT is required"),
+  total: Yup.number()
+    .min(1000, "Total must be greater than or equals to 1000")
+    .required("Total is required"),
   propertyDetails: Yup.string().required("Property Details is required"),
   paymentPlan: Yup.string().required("Payment Plan is required"),
   paymentMode: Yup.string().required("Payment Mode is required"),

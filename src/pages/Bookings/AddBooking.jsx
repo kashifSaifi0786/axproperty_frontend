@@ -9,7 +9,12 @@ import {
 } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
-import { developers, paymentMode, token } from "../../utils/menuItems";
+import {
+  bookingEntryStatus,
+  developers,
+  paymentMode,
+  token,
+} from "../../utils/menuItems";
 import { Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import Apis from "../../utils/apis";
@@ -21,6 +26,8 @@ import { API_AXIOS_MULTIPART } from "../../http/interceptor";
 import { getBookigs } from "../../store/reducers/booking";
 import { BookingSchema } from "../../utils/validation";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+
+const BORDER_COLOR = "#FFC857";
 
 const AddBooking = () => {
   const [searchParams] = useSearchParams();
@@ -80,37 +87,6 @@ const AddBooking = () => {
     agents: [],
   });
 
-  useEffect(() => {
-    if (type === "booking" && id) {
-      const booking = bookings.find((book) => book._id === id);
-      if (booking) {
-        const { meeting, ...rest } = booking;
-        setValues({
-          ...rest,
-          meeting: meeting?._id,
-          date: dayjs(rest.date),
-          commissionPerc: (rest?.commission / rest?.total) * 100,
-          passbackPerc: (rest?.passback / rest?.total) * 100,
-          agents: booking.agents?.map((ag) => ({
-            _id: ag._id,
-            commission: ag.commission,
-            commissionPerc: (ag.commission / booking.commission) * 100,
-          })),
-        });
-        console.log(booking.agents);
-        setAgentCounts(booking.agents?.map((ag, index) => index + 1));
-      }
-    }
-  }, [type, id, bookings]);
-
-  const filterUsers = (value) => {
-    return users
-      ?.filter((user) =>
-        user.role === value ? { _id: user._id, value: user.name } : null
-      )
-      .map((user) => ({ value: user._id, label: user.name }));
-  };
-
   const modifiedMeetings = useMemo(() => {
     if (auth?.role === "sup_admin") {
       return meetings.map((meet) => ({
@@ -125,6 +101,40 @@ const AddBooking = () => {
         label: `${meet.lead?.clientName}(${meet.clientAddress})`,
       }));
   }, [meetings, auth]);
+
+  useEffect(() => {
+    if (type === "booking" && id) {
+      const booking = bookings.find((book) => book._id === id);
+      if (booking) {
+        const { meeting, ...rest } = booking;
+        const filteredMeeting = modifiedMeetings.find(
+          (meet) => meet.id === meeting?._id
+        );
+        setMeetingVal(filteredMeeting);
+        setValues({
+          ...rest,
+          meeting: meeting?._id,
+          date: dayjs(rest.date),
+          commissionPerc: (rest?.commission / rest?.total) * 100,
+          passbackPerc: (rest?.passback / rest?.total) * 100,
+          agents: booking.agents?.map((ag) => ({
+            _id: ag._id,
+            commission: ag.commission,
+            commissionPerc: (ag.commission / booking.commission) * 100,
+          })),
+        });
+        setAgentCounts(booking.agents?.map((ag, index) => index + 1));
+      }
+    }
+  }, [type, id, bookings, modifiedMeetings]);
+
+  const filterUsers = (value) => {
+    return users
+      ?.filter((user) =>
+        user.role === value ? { _id: user._id, value: user.name } : null
+      )
+      .map((user) => ({ value: user._id, label: user.name }));
+  };
 
   return (
     <>
@@ -217,9 +227,19 @@ const AddBooking = () => {
             handleSubmit,
           }) => (
             <form onSubmit={handleSubmit}>
-              <Grid container rowSpacing={6} columnSpacing={4}>
+              <Grid container rowSpacing={4} columnSpacing={4}>
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
-                  Developer Information
+                  <Box
+                    sx={{
+                      borderBottom: {
+                        xs: `1px solid ${BORDER_COLOR}`,
+                        md: `2px solid ${BORDER_COLOR}`,
+                      },
+                      width: "fit-content",
+                    }}
+                  >
+                    Developer Information
+                  </Box>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
@@ -251,7 +271,17 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
-                  Unit Information
+                  <Box
+                    sx={{
+                      borderBottom: {
+                        xs: `1px solid ${BORDER_COLOR}`,
+                        md: `2px solid ${BORDER_COLOR}`,
+                      },
+                      width: "fit-content",
+                    }}
+                  >
+                    Unit Information
+                  </Box>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
                   {/* <BasicSelect
@@ -372,20 +402,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.total}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={12} sm={6} md={4}>
-                  <TextField
-                    label="Property Details"
-                    name="propertyDetails"
-                    value={values.propertyDetails}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.propertyDetails && touched.propertyDetails ? (
-                    <Box sx={{ color: "red" }}>{errors.propertyDetails}</Box>
-                  ) : null}
-                </Grid>
+
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Payment Plan"
@@ -513,9 +530,6 @@ const AddBooking = () => {
                     fullWidth
                     size="small"
                   />
-                  {/* {errors.commission && touched.commission ? (
-                    <Box sx={{ color: "red" }}>{errors.clientCountry}</Box>
-                  ) : null} */}
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
@@ -540,6 +554,36 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.commission}</Box>
                   ) : null}
                 </Grid>
+                <Grid item xs={12} sm={6} md={4}>
+                  <TextField
+                    label="Property Details"
+                    name="propertyDetails"
+                    value={values.propertyDetails}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    multiline
+                    rows={4}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.propertyDetails && touched.propertyDetails ? (
+                    <Box sx={{ color: "red" }}>{errors.propertyDetails}</Box>
+                  ) : null}
+                </Grid>
+                {values.passback > 0 && values.commission > 0 && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <TextField
+                      label="Net Commission"
+                      value={values.commission - values.passback}
+                      onBlur={handleBlur}
+                      fullWidth
+                      InputProps={{
+                        readOnly: true,
+                      }}
+                      size="small"
+                    />
+                  </Grid>
+                )}
                 <Grid item xs={12} sm={6} md={4} />
                 {/* Needs to change here */}
                 <Grid item xs={12}>
@@ -567,7 +611,17 @@ const AddBooking = () => {
 
                 {/* files */}
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
-                  Client Information
+                  <Box
+                    sx={{
+                      borderBottom: {
+                        xs: `1px solid ${BORDER_COLOR}`,
+                        md: `2px solid ${BORDER_COLOR}`,
+                      },
+                      width: "fit-content",
+                    }}
+                  >
+                    Client Information
+                  </Box>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
                   <Box sx={{ fontSize: 12, mb: 1, fontWeight: 500 }}>
@@ -593,7 +647,6 @@ const AddBooking = () => {
                     Emirates ID
                   </Box>
                   <TextField
-                    // value={values.remarks}
                     onChange={(e) => {
                       setErr((err) => ({ ...err, emiratesID: "" }));
                       setEmiratesID(e.target.files[0]);
@@ -641,13 +694,55 @@ const AddBooking = () => {
                   />
                 </Grid>
 
+                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                  <Box
+                    sx={{
+                      borderBottom: {
+                        xs: `1px solid ${BORDER_COLOR}`,
+                        md: `2px solid ${BORDER_COLOR}`,
+                      },
+                      width: "fit-content",
+                    }}
+                  >
+                    Entry Status
+                  </Box>
+                </Grid>
+                <Grid item xs={12} sm={6} md={4}>
+                  <BasicSelect
+                    value={values.inputStatus}
+                    name={"inputStatus"}
+                    label={"Status"}
+                    size="small"
+                    handleChange={handleChange}
+                    items={bookingEntryStatus}
+                  />
+                  {errors.token && touched.token ? (
+                    <Box sx={{ color: "red" }}>{errors.token}</Box>
+                  ) : null}
+                </Grid>
+
                 <>
                   <Grid
                     item
                     xs={12}
-                    sx={{ fontSize: "1.5rem", fontWeight: 700 }}
+                    sx={{
+                      fontSize: "1.5rem",
+                      fontWeight: 700,
+                      display: "flex",
+                      alignItems: "end",
+                    }}
                   >
-                    Agents
+                    <Box
+                      sx={{
+                        borderBottom: {
+                          xs: `1px solid ${BORDER_COLOR}`,
+                          md: `2px solid ${BORDER_COLOR}`,
+                        },
+                        width: "fit-content",
+                      }}
+                    >
+                      Agents
+                    </Box>
                     <Button
                       color="custom"
                       onClick={() => {
@@ -715,7 +810,7 @@ const AddBooking = () => {
                             }}
                             onBlur={handleBlur}
                             name={`agents[${index}].commission`}
-                            label="Commission"
+                            label="Revenue"
                             type="number"
                             fullWidth
                             size="small"
@@ -740,7 +835,7 @@ const AddBooking = () => {
                             }}
                             onBlur={handleBlur}
                             name={`agents[${index}].commissionPerc`}
-                            label="Commssion %"
+                            label="Revenue %"
                             type="number"
                             fullWidth
                             size="small"

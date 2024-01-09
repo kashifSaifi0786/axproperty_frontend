@@ -9,13 +9,15 @@ import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getMeetings } from "../../store/reducers/meeting";
 import dayjs from "dayjs";
+import { getAdvanceSearch } from "../../store/reducers/queryData";
 
 const Reschedule = ({ title, handleClose, id }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { type, exist, query } = useSelector((state) => state.query);
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     scheduleDate: dayjs(Date.now()),
@@ -55,6 +57,15 @@ const Reschedule = ({ title, handleClose, id }) => {
                 `${Apis.meetingReschedule}/${id}`,
                 values
               );
+
+              if (exist && type === "meeting") {
+                dispatch(
+                  getAdvanceSearch({
+                    apiEndpoint: Apis.filterMeetings,
+                    values: query,
+                  })
+                );
+              }
 
               navigate("/meetings");
               dispatch(getMeetings());

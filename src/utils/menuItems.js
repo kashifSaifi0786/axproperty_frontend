@@ -62,6 +62,13 @@ export const status = [
   { value: "meeting_scheduled", label: "Meeting Scheduled" },
   { value: "wrong_details", label: "Spam/Wrong contact details" },
   { value: "broker", label: "Broker" },
+  { value: "not_interested_buy_later", label: "Not Interested May Buy Later" },
+  { value: "not_able_to_connect", label: "Not Able to Connect" },
+  { value: "followUp_required", label: "Follow Up Required" },
+  { value: "disqualified", label: "Disqualified" },
+  { value: "not_interested", label: "Not Interested" },
+  { value: "deal_booked", label: "Deal Booked" },
+  { value: "deal_cancelled", label: "Deal Cancelled" },
 ];
 export const statusObj = {
   new: "New",
@@ -73,6 +80,13 @@ export const statusObj = {
   meeting_scheduled: "Meeting Scheduled",
   wrong_details: "Spam/Wrong contact details",
   broker: "Broker",
+  not_interested_buy_later: "Not Interested May Buy Later",
+  not_able_to_connect: "Not Able to Connect",
+  followUp_required: "Follow Up Required",
+  disqualified: "Disqualified",
+  not_interested: "Not Interested",
+  deal_booked: "Deal Booked",
+  deal_cancelled: "Deal Cancelled",
 };
 
 export const meetingStatus = {
@@ -91,13 +105,13 @@ export const booking = [
   { value: "approved", label: "Approved" },
   { value: "pending", label: "Pending" },
   { value: "rejected", label: "Rejected" },
-]
+];
 
 export const selectCatagory = [
   { value: "lead", label: "Lead" },
   { value: "meeting", label: "Meeting" },
   { value: "booking", label: "Booking" },
-]
+];
 
 export const leadType = [
   { value: "lead", label: "Lead" },
@@ -126,3 +140,23 @@ export const token = [
   { value: true, label: "Paid" },
   { value: false, label: "UnPaid" },
 ];
+
+export const bookingEntryStatus = [
+  { value: "reject_timeout", label: "Rejected Time Out" },
+  { value: "awaiting_documents", label: "Awaiting Deposit Documents" },
+  { value: "executed", label: "Executed" },
+  { value: "awaiting_token_payment", label: "Awaiting token Payment" },
+  { value: "buyer_confirmation", label: "Buyer Confirmation" },
+  { value: "spa_signed", label: "SPA signed by both parties" },
+  { value: "rejected", label: "Rejected" },
+];
+
+export const bookingEntryStatusObj = {
+  reject_timeout: "Rejected Time Out",
+  awaiting_documents: "Awaiting Deposit Documents",
+  executed: "Executed",
+  awaiting_token_payment: "Awaiting token Payment",
+  buyer_confirmation: "Buyer Confirmation",
+  spa_signed: "SPA signed by both parties",
+  rejected: "Rejected",
+};

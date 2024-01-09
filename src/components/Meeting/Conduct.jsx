@@ -5,20 +5,18 @@ import LoadButton from "../LoadButton";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getMeetings } from "../../store/reducers/meeting";
 import { toast } from "react-toastify";
-
+import { getAdvanceSearch } from "../../store/reducers/queryData";
 
 const Conduct = ({ id, followUpId, token, handleClose }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [remarks, setRemarks] = useState("");
+  const { type, exist, query } = useSelector((state) => state.query);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
-
-
-  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,8 +31,17 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
       const { data } = await API_AXIOS.post(`${Apis.meetingConduct}/${id}`, {
         followUpId,
         remarks,
-        token
+        token,
       });
+
+      if (exist && type === "meeting") {
+        dispatch(
+          getAdvanceSearch({
+            apiEndpoint: Apis.filterMeetings,
+            values: query,
+          })
+        );
+      }
 
       navigate("/meetings");
       dispatch(getMeetings());
@@ -44,7 +51,6 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
     }
     setLoading(false);
   };
-
 
   return (
     <>
@@ -70,8 +76,7 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
           },
         }}
       >
-       
-        <TextField  
+        <TextField
           sx={{ marginTop: "2rem" }}
           label="Remarks"
           size="small"

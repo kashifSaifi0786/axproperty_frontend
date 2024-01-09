@@ -360,73 +360,68 @@ const AddMeeting = () => {
                   </Grid>
                 )}
 
-                {!values.self && (
-                  <>
-                    <Grid
-                      item
-                      xs={12}
-                      md={12}
-                      sx={{ fontSize: "1.5rem", fontWeight: 700 }}
-                    >
-                      Agents
-                    </Grid>
+                <>
+                  <Grid
+                    item
+                    xs={12}
+                    md={12}
+                    sx={{ fontSize: "1.5rem", fontWeight: 700 }}
+                  >
+                    Agents
+                  </Grid>
 
-                    <Grid item xs={12} sm={6} md={4}>
-                      <FormControl sx={{ width: "100%" }} size="small">
-                        <InputLabel id="demo-multiple-chip-label">
-                          Agents
-                        </InputLabel>
-                        <Select
-                          multiple
-                          value={values.agents}
-                          onChange={(event) => {
-                            const {
-                              target: { value },
-                            } = event;
-                            setFieldValue(
-                              "agents",
-                              typeof value === "string"
-                                ? value.split(",")
-                                : value
-                            );
-                          }}
-                          input={
-                            <OutlinedInput
-                              id="select-multiple-chip"
-                              label="Chip"
-                            />
-                          }
-                          renderValue={(selected) => (
-                            <Box
-                              sx={{
-                                display: "flex",
-                                flexWrap: "wrap",
-                                gap: 0.5,
-                              }}
-                            >
-                              {selected?.map((value) => (
-                                <Chip
-                                  key={value}
-                                  label={
-                                    users?.filter(
-                                      (user) => user._id === value
-                                    )[0]?.name
-                                  }
-                                />
-                              ))}
-                            </Box>
-                          )}
-                        >
-                          {filterUsers("agent")?.map((item) => (
-                            <MenuItem key={item.value} value={item.value}>
-                              {item.label}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                  </>
-                )}
+                  <Grid item xs={12} sm={6} md={4}>
+                    <FormControl sx={{ width: "100%" }} size="small">
+                      <InputLabel id="demo-multiple-chip-label">
+                        Agents
+                      </InputLabel>
+                      <Select
+                        multiple
+                        value={values.agents}
+                        onChange={(event) => {
+                          const {
+                            target: { value },
+                          } = event;
+                          setFieldValue(
+                            "agents",
+                            typeof value === "string" ? value.split(",") : value
+                          );
+                        }}
+                        input={
+                          <OutlinedInput
+                            id="select-multiple-chip"
+                            label="Chip"
+                          />
+                        }
+                        renderValue={(selected) => (
+                          <Box
+                            sx={{
+                              display: "flex",
+                              flexWrap: "wrap",
+                              gap: 0.5,
+                            }}
+                          >
+                            {selected?.map((value) => (
+                              <Chip
+                                key={value}
+                                label={
+                                  users?.filter((user) => user._id === value)[0]
+                                    ?.name
+                                }
+                              />
+                            ))}
+                          </Box>
+                        )}
+                      >
+                        {filterUsers("agent")?.map((item) => (
+                          <MenuItem key={item.value} value={item.value}>
+                            {item.label}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Grid>
+                </>
                 <Grid item xs={12}>
                   <LoadButton
                     loading={loading}

@@ -6,6 +6,7 @@ import {
   GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
 import React from "react";
+import { useSelector } from "react-redux";
 
 const BasicTable = ({
   columns = [],
@@ -19,7 +20,12 @@ const BasicTable = ({
 }) => {
   return (
     <Box
-      sx={{ p: {xs: "0.5rem", md: "1.5rem"}, bgcolor: "#FCFAFA", boxShadow: 2, borderRadius: 2 }}
+      sx={{
+        p: { xs: "0.5rem", md: "1.5rem" },
+        bgcolor: "#FCFAFA",
+        boxShadow: 2,
+        borderRadius: 2,
+      }}
     >
       <DataGrid
         checkboxSelection
@@ -64,6 +70,8 @@ const BasicTable = ({
 };
 
 const CustomToolbar = ({ title, customButtons, exportHide }) => {
+  const { auth } = useSelector((state) => state.auth);
+
   return (
     <GridToolbarContainer
       sx={{
@@ -74,16 +82,22 @@ const CustomToolbar = ({ title, customButtons, exportHide }) => {
     >
       <Box>
         {title && (
-          <Box sx={{
-            fontWeight: 700,
-            fontSize: {xs: "1rem", md: "1.7rem"},
-           
-          }}>{title}</Box>
+          <Box
+            sx={{
+              fontWeight: 700,
+              fontSize: { xs: "1rem", md: "1.7rem" },
+            }}
+          >
+            {title}
+          </Box>
         )}
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        {exportHide ? null : <GridToolbarExport />}
+        {exportHide ||
+        (auth?.role !== "sup_admin" && auth?.role !== "sub_amidn") ? null : (
+          <GridToolbarExport />
+        )}
         {customButtons}
         <GridToolbarQuickFilter variant="outlined" size="small" />
       </Box>
