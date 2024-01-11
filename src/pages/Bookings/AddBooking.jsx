@@ -13,6 +13,7 @@ import {
   bookingEntryStatus,
   developers,
   paymentMode,
+  paymentStatus,
   token,
 } from "../../utils/menuItems";
 import { Formik } from "formik";
@@ -83,6 +84,8 @@ const AddBooking = () => {
     commissionPerc: 0,
     date: dayjs(Date.now()),
     inputStatus: "",
+    paymentStatus: "",
+    remarks: "",
     paymentProof: "",
     paymentProof2: "",
     passport: "",
@@ -801,13 +804,54 @@ const AddBooking = () => {
                     name={"inputStatus"}
                     label={"Status"}
                     size="small"
-                    handleChange={handleChange}
+                    handleChange={(e) => {
+                      setFieldValue("paymentStatus", "");
+                      handleChange(e);
+                    }}
                     items={bookingEntryStatus}
                   />
                   {errors.token && touched.token ? (
                     <Box sx={{ color: "red" }}>{errors.token}</Box>
                   ) : null}
                 </Grid>
+
+                {(auth?.role === "sup_admin" ||
+                  auth?.role === "sub_admin" ||
+                  auth?.role === "sr_manager") && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <TextField
+                      label="Remarks"
+                      name="remarks"
+                      value={values.remarks}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      fullWidth
+                      size="small"
+                    />
+                    {errors.remarks && touched.remarks ? (
+                      <Box sx={{ color: "red" }}>{errors.remarks}</Box>
+                    ) : null}
+                  </Grid>
+                )}
+
+                {values.inputStatus === "executed" &&
+                  (auth?.role === "sup_admin" ||
+                    auth?.role === "sub_admin" ||
+                    auth?.role === "sr_manager") && (
+                    <Grid item xs={12} sm={6} md={4}>
+                      <BasicSelect
+                        value={values.paymentStatus}
+                        name={"paymentStatus"}
+                        label={"Payment Status"}
+                        size="small"
+                        handleChange={handleChange}
+                        items={paymentStatus}
+                      />
+                      {errors.token && touched.token ? (
+                        <Box sx={{ color: "red" }}>{errors.token}</Box>
+                      ) : null}
+                    </Grid>
+                  )}
 
                 <>
                   <Grid

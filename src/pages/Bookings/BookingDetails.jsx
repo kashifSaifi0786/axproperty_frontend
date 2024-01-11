@@ -1,18 +1,26 @@
 import { Wallpaper, WhatsApp } from "@mui/icons-material";
 import { Box, Button, Grid } from "@mui/material";
-import React, { useState } from "react";
+import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import {
   bookingEntryStatusObj,
+  developers,
   leadTypeObj,
   paymentModeObj,
+  paymentStatusObj,
 } from "../../utils/menuItems";
 import { getBookigs } from "../../store/reducers/booking";
 import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+
+const developerObj = {};
+
+developers.forEach((item) => {
+  developerObj[item.value] = item.label;
+});
 
 const BookingDetails = () => {
   const dispatch = useDispatch();
@@ -509,7 +517,10 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.developer}</Box>
+              :{" "}
+              <Box>
+                {booking?.developer ? developerObj[booking?.developer] : "NA"}
+              </Box>
             </Grid>
             <Grid
               item
@@ -866,6 +877,65 @@ const BookingDetails = () => {
             >
               : <Box>{bookingEntryStatusObj[booking?.inputStatus] || "NA"}</Box>
             </Grid>
+
+            {booking?.paymentStatus && (
+              <>
+                <Grid
+                  item
+                  xs={4}
+                  sm={4}
+                  md={6}
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                  }}
+                >
+                  Payment Status
+                </Grid>
+                <Grid
+                  item
+                  xs={6}
+                  sx={{
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 2,
+                  }}
+                >
+                  :{" "}
+                  <Box>{paymentStatusObj[booking?.paymentStatus] || "NA"}</Box>
+                </Grid>
+              </>
+            )}
+
+            {booking?.remarks && (
+              <>
+                <Grid
+                  item
+                  xs={4}
+                  sm={4}
+                  md={6}
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                  }}
+                >
+                  Remarks
+                </Grid>
+                <Grid
+                  item
+                  xs={6}
+                  sx={{
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 2,
+                  }}
+                >
+                  : <Box>{booking?.remarks || "NA"}</Box>
+                </Grid>
+              </>
+            )}
           </Grid>
         </Grid>
 

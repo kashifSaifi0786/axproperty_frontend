@@ -121,8 +121,56 @@ export const leadType = [
 export const leadTypeObj = { lead: "Lead", calling_data: "Calling Data" };
 
 export const developers = [
-  { value: "Kashif", label: "Kashif" },
-  { value: "Rajat", label: "Rajat" },
+  // { value: "Kashif", label: "Kashif" },
+  // { value: "Rajat", label: "Rajat" },
+  { value: "AKSHARA_DEVELOPERS", label: "AKSHARA DEVELOPERS" },
+  { value: "AL_ANSARI", label: "AL ANSARI" },
+  { value: "AL_HABTOOR", label: "AL HABTOOR" },
+  { value: "AL_SHIRAWI", label: "AL SHIRAWI" },
+  { value: "ALEF_AL_MAMSHA", label: "ALEF -AL MAMSHA" },
+  { value: "ARABIAN_GULF", label: "ARABIAN GULF" },
+  { value: "AYS_DEVELOPERS", label: "AYS DEVELOPERS" },
+  { value: "AZIZI", label: "AZIZI" },
+  { value: "BINGHATTI", label: "BINGHATTI" },
+  { value: "BLOOM", label: "BLOOM" },
+  { value: "DAMAC", label: "DAMAC" },
+  { value: "DANUBE", label: "DANUBE" },
+  { value: "DEYAAR", label: "DEYAAR" },
+  { value: "DI", label: "DI" },
+  { value: "DUBAI_HOLDING", label: "DUBAI HOLDING" },
+  { value: "DUBAI_SOUTH", label: "DUBAI SOUTH" },
+  { value: "DURAR", label: "DURAR" },
+  { value: "ELITE", label: "ELITE" },
+  { value: "EMAAR", label: "EMAAR" },
+  { value: "EQUITI", label: "EQUITI" },
+  { value: "EXPO_CITY", label: "EXPO CITY" },
+  { value: "IGO", label: "IGO (INVEST GROUP OVERSEAS)" },
+  { value: "MARCUS", label: "MARCUS" },
+  { value: "MUDONS", label: "MUDONS" },
+  { value: "MYKA", label: "MYKA" },
+  { value: "MYRA", label: "MYRA" },
+  { value: "NABNI", label: "NABNI" },
+  { value: "NAKHEEL", label: "NAKHEEL" },
+  { value: "NSHAMA", label: "NSHAMA" },
+  { value: "OCTA", label: "OCTA" },
+  { value: "OMNIYAT", label: "OMNIYAT" },
+  { value: "ORO_24", label: "ORO 24" },
+  { value: "PURE_GOLD", label: "PURE GOLD" },
+  { value: "REPORTAGE", label: "REPORTAGE" },
+  { value: "SDS_TOWER", label: "SDS TOWER" },
+  { value: "SHARJAH", label: "SHARJAH" },
+  { value: "SLS", label: "SLS" },
+  { value: "SOBHA", label: "SOBHA" },
+  { value: "TIGER", label: "TIGER" },
+  { value: "TIGER_PROPERTY", label: "TIGER PROPERTY" },
+  { value: "WASL", label: "WASL" },
+  { value: "SELECT_GROUP", label: "SELECT GROUP" },
+  { value: "BNH", label: "BNH" },
+  { value: "MAG", label: "MAG" },
+  { value: "PROFILE", label: "PROFILE" },
+  { value: "EMIRATES_PROPERTIES", label: "EMIRATES PROPERTIES" },
+  { value: "Symbolic", label: "Symbolic" },
+  { value: "Sustainable_City", label: "Sustainable City" },
 ];
 
 export const paymentMode = [
@@ -134,6 +182,18 @@ export const paymentModeObj = {
   cash: "Cash",
   cheque: "Cheque",
   bank_tranfer: "Bank Transfer",
+};
+
+export const paymentStatus = [
+  { value: "pending", label: "Pending" },
+  { value: "received", label: "Received" },
+  { value: "not_received", label: "Not Received" },
+];
+
+export const paymentStatusObj = {
+  pending: "Pending",
+  received: "Received",
+  not_received: "Not Received",
 };
 
 export const token = [
