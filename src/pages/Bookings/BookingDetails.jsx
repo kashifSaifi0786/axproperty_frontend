@@ -3,7 +3,11 @@ import { Box, Button, Grid } from "@mui/material";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
-import { bookingEntryStatusObj, paymentModeObj } from "../../utils/menuItems";
+import {
+  bookingEntryStatusObj,
+  leadTypeObj,
+  paymentModeObj,
+} from "../../utils/menuItems";
 import { getBookigs } from "../../store/reducers/booking";
 import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
@@ -252,7 +256,7 @@ const BookingDetails = () => {
                 fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
               }}
             >
-              Name
+              Classification
             </Grid>
             <Grid
               item
@@ -346,6 +350,32 @@ const BookingDetails = () => {
                 <Box>{filterLead?.clientEmail || "NA"}</Box>
               ) : null}
             </Grid>
+
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                // fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
+              Type
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{leadTypeObj[filterLead?.type] || "NA"}</Box>
+            </Grid>
+
             <Grid
               item
               xs={4}
@@ -702,6 +732,13 @@ const BookingDetails = () => {
                   </Link>
                 ) : null}
               </Box>
+              <Box>
+                {booking?.passport2 ? (
+                  <Link target="_blank" to={booking?.passport2}>
+                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                  </Link>
+                ) : null}
+              </Box>
             </Grid>
             <Grid
               item
@@ -733,6 +770,13 @@ const BookingDetails = () => {
                   </Link>
                 ) : null}
               </Box>
+              <Box>
+                {booking?.emiratesID2 ? (
+                  <Link target="_blank" to={booking?.emiratesID2}>
+                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                  </Link>
+                ) : null}
+              </Box>
             </Grid>
             <Grid
               item
@@ -757,12 +801,20 @@ const BookingDetails = () => {
               }}
             >
               :{" "}
-              {booking?.visa ? (
-                <Link target="_blank" to={booking?.visa}>
-                  <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                </Link>
-              ) : null}
-              <Box></Box>
+              <Box>
+                {booking?.visa ? (
+                  <Link target="_blank" to={booking?.visa}>
+                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                  </Link>
+                ) : null}
+              </Box>
+              <Box>
+                {booking?.visa2 ? (
+                  <Link target="_blank" to={booking?.visa2}>
+                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                  </Link>
+                ) : null}
+              </Box>
             </Grid>
           </Grid>
         </Grid>
@@ -1009,6 +1061,13 @@ const BookingDetails = () => {
               <Box>
                 {booking?.paymentProof ? (
                   <Link target="_blank" to={booking?.paymentProof}>
+                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
+                  </Link>
+                ) : null}
+              </Box>
+              <Box>
+                {booking?.paymentProof2 ? (
+                  <Link target="_blank" to={booking?.paymentProof2}>
                     <Wallpaper sx={{ fontSize: "1.3rem" }} />
                   </Link>
                 ) : null}
