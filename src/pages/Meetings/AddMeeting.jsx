@@ -334,6 +334,7 @@ const AddMeeting = () => {
                     <DateTimePicker
                       value={values.scheduleDate}
                       disablePast
+                      format="DD/MM/YYYY HH:mm A"
                       onChange={(newValue) =>
                         setFieldValue("scheduleDate", newValue)
                       }
