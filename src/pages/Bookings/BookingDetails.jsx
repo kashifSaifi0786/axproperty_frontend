@@ -15,6 +15,7 @@ import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+import { downloadFile } from "../../utils/commonMethods";
 
 const developerObj = {};
 
@@ -738,16 +739,22 @@ const BookingDetails = () => {
               :{" "}
               <Box>
                 {booking?.passport ? (
-                  <Link target="_blank" to={booking?.passport}>
-                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                  </Link>
+                  <Wallpaper
+                    sx={{ fontSize: "1.3rem", cursor: "pointer" }}
+                    onClick={() => {
+                      downloadFile(booking?.passport);
+                    }}
+                  />
                 ) : null}
               </Box>
               <Box>
                 {booking?.passport2 ? (
-                  <Link target="_blank" to={booking?.passport2}>
-                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                  </Link>
+                  <Wallpaper
+                    sx={{ fontSize: "1.3rem", cursor: "pointer" }}
+                    onClick={() => {
+                      downloadFile(booking?.passport2);
+                    }}
+                  />
                 ) : null}
               </Box>
             </Grid>
@@ -776,16 +783,22 @@ const BookingDetails = () => {
               :{" "}
               <Box>
                 {booking?.emiratesID ? (
-                  <Link target="_blank" to={booking?.emiratesID}>
-                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                  </Link>
+                  <Wallpaper
+                    sx={{ fontSize: "1.3rem", cursor: "pointer" }}
+                    onClick={() => {
+                      downloadFile(booking?.emiratesID);
+                    }}
+                  />
                 ) : null}
               </Box>
               <Box>
                 {booking?.emiratesID2 ? (
-                  <Link target="_blank" to={booking?.emiratesID2}>
-                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                  </Link>
+                  <Wallpaper
+                    sx={{ fontSize: "1.3rem", cursor: "pointer" }}
+                    onClick={() => {
+                      downloadFile(booking?.emiratesID2);
+                    }}
+                  />
                 ) : null}
               </Box>
             </Grid>
@@ -814,16 +827,22 @@ const BookingDetails = () => {
               :{" "}
               <Box>
                 {booking?.visa ? (
-                  <Link target="_blank" to={booking?.visa}>
-                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                  </Link>
+                  <Wallpaper
+                    sx={{ fontSize: "1.3rem", cursor: "pointer" }}
+                    onClick={() => {
+                      downloadFile(booking?.visa);
+                    }}
+                  />
                 ) : null}
               </Box>
               <Box>
                 {booking?.visa2 ? (
-                  <Link target="_blank" to={booking?.visa2}>
-                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                  </Link>
+                  <Wallpaper
+                    sx={{ fontSize: "1.3rem", cursor: "pointer" }}
+                    onClick={() => {
+                      downloadFile(booking?.visa2);
+                    }}
+                  />
                 ) : null}
               </Box>
             </Grid>
@@ -1130,16 +1149,22 @@ const BookingDetails = () => {
               :{" "}
               <Box>
                 {booking?.paymentProof ? (
-                  <Link target="_blank" to={booking?.paymentProof}>
-                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                  </Link>
+                  <Wallpaper
+                    sx={{ fontSize: "1.3rem", cursor: "pointer" }}
+                    onClick={() => {
+                      downloadFile(booking?.paymentProof);
+                    }}
+                  />
                 ) : null}
               </Box>
               <Box>
                 {booking?.paymentProof2 ? (
-                  <Link target="_blank" to={booking?.paymentProof2}>
-                    <Wallpaper sx={{ fontSize: "1.3rem" }} />
-                  </Link>
+                  <Wallpaper
+                    sx={{ fontSize: "1.3rem", cursor: "pointer" }}
+                    onClick={() => {
+                      downloadFile(booking?.paymentProof2);
+                    }}
+                  />
                 ) : null}
               </Box>
             </Grid>
@@ -1147,7 +1172,7 @@ const BookingDetails = () => {
         </Grid>
         <Grid item xs={12} md={4} sx={{ mt: "0.8rem" }}>
           {/* Child grid */}
-          <Grid container spacing={1}>
+          <Grid container columnSpacing={1} rowSpacing={3}>
             <Grid
               item
               xs={12}
