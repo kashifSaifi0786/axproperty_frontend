@@ -140,11 +140,7 @@ const AddBooking = () => {
   }, [type, id, bookings, modifiedMeetings]);
 
   const filterUsers = (value) => {
-    return users
-      ?.filter((user) =>
-        user.role === value ? { _id: user._id, value: user.name } : null
-      )
-      .map((user) => ({ value: user._id, label: user.name }));
+    return users?.map((user) => ({ value: user._id, label: user.name }));
   };
 
   return (
@@ -910,7 +906,6 @@ const AddBooking = () => {
                         gap: "2rem",
                       }}
                     >
-                      {console.log(values.agents)}
                       <Grid container spacing={4}>
                         <Grid item xs={12} sm={6} md={3}>
                           <BasicSelect
