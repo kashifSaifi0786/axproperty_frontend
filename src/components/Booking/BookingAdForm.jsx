@@ -54,7 +54,9 @@ const BookingAdForm = ({ handleClose }) => {
     paymentStatus: query?.paymentStatus ? query?.paymentStatus : [],
     paymentMode: query?.paymentMode ? query?.paymentMode : [],
     token: query?.token ? query?.token : "",
-    startDate: query?.startDate ? dayjs(query?.startDate) : dayjs(Date.now()),
+    startDate: query?.startDate
+      ? dayjs(query?.startDate)
+      : dayjs(Date.now()).subtract(2, "days"),
     endDate: query?.startDate ? dayjs(query?.endDate) : dayjs(Date.now()),
     srManager: query?.srManager ? query?.srManager : [],
     manager: query?.manager ? query?.manager : [],

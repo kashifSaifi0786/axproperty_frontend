@@ -48,3 +48,19 @@ export const teamUsers = (teams = [], users = []) => {
     return false;
   });
 };
+
+export const jsonSort = (array = [], key) => {
+  if (array) {
+    return array.sort((a, b) => {
+      if (a[key] < b[key]) {
+        return 1;
+      }
+      if (a[key] > b[key]) {
+        return -1;
+      }
+      return 0;
+    });
+  }
+
+  return [];
+};

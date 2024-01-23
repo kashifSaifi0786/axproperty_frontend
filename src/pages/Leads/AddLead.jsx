@@ -156,7 +156,7 @@ const AddLead = () => {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
-                    label="Name"
+                    label="Classification"
                     name="name"
                     value={values.name}
                     onChange={handleChange}

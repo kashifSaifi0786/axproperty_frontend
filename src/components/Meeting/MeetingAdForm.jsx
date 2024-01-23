@@ -37,7 +37,9 @@ const MeetingAdForm = ({ handleClose }) => {
     code: query?.code ? query?.code : "",
     mobile: query?.mobile ? query?.mobile : "",
     clientEmail: query?.clientEmail ? query?.clientEmail : "",
-    startDate: query?.startDate ? dayjs(query?.startDate) : dayjs(Date.now()),
+    startDate: query?.startDate
+      ? dayjs(query?.startDate)
+      : dayjs(Date.now()).subtract(2, "days"),
     endDate: query?.startDate ? dayjs(query?.endDate) : dayjs(Date.now()),
     srManager: query?.srManager ? query?.srManager : [],
     manager: query?.manager ? query?.manager : [],
