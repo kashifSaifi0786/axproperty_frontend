@@ -23,13 +23,13 @@ export const teamUsers = (teams = [], users = []) => {
   return users.filter((user) => {
     let InTeam = false;
     teams.forEach((team) => {
-      if (team.srManager._id === user._id) {
+      if (team.srManager?._id === user._id) {
         InTeam = true;
         return true;
-      } else if (team.manager._id === user._id) {
+      } else if (team.manager?._id === user._id) {
         InTeam = true;
         return true;
-      } else if (team.teamLead._id === user._id) {
+      } else if (team.teamLead?._id === user._id) {
         InTeam = true;
         return true;
       } else if (team.agents && team.agents.length > 0) {
