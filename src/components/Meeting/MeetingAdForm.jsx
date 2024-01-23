@@ -19,6 +19,7 @@ import { setQuery } from "../../store/reducers/query";
 import { meeting } from "../../utils/menuItems";
 import Apis from "../../utils/apis";
 import dayjs from "dayjs";
+import MultiSelect from "../MultiSelect";
 
 const MeetingAdForm = ({ handleClose }) => {
   const dispatch = useDispatch();
@@ -38,10 +39,10 @@ const MeetingAdForm = ({ handleClose }) => {
     clientEmail: query?.clientEmail ? query?.clientEmail : "",
     startDate: query?.startDate ? dayjs(query?.startDate) : dayjs(Date.now()),
     endDate: query?.startDate ? dayjs(query?.endDate) : dayjs(Date.now()),
-    srManager: query?.srManager ? query?.srManager : "",
-    manager: query?.manager ? query?.manager : "",
-    teamLead: query?.teamLead ? query?.teamLead : "",
-    agent: query?.agent ? query?.agent : "",
+    srManager: query?.srManager ? query?.srManager : [],
+    manager: query?.manager ? query?.manager : [],
+    teamLead: query?.teamLead ? query?.teamLead : [],
+    agent: query?.agent ? query?.agent : [],
   });
 
   const filterUsers = useCallback(
@@ -244,11 +245,10 @@ const MeetingAdForm = ({ handleClose }) => {
                 >
                   Sr Manager
                 </Typography>
-                <BasicSelect
+                <MultiSelect
                   value={values.srManager}
                   name={"srManager"}
-                  size="small"
-                  handleChange={handleChange}
+                  handleChange={setFieldValue}
                   items={filterUsers("sr_manager")}
                 />
               </Grid>
@@ -269,11 +269,10 @@ const MeetingAdForm = ({ handleClose }) => {
                 >
                   Team Manager
                 </Typography>
-                <BasicSelect
+                <MultiSelect
                   value={values.manager}
                   name={"manager"}
-                  size="small"
-                  handleChange={handleChange}
+                  handleChange={setFieldValue}
                   items={filterUsers("manager")}
                 />
               </Grid>
@@ -290,11 +289,10 @@ const MeetingAdForm = ({ handleClose }) => {
                 >
                   Team Lead
                 </Typography>
-                <BasicSelect
+                <MultiSelect
                   value={values.teamLead}
                   name={"teamLead"}
-                  size="small"
-                  handleChange={handleChange}
+                  handleChange={setFieldValue}
                   items={filterUsers("team_lead")}
                 />
               </Grid>
@@ -311,11 +309,10 @@ const MeetingAdForm = ({ handleClose }) => {
                 >
                   Agents
                 </Typography>
-                <BasicSelect
+                <MultiSelect
                   value={values.agent}
                   name={"agent"}
-                  size="small"
-                  handleChange={handleChange}
+                  handleChange={setFieldValue}
                   items={filterUsers("agent")}
                 />
               </Grid>
