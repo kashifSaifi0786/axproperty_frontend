@@ -15,12 +15,14 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { getLeads } from "../../store/reducers/lead";
 import { WhatsApp } from "@mui/icons-material";
+import { getAdvanceSearch } from "../../store/reducers/queryData";
 
 const LeadDetails = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
+  const { exist, type, query } = useSelector((state) => state.query);
   const lead = useSelector((state) =>
     state.leads.leads.find((lead) => lead._id === id)
   );
@@ -41,6 +43,12 @@ const LeadDetails = () => {
         `${Apis.statusUpdateById}${lead._id}`,
         values
       );
+
+      if (exist && type === "lead") {
+        dispatch(
+          getAdvanceSearch({ apiEndpoint: Apis.filterLeads, values: query })
+        );
+      }
 
       dispatch(getLeads());
       toast.success("Lead updated successfully");
@@ -97,7 +105,7 @@ const LeadDetails = () => {
               },
             }}
           >
-            Name
+            Classification
           </Grid>
           <Grid
             item
@@ -322,7 +330,7 @@ const LeadDetails = () => {
                 handleChange={handleChange}
                 items={status}
                 size={"small"}
-                sx={{ minWidth: "200px" }}
+                sx={{ minWidth: "250px" }}
               />
             ) : (
               <Box>{statusObj[lead?.status]}</Box>
@@ -348,7 +356,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex",
-              alignItems: "center",
+              // alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
                 fontSize: "12px",
@@ -361,8 +369,10 @@ const LeadDetails = () => {
                 name="statusInfo"
                 value={values.statusInfo}
                 size="small"
-                sx={{ minWidth: "200px" }}
+                sx={{ minWidth: "250px" }}
                 onChange={handleChange}
+                multiline
+                rows={4}
               />
             ) : (
               <Box>{lead?.statusInfo}</Box>
@@ -387,7 +397,7 @@ const LeadDetails = () => {
             md={10}
             sx={{
               display: "flex",
-              alignItems: "center",
+              // alignItems: "center",
               gap: 2,
               "@media(max-width: 600px)": {
                 fontSize: "12px",
@@ -409,8 +419,10 @@ const LeadDetails = () => {
                   name="comments"
                   value={values.comments}
                   size="small"
-                  sx={{ minWidth: "110px" }}
+                  sx={{ minWidth: "250px" }}
                   onChange={handleChange}
+                  multiline
+                  rows={4}
                 />
                 <Button
                   variant="contained"

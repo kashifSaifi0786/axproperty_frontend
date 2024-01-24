@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { formatDate, formatTime } from "../../utils/commonMethods";
-import { WhatsApp } from "@mui/icons-material";
+import { Map, WhatsApp } from "@mui/icons-material";
 import { meetingStatus, userTypes } from "../../utils/menuItems";
 import BasicDialog from "../../components/BasicDialog";
 import Reschedule from "../../components/Meeting/Reschedule";
@@ -21,7 +21,7 @@ const MeetingDetails = () => {
   const [token, setToken] = useState("");
   const todayDate = dayjs(Date.now()).format("DD/MM/YYYY");
   const [openreschedule, setRescheduleopen] = useState(false);
-  const [openOtpVerify, setOpenOtpVerify] = useState(false)
+  const [openOtpVerify, setOpenOtpVerify] = useState(false);
   const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
@@ -37,10 +37,9 @@ const MeetingDetails = () => {
     setRescheduleopen(false);
   };
 
-  const handleConductOpen = ( token) => {
+  const handleConductOpen = (token) => {
     setOpenConduct(true);
-    setToken(token)
-
+    setToken(token);
   };
 
   const handleConductClose = () => {
@@ -48,22 +47,18 @@ const MeetingDetails = () => {
     setFollowUpId("");
   };
 
-
-
-  const handleOtpVerifyOpen = async(_id)=>{
-     try{
-      await API_AXIOS.post(`${Apis.meetingOtpGenerate}/${id}`)
-       setFollowUpId(_id)
-       setOpenOtpVerify(true)
-       
-     }catch(err){
-      console.log("err", err)
-     }
-   
-  }
-  const handleOtpVerifyClose = ()=>{
-    setOpenOtpVerify(false)
-  }
+  const handleOtpVerifyOpen = async (_id) => {
+    try {
+      await API_AXIOS.post(`${Apis.meetingOtpGenerate}/${id}`);
+      setFollowUpId(_id);
+      setOpenOtpVerify(true);
+    } catch (err) {
+      console.log("err", err);
+    }
+  };
+  const handleOtpVerifyClose = () => {
+    setOpenOtpVerify(false);
+  };
 
   return (
     <Box>
@@ -432,7 +427,7 @@ const MeetingDetails = () => {
           </BasicDialog>
 
           {/***************** Conduct popup *****************/}
-           <BasicDialog open={openConduct} handleClose={handleConductClose}>
+          <BasicDialog open={openConduct} handleClose={handleConductClose}>
             <Conduct
               id={id}
               followUpId={followUpId}
@@ -440,15 +435,14 @@ const MeetingDetails = () => {
               handleClose={handleConductClose}
             />
           </BasicDialog>
-             
-            {/* ************** Otp Verify *************/}
+
+          {/* ************** Otp Verify *************/}
           <BasicDialog open={openOtpVerify} handleClose={handleOtpVerifyClose}>
             <OtpVerify
-               id={id}
-               handleClose={handleOtpVerifyClose}
-               handleOpenConduct={handleConductOpen}
-               handleConductClose={handleConductClose}
-              
+              id={id}
+              handleClose={handleOtpVerifyClose}
+              handleOpenConduct={handleConductOpen}
+              handleConductClose={handleConductClose}
             />
           </BasicDialog>
 
@@ -467,6 +461,48 @@ const MeetingDetails = () => {
                       Meeting {index + 1}
                     </Grid>
                   ) : null}
+
+                  <Grid
+                    item
+                    xs={4}
+                    md={2}
+                    sx={{
+                      fontWeight: "600",
+                      "@media(max-width: 600px)": {
+                        fontSize: "0.8rem",
+                      },
+                    }}
+                  >
+                    Map View
+                  </Grid>
+                  <Grid
+                    item
+                    xs={8}
+                    md={10}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    :
+                    {/* <Typography
+                      sx={{
+                        "@media(max-width: 600px)": {
+                          fontSize: "0.8rem ",
+                        },
+                      }}
+                    > */}
+                    {data.coordinates?.lat && data.coordinates?.lng && (
+                      <Link
+                        target="_blank"
+                        to={`https://www.google.com/maps?q=${data?.coordinates?.lat},${data?.coordinates?.lng}`}
+                      >
+                        <Map />
+                      </Link>
+                    )}
+                    {/* </Typography> */}
+                  </Grid>
 
                   <Grid
                     item

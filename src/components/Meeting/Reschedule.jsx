@@ -9,17 +9,25 @@ import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getMeetings } from "../../store/reducers/meeting";
 import dayjs from "dayjs";
+import { getAdvanceSearch } from "../../store/reducers/queryData";
+import MapAuto from "../MapAuto";
+import Map from "../Map";
 
 const Reschedule = ({ title, handleClose, id }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { type, exist, query } = useSelector((state) => state.query);
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     scheduleDate: dayjs(Date.now()),
     location: "",
+    coordinates: {
+      lat: null,
+      lng: null,
+    },
     remarks: "",
   });
 
@@ -56,6 +64,15 @@ const Reschedule = ({ title, handleClose, id }) => {
                 values
               );
 
+              if (exist && type === "meeting") {
+                dispatch(
+                  getAdvanceSearch({
+                    apiEndpoint: Apis.filterMeetings,
+                    values: query,
+                  })
+                );
+              }
+
               navigate("/meetings");
               dispatch(getMeetings());
               toast.success(data);
@@ -74,7 +91,10 @@ const Reschedule = ({ title, handleClose, id }) => {
             handleBlur,
             handleSubmit,
           }) => (
-            <form onSubmit={handleSubmit}>
+            <form
+              onSubmit={handleSubmit}
+              style={{ display: "flex", flexDirection: "column", gap: 10 }}
+            >
               <DateTimePicker
                 disablePast
                 value={values.scheduleDate}
@@ -94,7 +114,7 @@ const Reschedule = ({ title, handleClose, id }) => {
                   {errors.scheduleDate}
                 </Typography>
               )}
-              <TextField
+              {/* <TextField
                 sx={{ marginTop: "2rem" }}
                 label="Location"
                 size="small"
@@ -112,10 +132,10 @@ const Reschedule = ({ title, handleClose, id }) => {
                 >
                   {errors.location}
                 </Typography>
-              )}
+              )} */}
 
               <TextField
-                sx={{ marginTop: "2rem" }}
+                // sx={{ mt: "1rem" }}
                 label="Remarks"
                 size="small"
                 fullWidth
@@ -134,12 +154,18 @@ const Reschedule = ({ title, handleClose, id }) => {
                 </Typography>
               )}
 
+              <MapAuto
+                setCoordinates={setFieldValue}
+                setLocation={setFieldValue}
+              />
+              <Map coordinates={values.coordinates} height={"200px"} />
+
               <LoadButton
                 loading={loading}
                 type="submit"
                 color="custom"
                 variant="contained"
-                sx={{ mt: 2 }}
+                // sx={{ mt: 2 }}
               >
                 Save
               </LoadButton>

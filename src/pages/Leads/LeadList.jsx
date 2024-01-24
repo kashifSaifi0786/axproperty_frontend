@@ -25,16 +25,14 @@ import { WhatsApp } from "@mui/icons-material";
 import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
 import { io } from "socket.io-client";
 
-
-
 // const socket = io("http://localhost:5000/");
 
 const LeadList = () => {
   const dispatch = useDispatch();
   const { leads } = useSelector((state) => state.leads);
   const { auth } = useSelector((state) => state.auth);
-  const {advanceSearch} = useSelector((state)=> state.advanceSearch)
-  const {type, exist} = useSelector((state)=> state.query)
+  const { advanceSearch } = useSelector((state) => state.advanceSearch);
+  const { type, exist } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -43,8 +41,6 @@ const LeadList = () => {
   // useEffect(() => {
   //   socket.connect("123");
   // }, []);
-
-
 
   const handleClickOpen = (lead) => {
     if (rowSelectionModel.length === 0) {
@@ -87,7 +83,7 @@ const LeadList = () => {
   const columns = [
     {
       field: "name",
-      headerName: "Name",
+      headerName: "Classification",
       minWidth: 120,
       flex: 1,
     },
@@ -187,18 +183,13 @@ const LeadList = () => {
     },
   ];
 
-
   const advanceSearchLeads = useMemo(() => {
-    if (exist === true &&  type === "lead") {
-      return advanceSearch
-      
-    }else{
+    if (exist === true && type === "lead") {
+      return advanceSearch;
+    } else {
       return leads;
     }
-   
   }, [advanceSearch, leads, exist, type]);
-
-
 
   return (
     <Box>
@@ -224,7 +215,7 @@ const LeadList = () => {
       <BasicTable
         title={"All Leads"}
         columns={columns}
-        rows={advanceSearchLeads }
+        rows={advanceSearchLeads}
         getRowId={(row) => row._id}
         customButtons={
           <>

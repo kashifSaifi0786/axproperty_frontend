@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 
 export const LeadSchemaAdmin = Yup.object().shape({
-  name: Yup.string().min(3).required("Name is Required"),
+  name: Yup.string().min(3).required("Classification is Required"),
   mobile: Yup.number().min(5).required("Mobile is Required"),
   code: Yup.string().required("Code is Required"),
   clientName: Yup.string().min(3).required("Client Name is Required"),
@@ -45,8 +45,12 @@ export const BookingSchema = Yup.object().shape({
   meeting: Yup.string().required("Meeting is required"),
   projectName: Yup.string().required("Project Name is required"),
   unit: Yup.number().required("Unit is required"),
-  areaSQFT: Yup.number().min(100).required("Area SQFT is required"),
-  total: Yup.number().min(1000).required("Total is required"),
+  areaSQFT: Yup.number()
+    .min(100, "Area SQFT is required")
+    .required("Area SQFT is required"),
+  total: Yup.number()
+    .min(1000, "Total must be greater than or equals to 1000")
+    .required("Total is required"),
   propertyDetails: Yup.string().required("Property Details is required"),
   paymentPlan: Yup.string().required("Payment Plan is required"),
   paymentMode: Yup.string().required("Payment Mode is required"),
@@ -71,7 +75,7 @@ export const TeamSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
   srManagerId: Yup.string().required("Sr Manager is required"),
   managerId: Yup.string().required("Manager is required"),
-  teamLeadId: Yup.string().required("Team Lead is required"),
+  teamLeadId: Yup.string(),
   agents: Yup.array(),
 });
 
@@ -94,5 +98,4 @@ export const RescheduleSchema = Yup.object().shape({
   scheduleDate: Yup.string().required("Date and Time is required"),
   location: Yup.string().required("Location is required"),
   remarks: Yup.string().required("Remarks is required"),
-  
 });

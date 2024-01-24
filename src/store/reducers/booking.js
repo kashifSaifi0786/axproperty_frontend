@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
+import { jsonSort } from "../../utils/commonMethods";
 
 const initialState = {
   bookings: [],
@@ -11,7 +12,7 @@ export const getBookigs = createAsyncThunk("bookingList", async (thunkApi) => {
   try {
     const { data } = await API_AXIOS.get(Apis.booking);
 
-    return data;
+    return jsonSort(data, "updatedAt");
   } catch (err) {
     console.log(err);
     return [];
