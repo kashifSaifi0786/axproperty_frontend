@@ -1,9 +1,9 @@
 import { Box, IconButton, Menu, MenuItem } from "@mui/material";
-import React, { useState,useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import Header from "../../components/Booking/Header";
 import BasicTable from "../../components/BasicTable";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { formatDate } from "../../utils/commonMethods";
+import { formatDate, formatTime } from "../../utils/commonMethods";
 import { useDispatch, useSelector } from "react-redux";
 import { Delete, MoreVert } from "@mui/icons-material";
 import { Link } from "react-router-dom";
@@ -11,18 +11,34 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { getBookigs } from "../../store/reducers/booking";
 import { toast } from "react-toastify";
+import {
+  bookingEntryStatusObj,
+  developers,
+  leadTypeObj,
+  meetingStatus,
+  paymentModeObj,
+  paymentStatusObj,
+  statusObj,
+} from "../../utils/menuItems";
+
+const developerObj = {};
+
+developers.forEach((item) => {
+  developerObj[item.value] = item.label;
+});
 
 const BookingsList = () => {
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
   const { bookings } = useSelector((state) => state.bookings);
-  const {advanceSearch} = useSelector((state)=> state.advanceSearch)
-  const {type, exist} = useSelector((state)=> state.query)
+  const { leads } = useSelector((state) => state.leads);
+  const { users } = useSelector((state) => state.users);
+  const { advanceSearch } = useSelector((state) => state.advanceSearch);
+  const { type, exist } = useSelector((state) => state.query);
   const [openDelete, setOpenDelete] = useState(false);
   const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
 
-  
   const handleDelete = async () => {
     setLoading(true);
     try {
@@ -85,9 +101,22 @@ const BookingsList = () => {
       flex: 1,
     },
     {
+      field: "paymentMode",
+      headerName: "Mode of Payment",
+      valueGetter: (params) => paymentModeObj[params.row.paymentMode],
+      minWidth: 100,
+      flex: 1,
+    },
+    {
       field: "bookingAmount",
       headerName: "Booking Amount",
       minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "passback",
+      headerName: "Kickback/Passback",
+      minWidth: 150,
       flex: 1,
     },
     {
@@ -112,14 +141,134 @@ const BookingsList = () => {
     },
   ];
 
+  const exportColumns = [
+    ...columns,
+    {
+      field: "leadInfo",
+      headerName: "Lead Information",
+      valueGetter: (params) => {
+        const leadId = params.row?.meeting?.lead;
+        const lead = leads.filter((lead) => lead._id === leadId)[0] || {};
+        let text = "";
+        text += `Classification: ${lead?.name}\n`;
+        text += `Client Name: ${lead?.clientName}\n`;
+        text += `Client Email: ${lead?.clientEmail}\n`;
+        text += `Client Mobile: ${lead?.clientMobile}\n`;
+        text += `Type: ${leadTypeObj[lead?.type]}\n`;
+        text += `Comments: ${lead?.comments}\n`;
+        text += `Status: ${statusObj[lead?.status]}\n`;
+        text += `Status Info: ${lead?.statusInfo}\n`;
+
+        return text;
+      },
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "followUps",
+      headerName: "Follow Ups",
+      valueGetter: (params) => {
+        const meetings = params.row.meeting?.meetings || [];
+        let text = "";
+        meetings?.forEach((meet, index) => {
+          text = text + `Meeting ${index + 1}\n\n`;
+          text =
+            text +
+            `Date: ${formatDate(meet?.scheduleDate)}, ${formatTime(
+              meet?.scheduleDate
+            )}\n`;
+          text = text + "Location: " + meet.location + "\n";
+          text = text + "Remarks: " + meet.remarks + "\n";
+          text = text + "Status: " + meetingStatus[meet?.status] + "\n\n";
+        });
+
+        return text;
+      },
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "developer",
+      headerName: "Developer",
+      valueGetter: (params) => developerObj[params.row.developer],
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "relationshipManager",
+      headerName: "Relationship Manager",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "total",
+      headerName: "Total Price",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "propertyDetails",
+      headerName: "Property Details",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "inputStatus",
+      headerName: "Entry Status",
+      valueGetter: (params) => bookingEntryStatusObj[params.row.inputStatus],
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "remarks",
+      headerName: "Remarks",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "paymentStatus",
+      headerName: "Payment Status",
+      valueGetter: (params) => paymentStatusObj[params.row.paymentStatus],
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "paymentPlan",
+      headerName: "Payment Plan",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "agentCommissions",
+      headerName: "Agents and Commissions",
+      valueGetter: (params) => {
+        const agents = params.row.agents;
+        let text = "";
+        agents?.forEach((agent) => {
+          text += `${users?.find((user) => user._id === agent?._id)?.name}: ${
+            agent?.commission
+          }\n`;
+        });
+        return text;
+      },
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "updatedAt",
+      headerName: "Last Update",
+      valueGetter: (params) => formatDate(params.row.updatedAt),
+      minWidth: 120,
+      flex: 1,
+    },
+  ];
+
   const advanceSearchBooking = useMemo(() => {
-    if (exist === true &&  type === "booking") {
-      return advanceSearch
-      
-    }else{
+    if (exist === true && type === "booking") {
+      return advanceSearch;
+    } else {
       return bookings;
     }
-   
   }, [advanceSearch, bookings, exist, type]);
 
   return (
@@ -128,7 +277,13 @@ const BookingsList = () => {
 
       <BasicTable
         title={"All Bookings"}
-        columns={columns}
+        columns={
+          auth?.role === "sup_admin" ||
+          auth?.role === "sub_admin" ||
+          auth?.role === "sr_manager"
+            ? exportColumns
+            : columns
+        }
         rows={advanceSearchBooking}
         getRowId={(row) => row._id}
         customButtons={

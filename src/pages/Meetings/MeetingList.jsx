@@ -5,17 +5,19 @@ import { Delete, MoreVert } from "@mui/icons-material";
 import { IconButton, Menu, MenuItem } from "@mui/material";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { formatDate } from "../../utils/commonMethods";
+import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { API_AXIOS } from "../../http/interceptor";
 import { getMeetings } from "../../store/reducers/meeting";
 import { toast } from "react-toastify";
 import Apis from "../../utils/apis";
-import { meetingStatus } from "../../utils/menuItems";
+import { meetingStatus, userTypes } from "../../utils/menuItems";
 
 const MeetingList = () => {
   const dispatch = useDispatch();
   const { meetings } = useSelector((state) => state.meetings);
+  const { users } = useSelector((state) => state.users);
+  const { teams } = useSelector((state) => state.teams);
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
   const { type, exist } = useSelector((state) => state.query);
   const { auth } = useSelector((state) => state.auth);
@@ -52,33 +54,33 @@ const MeetingList = () => {
     {
       field: "clientName",
       headerName: "Client Name",
-      // valueGetter: (params) => params.row.lead?.clientName,
+      valueGetter: (params) => params.row.lead?.clientName,
       renderCell: (params) => (
         <Link to={`/meetings/${params.row._id}`}>
           {params.row.lead?.clientName}
         </Link>
       ),
-      minWidth: 120,
+      minWidth: 180,
       flex: 1,
     },
     {
       field: "clientMobile",
       headerName: "Client Mobile",
       valueGetter: (params) => params.row.lead?.clientMobile,
-      minWidth: 120,
+      minWidth: 180,
       flex: 1,
     },
     {
       field: "productPitch",
       headerName: "Product Pitch",
-      minWidth: 120,
+      minWidth: 180,
       flex: 1,
     },
     {
       field: "self",
       headerName: "Self",
       valueGetter: (params) => (params.row.self ? "yes" : "No"),
-      minWidth: 80,
+      minWidth: 160,
       flex: 1,
     },
 
@@ -86,7 +88,7 @@ const MeetingList = () => {
       field: "meetingDate",
       headerName: "Meeting Date",
       valueGetter: (params) => formatDate(params.row.scheduleDate),
-      minWidth: 120,
+      minWidth: 180,
       flex: 1,
     },
     {
@@ -99,7 +101,7 @@ const MeetingList = () => {
           meetings?.length > 0 ? meetings[lastIndex]?.status : ""
         ];
       },
-      minWidth: 120,
+      minWidth: 180,
       flex: 1,
     },
     {
@@ -107,7 +109,90 @@ const MeetingList = () => {
       headerName: "Action",
       renderCell: (params) => <More {...params} />,
       sortable: false,
-      minWidth: 150,
+      minWidth: 120,
+      flex: 1,
+    },
+  ];
+
+  const exportColumns = [
+    ...columns,
+    {
+      field: "createdBy",
+      headerName: "Created By",
+      valueGetter: (params) => {
+        const createdBy = params.row.createdBy;
+
+        return `${createdBy?.name} (${userTypes[createdBy?.role]})`;
+      },
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "team",
+      headerName: "Team",
+      valueGetter: (params) => {
+        const createdBy = params.row.createdBy;
+        const team = checkInTeam(teams, createdBy);
+
+        return `Sr Manager: ${team?.srManager?.name}\n Manager: ${team?.manager?.name}\n Team Lead: ${team?.teamLead?.name}`;
+      },
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "participants",
+      headerName: "Participants",
+      valueGetter: (params) => {
+        const agents = params.row.agents || [];
+        let text = "";
+        users?.filter((user) => {
+          if (agents.includes(user._id)) {
+            text = text + `${user.name} (${userTypes[user.role]})\n`;
+            return true;
+          }
+          return false;
+        });
+
+        return text;
+      },
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "followUps",
+      headerName: "Follow Ups",
+      valueGetter: (params) => {
+        const meetings = params.row.meetings || [];
+        let text = "";
+        meetings?.forEach((meet, index) => {
+          text = text + `Meeting ${index + 1}\n\n`;
+          text =
+            text +
+            `Date: ${formatDate(meet?.scheduleDate)}, ${formatTime(
+              meet?.scheduleDate
+            )}\n`;
+          text = text + "Location: " + meet.location + "\n";
+          text = text + "Remarks: " + meet.remarks + "\n";
+          text = text + "Status: " + meetingStatus[meet?.status] + "\n\n";
+        });
+
+        return text;
+      },
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "createdAt",
+      headerName: "Created At",
+      valueGetter: (params) => formatDate(params.row.createdAt),
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "updatedAt",
+      headerName: "Last Update",
+      valueGetter: (params) => formatDate(params.row.updatedAt),
+      minWidth: 120,
       flex: 1,
     },
   ];
@@ -126,7 +211,13 @@ const MeetingList = () => {
 
       <BasicTable
         title={"All Meetings"}
-        columns={columns}
+        columns={
+          auth?.role === "sup_admin" ||
+          auth?.role === "sub_admin" ||
+          auth?.role === "sr_manager"
+            ? exportColumns
+            : columns
+        }
         rows={advanceSearchMeeting}
         getRowId={(row) => row._id}
         customButtons={

@@ -24,12 +24,14 @@ import ConfirmDialog from "../../components/ConfirmDialog";
 import { WhatsApp } from "@mui/icons-material";
 import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
 import { io } from "socket.io-client";
+import { checkInTeam, formatDate } from "../../utils/commonMethods";
 
 // const socket = io("http://localhost:5000/");
 
 const LeadList = () => {
   const dispatch = useDispatch();
   const { leads } = useSelector((state) => state.leads);
+  const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
   const { type, exist } = useSelector((state) => state.query);
@@ -37,6 +39,8 @@ const LeadList = () => {
   const [openDelete, setOpenDelete] = useState(false);
   const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
+  const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
+  const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
 
   // useEffect(() => {
   //   socket.connect("123");
@@ -183,6 +187,36 @@ const LeadList = () => {
     },
   ];
 
+  const exportColumns = [
+    ...columns,
+    {
+      field: "createdAt",
+      headerName: "Created At",
+      valueGetter: (params) => formatDate(params.row.createdAt),
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "updatedAt",
+      headerName: "Last Update",
+      valueGetter: (params) => formatDate(params.row.updatedAt),
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "srManager",
+      headerName: "Team",
+      minWidth: 120,
+      valueGetter: (params) => {
+        const assign = params.row.assign;
+        const team = checkInTeam(teams, assign);
+
+        return `Sr Manager: ${team?.srManager?.name}\n Manager: ${team?.manager?.name}\n Team Lead: ${team?.teamLead?.name}`;
+      },
+      flex: 1,
+    },
+  ];
+
   const advanceSearchLeads = useMemo(() => {
     if (exist === true && type === "lead") {
       return advanceSearch;
@@ -214,19 +248,17 @@ const LeadList = () => {
 
       <BasicTable
         title={"All Leads"}
-        columns={columns}
+        columns={isAdminSrManager ? exportColumns : columns}
         rows={advanceSearchLeads}
         getRowId={(row) => row._id}
         customButtons={
           <>
-            {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+            {isAdmin && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
             )}
-            {(auth?.role === "sup_admin" ||
-              auth?.role === "sub_admin" ||
-              auth?.role === "sr_manager") && (
+            {isAdminSrManager && (
               <IconButton
                 sx={{ ml: { xs: "0px", md: 1 } }}
                 color="custom"

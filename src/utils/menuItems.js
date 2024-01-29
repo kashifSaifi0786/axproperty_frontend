@@ -40,6 +40,8 @@ export const navItems = [
 ];
 
 export const userTypes = {
+  sup_admin: "Super Admin",
+  sub_admin: "Sub Admin",
   sr_manager: "Sr Manager",
   manager: "Manager",
   team_lead: "Team Lead",
