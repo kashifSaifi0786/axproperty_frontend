@@ -20,6 +20,7 @@ import {
   booking,
   bookingEntryStatus,
   developers,
+  leadType,
   paymentMode,
   paymentStatus,
   token,
@@ -39,6 +40,7 @@ const BookingAdForm = ({ handleClose }) => {
 
   const [values, setValues] = useState({
     type: query?.type ? query?.type : "",
+    name: query?.name ? query?.name : "",
     status: query?.status ? query?.status : "",
     clientName: query?.clientName ? query?.clientName : "",
     code: query?.code ? query?.code : "",
@@ -169,6 +171,46 @@ const BookingAdForm = ({ handleClose }) => {
                 size="small"
                 handleChange={handleChange}
                 items={booking}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={6} md={4}>
+              <Typography
+                sx={{
+                  fontSize: 18,
+                  mb: 1,
+                  fontWeight: 500,
+                  color: "#000000",
+                }}
+              >
+                Source
+              </Typography>
+              <BasicSelect
+                value={values.type}
+                name={"type"}
+                size="small"
+                handleChange={handleChange}
+                items={leadType}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={6} md={4}>
+              <Typography
+                sx={{
+                  fontSize: 18,
+                  mb: 1,
+                  fontWeight: 500,
+                  color: "#000000",
+                }}
+              >
+                Classification
+              </Typography>
+              <TextField
+                name="name"
+                value={values.name}
+                onChange={handleChange}
+                fullWidth
+                size="small"
               />
             </Grid>
 

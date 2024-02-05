@@ -55,101 +55,119 @@ const MainLayout = () => {
     }
   }, [auth, dispatch]);
 
+  const isGetting = useCallback(
+    (data) => {
+      return (
+        auth?.role === "sup_admin" ||
+        auth?.role === "sub_admin" ||
+        (data?.notifyUsers || [])?.includes(auth && auth._id) ||
+        (data?.participents || [])?.includes(auth && auth._id)
+      );
+    },
+    [auth]
+  );
+
   // useEffect(() => {
   //   const socket = io("http://localhost:5000", { reconnection: true });
   //   socket.connect();
 
   //   socket.on("Add Lead", (data) => {
   //     console.log("Add Lead");
-  //     if (data && data.includes(auth && auth._id)) {
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getLeads());
+  //       getNotifications();
   //       return;
   //     }
-  //     dispatch(getLeads());
-  //     getNotifications();
   //   });
   //   socket.on("Assign Lead", (data) => {
   //     console.log("Assign Lead");
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getLeads());
+  //       getNotifications();
   //     }
-  //     dispatch(getLeads());
-  //     getNotifications();
   //   });
   //   socket.on("Update Lead", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
-  //     }
-  //     dispatch(getLeads());
-  //     getNotifications();
   //     console.log("Update Lead");
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getLeads());
+  //       getNotifications();
+  //     }
   //   });
   //   socket.on("Delete Lead", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
-  //     }
+  //     if (data?.actionBy === auth?._id) return;
   //     dispatch(getLeads());
   //     console.log("Delete Lead");
   //   });
   //   socket.on("Add Meeting", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
-  //     }
-  //     dispatch(getMeetings());
-  //     getNotifications();
   //     console.log("Add Meeting");
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getMeetings());
+  //       getNotifications();
+  //     }
   //   });
   //   socket.on("Update Meeting", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
-  //     }
-  //     dispatch(getMeetings());
-  //     getNotifications();
   //     console.log("Update Meeting");
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getMeetings());
+  //       getNotifications();
+  //     }
   //   });
   //   socket.on("Delete Meeting", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
-  //     }
+  //     if (data?.actionBy === auth?._id) return;
+
   //     dispatch(getMeetings());
   //     console.log("Delete Meeting");
   //   });
   //   socket.on("Add Booking", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getBookigs());
+  //       getNotifications();
   //     }
-  //     dispatch(getBookigs());
-  //     getNotifications();
   //     console.log("Add Booking");
   //   });
   //   socket.on("Update Booking", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getBookigs());
+  //       getNotifications();
+  //       console.log("Update Booking");
   //     }
-  //     dispatch(getBookigs());
-  //     getNotifications();
-  //     console.log("Update Booking");
   //   });
   //   socket.on("Delete Booking", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
-  //     }
+  //     if (data?.actionBy === auth?._id) return;
+
   //     dispatch(getBookigs());
   //     console.log("Delete Booking");
   //   });
   //   socket.on("Approve Booking", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getBookigs());
+  //       getNotifications();
   //     }
-  //     dispatch(getBookigs());
-  //     getNotifications();
   //     console.log("Approve Booking");
   //   });
   //   socket.on("Reject Booking", (data) => {
-  //     if (data && data.includes(auth && auth._id)) {
-  //       return;
+  //     if (data?.actionBy === auth?._id) return;
+
+  //     if (isGetting(data)) {
+  //       dispatch(getBookigs());
+  //       getNotifications();
   //     }
-  //     dispatch(getBookigs());
-  //     getNotifications();
   //     console.log("Reject Booking");
   //   });
 
