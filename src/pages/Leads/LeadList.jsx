@@ -24,7 +24,7 @@ import ConfirmDialog from "../../components/ConfirmDialog";
 import { WhatsApp } from "@mui/icons-material";
 import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
 import { io } from "socket.io-client";
-import { checkInTeam, formatDate } from "../../utils/commonMethods";
+import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
 
 // const socket = io("http://localhost:5000/");
 
@@ -182,7 +182,7 @@ const LeadList = () => {
       headerName: "Action",
       renderCell: (params) => <More {...params} />,
       sortable: false,
-      minWidth: 150,
+      minWidth: 80,
       flex: 1,
     },
   ];
@@ -192,15 +192,21 @@ const LeadList = () => {
     {
       field: "createdAt",
       headerName: "Created At",
-      valueGetter: (params) => formatDate(params.row.createdAt),
-      minWidth: 120,
+      valueGetter: (params) =>
+        `${formatTime(params.row.createdAt)} ${formatDate(
+          params.row.createdAt
+        )}`,
+      minWidth: 170,
       flex: 1,
     },
     {
       field: "updatedAt",
       headerName: "Last Update",
-      valueGetter: (params) => formatDate(params.row.updatedAt),
-      minWidth: 120,
+      valueGetter: (params) =>
+        `${formatTime(params.row.updatedAt)} ${formatDate(
+          params.row.updatedAt
+        )}`,
+      minWidth: 170,
       flex: 1,
     },
     {

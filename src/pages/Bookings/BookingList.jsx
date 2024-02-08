@@ -89,8 +89,11 @@ const BookingsList = () => {
     {
       field: "createdAt",
       headerName: "Registration Date",
-      valueGetter: (params) => formatDate(params.row.createdAt),
-      minWidth: 100,
+      valueGetter: (params) =>
+        `${formatTime(params.row.updatedAt)} ${formatDate(
+          params.row.updatedAt
+        )}`,
+      minWidth: 170,
       flex: 1,
     },
     {
@@ -136,7 +139,7 @@ const BookingsList = () => {
       headerName: "Action",
       renderCell: (params) => <More {...params} />,
       sortable: false,
-      minWidth: 150,
+      minWidth: 80,
       flex: 1,
     },
   ];
@@ -257,8 +260,11 @@ const BookingsList = () => {
     {
       field: "updatedAt",
       headerName: "Last Update",
-      valueGetter: (params) => formatDate(params.row.updatedAt),
-      minWidth: 120,
+      valueGetter: (params) =>
+        `${formatTime(params.row.updatedAt)} ${formatDate(
+          params.row.updatedAt
+        )}`,
+      minWidth: 170,
       flex: 1,
     },
   ];
@@ -338,7 +344,9 @@ const More = (params) => {
         <Link to={`/bookings/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
-        {(auth?.role === "sup_admin" || params.row.createdBy === auth?._id) &&
+        {(auth?.role === "sup_admin" ||
+          auth?.role === "sub_admin" ||
+          params.row.createdBy === auth?._id) &&
           params.row.status !== "approved" && (
             <Link to={`/bookings/addBooking?type=booking&id=${params.row._id}`}>
               <MenuItem>Edit</MenuItem>
