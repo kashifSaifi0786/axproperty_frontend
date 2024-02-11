@@ -70,7 +70,7 @@ const Forget = () => {
             variant="h5"
             sx={{ textAlign: "center", fontWeight: "600" }}
           >
-            Forget Password
+            Forgot Password
           </Typography>
           <Typography sx={{ textAlign: "center", mt: 3, fontWeight: "600" }}>
             Change Password

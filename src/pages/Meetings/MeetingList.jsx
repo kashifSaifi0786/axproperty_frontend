@@ -109,7 +109,7 @@ const MeetingList = () => {
       headerName: "Action",
       renderCell: (params) => <More {...params} />,
       sortable: false,
-      minWidth: 120,
+      minWidth: 80,
       flex: 1,
     },
   ];
@@ -184,15 +184,21 @@ const MeetingList = () => {
     {
       field: "createdAt",
       headerName: "Created At",
-      valueGetter: (params) => formatDate(params.row.createdAt),
-      minWidth: 120,
+      valueGetter: (params) =>
+        `${formatTime(params.row.createdAt)} ${formatDate(
+          params.row.createdAt
+        )}`,
+      minWidth: 170,
       flex: 1,
     },
     {
       field: "updatedAt",
       headerName: "Last Update",
-      valueGetter: (params) => formatDate(params.row.updatedAt),
-      minWidth: 120,
+      valueGetter: (params) =>
+        `${formatTime(params.row.updatedAt)} ${formatDate(
+          params.row.updatedAt
+        )}`,
+      minWidth: 170,
       flex: 1,
     },
   ];
@@ -307,7 +313,7 @@ const More = (params) => {
         <Link to={`/meetings/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
-        {auth?.role === "sup_admin" && (
+        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
           <Link to={`/meetings/addMeeting?type=meeting&id=${params.row._id}`}>
             <MenuItem>Edit</MenuItem>
           </Link>

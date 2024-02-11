@@ -95,7 +95,7 @@ const CustomToolbar = ({ title, customButtons, exportHide }) => {
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         {exportHide ||
-        (auth?.role !== "sup_admin" && auth?.role !== "sub_amidn") ? null : (
+        (auth?.role !== "sup_admin" && auth?.role !== "sub_admin") ? null : (
           <GridToolbarExport />
         )}
         {customButtons}

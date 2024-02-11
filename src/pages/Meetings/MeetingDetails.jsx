@@ -40,6 +40,9 @@ const MeetingDetails = () => {
   const handleConductOpen = (token) => {
     setOpenConduct(true);
     setToken(token);
+
+    //remove this code when otp service is regain
+    setFollowUpId(token);
   };
 
   const handleConductClose = () => {
@@ -662,7 +665,8 @@ const MeetingDetails = () => {
                               sx={{ ml: { xs: "auto", md: 1 } }}
                               variant="contained"
                               color="custom"
-                              onClick={() => handleOtpVerifyOpen(data?._id)}
+                              onClick={() => handleConductOpen(data?._id)}
+                              // onClick={() => handleOtpVerifyOpen(data?._id)}
                             >
                               Conduct
                             </Button>

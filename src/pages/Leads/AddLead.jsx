@@ -27,6 +27,7 @@ const AddLead = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { users } = useSelector((state) => state.users);
+  const { teams } = useSelector((state) => state.teams);
   const { leads } = useSelector((state) => state.leads);
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
@@ -39,15 +40,43 @@ const AddLead = () => {
     type: "",
     whatsapp: "",
     srManager: "",
+    assign: "",
   });
 
   useEffect(() => {
+    let srManager = "";
     const lead = leads.find((lead) => lead._id === id);
     if (lead) {
       const whtsppSplit = lead.whatsapp?.split("/");
       const whatsappNumber = whtsppSplit[whtsppSplit.length - 1];
 
       const [code, mobile] = lead.clientMobile.split("-");
+
+      if (lead.self) {
+        teams?.forEach((team) => {
+          if (team.srManager?._id === lead.assign?._id) {
+            srManager = team.srManager?._id;
+            return;
+          } else if (team.manager?._id === lead.assign?._id) {
+            srManager = team.srManager?._id;
+            return;
+          } else if (team.assigntantManager?._id === lead.assign?._id) {
+            srManager = team.srManager?._id;
+            return;
+          } else if (team.teamLead?._id === lead.assign?._id) {
+            srManager = team.srManager?._id;
+            return;
+          } else if (team.agents && team.agents.length > 0) {
+            team.agents.forEach((ag) => {
+              if (ag._id === lead.assign?._id) {
+                srManager = team.srManager?._id;
+                return;
+              }
+            });
+          }
+        });
+      }
+
       setValues({
         name: lead.name,
         clientName: lead.clientName,
@@ -55,8 +84,9 @@ const AddLead = () => {
         code,
         mobile,
         type: lead.type,
-        srManager: lead.team?.srManager,
+        srManager: lead.team ? lead.team?.srManager : srManager,
         whatsapp: whatsappNumber,
+        assign: lead.assign?._id,
       });
     }
   }, [id, leads]);
@@ -103,7 +133,8 @@ const AddLead = () => {
           }
           onSubmit={async (values) => {
             setLoading(true);
-            const { srManager, code, mobile, whatsapp, ...rest } = values;
+            const { srManager, code, mobile, whatsapp, assign, ...rest } =
+              values;
             try {
               if (id) {
                 const { data } = await API_AXIOS.put(
@@ -115,7 +146,7 @@ const AddLead = () => {
                       whatsapp: `https://wa.me/${whatsapp}`,
                     },
                     srManager,
-                    assign: srManager,
+                    assign: assign ? assign : srManager,
                   }
                 );
 
