@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API_AXIOS } from "../../http/interceptor";
+import { jsonSort } from "../../utils/commonMethods";
 
 const initialState = {
   advanceSearch: [],
@@ -11,7 +12,7 @@ export const getAdvanceSearch = createAsyncThunk(
   async ({ apiEndpoint, values }) => {
     try {
       const { data } = await API_AXIOS.post(apiEndpoint, values);
-      return data;
+      return jsonSort(data, "updatedAt");
     } catch (error) {
       console.log(error);
       return [];

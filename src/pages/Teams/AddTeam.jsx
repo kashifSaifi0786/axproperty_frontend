@@ -34,6 +34,7 @@ const AddTeam = () => {
     name: "",
     srManagerId: "",
     managerId: "",
+    assistantManagerId: "",
     teamLeadId: "",
     agents: [],
   });
@@ -45,6 +46,7 @@ const AddTeam = () => {
         ...filtered,
         srManagerId: filtered?.srManager?._id || "",
         managerId: filtered?.manager?._id || "",
+        assistantManagerId: filtered?.assistantManagerId?._id || "",
         teamLeadId: filtered?.teamLead?._id || "",
         agents: filtered?.agents?.map((agent) => agent._id),
       });
@@ -70,9 +72,9 @@ const AddTeam = () => {
           borderColor: "custom.main",
           borderRadius: 2,
           bgcolor: "#FCFAFA",
-          '@media(max-width: 600px)':{
-            p: "18px"
-          }
+          "@media(max-width: 600px)": {
+            p: "18px",
+          },
         }}
       >
         <Formik
@@ -130,7 +132,7 @@ const AddTeam = () => {
                     <Box sx={{ color: "red" }}>{errors.name}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={12}sm={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     label={"Sr Manager"}
                     name={"srManagerId"}
@@ -144,7 +146,21 @@ const AddTeam = () => {
                     <Box sx={{ color: "red" }}>{errors.srManagerId}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={12}sm={6} md={4}>
+                <Grid item xs={12} sm={6} md={4}>
+                  <BasicSelect
+                    label={"Assistant Manager"}
+                    name={"assistantManagerId"}
+                    items={filterUsers("assistant_manager")}
+                    value={values.assistantManagerId}
+                    handleChange={handleChange}
+                    onBlur={handleBlur}
+                    size="small"
+                  />
+                  {errors.managerId && touched.managerId ? (
+                    <Box sx={{ color: "red" }}>{errors.managerId}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     label={"Manager"}
                     name={"managerId"}
@@ -172,7 +188,7 @@ const AddTeam = () => {
                     <Box sx={{ color: "red" }}>{errors.teamLeadId}</Box>
                   ) : null}
                 </Grid>
-                <Grid item xs={12} sm={6}  md={4}>
+                <Grid item xs={12} sm={6} md={4}>
                   <FormControl size="small" fullWidth>
                     <InputLabel id="demo-multiple-chip-label">
                       Agents

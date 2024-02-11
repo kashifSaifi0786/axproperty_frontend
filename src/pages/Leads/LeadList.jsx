@@ -42,10 +42,6 @@ const LeadList = () => {
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
   const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
 
-  // useEffect(() => {
-  //   socket.connect("123");
-  // }, []);
-
   const handleClickOpen = (lead) => {
     if (rowSelectionModel.length === 0) {
       toast.success("Please select at least 1 Lead");
@@ -370,6 +366,7 @@ const AssignForm = ({ leads, handleClose }) => {
         filteredTeam?.forEach((team) => {
           ids.push(team.manager?._id);
           ids.push(team.teamLead?._id);
+          ids.push(team.assistantManager?._id);
 
           team.agents?.forEach((agent) => ids.push(agent?._id));
         });
@@ -520,7 +517,7 @@ const AssignForm = ({ leads, handleClose }) => {
           >
             <Box>{option.label}</Box>
             <Box sx={{ fontSize: "12px", color: "gray", mr: 5 }}>
-              ({option.role})
+              ({userTypes[option.role]})
             </Box>
           </Box>
         )}

@@ -36,6 +36,13 @@ const TeamList = () => {
       flex: 1,
     },
     {
+      field: "assistantManager",
+      headerName: "Assistant Manager",
+      valueGetter: (params) => params.row.assistantManager?.name,
+      minWidth: 120,
+      flex: 1,
+    },
+    {
       field: "teamLead",
       headerName: "Team Lead",
       valueGetter: (params) => params.row.teamLead?.name,

@@ -29,6 +29,9 @@ export const teamUsers = (teams = [], users = []) => {
       } else if (team.manager?._id === user._id) {
         InTeam = true;
         return true;
+      } else if (team.assistantManager?._id === user._id) {
+        InTeam = true;
+        return true;
       } else if (team.teamLead?._id === user._id) {
         InTeam = true;
         return true;

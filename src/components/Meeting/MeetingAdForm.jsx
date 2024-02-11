@@ -29,6 +29,12 @@ const MeetingAdForm = ({ handleClose }) => {
   const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { query } = useSelector((state) => state.query);
+  const agent = auth?.role === "agent";
+  const teamLeadAgent = auth?.role === "team_lead" || auth?.role === "agent";
+  const AMTeamLeadAgent = teamLeadAgent || auth?.role === "assistant_manager";
+  const ManagerAMTeamLeadAgent = AMTeamLeadAgent || auth?.role === "manager";
+  const SrmManagerAMTeamLeadAgent =
+    ManagerAMTeamLeadAgent || auth?.role === "sr_manager";
 
   const [values, setValues] = useState({
     type: query?.type ? query?.type : "",
@@ -43,6 +49,7 @@ const MeetingAdForm = ({ handleClose }) => {
     endDate: query?.startDate ? dayjs(query?.endDate) : dayjs(Date.now()),
     srManager: query?.srManager ? query?.srManager : [],
     manager: query?.manager ? query?.manager : [],
+    assistantManager: query?.assistantManager ?? [],
     teamLead: query?.teamLead ? query?.teamLead : [],
     agent: query?.agent ? query?.agent : [],
   });
@@ -235,7 +242,7 @@ const MeetingAdForm = ({ handleClose }) => {
               </>
             </Grid>
 
-            {(auth?.role === "sup_admin" || auth?.role === "agents") && (
+            {!SrmManagerAMTeamLeadAgent && (
               <Grid item xs={12} sm={6} md={4}>
                 <Typography
                   sx={{
@@ -256,10 +263,7 @@ const MeetingAdForm = ({ handleClose }) => {
               </Grid>
             )}
 
-            {(auth?.role === "sub_admin" ||
-              (auth?.role !== "manager" &&
-                auth?.role !== "agent" &&
-                auth?.role !== "team_lead")) && (
+            {!ManagerAMTeamLeadAgent && (
               <Grid item xs={12} sm={6} md={4}>
                 <Typography
                   sx={{
@@ -279,7 +283,29 @@ const MeetingAdForm = ({ handleClose }) => {
                 />
               </Grid>
             )}
-            {auth?.role !== "agent" && auth?.role !== "team_lead" && (
+
+            {!AMTeamLeadAgent && (
+              <Grid item xs={12} sm={6} md={4}>
+                <Typography
+                  sx={{
+                    fontSize: 18,
+                    mb: 1,
+                    fontWeight: 500,
+                    color: "#000000",
+                  }}
+                >
+                  Assistant Manager
+                </Typography>
+                <MultiSelect
+                  value={values.assistantManager}
+                  name={"assistantManager"}
+                  handleChange={setFieldValue}
+                  items={filterUsers("assistant_manager")}
+                />
+              </Grid>
+            )}
+
+            {!teamLeadAgent && (
               <Grid item xs={12} sm={6} md={4}>
                 <Typography
                   sx={{
@@ -299,7 +325,7 @@ const MeetingAdForm = ({ handleClose }) => {
                 />
               </Grid>
             )}
-            {auth?.role !== "agent" && (
+            {!agent && (
               <Grid item xs={12} sm={6} md={4}>
                 <Typography
                   sx={{

@@ -44,6 +44,7 @@ export const userTypes = {
   sub_admin: "Sub Admin",
   sr_manager: "Sr Manager",
   manager: "Manager",
+  assistant_manager: "Assistant Manager",
   team_lead: "Team Lead",
   agent: "Agent",
 };
@@ -51,6 +52,7 @@ export const userTypes = {
 export const userTypeArr = [
   { value: "sr_manager", label: "Sr Manager" },
   { value: "manager", label: "Manager" },
+  { value: "assistant_manager", label: "Assistant Manager" },
   { value: "team_lead", label: "Team Lead" },
   { value: "agent", label: "Agent" },
 ];
