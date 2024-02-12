@@ -19,6 +19,7 @@ import {
   paymentModeObj,
   paymentStatusObj,
   statusObj,
+  userTypes,
 } from "../../utils/menuItems";
 
 const developerObj = {};
@@ -238,6 +239,17 @@ const BookingsList = () => {
     {
       field: "paymentPlan",
       headerName: "Payment Plan",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "createdBy",
+      headerName: "Created By",
+      valueGetter: (params) => {
+        const user = users.find((user) => user._id === params.row.createdBy);
+        console.log(user);
+        return user ? `${user.name} (${userTypes[user.role]})` : "";
+      },
       minWidth: 150,
       flex: 1,
     },
