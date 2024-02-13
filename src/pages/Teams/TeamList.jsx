@@ -52,7 +52,16 @@ const TeamList = () => {
     {
       field: "agents",
       headerName: "Agents",
-      renderCell: (params) => <ViewAgentsName {...params} />,
+      valueGetter: (params) => {
+        let text = "";
+        const agents = params.row.agents || [];
+        agents.forEach((ag) => {
+          text += `${ag.name}\n`;
+        });
+
+        return text;
+      },
+      // renderCell: (params) => <ViewAgentsName {...params} />,
       minWidth: 120,
       flex: 1,
     },
@@ -180,7 +189,7 @@ const ViewAgentsName = (params) => {
         }}
       >
         <Box sx={{ padding: "1rem" }}>
-          {params?.formattedValue.map((agent, index) => {
+          {params?.formattedValue?.map((agent, index) => {
             return (
               <Box key={agent?._id} sx={{ display: "flex", gap: 1 }}>
                 <Typography sx={{ fontSize: "1rem" }}>{index + 1}.</Typography>

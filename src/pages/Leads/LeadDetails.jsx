@@ -337,7 +337,7 @@ const LeadDetails = () => {
             )}
           </Grid>
 
-          <Grid
+          {/* <Grid
             item
             xs={4}
             md={2}
@@ -377,7 +377,7 @@ const LeadDetails = () => {
             ) : (
               <Box>{lead?.statusInfo}</Box>
             )}
-          </Grid>
+          </Grid> */}
           <Grid
             item
             xs={4}

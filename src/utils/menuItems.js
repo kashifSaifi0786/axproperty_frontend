@@ -59,7 +59,6 @@ export const userTypeArr = [
 
 export const status = [
   { value: "assign", label: "Assigned" },
-  { value: "contacted", label: "Contacted" },
   { value: "no_response", label: "No Response" },
   { value: "active_cold", label: "Active Cold" },
   { value: "active_hot", label: "Active Hot" },

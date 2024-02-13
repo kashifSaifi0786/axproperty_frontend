@@ -123,7 +123,7 @@ const MeetingDetails = () => {
               },
             }}
           >
-            Name
+            Client Name
           </Grid>
           <Grid
             item
@@ -506,6 +506,43 @@ const MeetingDetails = () => {
                     )}
                     {/* </Typography> */}
                   </Grid>
+
+                  {data.conductCoordinates?.lat &&
+                    data.conductCoordinates?.lng && (
+                      <>
+                        <Grid
+                          item
+                          xs={4}
+                          md={2}
+                          sx={{
+                            fontWeight: "600",
+                            "@media(max-width: 600px)": {
+                              fontSize: "0.8rem",
+                            },
+                          }}
+                        >
+                          Conduct Location
+                        </Grid>
+                        <Grid
+                          item
+                          xs={8}
+                          md={10}
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                          }}
+                        >
+                          :
+                          <Link
+                            target="_blank"
+                            to={`https://www.google.com/maps?q=${data?.conductCoordinates?.lat},${data?.conductCoordinates?.lng}`}
+                          >
+                            <Map />
+                          </Link>
+                        </Grid>
+                      </>
+                    )}
 
                   <Grid
                     item
