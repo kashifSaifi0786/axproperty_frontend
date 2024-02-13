@@ -46,7 +46,7 @@ const AddTeam = () => {
         ...filtered,
         srManagerId: filtered?.srManager?._id || "",
         managerId: filtered?.manager?._id || "",
-        assistantManagerId: filtered?.assistantManagerId?._id || "",
+        assistantManagerId: filtered?.assistantManager?._id || "",
         teamLeadId: filtered?.teamLead?._id || "",
         agents: filtered?.agents?.map((agent) => agent._id),
       });

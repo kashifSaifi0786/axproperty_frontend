@@ -12,8 +12,8 @@ import CommissionGraph from "../DashboardGraph/CommissionGraph";
 
 const leadColumns = [
   {
-    field: "name",
-    headerName: "Name",
+    field: "clientName",
+    headerName: "Client Name",
     minWidth: 120,
     flex: 1,
   },
@@ -123,9 +123,7 @@ const Dashboard = () => {
           <Grid item xs={12} md={12}>
             <MeetingsProgress />
           </Grid>
-
         </Grid>
-
       </Grid>
       <Grid item xs={12} md={6}>
         <CommissionGraph />
