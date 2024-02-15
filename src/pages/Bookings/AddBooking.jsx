@@ -78,8 +78,12 @@ const AddBooking = () => {
     paymentMode: "",
     token: false,
     bookingAmount: 0,
-    passback: 0,
-    passbackPerc: 0,
+    // passback: 0,
+    // passbackPerc: 0,
+    clientLoyalty: 0,
+    clientLoyaltyPerc: 0,
+    brokerReferral: 0,
+    brokerReferralPerc: 0,
     commission: 0,
     commissionPerc: 0,
     date: dayjs(Date.now()),
@@ -126,8 +130,8 @@ const AddBooking = () => {
           ...rest,
           meeting: meeting?._id,
           date: dayjs(rest.date),
-          commissionPerc: (rest?.commission / rest?.total) * 100,
-          passbackPerc: (rest?.passback / rest?.total) * 100,
+          // commissionPerc: (rest?.commission / rest?.total) * 100,
+          // passbackPerc: (rest?.passback / rest?.total) * 100,
           agents: booking.agents?.map((ag) => ({
             _id: ag._id,
             commission: ag.commission,
@@ -193,9 +197,9 @@ const AddBooking = () => {
             // }
 
             setLoading(true);
-            const { passbackPerc, commissionPerc, ...rest } = values;
+
             const formData = new FormData();
-            formData.append("data", JSON.stringify(rest));
+            formData.append("data", JSON.stringify(values));
             formData.append("paymentProof", paymentProofFile);
             formData.append("paymentProof2", paymentProofFile2);
             formData.append("passport", passport);
@@ -462,6 +466,102 @@ const AddBooking = () => {
 
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
+                    value={values.clientLoyalty}
+                    onChange={(e) => {
+                      setFieldValue(
+                        "clientLoyaltyPerc",
+                        !e.target.value
+                          ? 0
+                          : (e.target.value / values.total) * 100
+                      );
+                      handleChange(e);
+                    }}
+                    onBlur={handleBlur}
+                    name="clientLoyalty"
+                    label="Client Loyalty"
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.clientLoyalty && touched.clientLoyalty ? (
+                    <Box sx={{ color: "red" }}>{errors.clientLoyalty}</Box>
+                  ) : null}
+                </Grid>
+
+                <Grid item xs={12} sm={6} md={4}>
+                  <TextField
+                    value={values.clientLoyaltyPerc}
+                    onChange={(e) => {
+                      setFieldValue(
+                        "clientLoyalty",
+                        !e.target.value === 0
+                          ? 0
+                          : (e.target.value / 100) * values.total
+                      );
+                      handleChange(e);
+                    }}
+                    onBlur={handleBlur}
+                    name="clientLoyaltyPerc"
+                    label="Client Loyalty %"
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.clientLoyaltyPerc && touched.clientLoyaltyPerc ? (
+                    <Box sx={{ color: "red" }}>{errors.clientLoyaltyPerc}</Box>
+                  ) : null}
+                </Grid>
+
+                <Grid item xs={12} sm={6} md={4}>
+                  <TextField
+                    value={values.brokerReferral}
+                    onChange={(e) => {
+                      setFieldValue(
+                        "brokerReferralPerc",
+                        !e.target.value
+                          ? 0
+                          : (e.target.value / values.total) * 100
+                      );
+                      handleChange(e);
+                    }}
+                    onBlur={handleBlur}
+                    name="brokerReferral"
+                    label="Broker Referral"
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.brokerReferral && touched.brokerReferral ? (
+                    <Box sx={{ color: "red" }}>{errors.brokerReferral}</Box>
+                  ) : null}
+                </Grid>
+
+                <Grid item xs={12} sm={6} md={4}>
+                  <TextField
+                    value={values.brokerReferralPerc}
+                    onChange={(e) => {
+                      setFieldValue(
+                        "brokerReferral",
+                        !e.target.value === 0
+                          ? 0
+                          : (e.target.value / 100) * values.total
+                      );
+                      handleChange(e);
+                    }}
+                    onBlur={handleBlur}
+                    name="brokerReferralPerc"
+                    label="Broker Referral %"
+                    type="number"
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.brokerReferralPerc && touched.brokerReferralPerc ? (
+                    <Box sx={{ color: "red" }}>{errors.brokerReferralPerc}</Box>
+                  ) : null}
+                </Grid>
+
+                {/* <Grid item xs={12} sm={6} md={4}>
+                  <TextField
                     value={values.passback}
                     onChange={(e) => {
                       setFieldValue(
@@ -505,7 +605,7 @@ const AddBooking = () => {
                   {errors.passbackPerc && touched.passbackPerc ? (
                     <Box sx={{ color: "red" }}>{errors.passbackPerc}</Box>
                   ) : null}
-                </Grid>
+                </Grid> */}
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.commission}
@@ -549,6 +649,7 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.commission}</Box>
                   ) : null}
                 </Grid>
+                <Grid xs={0} md={4} />
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Property Details"
@@ -582,11 +683,14 @@ const AddBooking = () => {
                     ) : null}
                   </Grid>
                 )}
-                {values.passback > 0 && values.commission > 0 && (
+                {values.clientLoyalty >= 0 && values.commission >= 0 && (
                   <Grid item xs={12} sm={6} md={4}>
                     <TextField
                       label="Net Commission"
-                      value={values.commission - values.passback}
+                      value={
+                        values.commission -
+                        (values.clientLoyalty + values.brokerReferral)
+                      }
                       onBlur={handleBlur}
                       fullWidth
                       InputProps={{

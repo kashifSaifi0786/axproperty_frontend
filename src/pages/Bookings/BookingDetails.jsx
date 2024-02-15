@@ -1156,7 +1156,7 @@ const BookingDetails = () => {
                 fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
               }}
             >
-              KickBack/PassBack
+              Client Loyalty
             </Grid>
             <Grid
               item
@@ -1168,7 +1168,31 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.passback}</Box>
+              : <Box>{booking?.clientLoyalty}</Box>
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                // fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
+              Broker Referral
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.brokerReferral}</Box>
             </Grid>
             <Grid
               item
@@ -1264,6 +1288,35 @@ const BookingDetails = () => {
               }}
             >
               : <Box>{booking?.commission}</Box>
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                // fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                p: { xs: "9px" },
+              }}
+            >
+              Net Commission
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              :{" "}
+              <Box>
+                {booking?.commission -
+                  (booking?.clientLoyalty + booking?.brokerReferral)}
+              </Box>
             </Grid>
           </Grid>
         </Grid>

@@ -67,117 +67,117 @@ const MainLayout = () => {
     [auth]
   );
 
-  // useEffect(() => {
-  //   const socket = io("http://localhost:5000", { reconnection: true });
-  //   socket.connect();
+  useEffect(() => {
+    const socket = io("http://localhost:5000", { reconnection: true });
+    socket.connect();
 
-  //   socket.on("Add Lead", (data) => {
-  //     console.log("Add Lead");
-  //     if (data?.actionBy === auth?._id) return;
+    socket.on("Add Lead", (data) => {
+      console.log("Add Lead");
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getLeads());
-  //       getNotifications();
-  //       return;
-  //     }
-  //   });
-  //   socket.on("Assign Lead", (data) => {
-  //     console.log("Assign Lead");
-  //     if (data?.actionBy === auth?._id) return;
+      if (isGetting(data)) {
+        dispatch(getLeads());
+        getNotifications();
+        return;
+      }
+    });
+    socket.on("Assign Lead", (data) => {
+      console.log("Assign Lead");
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getLeads());
-  //       getNotifications();
-  //     }
-  //   });
-  //   socket.on("Update Lead", (data) => {
-  //     console.log("Update Lead");
-  //     if (data?.actionBy === auth?._id) return;
+      if (isGetting(data)) {
+        dispatch(getLeads());
+        getNotifications();
+      }
+    });
+    socket.on("Update Lead", (data) => {
+      console.log("Update Lead");
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getLeads());
-  //       getNotifications();
-  //     }
-  //   });
-  //   socket.on("Delete Lead", (data) => {
-  //     if (data?.actionBy === auth?._id) return;
-  //     dispatch(getLeads());
-  //     console.log("Delete Lead");
-  //   });
-  //   socket.on("Add Meeting", (data) => {
-  //     console.log("Add Meeting");
-  //     if (data?.actionBy === auth?._id) return;
+      if (isGetting(data)) {
+        dispatch(getLeads());
+        getNotifications();
+      }
+    });
+    socket.on("Delete Lead", (data) => {
+      if (data?.actionBy === auth?._id) return;
+      dispatch(getLeads());
+      console.log("Delete Lead");
+    });
+    socket.on("Add Meeting", (data) => {
+      console.log("Add Meeting");
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getMeetings());
-  //       getNotifications();
-  //     }
-  //   });
-  //   socket.on("Update Meeting", (data) => {
-  //     console.log("Update Meeting");
-  //     if (data?.actionBy === auth?._id) return;
+      if (isGetting(data)) {
+        dispatch(getMeetings());
+        getNotifications();
+      }
+    });
+    socket.on("Update Meeting", (data) => {
+      console.log("Update Meeting");
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getMeetings());
-  //       getNotifications();
-  //     }
-  //   });
-  //   socket.on("Delete Meeting", (data) => {
-  //     if (data?.actionBy === auth?._id) return;
+      if (isGetting(data)) {
+        dispatch(getMeetings());
+        getNotifications();
+      }
+    });
+    socket.on("Delete Meeting", (data) => {
+      if (data?.actionBy === auth?._id) return;
 
-  //     dispatch(getMeetings());
-  //     console.log("Delete Meeting");
-  //   });
-  //   socket.on("Add Booking", (data) => {
-  //     if (data?.actionBy === auth?._id) return;
+      dispatch(getMeetings());
+      console.log("Delete Meeting");
+    });
+    socket.on("Add Booking", (data) => {
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getBookigs());
-  //       getNotifications();
-  //     }
-  //     console.log("Add Booking");
-  //   });
-  //   socket.on("Update Booking", (data) => {
-  //     if (data?.actionBy === auth?._id) return;
+      if (isGetting(data)) {
+        dispatch(getBookigs());
+        getNotifications();
+      }
+      console.log("Add Booking");
+    });
+    socket.on("Update Booking", (data) => {
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getBookigs());
-  //       getNotifications();
-  //       console.log("Update Booking");
-  //     }
-  //   });
-  //   socket.on("Delete Booking", (data) => {
-  //     if (data?.actionBy === auth?._id) return;
+      if (isGetting(data)) {
+        dispatch(getBookigs());
+        getNotifications();
+        console.log("Update Booking");
+      }
+    });
+    socket.on("Delete Booking", (data) => {
+      if (data?.actionBy === auth?._id) return;
 
-  //     dispatch(getBookigs());
-  //     console.log("Delete Booking");
-  //   });
-  //   socket.on("Approve Booking", (data) => {
-  //     if (data?.actionBy === auth?._id) return;
+      dispatch(getBookigs());
+      console.log("Delete Booking");
+    });
+    socket.on("Approve Booking", (data) => {
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getBookigs());
-  //       getNotifications();
-  //     }
-  //     console.log("Approve Booking");
-  //   });
-  //   socket.on("Reject Booking", (data) => {
-  //     if (data?.actionBy === auth?._id) return;
+      if (isGetting(data)) {
+        dispatch(getBookigs());
+        getNotifications();
+      }
+      console.log("Approve Booking");
+    });
+    socket.on("Reject Booking", (data) => {
+      if (data?.actionBy === auth?._id) return;
 
-  //     if (isGetting(data)) {
-  //       dispatch(getBookigs());
-  //       getNotifications();
-  //     }
-  //     console.log("Reject Booking");
-  //   });
+      if (isGetting(data)) {
+        dispatch(getBookigs());
+        getNotifications();
+      }
+      console.log("Reject Booking");
+    });
 
-  //   return () => {
-  //     if (socket.connected) {
-  //       console.log("disconnect");
-  //       socket.disconnect();
-  //     }
-  //   };
-  // }, []);
+    return () => {
+      if (socket.connected) {
+        console.log("disconnect");
+        socket.disconnect();
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!auth) {
