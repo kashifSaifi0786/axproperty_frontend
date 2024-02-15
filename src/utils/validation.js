@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 
 export const LeadSchemaAdmin = Yup.object().shape({
-  name: Yup.string().min(3).required("Classification is Required"),
+  name: Yup.string().min(3).required("Source is Required"),
   mobile: Yup.number().min(5).required("Mobile is Required"),
   code: Yup.string().required("Code is Required"),
   clientName: Yup.string().min(3).required("Client Name is Required"),

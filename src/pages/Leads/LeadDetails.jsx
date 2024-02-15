@@ -105,7 +105,7 @@ const LeadDetails = () => {
               },
             }}
           >
-            Classification
+            Source
           </Grid>
           <Grid
             item

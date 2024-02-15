@@ -20,6 +20,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import AddBulk from "../../components/Lead/AddBulk";
 import { leadType } from "../../utils/menuItems";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+import CustomAutoCom from "../../components/CustomAutoCom";
 
 const AddLead = () => {
   const [searchParams] = useSearchParams();
@@ -187,7 +188,7 @@ const AddLead = () => {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
-                    label="Classification"
+                    label="Source"
                     name="name"
                     value={values.name}
                     onChange={handleChange}

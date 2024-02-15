@@ -154,7 +154,7 @@ const BookingsList = () => {
         const leadId = params.row?.meeting?.lead;
         const lead = leads.filter((lead) => lead._id === leadId)[0] || {};
         let text = "";
-        text += `Classification: ${lead?.name}\n`;
+        text += `Source: ${lead?.name}\n`;
         text += `Client Name: ${lead?.clientName}\n`;
         text += `Client Email: ${lead?.clientEmail}\n`;
         text += `Client Mobile: ${lead?.clientMobile}\n`;
