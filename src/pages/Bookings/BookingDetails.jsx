@@ -17,6 +17,7 @@ import Apis from "../../utils/apis";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import { downloadFile } from "../../utils/commonMethods";
 import BasicDialog from "../../components/BasicDialog";
+import ImageReviewIcon from "../../ImageReviewIcon.svg";
 
 const developerObj = {};
 
@@ -711,6 +712,15 @@ const BookingDetails = () => {
           handleClose={handleReviewClose}
         >
           <img src={url} alt="img" style={{ width: 300, height: 300 }} />
+          <Button
+            size="small"
+            variant="contained"
+            sx={{ display: "block", ml: "auto" }}
+            onClick={() => downloadFile(url)}
+          >
+            Download
+          </Button>
+          {/* </Box> */}
         </BasicDialog>
 
         <Grid item xs={12} md={6} sx={{ my: 6 }}>
@@ -761,7 +771,14 @@ const BookingDetails = () => {
               :{" "}
               <Box>
                 {booking?.passport ? (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <>
+                    <img
+                      src={ImageReviewIcon}
+                      alt="imagereview"
+                      style={{ height: 30, width: 30, cursor: "pointer" }}
+                      onClick={() => handleReviewOpen(booking?.passport)}
+                    />
+                    {/* <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                     <Download
                       sx={{ fontSize: "1.3rem", cursor: "pointer" }}
                       onClick={() => {
@@ -772,23 +789,18 @@ const BookingDetails = () => {
                       sx={{ fontSize: "1.3rem", cursor: "pointer" }}
                       onClick={() => handleReviewOpen(booking?.passport)}
                     />
-                  </Box>
+                  </Box> */}
+                  </>
                 ) : null}
               </Box>
               <Box>
                 {booking?.passport2 ? (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Download
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                      onClick={() => {
-                        downloadFile(booking?.passport2);
-                      }}
-                    />
-                    <Visibility
-                      onClick={() => handleReviewOpen(booking?.passport2)}
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                    />
-                  </Box>
+                  <img
+                    src={ImageReviewIcon}
+                    alt="imagereview"
+                    style={{ height: 30, width: 30, cursor: "pointer" }}
+                    onClick={() => handleReviewOpen(booking?.passport2)}
+                  />
                 ) : null}
               </Box>
             </Grid>
@@ -817,34 +829,22 @@ const BookingDetails = () => {
               :{" "}
               <Box>
                 {booking?.emiratesID ? (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Download
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                      onClick={() => {
-                        downloadFile(booking?.emiratesID);
-                      }}
-                    />
-                    <Visibility
-                      onClick={() => handleReviewOpen(booking?.emiratesID)}
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                    />
-                  </Box>
+                  <img
+                    src={ImageReviewIcon}
+                    alt="imagereview"
+                    style={{ height: 30, width: 30, cursor: "pointer" }}
+                    onClick={() => handleReviewOpen(booking?.emiratesID)}
+                  />
                 ) : null}
               </Box>
               <Box>
                 {booking?.emiratesID2 ? (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Download
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                      onClick={() => {
-                        downloadFile(booking?.emiratesID2);
-                      }}
-                    />
-                    <Visibility
-                      onClick={() => handleReviewOpen(booking?.emiratesID2)}
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                    />
-                  </Box>
+                  <img
+                    src={ImageReviewIcon}
+                    alt="imagereview"
+                    style={{ height: 30, width: 30, cursor: "pointer" }}
+                    onClick={() => handleReviewOpen(booking?.emiratesID2)}
+                  />
                 ) : null}
               </Box>
             </Grid>
@@ -873,34 +873,22 @@ const BookingDetails = () => {
               :{" "}
               <Box>
                 {booking?.visa ? (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Download
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                      onClick={() => {
-                        downloadFile(booking?.visa);
-                      }}
-                    />
-                    <Visibility
-                      onClick={() => handleReviewOpen(booking?.visa)}
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                    />
-                  </Box>
+                  <img
+                    src={ImageReviewIcon}
+                    alt="imagereview"
+                    style={{ height: 30, width: 30, cursor: "pointer" }}
+                    onClick={() => handleReviewOpen(booking?.visa)}
+                  />
                 ) : null}
               </Box>
               <Box>
                 {booking?.visa2 ? (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Download
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                      onClick={() => {
-                        downloadFile(booking?.visa2);
-                      }}
-                    />
-                    <Visibility
-                      onClick={() => handleReviewOpen(booking?.visa2)}
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                    />
-                  </Box>
+                  <img
+                    src={ImageReviewIcon}
+                    alt="imagereview"
+                    style={{ height: 30, width: 30, cursor: "pointer" }}
+                    onClick={() => handleReviewOpen(booking?.visa2)}
+                  />
                 ) : null}
               </Box>
             </Grid>
@@ -1207,34 +1195,22 @@ const BookingDetails = () => {
               :{" "}
               <Box>
                 {booking?.paymentProof ? (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Download
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                      onClick={() => {
-                        downloadFile(booking?.paymentProof);
-                      }}
-                    />
-                    <Visibility
-                      onClick={() => handleReviewOpen(booking?.paymentProof)}
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                    />
-                  </Box>
+                  <img
+                    src={ImageReviewIcon}
+                    alt="imagereview"
+                    style={{ height: 30, width: 30, cursor: "pointer" }}
+                    onClick={() => handleReviewOpen(booking?.paymentProof)}
+                  />
                 ) : null}
               </Box>
               <Box>
                 {booking?.paymentProof2 ? (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Download
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                      onClick={() => {
-                        downloadFile(booking?.paymentProof2);
-                      }}
-                    />
-                    <Visibility
-                      onClick={() => handleReviewOpen(booking?.paymentProof2)}
-                      sx={{ fontSize: "1.3rem", cursor: "pointer" }}
-                    />
-                  </Box>
+                  <img
+                    src={ImageReviewIcon}
+                    alt="imagereview"
+                    style={{ height: 30, width: 30, cursor: "pointer" }}
+                    onClick={() => handleReviewOpen(booking?.paymentProof2)}
+                  />
                 ) : null}
               </Box>
             </Grid>

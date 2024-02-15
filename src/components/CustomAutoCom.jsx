@@ -26,10 +26,11 @@ const CustomAutoCom = ({
       onChange={handleChange}
       size="small"
       fullWidth={fullWidth}
-      getOptionLabel={(option) => option[optionLabel]}
+      // getOptionLabel={(option) => option[optionLabel]}
       filterSelectedOptions
       renderOption={(props, option) => (
         <li {...props} key={option._id}>
+          {console.log(option)}
           {option.name}
         </li>
       )}
