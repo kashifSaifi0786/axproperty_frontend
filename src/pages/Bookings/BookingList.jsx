@@ -117,12 +117,7 @@ const BookingsList = () => {
       minWidth: 100,
       flex: 1,
     },
-    {
-      field: "passback",
-      headerName: "Kickback/Passback",
-      minWidth: 150,
-      flex: 1,
-    },
+
     {
       field: "commission",
       headerName: "Total Commission",

@@ -74,7 +74,10 @@ const AddMeeting = () => {
   }, [auth, leads]);
 
   const modifiedLeads = useMemo(() => {
-    return selectedLeads.map((lead) => ({ id: lead._id, label: lead.name }));
+    return selectedLeads.map((lead) => ({
+      id: lead._id,
+      label: lead.clientName,
+    }));
   }, [selectedLeads]);
 
   useEffect(() => {
@@ -82,7 +85,7 @@ const AddMeeting = () => {
       const lead = leads.find((lead) => lead._id === id);
       if (lead) {
         setLead(lead);
-        setLeadVal({ id: lead._id, label: lead.name });
+        setLeadVal({ id: lead._id, label: lead.clientName });
         setValues((state) => ({
           ...state,
           lead: lead._id,
@@ -102,7 +105,7 @@ const AddMeeting = () => {
           lng: parseFloat(coorStr?.lng) || null,
         };
         setLead(lead);
-        setLeadVal({ id: lead?._id, label: lead?.name });
+        setLeadVal({ id: lead?._id, label: lead?.clientName });
         setValues({
           ...rest,
           lead: lead?._id,
