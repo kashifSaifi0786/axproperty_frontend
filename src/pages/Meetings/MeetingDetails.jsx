@@ -168,7 +168,10 @@ const MeetingDetails = () => {
                   },
                 }}
               >
-                : <Box>{meeting?.lead?.clientMobile}</Box>
+                :{" "}
+                <Link to={`tel:+${meeting?.lead?.clientMobile}`}>
+                  {meeting?.lead?.clientMobile}
+                </Link>
               </Grid>
             </>
           )}
@@ -200,7 +203,10 @@ const MeetingDetails = () => {
                   },
                 }}
               >
-                : <Box>{meeting?.lead?.clientEmail}</Box>
+                :{" "}
+                <Link to={`mailto:${meeting?.lead?.clientEmail}`}>
+                  {meeting?.lead?.clientEmail}{" "}
+                </Link>
               </Grid>
             </>
           )}

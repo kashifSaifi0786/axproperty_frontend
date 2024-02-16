@@ -341,7 +341,9 @@ const BookingDetails = () => {
             >
               :{" "}
               {filterLead?.clientMobile ? (
-                <Box>{filterLead?.clientMobile}</Box>
+                <Link to={`tel:+${filterLead?.clientMobile}`}>
+                  {filterLead?.clientMobile}
+                </Link>
               ) : (
                 <Box>NA</Box>
               )}
@@ -370,7 +372,9 @@ const BookingDetails = () => {
             >
               :{" "}
               {filterLead?.clientEmail ? (
-                <Box>{filterLead?.clientEmail || "NA"}</Box>
+                <Link to={`mailto:${filterLead?.clientEmail}`}>
+                  {filterLead?.clientEmail}{" "}
+                </Link>
               ) : null}
             </Grid>
 

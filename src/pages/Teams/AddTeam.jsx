@@ -21,6 +21,7 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { getTeams } from "../../store/reducers/team";
 import { TeamSchema } from "../../utils/validation";
+import LoadButton from "../../components/LoadButton";
 
 const AddTeam = () => {
   const [searchParams] = useSearchParams();
@@ -30,6 +31,7 @@ const AddTeam = () => {
   const { auth } = useSelector((state) => state.auth);
   const { teams } = useSelector((state) => state.teams);
   const { users } = useSelector((state) => state.users);
+  const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     name: "",
     srManagerId: "",
@@ -82,6 +84,7 @@ const AddTeam = () => {
           enableReinitialize={true}
           validationSchema={TeamSchema}
           onSubmit={async (values) => {
+            setLoading(true);
             try {
               if (id) {
                 const { data } = await API_AXIOS.put(
@@ -102,6 +105,7 @@ const AddTeam = () => {
             } catch (err) {
               toast.error(err.response.data);
             }
+            setLoading(false);
           }}
         >
           {({
@@ -156,8 +160,8 @@ const AddTeam = () => {
                     onBlur={handleBlur}
                     size="small"
                   />
-                  {errors.managerId && touched.managerId ? (
-                    <Box sx={{ color: "red" }}>{errors.managerId}</Box>
+                  {errors.assistantManagerId && touched.assistantManagerId ? (
+                    <Box sx={{ color: "red" }}>{errors.assistantManagerId}</Box>
                   ) : null}
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
@@ -234,9 +238,14 @@ const AddTeam = () => {
                 </Grid>
 
                 <Grid item xs={12}>
-                  <Button type="submit" variant="contained" color="custom">
+                  <LoadButton
+                    loading={loading}
+                    type="submit"
+                    variant="contained"
+                    color="custom"
+                  >
                     {id ? "Update Team" : "Create Team"}
-                  </Button>
+                  </LoadButton>
                 </Grid>
               </Grid>
             </form>

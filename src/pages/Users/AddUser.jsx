@@ -11,6 +11,7 @@ import { getUsers } from "../../store/reducers/user";
 import Apis from "../../utils/apis";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import LoadButton from "../../components/LoadButton";
 
 const AddUser = () => {
   const [searchParams] = useSearchParams();
@@ -19,6 +20,7 @@ const AddUser = () => {
   const navigate = useNavigate();
   const { users } = useSelector((state) => state.users);
   const user = users.find((user) => user._id === id) || {};
+  const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     name: user?.name || "",
     email: user?.email || "",
@@ -44,6 +46,7 @@ const AddUser = () => {
           initialValues={values}
           validationSchema={UserSchema}
           onSubmit={async (values) => {
+            setLoading(true);
             try {
               if (id) {
                 const { data } = await API_AXIOS.post(
@@ -63,6 +66,7 @@ const AddUser = () => {
             } catch (err) {
               toast.error(err?.response?.data || err);
             }
+            setLoading(false);
           }}
         >
           {({
@@ -120,9 +124,19 @@ const AddUser = () => {
                   ) : null}
                 </Grid>
                 <Grid item xs={12} md={4}>
-                  <Button type="submit" variant="contained" color="custom">
-                    Create User
-                  </Button>
+                  <LoadButton
+                    type="submit"
+                    loading={loading}
+                    variant="contained"
+                    color="custom"
+                  >
+                    {id ? "Update User" : "Create User"}
+                  </LoadButton>
+                  {/* <Button
+                    type="submit"
+                    variant="contained"
+                    color="custom"
+                  ></Button> */}
                 </Grid>
               </Grid>
             </form>
