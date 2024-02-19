@@ -32,9 +32,11 @@ const LeadAdForm = ({ handleClose }) => {
     type: query?.type ? query?.type : "",
     status: query?.status ? query?.status : "",
     startDate: query?.startDate
-      ? dayjs(query?.startDate)
-      : dayjs(Date.now()).subtract(2, "days"),
-    endDate: query?.startDate ? dayjs(query?.endDate) : dayjs(Date.now()),
+      ? dayjs(query?.startDate).startOf("day")
+      : dayjs(Date.now()).subtract(2, "days").startOf("day"),
+    endDate: query?.startDate
+      ? dayjs(query?.endDate).endOf("day")
+      : dayjs(Date.now()),
     srManager: query?.srManager ? query?.srManager : "",
     manager: query?.manager ? query?.manager : "",
     assistantManager: query?.assistantManager ?? "",
