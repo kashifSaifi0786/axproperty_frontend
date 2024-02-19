@@ -8,6 +8,8 @@ const Apis = {
   meeting: baseUrl + "meeting",
   team: baseUrl + "team",
   booking: baseUrl + "booking",
+  developer: baseUrl + "developer",
+  developerUpdateById: baseUrl + "developer/developerUpdateById",
   userUpdateById: baseUrl + "user/userUpdateById",
   leadUpdateById: baseUrl + "lead/leadUpdateById/",
   statusUpdateById: baseUrl + "lead/statusUpdateById/",
@@ -26,11 +28,11 @@ const Apis = {
   notificationSeenById: baseUrl + "user/notificationSeenById",
   getNotificationById: baseUrl + "user/getNotificationById",
   getCommissionData: baseUrl + "booking/getCommissionData",
-  filterLeads: baseUrl + 'lead/filterLeads',
-  filterMeetings: baseUrl + 'meeting/filterMeetings',
-  filterBookings: baseUrl + 'booking/filterBookings',
-  meetingOtpVerify: baseUrl + 'meeting/meetingOtpVerify',
-  meetingOtpGenerate: baseUrl + 'meeting/meetingOtpGenerate'
+  filterLeads: baseUrl + "lead/filterLeads",
+  filterMeetings: baseUrl + "meeting/filterMeetings",
+  filterBookings: baseUrl + "booking/filterBookings",
+  meetingOtpVerify: baseUrl + "meeting/meetingOtpVerify",
+  meetingOtpGenerate: baseUrl + "meeting/meetingOtpGenerate",
 };
 
 export default Apis;

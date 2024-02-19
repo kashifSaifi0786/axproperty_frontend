@@ -13,6 +13,7 @@ import { io } from "socket.io-client";
 import { API_AXIOS } from "../http/interceptor";
 import Apis from "../utils/apis";
 import { setNotifications } from "../store/reducers/auth";
+import { getDeveloper } from "../store/reducers/developer";
 // import { socket } from "../socket";
 
 const MainLayout = () => {
@@ -25,6 +26,7 @@ const MainLayout = () => {
   const { teams } = useSelector((state) => state.teams);
   const { meetings } = useSelector((state) => state.meetings);
   const { bookings } = useSelector((state) => state.bookings);
+  const { developers } = useSelector((state) => state.developers);
 
   const getData = useCallback(() => {
     if (leads.length === 0) {
@@ -41,6 +43,9 @@ const MainLayout = () => {
     }
     if (bookings.length === 0) {
       dispatch(getBookigs());
+    }
+    if (developers.length === 0) {
+      dispatch(getDeveloper());
     }
   }, [dispatch]);
 

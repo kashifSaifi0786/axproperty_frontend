@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Box,
   Button,
@@ -11,7 +11,7 @@ import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import {
   bookingEntryStatus,
-  developers,
+  // developers,
   paymentMode,
   paymentStatus,
   token,
@@ -40,6 +40,7 @@ const AddBooking = () => {
   const { users } = useSelector((state) => state.users);
   const { meetings } = useSelector((state) => state.meetings);
   const { bookings } = useSelector((state) => state.bookings);
+  const { developers } = useSelector((state) => state.developers);
   const [loading, setLoading] = useState(false);
   const [agentCounts, setAgentCounts] = useState([]);
   //autocompelete
@@ -146,6 +147,13 @@ const AddBooking = () => {
   const filterUsers = (value) => {
     return users?.map((user) => ({ value: user._id, label: user.name }));
   };
+
+  const modifiedDevelopers = useMemo(() => {
+    return developers?.map((dev) => ({
+      value: dev._id,
+      label: dev.name,
+    }));
+  }, [developers]);
 
   return (
     <>
@@ -263,7 +271,7 @@ const AddBooking = () => {
                     size="small"
                     value={values.developer}
                     handleChange={handleChange}
-                    items={developers}
+                    items={modifiedDevelopers}
                   />
                   {errors.developer && touched.developer ? (
                     <Box sx={{ color: "red" }}>{errors.developer}</Box>
@@ -649,7 +657,13 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.commission}</Box>
                   ) : null}
                 </Grid>
-                <Grid xs={0} md={4} />
+
+                <Grid
+                  item
+                  xs={0}
+                  md={4}
+                  sx={{ display: { xs: "none", md: "grid" } }}
+                />
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     label="Property Details"

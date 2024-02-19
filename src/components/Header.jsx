@@ -7,7 +7,11 @@ import {
   Typography,
   MenuItem,
 } from "@mui/material";
-import { Notifications, MiscellaneousServices } from "@mui/icons-material";
+import {
+  Notifications,
+  MiscellaneousServices,
+  Engineering,
+} from "@mui/icons-material";
 import LogoutIcon from "@mui/icons-material/Logout";
 import KeyIcon from "@mui/icons-material/Key";
 import BasicDialog from "../components/BasicDialog";
@@ -186,6 +190,18 @@ const Header = () => {
             >
               <ChangePassword handleClose={changepasswordClose} />
             </BasicDialog>
+
+            {/* Developers Section */}
+            {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+              <Link to={"/developers"}>
+                <Box sx={{ display: "flex" }}>
+                  <MenuItem>
+                    <Engineering sx={{ color: "#FFC857" }} />
+                  </MenuItem>
+                  <MenuItem>Developers</MenuItem>
+                </Box>
+              </Link>
+            )}
             <Box sx={{ display: "flex" }} onClick={handleLogout}>
               <MenuItem>
                 <LogoutIcon sx={{ color: "#FFC857" }} />
@@ -429,6 +445,39 @@ const Header = () => {
               Change Password
             </Typography>
           </Box>
+
+          <Link to={"/developers"}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: 1,
+                color: "black",
+                cursor: "pointer",
+                padding: "4px 22px",
+                marginTop: "9px",
+                fontSize: "14px",
+              }}
+            >
+              <Typography>
+                <Engineering />
+              </Typography>
+              <Typography
+                sx={{
+                  fontWeight: "700",
+                  marginTop: "4px",
+                  "@media(max-width: 900px)": {
+                    fontSize: "14px !important",
+                    "@media(max-width: 600px)": {
+                      fontSize: "14px !important",
+                    },
+                  },
+                }}
+              >
+                Developers
+              </Typography>
+            </Box>
+          </Link>
+
           <Box
             sx={{
               display: "flex",

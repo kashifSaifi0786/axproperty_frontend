@@ -37,6 +37,9 @@ const BookingList = Loadable(
 const BookingDetails = Loadable(
   lazy(() => import("./pages/Bookings/BookingDetails"))
 );
+const DeveloperList = Loadable(
+  lazy(() => import("./pages/Developers/DeveloperList"))
+);
 
 function App() {
   const router = createBrowserRouter([
@@ -109,6 +112,10 @@ function App() {
         {
           path: "bookings/:id",
           element: <BookingDetails />,
+        },
+        {
+          path: "developers",
+          element: <DeveloperList />,
         },
       ],
     },

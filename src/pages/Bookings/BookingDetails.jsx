@@ -1,11 +1,11 @@
 import { Download, Visibility, WhatsApp } from "@mui/icons-material";
 import { Box, Button, Grid } from "@mui/material";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import {
   bookingEntryStatusObj,
-  developers,
+  // developers,
   leadTypeObj,
   paymentModeObj,
   paymentStatusObj,
@@ -19,11 +19,11 @@ import { downloadFile } from "../../utils/commonMethods";
 import BasicDialog from "../../components/BasicDialog";
 import ImageReviewIcon from "../../ImageReviewIcon.svg";
 
-const developerObj = {};
+// const developerObj = {};
 
-developers.forEach((item) => {
-  developerObj[item.value] = item.label;
-});
+// developers.forEach((item) => {
+//   developerObj[item.value] = item.label;
+// });
 
 const BookingDetails = () => {
   const dispatch = useDispatch();
@@ -31,6 +31,7 @@ const BookingDetails = () => {
   const { users } = useSelector((state) => state.users);
   const { leads } = useSelector((state) => state.leads);
   const { auth } = useSelector((state) => state.auth);
+  const { developers } = useSelector((state) => state.developers);
   const [openImage, setOpenImage] = useState(false);
   const [url, setUrl] = useState("");
   const booking = useSelector((state) =>
@@ -76,6 +77,10 @@ const BookingDetails = () => {
     setUrl(url);
     setOpenImage(true);
   }, []);
+
+  const developerName = useMemo(() => {
+    return developers?.find((dev) => dev._id === booking?.developer)?.name;
+  }, [developers, booking]);
 
   return (
     <Box>
@@ -536,10 +541,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              :{" "}
-              <Box>
-                {booking?.developer ? developerObj[booking?.developer] : "NA"}
-              </Box>
+              {console.log(developerName)}: <Box>{developerName ?? "NA"}</Box>
             </Grid>
             <Grid
               item

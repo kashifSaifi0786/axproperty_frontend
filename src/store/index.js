@@ -5,6 +5,7 @@ import leadReducer from "./reducers/lead";
 import teamReducer from "./reducers/team";
 import meetingReducer from "./reducers/meeting";
 import bookingReducer from "./reducers/booking";
+import developerReducer from "./reducers/developer";
 import queryReducer from "./reducers/query";
 import queryDataReducer from "./reducers/queryData";
 
@@ -16,8 +17,9 @@ export const store = configureStore({
     meetings: meetingReducer,
     teams: teamReducer,
     bookings: bookingReducer,
+    developers: developerReducer,
     query: queryReducer,
-    advanceSearch: queryDataReducer
+    advanceSearch: queryDataReducer,
   },
   middleware: (getDefaultMiddleware) => [...getDefaultMiddleware()],
 });

@@ -55,7 +55,7 @@ const AddBulk = () => {
       comments: lead?.Comments,
       type: leadType.filter((type) => type.label === lead.Type)?.[0]?.value,
       status: status.filter((st) => st.label === lead.Status)?.[0]?.value,
-      whatsapp: `https://wa.me/${lead.clientMobile.replace("-", "")}`,
+      whatsapp: `https://wa.me/${lead.clientMobile?.replace("-", "")}`,
     }));
 
     try {
