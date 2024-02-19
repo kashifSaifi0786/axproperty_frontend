@@ -1,5 +1,5 @@
 import { Formik } from "formik";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
 import {
   Box,
@@ -19,7 +19,7 @@ import { setQuery } from "../../store/reducers/query";
 import {
   booking,
   bookingEntryStatus,
-  developers,
+  // developers,
   leadType,
   paymentMode,
   paymentStatus,
@@ -37,6 +37,7 @@ const BookingAdForm = ({ handleClose }) => {
   const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { query } = useSelector((state) => state.query);
+  const { developers } = useSelector((state) => state.developers);
   const agent = auth?.role === "agent";
   const teamLeadAgent = auth?.role === "team_lead" || auth?.role === "agent";
   const AMTeamLeadAgent = teamLeadAgent || auth?.role === "assistant_manager";
@@ -81,6 +82,10 @@ const BookingAdForm = ({ handleClose }) => {
     },
     [teams, users]
   );
+
+  const modifiedDevelopers = useMemo(() => {
+    return developers?.map((dev) => ({ value: dev._id, label: dev.name }));
+  }, [developers]);
 
   return (
     <Formik
@@ -316,7 +321,7 @@ const BookingAdForm = ({ handleClose }) => {
                 size="small"
                 value={values.developer}
                 handleChange={setFieldValue}
-                items={developers}
+                items={modifiedDevelopers}
               />
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
