@@ -2,17 +2,20 @@ import React, { useState } from "react";
 import { Box, Typography, Grid, Divider } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import BasicSelect from "./BasicSelect";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { selectCatagory } from "../utils/menuItems";
 import LeadAdForm from "./Lead/LeadAdForm";
 import MeetingAdForm from "./Meeting/MeetingAdForm";
 import BookingAdForm from "./Booking/BookingAdForm";
+import { clearQuery } from "../store/reducers/query";
 
 const AdvanceSearch = ({ handleClose, title }) => {
   const { type } = useSelector((state) => state.query);
   const [catagory, setCatagory] = useState(type ? type : "lead");
+  const dispatch = useDispatch();
 
   const handleCatagory = (e) => {
+    dispatch(clearQuery());
     const selectedCategory = e.target.value;
     setCatagory(selectedCategory);
   };
