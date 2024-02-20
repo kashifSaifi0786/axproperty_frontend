@@ -104,19 +104,21 @@ const AddBooking = () => {
   });
 
   const modifiedMeetings = useMemo(() => {
-    if (auth?.role === "sup_admin") {
-      return meetings.map((meet) => ({
-        id: meet._id,
-        label: `${meet.lead?.clientName}(${meet.clientAddress})`,
-      }));
-    }
-    return meetings
-      .filter((meet) => meet.createdBy?._id === auth?._id)
-      .map((meet) => ({
-        id: meet._id,
-        label: `${meet.lead?.clientName}(${meet.clientAddress})`,
-      }));
-  }, [meetings, auth]);
+    // if (auth?.role === "sup_admin") {
+    return meetings.map((meet) => ({
+      id: meet._id,
+      label: `${meet.lead?.clientName}(${meet.clientAddress})`,
+    }));
+    // }
+    // return (
+    //   meetings
+    //      .filter((meet) => meet.createdBy?._id === auth?._id)
+    //     .map((meet) => ({
+    //       id: meet._id,
+    //       label: `${meet.lead?.clientName}(${meet.clientAddress})`,
+    //     }))
+    // );
+  }, [meetings]);
 
   useEffect(() => {
     if (type === "booking" && id) {
@@ -126,6 +128,7 @@ const AddBooking = () => {
         const filteredMeeting = modifiedMeetings.find(
           (meet) => meet.id === meeting?._id
         );
+        // console.log
         setMeetingVal(filteredMeeting);
         setValues({
           ...rest,
