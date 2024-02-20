@@ -1,5 +1,5 @@
-import { Download, Visibility, WhatsApp } from "@mui/icons-material";
-import { Box, Button, Grid } from "@mui/material";
+import { WhatsApp } from "@mui/icons-material";
+import { Box, Button, Grid, TextField } from "@mui/material";
 import React, { useCallback, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
@@ -18,6 +18,7 @@ import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import { downloadFile } from "../../utils/commonMethods";
 import BasicDialog from "../../components/BasicDialog";
 import ImageReviewIcon from "../../ImageReviewIcon.svg";
+import LoadButton from "../../components/LoadButton";
 
 // const developerObj = {};
 
@@ -34,6 +35,7 @@ const BookingDetails = () => {
   const { developers } = useSelector((state) => state.developers);
   const [openImage, setOpenImage] = useState(false);
   const [url, setUrl] = useState("");
+  const [openDialog, setOpenDialog] = useState("");
   const booking = useSelector((state) =>
     state.bookings.bookings.find((book) => book._id === id)
   );
@@ -42,10 +44,11 @@ const BookingDetails = () => {
 
   const BORDER_COLOR = "#FFC857";
 
-  const handleApprove = async (id) => {
+  const handleApprove = async (remarks) => {
     try {
       const { data } = await API_AXIOS.post(
-        `${Apis.bookingApprovedById}/${id}`
+        `${Apis.bookingApprovedById}/${booking?._id}`,
+        { remarks }
       );
 
       dispatch(getBookigs());
@@ -55,10 +58,21 @@ const BookingDetails = () => {
     }
   };
 
-  const handleReject = async (id) => {
+  const handleDialogOpen = (type) => {
+    setOpenDialog(type);
+  };
+
+  const handleDialogClose = () => {
+    setOpenDialog("");
+  };
+
+  const handleReject = async (remarks) => {
     try {
       const { data } = await API_AXIOS.post(
-        `${Apis.bookingRejectedById}/${id}`
+        `${Apis.bookingRejectedById}/${booking?._id}`,
+        {
+          remarks,
+        }
       );
 
       dispatch(getBookigs());
@@ -165,7 +179,7 @@ const BookingDetails = () => {
           ) : (
             <Box>
               <Button
-                onClick={() => handleReject(booking._id)}
+                onClick={() => handleDialogOpen("reject")}
                 variant="contained"
                 color="error"
                 sx={{
@@ -186,7 +200,7 @@ const BookingDetails = () => {
                 Reject
               </Button>
               <Button
-                onClick={() => handleApprove(booking._id)}
+                onClick={() => handleDialogOpen("approve")}
                 variant="contained"
                 color="success"
                 sx={{
@@ -727,6 +741,35 @@ const BookingDetails = () => {
             Download
           </Button>
           {/* </Box> */}
+        </BasicDialog>
+
+        {/* Confirm dialogs */}
+        <BasicDialog
+          title={
+            openDialog === "reject"
+              ? "Reject Booking"
+              : openDialog === "approve"
+              ? "Approve Booking"
+              : null
+          }
+          open={Boolean(openDialog)}
+          handleClose={handleDialogClose}
+        >
+          {openDialog === "reject" ? (
+            <ApproveRejComponent
+              buttonColor={"error"}
+              confirmLabel={"Reject"}
+              handleSubmit={handleReject}
+              handleClose={handleDialogClose}
+            />
+          ) : openDialog === "approve" ? (
+            <ApproveRejComponent
+              buttonColor={"success"}
+              confirmLabel={"Approve"}
+              handleSubmit={handleApprove}
+              handleClose={handleDialogClose}
+            />
+          ) : null}
         </BasicDialog>
 
         <Grid item xs={12} md={6} sx={{ my: 6 }}>
@@ -1403,6 +1446,58 @@ const BookingDetails = () => {
         </Grid>
       </Grid>
     </Box>
+  );
+};
+
+const ApproveRejComponent = ({
+  handleSubmit,
+  handleClose,
+  confirmLabel,
+  buttonColor,
+}) => {
+  const [value, setValue] = useState("");
+
+  return (
+    <>
+      <TextField
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        multiline
+        rows={4}
+        size="small"
+        label={"Remarks"}
+        sx={{ mt: 1, minWidth: { md: 400 } }}
+      />
+      <Box
+        sx={{
+          mt: 2,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
+          gap: 2,
+        }}
+      >
+        <Button
+          onClick={handleClose}
+          color="primary"
+          variant="contained"
+          size="small"
+        >
+          Close
+        </Button>
+        <LoadButton
+          onClick={() => {
+            handleSubmit(value);
+            handleClose();
+          }}
+          color={buttonColor || "custom"}
+          variant="contained"
+          size="small"
+        >
+          {confirmLabel || "Submit"}
+        </LoadButton>
+      </Box>
+    </>
   );
 };
 
