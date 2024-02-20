@@ -85,14 +85,16 @@ export const checkInTeam = (teams = [], user) => {
   return team[0] || {};
 };
 
-export const jsonSort = (array = [], key) => {
+export const jsonSort = (array = [], key, ascending = false) => {
   if (array) {
     return array.sort((a, b) => {
+      const compareValue = ascending ? -1 : 1;
+
       if (a[key] < b[key]) {
-        return 1;
+        return compareValue;
       }
       if (a[key] > b[key]) {
-        return -1;
+        return -compareValue;
       }
       return 0;
     });

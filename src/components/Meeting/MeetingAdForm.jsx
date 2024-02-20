@@ -12,7 +12,7 @@ import {
 import { DatePicker } from "@mui/x-date-pickers";
 import BasicSelect from "../BasicSelect";
 import LoadButton from "../LoadButton";
-import { teamUsers } from "../../utils/commonMethods";
+import { jsonSort, teamUsers } from "../../utils/commonMethods";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setQuery } from "../../store/reducers/query";
@@ -58,9 +58,13 @@ const MeetingAdForm = ({ handleClose }) => {
 
   const filterUsers = useCallback(
     (value) => {
-      return teamUsers(teams, users)
-        ?.filter((user) => (user.role === value ? true : false))
-        .map((user) => ({ value: user._id, label: user.name }));
+      return jsonSort(
+        teamUsers(teams, users)?.filter((user) =>
+          user.role === value ? true : false
+        ),
+        "name",
+        true
+      ).map((user) => ({ value: user._id, label: user.name }));
     },
     [teams, users]
   );
