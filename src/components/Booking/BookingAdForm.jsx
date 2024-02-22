@@ -201,7 +201,7 @@ const BookingAdForm = ({ handleClose }) => {
                   color: "#000000",
                 }}
               >
-                Source
+                Type
               </Typography>
               <BasicSelect
                 value={values.type}
@@ -221,7 +221,7 @@ const BookingAdForm = ({ handleClose }) => {
                   color: "#000000",
                 }}
               >
-                Classification
+                Source
               </Typography>
               <TextField
                 name="name"
