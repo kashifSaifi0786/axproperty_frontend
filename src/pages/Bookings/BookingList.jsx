@@ -21,6 +21,8 @@ import {
   statusObj,
   userTypes,
 } from "../../utils/menuItems";
+import BasicDialog from "../../components/BasicDialog";
+import UploadCaseFile from "../../components/Booking/UploadCaseFile";
 
 const developerObj = {};
 
@@ -37,6 +39,8 @@ const BookingsList = () => {
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
   const { type, exist } = useSelector((state) => state.query);
   const [openDelete, setOpenDelete] = useState(false);
+  const [openUploadFile, setOpenUploadFile] = useState(false);
+  const [bookingId, setBookingId] = useState("");
   const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
 
@@ -63,6 +67,15 @@ const BookingsList = () => {
       return;
     }
     setOpenDelete(true);
+  };
+
+  const handleOpenFile = (id) => {
+    setBookingId(id);
+    setOpenUploadFile(true);
+  };
+  const handleCloseFile = () => {
+    setBookingId("");
+    setOpenUploadFile(false);
   };
 
   const columns = [
@@ -133,7 +146,9 @@ const BookingsList = () => {
     {
       field: "action",
       headerName: "Action",
-      renderCell: (params) => <More {...params} />,
+      renderCell: (params) => (
+        <More {...params} handleOpenFile={handleOpenFile} />
+      ),
       sortable: false,
       minWidth: 80,
       flex: 1,
@@ -321,6 +336,14 @@ const BookingsList = () => {
         handleClose={() => setOpenDelete(false)}
         loading={loading}
       />
+
+      <BasicDialog
+        open={openUploadFile}
+        handleClose={handleCloseFile}
+        title={"Update Case"}
+      >
+        <UploadCaseFile id={bookingId} handleClose={handleCloseFile} />
+      </BasicDialog>
     </Box>
   );
 };
@@ -328,6 +351,12 @@ const BookingsList = () => {
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const { auth } = useSelector((state) => state.auth);
+  const isSupAdmin = auth?.role === "sup_admin";
+  const isSubSrmanagerCreatedby =
+    auth?.role === "sub_admin" ||
+    auth?.role === "sr_manager" ||
+    params.row.createdBy === auth?._id;
+
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -351,14 +380,16 @@ const More = (params) => {
         <Link to={`/bookings/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
-        {(auth?.role === "sup_admin" ||
-          ((auth?.role === "sub_admin" ||
-            auth?.role === "sr_manager" ||
-            params.row.createdBy === auth?._id) &&
-            params.row.status !== "approved")) && (
+        {(isSupAdmin ||
+          (isSubSrmanagerCreatedby && params.row.status !== "approved")) && (
           <Link to={`/bookings/addBooking?type=booking&id=${params.row._id}`}>
             <MenuItem>Edit</MenuItem>
           </Link>
+        )}
+        {(isSupAdmin || isSubSrmanagerCreatedby) && (
+          <MenuItem onClick={() => params.handleOpenFile(params.row._id)}>
+            Update Case
+          </MenuItem>
         )}
       </Menu>
     </>

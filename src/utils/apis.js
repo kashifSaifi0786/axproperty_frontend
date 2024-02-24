@@ -33,6 +33,7 @@ const Apis = {
   filterBookings: baseUrl + "booking/filterBookings",
   meetingOtpVerify: baseUrl + "meeting/meetingOtpVerify",
   meetingOtpGenerate: baseUrl + "meeting/meetingOtpGenerate",
+  caseFileUpload: baseUrl + "booking/caseFileUpload",
 };
 
 export default Apis;

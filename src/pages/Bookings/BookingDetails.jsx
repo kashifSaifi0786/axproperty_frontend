@@ -226,7 +226,6 @@ const BookingDetails = () => {
         ) : null}
       </Box>
       {/* Main */}
-
       {/* Nested grid */}
       {/* Parent grid */}
       <Grid
@@ -724,7 +723,6 @@ const BookingDetails = () => {
             </Grid>
           </Grid>
         </Grid>
-
         {/* Image Dialog */}
         <BasicDialog
           open={openImage}
@@ -742,7 +740,6 @@ const BookingDetails = () => {
           </Button>
           {/* </Box> */}
         </BasicDialog>
-
         {/* Confirm dialogs */}
         <BasicDialog
           title={
@@ -771,7 +768,6 @@ const BookingDetails = () => {
             />
           ) : null}
         </BasicDialog>
-
         <Grid item xs={12} md={6} sx={{ my: 6 }}>
           <Grid container rowSpacing={3}>
             <Grid
@@ -943,7 +939,6 @@ const BookingDetails = () => {
             </Grid>
           </Grid>
         </Grid>
-
         <Grid item xs={12} md={6} sx={{ my: 6 }}>
           <Grid container rowSpacing={3}>
             <Grid
@@ -1052,7 +1047,6 @@ const BookingDetails = () => {
             )}
           </Grid>
         </Grid>
-
         <Grid
           item
           xs={12}
@@ -1441,6 +1435,98 @@ const BookingDetails = () => {
                   </Grid>
                 </Grid>
               </Grid>
+            ))}
+          </Grid>
+        </Grid>
+        {/* Update Case section */}
+        {booking?.updateCase?.length > 0 && (
+          <Grid
+            item
+            xs={12}
+            sx={{
+              fontWeight: 600,
+              fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+              my: 4,
+            }}
+          >
+            <Box
+              sx={{
+                borderBottom: {
+                  xs: `1px solid ${BORDER_COLOR}`,
+                  md: `2px solid ${BORDER_COLOR}`,
+                },
+                width: "fit-content",
+              }}
+            >
+              Update Case
+            </Box>
+          </Grid>
+        )}
+        <Grid item xs={12}>
+          <Grid container rowSpacing={2}>
+            {booking?.updateCase?.map((item) => (
+              <>
+                {/* Item Remarks */}
+                <Grid
+                  item
+                  xs={4}
+                  md={2}
+                  sx={{
+                    // fontWeight: 600,
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                  }}
+                >
+                  Remarks
+                </Grid>
+                <Grid
+                  item
+                  xs={8}
+                  md={10}
+                  sx={{
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 2,
+                  }}
+                >
+                  : <Box>{item?.remarks}</Box>
+                </Grid>
+                {/* Item File */}
+                <Grid
+                  item
+                  xs={4}
+                  md={2}
+                  sx={{
+                    // fontWeight: 600,
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                  }}
+                >
+                  File
+                </Grid>
+                <Grid
+                  item
+                  xs={8}
+                  md={10}
+                  sx={{
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 2,
+                  }}
+                >
+                  :{" "}
+                  <Box>
+                    {item?.file ? (
+                      <img
+                        src={ImageReviewIcon}
+                        alt="imagereview"
+                        style={{ height: 30, width: 30, cursor: "pointer" }}
+                        onClick={() => handleReviewOpen(item?.file)}
+                      />
+                    ) : null}
+                  </Box>
+                </Grid>
+              </>
             ))}
           </Grid>
         </Grid>
