@@ -91,6 +91,10 @@ const AddBooking = () => {
     inputStatus: "",
     paymentStatus: "",
     remarks: "",
+    passportNumber: "",
+    dateOfBirth: dayjs(Date.now()),
+    typeOfProperty: "",
+    address: "",
     paymentProof: "",
     paymentProof2: "",
     passport: "",
@@ -134,6 +138,7 @@ const AddBooking = () => {
           ...rest,
           meeting: meeting?._id,
           date: dayjs(rest.date),
+          dateOfBirth: dayjs(rest.dateOfBirth),
           // commissionPerc: (rest?.commission / rest?.total) * 100,
           // passbackPerc: (rest?.passback / rest?.total) * 100,
           agents: booking.agents?.map((ag) => ({
@@ -443,6 +448,22 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.paymentPlan}</Box>
                   ) : null}
                 </Grid>
+
+                <Grid item xs={12} sm={6} md={4}>
+                  <TextField
+                    label="Type Of Property"
+                    name="typeOfProperty"
+                    value={values.typeOfProperty}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.typeOfProperty && touched.typeOfProperty ? (
+                    <Box sx={{ color: "red" }}>{errors.typeOfProperty}</Box>
+                  ) : null}
+                </Grid>
+
                 <Grid item xs={12} sm={6} md={4}>
                   <BasicSelect
                     value={values.paymentMode}
@@ -661,15 +682,15 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
 
-                <Grid
+                {/* <Grid
                   item
                   xs={0}
                   md={4}
                   sx={{ display: { xs: "none", md: "grid" } }}
-                />
+                /> */}
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
-                    label="Property Details"
+                    label="Booking Details"
                     name="propertyDetails"
                     value={values.propertyDetails}
                     onChange={handleChange}
@@ -888,10 +909,27 @@ const AddBooking = () => {
                 <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
 
                 <Grid item xs={12} sm={6} md={4}>
+                  <TextField
+                    label="Passport Number"
+                    name="passportNumber"
+                    value={values.passportNumber}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.passportNumber && touched.passportNumber ? (
+                    <Box sx={{ color: "red" }}>{errors.passportNumber}</Box>
+                  ) : null}
+                </Grid>
+
+                <Grid item xs={12} sm={6} md={4}>
                   <DatePicker
-                    value={values.date}
-                    disablePast
-                    onChange={(newValue) => setFieldValue("date", newValue)}
+                    value={values.dateOfBirth}
+                    onChange={(newValue) =>
+                      setFieldValue("dateOfBirth", newValue)
+                    }
+                    label={"Date of Birth"}
                     sx={{ width: "100%" }}
                     format="DD/MM/YYYY"
                     slotProps={{
@@ -900,6 +938,24 @@ const AddBooking = () => {
                       },
                     }}
                   />
+                </Grid>
+                <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+
+                <Grid item xs={12} sm={6} md={4}>
+                  <TextField
+                    multiline
+                    rows={2}
+                    label="Address"
+                    name="address"
+                    value={values.address}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.address && touched.address ? (
+                    <Box sx={{ color: "red" }}>{errors.address}</Box>
+                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
@@ -964,8 +1020,8 @@ const AddBooking = () => {
                         handleChange={handleChange}
                         items={paymentStatus}
                       />
-                      {errors.token && touched.token ? (
-                        <Box sx={{ color: "red" }}>{errors.token}</Box>
+                      {errors.paymentStatus && touched.paymentStatus ? (
+                        <Box sx={{ color: "red" }}>{errors.paymentStatus}</Box>
                       ) : null}
                     </Grid>
                   )}

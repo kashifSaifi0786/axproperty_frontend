@@ -1,11 +1,11 @@
-import { Box, IconButton, Menu, MenuItem } from "@mui/material";
+import { Box, Button, IconButton, Menu, MenuItem } from "@mui/material";
 import React, { useState, useMemo } from "react";
 import Header from "../../components/Booking/Header";
 import BasicTable from "../../components/BasicTable";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { formatDate, formatTime } from "../../utils/commonMethods";
+import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
 import { useDispatch, useSelector } from "react-redux";
-import { Delete, MoreVert } from "@mui/icons-material";
+import { Delete, Download, FileDownload, MoreVert } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
@@ -23,18 +23,21 @@ import {
 } from "../../utils/menuItems";
 import BasicDialog from "../../components/BasicDialog";
 import UploadCaseFile from "../../components/Booking/UploadCaseFile";
+import * as XLSX from "xlsx";
 
-const developerObj = {};
+// const developerObj = {};
 
-developers.forEach((item) => {
-  developerObj[item.value] = item.label;
-});
+// developers.forEach((item) => {
+//   developerObj[item.value] = item.label;
+// });
 
 const BookingsList = () => {
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
   const { bookings } = useSelector((state) => state.bookings);
+  const { developers } = useSelector((state) => state.developers);
   const { leads } = useSelector((state) => state.leads);
+  const { teams } = useSelector((state) => state.teams);
   const { users } = useSelector((state) => state.users);
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
   const { type, exist } = useSelector((state) => state.query);
@@ -43,6 +46,10 @@ const BookingsList = () => {
   const [bookingId, setBookingId] = useState("");
   const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
+  const isSupSubadminSrMan =
+    auth?.role === "sup_admin" ||
+    auth?.role === "sub_admin" ||
+    auth?.role === "sr_manager";
 
   const handleDelete = async () => {
     setLoading(true);
@@ -60,6 +67,12 @@ const BookingsList = () => {
     }
     setLoading(false);
   };
+
+  const developerObj = useMemo(() => {
+    let obj = {};
+    developers?.forEach((item) => (obj[item._id] = item.name));
+    return obj;
+  }, [developers]);
 
   const handleOpenDelete = () => {
     if (rowSelectionModel.length === 0) {
@@ -222,7 +235,7 @@ const BookingsList = () => {
     },
     {
       field: "propertyDetails",
-      headerName: "Property Details",
+      headerName: "Booking Details",
       minWidth: 150,
       flex: 1,
     },
@@ -299,23 +312,100 @@ const BookingsList = () => {
     }
   }, [advanceSearch, bookings, exist, type]);
 
+  const modifiedExportData = useMemo(() => {
+    let data = bookings?.map((item) => {
+      const createdBy = item.createdBy;
+      const team = checkInTeam(teams, { _id: createdBy });
+      const user = users?.find((user) => user._id === item.createdBy);
+      const lead = leads?.find((lead) => lead._id === item.lead) || {};
+      // let developerName =
+      //   developers?.find((dev) => dev._id === item?.developer)?.name || "N/A";
+
+      //calculating slab %, slab % after discount;
+      let clientLoyalty = item.clientLoyalty ?? 0;
+      let brokerReferral = item?.brokerReferral ?? 0;
+      let netRevenue = item.commission - clientLoyalty - brokerReferral;
+      let netRevenueAfterDis = (netRevenue / item.total) * 100;
+
+      return {
+        "Closure Status": bookingEntryStatusObj[item.inputStatus],
+        "Date of Closure / Booking Date": `${formatTime(
+          item.createdAt
+        )} ${formatDate(item.createdAt)}`,
+        "PNL / Managers": team?.manager?.name,
+        AM: team?.assistantManager?.name,
+        "Team Leaders": team?.teamLead?.name,
+        Agent: user?.name,
+        RM: item.relationshipManager,
+        "Name of Customer": lead.clientName,
+        "Date of Birth": formatDate(item.dateOfBirth),
+        "Passport No": item.passportNumber,
+        Developer: developerObj[item.developer],
+        "Project Name": item.projectName,
+        "Payment Plan": item.paymentPlan,
+        "Type Of Property": item.typeOfProperty,
+        "Unit No": item.unit,
+        "Super Area": item.areaSQFT,
+        "Value of Property": item.total,
+        "Slab %": item.commissionPerc,
+        "Client Loyalty": item.clientLoyalty,
+        "Broker Referral": item.brokerReferral,
+        // Slab % after discount
+        "Slab % ( after discount)": netRevenueAfterDis,
+        "Gross Revenue": item.commission,
+        "Net Revenue": netRevenue,
+        "Booking Status / Remarks": item.remarks,
+        "Mode of Payment": paymentModeObj[item.paymentMode],
+        "Email ID": lead.clientEmail,
+        "Contact Details": lead.clientMobile,
+        "Source of Closure": leadTypeObj[lead.type],
+        Address: item.address,
+      };
+    });
+    return data;
+  }, [bookings, teams, users, developers, leads]);
+
+  const handleExport = () => {
+    const ws = XLSX.utils.json_to_sheet(modifiedExportData);
+    const csvData = XLSX.utils.sheet_to_csv(ws);
+    const blob = new Blob([csvData], { type: "text/csv" });
+
+    // Create download link
+    const downloadLink = document.createElement("a");
+    downloadLink.href = URL.createObjectURL(blob);
+    downloadLink.download = `download.csv`;
+
+    // Append the link to the body
+    document.body.appendChild(downloadLink);
+
+    // Trigger the download
+    downloadLink.click();
+
+    // Remove the link from the DOM
+    document.body.removeChild(downloadLink);
+  };
+
   return (
     <Box>
       <Header />
 
       <BasicTable
         title={"All Bookings"}
-        columns={
-          auth?.role === "sup_admin" ||
-          auth?.role === "sub_admin" ||
-          auth?.role === "sr_manager"
-            ? exportColumns
-            : columns
-        }
+        columns={isSupSubadminSrMan ? exportColumns : columns}
         rows={advanceSearchBooking}
         getRowId={(row) => row._id}
+        exportHide={true}
         customButtons={
           <>
+            {isSupSubadminSrMan && (
+              <Button
+                onClick={handleExport}
+                startIcon={<FileDownload />}
+                size="small"
+              >
+                Export
+              </Button>
+            )}
             {auth?.role === "sup_admin" && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />

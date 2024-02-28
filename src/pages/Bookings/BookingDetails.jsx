@@ -554,7 +554,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              {console.log(developerName)}: <Box>{developerName ?? "NA"}</Box>
+              : <Box>{developerName ?? "NA"}</Box>
             </Grid>
             <Grid
               item
@@ -707,7 +707,7 @@ const BookingDetails = () => {
                 fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
               }}
             >
-              Project Details
+              Booking Details
             </Grid>
             <Grid
               item
