@@ -51,7 +51,7 @@ export const BookingSchema = Yup.object().shape({
   total: Yup.number()
     .min(1000, "Total must be greater than or equals to 1000")
     .required("Total is required"),
-  propertyDetails: Yup.string().required("Property Details is required"),
+  propertyDetails: Yup.string().required("Booking Details is required"),
   paymentPlan: Yup.string().required("Payment Plan is required"),
   paymentMode: Yup.string().required("Payment Mode is required"),
   token: Yup.boolean().required("Token is required"),

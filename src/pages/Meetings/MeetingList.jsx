@@ -220,7 +220,8 @@ const MeetingList = () => {
         columns={
           auth?.role === "sup_admin" ||
           auth?.role === "sub_admin" ||
-          auth?.role === "sr_manager"
+          auth?.role === "sr_manager" ||
+          auth?.role === "manager"
             ? exportColumns
             : columns
         }

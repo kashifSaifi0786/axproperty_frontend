@@ -482,7 +482,42 @@ const MeetingDetails = () => {
                       },
                     }}
                   >
-                    Map View
+                    Date
+                  </Grid>
+                  <Grid
+                    item
+                    xs={8}
+                    md={10}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    :
+                    <Typography
+                      sx={{
+                        "@media(max-width: 600px)": {
+                          fontSize: "0.8rem ",
+                        },
+                      }}
+                    >{`${formatDate(data?.scheduleDate)}, ${formatTime(
+                      data?.scheduleDate
+                    )}`}</Typography>
+                  </Grid>
+
+                  <Grid
+                    item
+                    xs={4}
+                    md={2}
+                    sx={{
+                      fontWeight: "600",
+                      "@media(max-width: 600px)": {
+                        fontSize: "0.8rem",
+                      },
+                    }}
+                  >
+                    Schedule Location View
                   </Grid>
                   <Grid
                     item
@@ -513,43 +548,6 @@ const MeetingDetails = () => {
                     {/* </Typography> */}
                   </Grid>
 
-                  {data.conductCoordinates?.lat &&
-                    data.conductCoordinates?.lng && (
-                      <>
-                        <Grid
-                          item
-                          xs={4}
-                          md={2}
-                          sx={{
-                            fontWeight: "600",
-                            "@media(max-width: 600px)": {
-                              fontSize: "0.8rem",
-                            },
-                          }}
-                        >
-                          Conduct Location
-                        </Grid>
-                        <Grid
-                          item
-                          xs={8}
-                          md={10}
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 2,
-                          }}
-                        >
-                          :
-                          <Link
-                            target="_blank"
-                            to={`https://www.google.com/maps?q=${data?.conductCoordinates?.lat},${data?.conductCoordinates?.lng}`}
-                          >
-                            <Map />
-                          </Link>
-                        </Grid>
-                      </>
-                    )}
-
                   <Grid
                     item
                     xs={4}
@@ -561,41 +559,7 @@ const MeetingDetails = () => {
                       },
                     }}
                   >
-                    Date
-                  </Grid>
-                  <Grid
-                    item
-                    xs={8}
-                    md={10}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 2,
-                    }}
-                  >
-                    :
-                    <Typography
-                      sx={{
-                        "@media(max-width: 600px)": {
-                          fontSize: "0.8rem ",
-                        },
-                      }}
-                    >{`${formatDate(data?.scheduleDate)}, ${formatTime(
-                      data?.scheduleDate
-                    )}`}</Typography>
-                  </Grid>
-                  <Grid
-                    item
-                    xs={4}
-                    md={2}
-                    sx={{
-                      fontWeight: "600",
-                      "@media(max-width: 600px)": {
-                        fontSize: "0.8rem",
-                      },
-                    }}
-                  >
-                    Location
+                    Schedule Location
                   </Grid>
                   <Grid
                     item
@@ -618,6 +582,7 @@ const MeetingDetails = () => {
                       {data?.location}
                     </Typography>
                   </Grid>
+
                   <Grid
                     item
                     xs={4}
@@ -629,7 +594,7 @@ const MeetingDetails = () => {
                       },
                     }}
                   >
-                    remarks
+                    Remarks
                   </Grid>
                   <Grid
                     item
@@ -652,6 +617,164 @@ const MeetingDetails = () => {
                       {data?.remarks}
                     </Typography>
                   </Grid>
+
+                  {data.conductCoordinates?.lat &&
+                    data.conductCoordinates?.lng && (
+                      <>
+                        <Grid
+                          item
+                          xs={4}
+                          md={2}
+                          sx={{
+                            fontWeight: "600",
+                            "@media(max-width: 600px)": {
+                              fontSize: "0.8rem",
+                            },
+                          }}
+                        >
+                          Conduct Location View
+                        </Grid>
+                        <Grid
+                          item
+                          xs={8}
+                          md={10}
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                          }}
+                        >
+                          :
+                          <Link
+                            target="_blank"
+                            to={`https://www.google.com/maps?q=${data?.conductCoordinates?.lat},${data?.conductCoordinates?.lng}`}
+                          >
+                            <Map />
+                          </Link>
+                        </Grid>
+                      </>
+                    )}
+
+                  {data?.conductMeetingAddress && (
+                    <>
+                      <Grid
+                        item
+                        xs={4}
+                        md={2}
+                        sx={{
+                          fontWeight: "600",
+                          "@media(max-width: 600px)": {
+                            fontSize: "0.8rem",
+                          },
+                        }}
+                      >
+                        Conduct Location
+                      </Grid>
+                      <Grid
+                        item
+                        xs={8}
+                        md={10}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 2,
+                        }}
+                      >
+                        :
+                        <Typography
+                          sx={{
+                            "@media(max-width: 600px)": {
+                              fontSize: "0.8rem ",
+                            },
+                          }}
+                        >
+                          {data?.conductMeetingAddress}
+                        </Typography>
+                      </Grid>
+                    </>
+                  )}
+
+                  {data?.status === "conducted" && (
+                    <>
+                      <Grid
+                        item
+                        xs={4}
+                        md={2}
+                        sx={{
+                          fontWeight: "600",
+                          "@media(max-width: 600px)": {
+                            fontSize: "0.8rem",
+                          },
+                        }}
+                      >
+                        Location Permission
+                      </Grid>
+                      <Grid
+                        item
+                        xs={8}
+                        md={10}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 2,
+                        }}
+                      >
+                        :
+                        <Typography
+                          sx={{
+                            "@media(max-width: 600px)": {
+                              fontSize: "0.8rem ",
+                            },
+                            fontWeight: data?.isLocationGranted
+                              ? "normal"
+                              : "bold",
+                          }}
+                        >
+                          {data?.isLocationGranted ? "Granted" : "Denied"}
+                        </Typography>
+                      </Grid>
+                    </>
+                  )}
+
+                  {data?.status === "conducted" && (
+                    <>
+                      <Grid
+                        item
+                        xs={4}
+                        md={2}
+                        sx={{
+                          fontWeight: "600",
+                          "@media(max-width: 600px)": {
+                            fontSize: "0.8rem",
+                          },
+                        }}
+                      >
+                        Conducted through
+                      </Grid>
+                      <Grid
+                        item
+                        xs={8}
+                        md={10}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 2,
+                        }}
+                      >
+                        :
+                        <Typography
+                          sx={{
+                            "@media(max-width: 600px)": {
+                              fontSize: "0.8rem ",
+                            },
+                          }}
+                        >
+                          {data?.isMobile ? "Mobile App" : "Web App"}
+                        </Typography>
+                      </Grid>
+                    </>
+                  )}
+
                   <Grid
                     item
                     xs={4}

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, TextField, Typography } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import LoadButton from "../LoadButton";
@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getMeetings } from "../../store/reducers/meeting";
 import { toast } from "react-toastify";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
+import { getAddressFromCoordinates } from "../../utils/commonMethods";
 
 const Conduct = ({ id, followUpId, token, handleClose }) => {
   const navigate = useNavigate();
@@ -16,7 +17,28 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
   const [remarks, setRemarks] = useState("");
   const { type, exist, query } = useSelector((state) => state.query);
   const [loading, setLoading] = useState(false);
+  const [conductCoordinates, setconductCoordinates] = useState({});
   const [err, setErr] = useState("");
+
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          console.log("Position", pos.coords.latitude);
+          setconductCoordinates({
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+          });
+        },
+        (err) => {
+          console.log("err", err);
+        }
+      );
+    } else {
+      console.log("Access not support");
+    }
+  }, []);
+  console.log(conductCoordinates);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,13 +48,25 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
       return;
     }
 
+    let values = { followUpId, remarks, token };
+
+    if (conductCoordinates?.lat) {
+      values.conductCoordinates = conductCoordinates;
+      values.isLocationGranted = true;
+
+      const conductMeetingAddress = await getAddressFromCoordinates(
+        conductCoordinates,
+        process.env.REACT_APP_MAP_KEY
+      );
+      values.conductMeetingAddress = conductMeetingAddress;
+    }
+
     setLoading(true);
     try {
-      const { data } = await API_AXIOS.post(`${Apis.meetingConduct}/${id}`, {
-        followUpId,
-        remarks,
-        token,
-      });
+      const { data } = await API_AXIOS.post(
+        `${Apis.meetingConduct}/${id}`,
+        values
+      );
 
       if (exist && type === "meeting") {
         dispatch(
@@ -77,7 +111,7 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
         }}
       >
         <TextField
-          sx={{ marginTop: "2rem" }}
+          sx={{ marginTop: "2rem", mb: 1 }}
           label="Remarks"
           size="small"
           fullWidth
@@ -94,6 +128,13 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
             {err}
           </Typography>
         )}
+        <Typography
+          style={{ color: "gray", textAlign: "left", fontSize: "11px", mt: 2 }}
+        >
+          {conductCoordinates?.lat
+            ? "Note: Your live location is detected."
+            : "Note: Your live location is not detected. Please give the location permission. If you have given the location access then please wait or refresh page"}
+        </Typography>
 
         <LoadButton
           loading={loading}

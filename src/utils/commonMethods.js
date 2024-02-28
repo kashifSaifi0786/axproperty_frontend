@@ -102,3 +102,19 @@ export const jsonSort = (array = [], key, ascending = false) => {
 
   return [];
 };
+
+export const getAddressFromCoordinates = async (coordinates, key) => {
+  const { lat, lng } = coordinates;
+  try {
+    if (!!lat) {
+      const response = await fetch(
+        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${key}`
+      );
+      const json = await response.json();
+      // setRealAddress(json.results[0]?.formatted_address);
+      return json?.results[0]?.formatted_address;
+    }
+  } catch (error) {
+    console.error("errLocation", error);
+  }
+};
