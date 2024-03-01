@@ -11,7 +11,6 @@ import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import {
   bookingEntryStatus,
-  // developers,
   paymentMode,
   paymentStatus,
   token,
@@ -56,8 +55,6 @@ const AddBooking = () => {
   );
   const [inputValue, setInputValue] = React.useState("");
   //files
-  const [paymentProofFile, setPaymentProofFile] = useState([]);
-  const [paymentProofFile2, setPaymentProofFile2] = useState([]);
   const [passport, setPassport] = useState([]);
   const [passport2, setPassport2] = useState([]);
   const [emiratesID, setEmiratesID] = useState([]);
@@ -79,8 +76,6 @@ const AddBooking = () => {
     paymentMode: "",
     token: false,
     bookingAmount: 0,
-    // passback: 0,
-    // passbackPerc: 0,
     clientLoyalty: 0,
     clientLoyaltyPerc: 0,
     brokerReferral: 0,
@@ -95,8 +90,6 @@ const AddBooking = () => {
     dateOfBirth: dayjs(Date.now()),
     typeOfProperty: "",
     address: "",
-    paymentProof: "",
-    paymentProof2: "",
     passport: "",
     passport2: "",
     emiratesID: "",
@@ -106,6 +99,22 @@ const AddBooking = () => {
 
     agents: [],
   });
+  //multi images start
+  const [imageFields, setImageFields] = useState([{ images: [] }]);
+  const [otherDocs, setOtherDocs] = useState([{ images: [] }]);
+  const handleImageChange = (index, e, fields, setFields) => {
+    const newImageFields = [...fields];
+    newImageFields[index].images = [...Array.from(e.target.files)];
+    setFields(newImageFields);
+  };
+
+  const addImageField = (fields, setField, limit = 4) => {
+    if (fields.length < limit) {
+      setField([...fields, { images: [] }]);
+    }
+  };
+
+  //multi images end
 
   const modifiedMeetings = useMemo(() => {
     // if (auth?.role === "sup_admin") {
@@ -133,14 +142,21 @@ const AddBooking = () => {
           (meet) => meet.id === meeting?._id
         );
         // console.log
+        let paymentProofInitialValue = rest.paymentProofArr?.map((item) => ({
+          images: [],
+        }));
+        let otherDocsInitialValue = rest.otherDocs?.map((item) => ({
+          images: [],
+        }));
+        setImageFields(paymentProofInitialValue);
+        setOtherDocs(otherDocsInitialValue);
         setMeetingVal(filteredMeeting);
         setValues({
           ...rest,
           meeting: meeting?._id,
           date: dayjs(rest.date),
           dateOfBirth: dayjs(rest.dateOfBirth),
-          // commissionPerc: (rest?.commission / rest?.total) * 100,
-          // passbackPerc: (rest?.passback / rest?.total) * 100,
+
           agents: booking.agents?.map((ag) => ({
             _id: ag._id,
             commission: ag.commission,
@@ -212,12 +228,13 @@ const AddBooking = () => {
             //   setErr((err) => ({ ...err, visa: "" }));
             // }
 
+            let imageIndex = [];
+            let otherDocsIndex = [];
             setLoading(true);
 
             const formData = new FormData();
             formData.append("data", JSON.stringify(values));
-            formData.append("paymentProof", paymentProofFile);
-            formData.append("paymentProof2", paymentProofFile2);
+
             formData.append("passport", passport);
             formData.append("passport2", passport2);
             formData.append("emiratesID", emiratesID);
@@ -225,6 +242,22 @@ const AddBooking = () => {
             formData.append("visa", visa);
             formData.append("visa2", visa2);
 
+            imageFields?.forEach((item, index) => {
+              let images = item.images;
+              if (images && images.length > 0) {
+                formData.append("paymentProofArr", images[0]);
+                imageIndex.push(index);
+              }
+            });
+            otherDocs?.forEach((item, index) => {
+              let images = item.images;
+              if (images && images.length > 0) {
+                formData.append("otherDocs", images[0]);
+                otherDocsIndex.push(index);
+              }
+            });
+            formData.append("imageIndex", JSON.stringify(imageIndex));
+            formData.append("otherDocsIndex", JSON.stringify(otherDocsIndex));
             try {
               if (type === "booking" && id) {
                 const { data } = await API_AXIOS_MULTIPART.post(
@@ -315,26 +348,6 @@ const AddBooking = () => {
                   </Box>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  {/* <BasicSelect
-                    name="meeting"
-                    label={"Meeting"}
-                    size="small"
-                    value={values.meeting}
-                    handleChange={(e) => {
-                      handleChange(e);
-                      // const lead =
-                      //   leads.find((lead) => lead._id === e.target.value) || {};
-                      // setLead(lead);
-                      // console.log(lead);
-                      // if (lead?.assign?.role === "agent") {
-                      //   setFieldValue("agents", [lead.assign._id]);
-                      // } else {
-                      //   setFieldValue("agents", []);
-                      // }
-                      // setFieldValue("self", lead?.self ? true : false);
-                    }}
-                    items={modifiedMeetings}
-                  /> */}
                   <Autocomplete
                     value={meetingVal}
                     onChange={(event, newValue) => {
@@ -592,52 +605,6 @@ const AddBooking = () => {
                   ) : null}
                 </Grid>
 
-                {/* <Grid item xs={12} sm={6} md={4}>
-                  <TextField
-                    value={values.passback}
-                    onChange={(e) => {
-                      setFieldValue(
-                        "passbackPerc",
-                        !e.target.value
-                          ? 0
-                          : (e.target.value / values.total) * 100
-                      );
-                      handleChange(e);
-                    }}
-                    onBlur={handleBlur}
-                    name="passback"
-                    label="Kickbak/Passback"
-                    type="number"
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.passback && touched.passback ? (
-                    <Box sx={{ color: "red" }}>{errors.passback}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6} md={4}>
-                  <TextField
-                    value={values.passbackPerc}
-                    onChange={(e) => {
-                      setFieldValue(
-                        "passback",
-                        !e.target.value === 0
-                          ? 0
-                          : (e.target.value / 100) * values.total
-                      );
-                      handleChange(e);
-                    }}
-                    onBlur={handleBlur}
-                    name="passbackPerc"
-                    label="Kickbak/Passback %"
-                    type="number"
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.passbackPerc && touched.passbackPerc ? (
-                    <Box sx={{ color: "red" }}>{errors.passbackPerc}</Box>
-                  ) : null}
-                </Grid> */}
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     value={values.commission}
@@ -739,38 +706,57 @@ const AddBooking = () => {
                   </Grid>
                 )}
 
-                <Grid item xs={12}></Grid>
+                <Grid
+                  item
+                  xs={12}
+                  sx={{
+                    fontSize: "1.5rem",
+                    fontWeight: 700,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 2,
+                  }}
+                >
+                  <Box
+                    sx={{
+                      borderBottom: {
+                        xs: `1px solid ${BORDER_COLOR}`,
+                        md: `2px solid ${BORDER_COLOR}`,
+                      },
+                      width: "fit-content",
+                    }}
+                  >
+                    Payment Proof
+                  </Box>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    color="custom"
+                    onClick={() =>
+                      addImageField(imageFields, setImageFields, 9)
+                    }
+                  >
+                    Add More
+                  </Button>
+                </Grid>
 
-                <Grid item xs={12} sm={6} md={4}>
-                  <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-                    Payment Proof 1
-                  </Box>
-                  <TextField
-                    onChange={(e) => {
-                      setPaymentProofFile(e.target.files[0]);
-                    }}
-                    onBlur={handleBlur}
-                    type="file"
-                    accept=".png, .jpg, .jpeg"
-                    fullWidth
-                    size="small"
-                  />
-                </Grid>
-                <Grid item xs={12} sm={6} md={4}>
-                  <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-                    Payment Proof 2
-                  </Box>
-                  <TextField
-                    onChange={(e) => {
-                      setPaymentProofFile2(e.target.files[0]);
-                    }}
-                    onBlur={handleBlur}
-                    type="file"
-                    accept=".png, .jpg, .jpeg"
-                    fullWidth
-                    size="small"
-                  />
-                </Grid>
+                {/* payment mutlpile */}
+                {imageFields.map((field, index) => (
+                  <Grid key={index} item xs={12} sm={6} md={4}>
+                    <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                      Payment Proof
+                    </Box>
+                    <TextField
+                      onChange={(e) =>
+                        handleImageChange(index, e, imageFields, setImageFields)
+                      }
+                      type="file"
+                      accept=".png, .jpg, .jpeg"
+                      fullWidth
+                      size="small"
+                    />
+                  </Grid>
+                ))}
 
                 {/* files */}
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
@@ -786,6 +772,7 @@ const AddBooking = () => {
                     Client Information
                   </Box>
                 </Grid>
+
                 <Grid item xs={12} sm={6} md={4}>
                   <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
                     Passport 1
@@ -957,6 +944,57 @@ const AddBooking = () => {
                     <Box sx={{ color: "red" }}>{errors.address}</Box>
                   ) : null}
                 </Grid>
+
+                {/* Multiple other docs */}
+                <Grid
+                  item
+                  xs={12}
+                  sx={{
+                    fontSize: "1.5rem",
+                    fontWeight: 700,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 2,
+                  }}
+                >
+                  <Box
+                    sx={{
+                      borderBottom: {
+                        xs: `1px solid ${BORDER_COLOR}`,
+                        md: `2px solid ${BORDER_COLOR}`,
+                      },
+                      width: "fit-content",
+                    }}
+                  >
+                    Other Docs
+                  </Box>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    color="custom"
+                    onClick={() => addImageField(otherDocs, setOtherDocs)}
+                  >
+                    Add More
+                  </Button>
+                </Grid>
+
+                {/* payment mutlpile */}
+                {otherDocs.map((field, index) => (
+                  <Grid key={index} item xs={12} sm={6} md={4}>
+                    <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                      Other Doc
+                    </Box>
+                    <TextField
+                      onChange={(e) =>
+                        handleImageChange(index, e, otherDocs, setOtherDocs)
+                      }
+                      type="file"
+                      accept=".png, .jpg, .jpeg"
+                      fullWidth
+                      size="small"
+                    />
+                  </Grid>
+                ))}
 
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   <Box
