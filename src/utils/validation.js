@@ -78,7 +78,8 @@ export const UserSchema = Yup.object().shape({
 export const TeamSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
   srManagerId: Yup.string().required("Sr Manager is required"),
-  managerId: Yup.string().required("Manager is required"),
+  managerId: Yup.string(),
+  // managerId: Yup.string().required("Manager is required"),
   teamLeadId: Yup.string(),
   agents: Yup.array(),
 });

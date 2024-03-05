@@ -16,6 +16,10 @@ import { toast } from "react-toastify";
 import { getLeads } from "../../store/reducers/lead";
 import { WhatsApp } from "@mui/icons-material";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
+import dayjs from "dayjs";
+import duration from "dayjs/plugin/duration";
+import { formatDate, formatTime } from "../../utils/commonMethods";
+dayjs.extend(duration);
 
 const LeadDetails = () => {
   const { id } = useParams();
@@ -492,6 +496,54 @@ const LeadDetails = () => {
           >
             : <Box>{userTypes[lead?.assign?.role]}</Box>
           </Grid>
+
+          {/* Call logs */}
+
+          {lead?.callLogs?.length > 0 && (
+            <Grid item xs={12} sx={{ fontWeight: 300, fontSize: "1.3rem" }}>
+              Call Logs
+            </Grid>
+          )}
+
+          {lead?.callLogs?.map((log) => (
+            <>
+              <Grid
+                item
+                xs={4}
+                md={2}
+                sx={{
+                  fontWeight: "600",
+                  "@media(max-width: 600px)": {
+                    fontSize: "12px",
+                  },
+                }}
+              >
+                Call Log
+              </Grid>
+              <Grid
+                item
+                xs={8}
+                md={10}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                  "@media(max-width: 600px)": {
+                    fontSize: "12px",
+                  },
+                }}
+              >
+                :{" "}
+                <Box>
+                  {`${dayjs
+                    .duration(log.duration, "seconds")
+                    .format("HH:mm:ss")}, ${formatDate(
+                    log.callTime
+                  )}, ${formatTime(log.callTime)}`}
+                </Box>
+              </Grid>
+            </>
+          ))}
         </Grid>
       </Box>
     </Box>

@@ -15,7 +15,7 @@ import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import { downloadFile } from "../../utils/commonMethods";
+import { downloadFile, formatDate } from "../../utils/commonMethods";
 import BasicDialog from "../../components/BasicDialog";
 import ImageReviewIcon from "../../ImageReviewIcon.svg";
 import LoadButton from "../../components/LoadButton";
@@ -486,6 +486,60 @@ const BookingDetails = () => {
             >
               : <Box>{filterLead?.comments || "NA"}</Box>
             </Grid>
+
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                // fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
+              Address
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.address || "NA"}</Box>
+            </Grid>
+
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                // fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
+              Date of Birth
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{formatDate(booking?.dateOfBirth) || "NA"}</Box>
+            </Grid>
           </Grid>
         </Grid>
         <Grid item xs={12} md={6}>
@@ -790,6 +844,32 @@ const BookingDetails = () => {
               >
                 Client Documents
               </Box>
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
+              Passport Number
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.passportNumber || "NA"}</Box>
             </Grid>
             <Grid
               item
