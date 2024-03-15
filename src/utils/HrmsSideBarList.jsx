@@ -1,0 +1,31 @@
+import PersonIcon from "@mui/icons-material/Person";
+import DashboardCustomizeIcon from '@mui/icons-material/DashboardCustomize';
+import TaskAltIcon from '@mui/icons-material/TaskAlt';
+import PeopleIcon from '@mui/icons-material/People';
+
+export const HrmsSideBarList= [
+    {
+        text: "Dashboard",
+        icons: DashboardCustomizeIcon,
+        link: "/HrManagement/dashboard",
+        
+    },
+    {
+        text: "Users",
+        icons: PeopleIcon,
+        link: "/HrManagement/users",
+        
+    },
+    {
+        text: "Attendence",
+        icons: TaskAltIcon,
+        link: "/HrManagement/attendence",
+        
+    },
+    {
+        text: "Leaves",
+        icons: PersonIcon,
+        link: "/leaves",
+        
+    }
+]

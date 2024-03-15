@@ -1,0 +1,24 @@
+import React from "react";
+import { Typography } from "@mui/material";
+
+
+
+const DetailsSubTitle = ({ title }) => {
+  return (
+    <Typography
+      sx={{
+       color: "#000000",
+        fontSize: "16px",
+        fontWeight: "400",
+        font: "inter",
+        "@media(max-width:600px)":{
+          fontSize: "12px",
+        }
+      }}
+    >
+      {title}
+    </Typography>
+  );
+};
+
+export default DetailsSubTitle;

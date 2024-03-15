@@ -11,8 +11,20 @@ import MainLayout from "./layouts/MainLayout";
 import "./App.css";
 import { Box } from "@mui/material";
 
+/*HR Management*/
+import HrmsMainLayout from "./layouts/HrmsMainLayout";
+import { HrDashboard } from "./pages/HRMS/Dashboard/Dashboard";
+import { HrAddUser } from "./pages/HRMS/Users/AddUser";
+import { Attendence } from "./pages/HRMS/Attendence/Attendence";
+
+
 //lazy loading
 import Login from "./pages/Login";
+import { User } from "./pages/HRMS/Users/User";
+import { UserDetails } from "./pages/HRMS/Users/UserDetails";
+import { UserUpdate } from "./pages/HRMS/Users/UserUpdate";
+import { AttendenceDetails } from "./pages/HRMS/Attendence/AttendenceDetails";
+
 // const Login = Loadable(lazy(() => import("./pages/Login")));
 const Forget = Loadable(lazy(() => import("./pages/Forget/ForgetPassword")));
 const Dashboard = Loadable(lazy(() => import("./pages/Dashboard")));
@@ -52,6 +64,42 @@ function App() {
       element: <Forget />,
     },
 
+    {
+      path: "/HrManagement",
+      element: <HrmsMainLayout/>,
+      children:[
+        {
+          path: "dashboard",
+          element: <HrDashboard/>
+        },
+        {
+          path: "users",
+          element: <User/>
+        },
+        {
+          path: "addUser",
+          element: <HrAddUser/>
+        },
+        {
+          path: "userDetails",
+          element: <UserDetails/>
+
+        },
+        {
+          path: "userUpdate",
+          element: <UserUpdate/>
+        },
+        {
+          path: "attendence",
+          element: <Attendence/>
+        },
+        {
+          path: "attendenceDetails",
+          element: <AttendenceDetails/>
+
+        }
+      ]
+    },
     {
       path: "/",
       element: <MainLayout />,

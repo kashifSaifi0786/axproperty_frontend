@@ -34,6 +34,12 @@ const Apis = {
   meetingOtpVerify: baseUrl + "meeting/meetingOtpVerify",
   meetingOtpGenerate: baseUrl + "meeting/meetingOtpGenerate",
   caseFileUpload: baseUrl + "booking/caseFileUpload",
+  /* Hr Management */
+  hrmsUser: baseUrl + "hrms/user",
+  getTeamBySrManager: baseUrl + "hrms/user/getTeamsBySrManager",
+  getAvailableRoles: baseUrl + "hrms/user/getAvailableRoles",
+
+  
 };
 
 export default Apis;
