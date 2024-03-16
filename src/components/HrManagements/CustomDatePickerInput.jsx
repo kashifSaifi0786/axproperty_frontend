@@ -18,6 +18,7 @@ const CustomDatePickerInput = ({
             "& .MuiOutlinedInput-root": {
               "& .MuiOutlinedInput-notchedOutline": {
                 border: "none",
+                
               },
               height: "35px",
               boxShadow: "0.9375px 0.9375px 2.8125px 0px #00000026",

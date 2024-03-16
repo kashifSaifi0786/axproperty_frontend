@@ -8,12 +8,11 @@ import PersonIcon from "@mui/icons-material/Person";
 import { useLocation } from "react-router-dom";
 
 export const Header = () => {
-    const location = useLocation()
-    let arrayPath = location.pathname.split('/')
-    let header = arrayPath.at(-1)
-    const CapitalHeader = header.charAt(0).toUpperCase() + header.slice(1)
+  const location = useLocation();
+  let arrayPath = location.pathname.split("/");
+  let header = arrayPath.at(-1);
+  const CapitalHeader = header.charAt(0).toUpperCase() + header.slice(1);
 
-    
   return (
     <Box
       sx={{
@@ -23,8 +22,24 @@ export const Header = () => {
         flexGrow: 1,
       }}
     >
-      <Typography sx={{ color: "#222B45", fontSize: "20px", fontWeight: "800" }}>{CapitalHeader}</Typography>
-      <Box sx={{ display: "flex", flexDirection: "row", gap: 2, justifyContent: "right", alignItems: "center" }}>
+      <Typography
+        sx={{
+          color: "#222B45",
+          fontSize: "20px",
+          fontWeight: "800",
+        }}
+      >
+        {CapitalHeader}
+      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          gap: 2,
+          justifyContent: "right",
+          alignItems: "center",
+        }}
+      >
         <TextField
           placeholder="Search..."
           InputProps={{
@@ -54,8 +69,8 @@ export const Header = () => {
             },
           }}
         />
-        <NotificationsIcon sx={{color: "#231F20"}} />
-        <PersonIcon sx={{color: "#231F20"}}/>
+        <NotificationsIcon sx={{ color: "#231F20" }} />
+        <PersonIcon sx={{ color: "#231F20" }} />
       </Box>
     </Box>
   );

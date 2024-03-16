@@ -7,7 +7,6 @@ import MuiAppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import List from "@mui/material/List";
 import Typography from "@mui/material/Typography";
-import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import { useLocation } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -17,10 +16,8 @@ import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
-import InboxIcon from "@mui/icons-material/MoveToInbox";
-import MailIcon from "@mui/icons-material/Mail";
 import { Link } from "react-router-dom";
-import DashboardIcon from "@mui/icons-material/Dashboard";
+
 import Logo from "../../assets/AuthLogo.svg";
 import useMediaQuery from "@mui/material/useMediaQuery";
 
@@ -78,13 +75,10 @@ const DrawerHeader = styled("div")(({ theme }) => ({
   justifyContent: "flex-end",
 }));
 
-const isMobile = window.innerWidth <= 600;
+
 
 export default function Sidebar() {
   const theme = useTheme();
- 
-  //console.log("isMobile", isMobile)
-  //const [open, setOpen] = React.useState(isMobile ? false : true);
   const [open, setOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
   const location = useLocation();
@@ -93,15 +87,14 @@ export default function Sidebar() {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 600);
     };
-
     window.addEventListener('resize', handleResize);
-
     return () => {
+     
       window.removeEventListener('resize', handleResize);
     };
   }, []);
 
-
+  
   const handleDrawerOpen = () => {
     setOpen(true);
   };

@@ -12,15 +12,15 @@ export const CustomBottom = ({ children,hoverColor, onClick, style, ...props }) 
         boxShadow: "5.625px 7.5px 9.375px 0px #0000003D",
         background: "#FFC857",
         borderRadius: "11px",
-        fontWeight: "600",
+        fontWeight: "700",
         width: "fit-content",
         textTransform: "none",
-        fontSize: "14px",
+        fontSize: "15px",
         "&:hover": {
           backgroundColor: hoverColor ? hoverColor : "#FFC857",
         },
         "@media(max-width: 600px)":{
-          height: "100%",
+           height: "100%",
            width: "fit-content",
            borderRadius: "5px"
         },

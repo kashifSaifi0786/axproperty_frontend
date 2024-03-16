@@ -28,12 +28,14 @@ export const UserDetails = () => {
         <CustomBox style={{p:3}}>
           <CommonHeader title={"User Details"}>
             <Box sx={{ display: "flex", gap: 1 }}>
-              <CustomBottom >Accept</CustomBottom>
+              <CustomBottom style={{padding: "0px 15px"}}>Accept</CustomBottom>
               <CustomBottom
-              onClick={handleSendtoUpdate}
+               onClick={handleSendtoUpdate}
                 hoverColor={{ background: "none", color: "#FFC857" }}
                 style={{
-                  border: "2px solid #FFC857",
+                  border: "1.5px solid #FFC857",
+                  boxShadow: "none",
+                  padding: "0px 15px",
                   background: "none",
                   color: "#FFC857",
                 }}

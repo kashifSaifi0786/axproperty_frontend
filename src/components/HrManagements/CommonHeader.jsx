@@ -10,7 +10,8 @@ export const CommonHeader = ({ title, children, style }) => {
           fontSize: "1.1rem",
           fontWeight: "600",
           borderBottom: "1px solid #FFC857",
-          marginBottom: "12px"
+          marginBottom: "12px",
+          width: "fit-content"
         }}
       >
         {title}

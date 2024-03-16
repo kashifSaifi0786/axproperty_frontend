@@ -24,6 +24,9 @@ import { User } from "./pages/HRMS/Users/User";
 import { UserDetails } from "./pages/HRMS/Users/UserDetails";
 import { UserUpdate } from "./pages/HRMS/Users/UserUpdate";
 import { AttendenceDetails } from "./pages/HRMS/Attendence/AttendenceDetails";
+import { AllLeaveList } from "./pages/HRMS/Leaves/AllLeaveList";
+import { AddLeave } from "./pages/HRMS/Leaves/AddLeave";
+import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
 
 // const Login = Loadable(lazy(() => import("./pages/Login")));
 const Forget = Loadable(lazy(() => import("./pages/Forget/ForgetPassword")));
@@ -96,6 +99,18 @@ function App() {
         {
           path: "attendenceDetails",
           element: <AttendenceDetails/>
+        },
+        {
+          path: "leaves",
+          element: <AllLeaveList/>
+        },
+        {
+          path: "addLeave",
+          element: <AddLeave/>
+        },
+        {
+          path: "leaveDetails",
+          element: <LeaveDetails/>
 
         }
       ]

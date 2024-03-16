@@ -132,6 +132,7 @@ export const User = () => {
         <HrBasicTable
           columns={columns}
           rows={rows}
+          showDateFilter={false}
           title="Employees"
           getRowId={(row) => row.id}
         />

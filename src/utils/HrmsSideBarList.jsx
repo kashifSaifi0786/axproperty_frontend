@@ -25,7 +25,7 @@ export const HrmsSideBarList= [
     {
         text: "Leaves",
         icons: PersonIcon,
-        link: "/leaves",
+        link: "/HrManagement/leaves",
         
     }
 ]

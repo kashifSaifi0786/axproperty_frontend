@@ -13,9 +13,11 @@ const HrBasicTable = ({
   columns = [],
   rows = [],
   pageSize,
+  style,
   sx,
   title,
   exportHide,
+  showDateFilter = true,
   customButtons,
   ...props
 }) => {
@@ -25,6 +27,7 @@ const HrBasicTable = ({
         boxShadow: "3px 4px 10px 0px #00000012",
         borderRadius: "5px",
         marginTop: "1rem",
+        ...style
       }}
     >
       <DataGrid
@@ -58,6 +61,7 @@ const HrBasicTable = ({
           toolbar: {
             title,
             customButtons,
+            showDateFilter,
             exportHide,
           },
         }}
@@ -69,7 +73,7 @@ const HrBasicTable = ({
   );
 };
 
-const CustomToolbar = ({ title }) => {
+const CustomToolbar = ({ title,showDateFilter }) => {
   return (
     <GridToolbarContainer
       sx={{
@@ -94,9 +98,10 @@ const CustomToolbar = ({ title }) => {
           </Box>
         </Grid>
         <Grid item xs={12} sm={6} md={8}>
-          <Box sx={{ display: "flex", gap:2 }}>
-            <CustomDatePickerInput placeholder="From" />
-            <CustomDatePickerInput />
+          <Box sx={{ display: "flex", gap:2, justifyContent: "end" }}>
+           {showDateFilter && <CustomDatePickerInput placeholder="From" />}
+           {showDateFilter && <CustomDatePickerInput placeholder="To" />}
+            
             <GridToolbarExport />
             <GridToolbarQuickFilter variant="outlined" size="small" />
           </Box>
