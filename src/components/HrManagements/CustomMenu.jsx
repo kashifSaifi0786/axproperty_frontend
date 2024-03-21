@@ -1,0 +1,43 @@
+import React from "react";
+import Button from "@mui/material/Button";
+import Menu from "@mui/material/Menu";
+
+export default function CustomMenu({ buttonLabel, children }) {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <>
+      <Button
+        id="basic-button"
+        aria-controls={open ? "basic-menu" : undefined}
+        aria-haspopup="true"
+        aria-expanded={open ? "true" : undefined}
+        onClick={handleClick}
+      >
+        {buttonLabel}
+      </Button>
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        transformOrigin={{ horizontal: "right", vertical: "top" }}
+        anchorOrigin={{ horizontal: "center", vertical: "bottom" }}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        {children}
+      </Menu>
+    </>
+  );
+}

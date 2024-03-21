@@ -38,6 +38,12 @@ const Apis = {
   hrmsUser: baseUrl + "hrms/user",
   getTeamBySrManager: baseUrl + "hrms/user/getTeamsBySrManager",
   getAvailableRoles: baseUrl + "hrms/user/getAvailableRoles",
+  hrmsLeave: baseUrl + "hrms/leave",
+  getHrmsUserDetails: baseUrl + 'hrms/user/getUserDetailsById',
+  getHrmsLeaveDetails: baseUrl + "hrms/leave/getDetailsById"
+  
+
+
 
   
 };

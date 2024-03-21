@@ -104,3 +104,9 @@ export const RescheduleSchema = Yup.object().shape({
   location: Yup.string().required("Location is required"),
   remarks: Yup.string().required("Remarks is required"),
 });
+
+export const HrmsAddUserSchema = Yup.object().shape({
+   name: Yup.string().required("First Name is Required"),
+   email: Yup.string().email("Invalid Email").required("Email is required"),
+   //role: Yup.string().required("Role is Required")
+})

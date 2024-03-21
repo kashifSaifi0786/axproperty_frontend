@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import { Box } from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
@@ -10,17 +10,40 @@ import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTit
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { useNavigate } from "react-router-dom";
 import fileImage from "../../../assets/fileImage.svg"
+import { useParams } from "react-router-dom";
+import { API_AXIOS } from "../../../http/interceptor";
+import Apis from "../../../utils/apis";
+import { userTypes } from "../../../utils/menuItems";
 
 export const UserDetails = () => {
   const navigate = useNavigate();
+  const [userDetails, setUserDetails] = useState({})
+  const {id} = useParams()
 
+  
   const handleGoBack = () => {
-    navigate("/HrManagement/addUser");
+    window.history.back();
   };
 
   const handleSendtoUpdate = () =>{
      navigate("/HrManagement/userUpdate")
   }
+
+  useEffect(() => {
+    const getData = async () => {
+      try {
+        const { data } = await API_AXIOS.get(`${Apis.getHrmsUserDetails}/${id}`
+        );
+        setUserDetails(data)
+        console.log("data", data)
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    getData();
+  }, [id]);
+
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -52,25 +75,25 @@ export const UserDetails = () => {
               <DetailsSubTitle title={"Name"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Heena"} />
+              <DetailsSubTitleName name={userDetails?.name || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Role"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Admin "} />
+              <DetailsSubTitleName name={userTypes[userDetails?.role] || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Mobile Number"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"+44 447384232"} />
+              <DetailsSubTitleName name= {userDetails?.mobile || "NA"}/>
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Email Address"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Heena@34gmail.com"} />
+              <DetailsSubTitleName name={userDetails?.email} />
             </Grid>
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
@@ -81,25 +104,25 @@ export const UserDetails = () => {
               <DetailsSubTitle title={"House/Flat Address"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Heena"} />
+              <DetailsSubTitleName name={userDetails?.address?.flat || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"City"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Admin "} />
+              <DetailsSubTitleName name={userDetails?.address?.city || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Country"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"+44 447384232"} />
+              <DetailsSubTitleName name={userDetails?.address?.country || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Post Code"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Heena@34gmail.com"} />
+              <DetailsSubTitleName name={userDetails?.address?.postCode || "NA"} />
             </Grid>
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
@@ -110,25 +133,25 @@ export const UserDetails = () => {
               <DetailsSubTitle title={"Bank Name"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Heena"} />
+              <DetailsSubTitleName name={userDetails?.bankDetails?.bankName || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Name on Bank A/C"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Admin "} />
+              <DetailsSubTitleName name={userDetails?.bankDetails?.name || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Sort Code"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"47384232"} />
+              <DetailsSubTitleName name={userDetails?.bankDetails?.sortCode || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Account Number"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"75634838823"} />
+              <DetailsSubTitleName name={userDetails?.bankDetails?.accountNumber || "NA"} />
             </Grid>
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>

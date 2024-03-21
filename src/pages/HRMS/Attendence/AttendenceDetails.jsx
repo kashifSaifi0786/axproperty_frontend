@@ -20,9 +20,9 @@ export const AttendenceDetails = () => {
   };
 
   const status = [
-    { value: "status", label: "status" },
-    { value: "status", label: "status" },
-    { value: "status", label: "status" },
+    { value: "status1", label: "status1" },
+    { value: "status2", label: "status2" },
+    { value: "status3", label: "status3" },
   ];
 
   const handleOpen = () => {
@@ -38,7 +38,7 @@ export const AttendenceDetails = () => {
       <BackBox />
       <CustomBox style={{ padding: 5 }}>
         <CommonHeader title={"Details"}>
-          <CustomBottom onClick={handleOpen}>Update Status</CustomBottom>
+          <CustomBottom onClick={handleOpen} style={{width: "18%"}}>Update Status</CustomBottom>
         </CommonHeader>
         <Grid container rowSpacing={2} columnSpacing={4} mt={1}>
           <Grid item xs={6} sm={6} md={4}>

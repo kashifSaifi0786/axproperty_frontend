@@ -15,8 +15,6 @@ const CustomFileInput = ({
   onFileChange,
   accept,
  
- 
- 
   ...props
 }) => {
   

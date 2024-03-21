@@ -32,8 +32,10 @@ export const UserUpdate = () => {
   };
 
   const handleGoBack = () => {
-    navigate("/HrManagement/userDetails");
+    window.history.back();
   };
+
+  
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>

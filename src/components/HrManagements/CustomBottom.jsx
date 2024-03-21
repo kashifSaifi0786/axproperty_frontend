@@ -3,7 +3,7 @@ import React from 'react';
 
 
 
-export const CustomBottom = ({ children,hoverColor, onClick, style, ...props }) => {
+export const CustomBottom = ({ children,hoverColor, onClick, style, Submit, ...props }) => {
   return (
     <Button {...props}
       onClick={onClick}
@@ -19,10 +19,14 @@ export const CustomBottom = ({ children,hoverColor, onClick, style, ...props }) 
         "&:hover": {
           backgroundColor: hoverColor ? hoverColor : "#FFC857",
         },
-        "@media(max-width: 600px)":{
+        "@media(max-width: 900px)":{
            height: "100%",
            width: "fit-content",
-           borderRadius: "5px"
+           borderRadius: "5px",
+           "@media(max-width: 600px)":{
+           width: "fit-content",
+         
+        },
         },
         ...style
       }}

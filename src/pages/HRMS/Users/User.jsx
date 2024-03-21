@@ -1,38 +1,35 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { Card } from "../../../components/HrManagements/Card";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { Progreessbar } from "../../../components/HrManagements/ProgressBar";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
-import {Menu} from "@mui/material";
-import { MoreVert } from "@mui/icons-material";
-import {MenuItem} from "@mui/material";
+import { Menu } from "@mui/material";
+import { DataArray, MoreVert } from "@mui/icons-material";
+import { MenuItem } from "@mui/material";
 import { Link } from "react-router-dom";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { useNavigate } from "react-router-dom";
+import { API_AXIOS } from "../../../http/interceptor";
+import Apis from "../../../utils/apis";
+import { userTypes } from "../../../utils/menuItems";
 
 const columns = [
   {
-    field: "employees_name",
+    field: "name",
     headerName: "Employee Name",
-    minWidth: 100,
+    minWidth: 200,
     flex: 1,
   },
   {
-    field: "id",
+    field: "customId",
     headerName: "ID",
     minWidth: 100,
     flex: 1,
   },
   {
-    field: "sr_Manager",
-    headerName: "Sr.Manager",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "email_Address",
+    field: "email",
     headerName: "Email Address",
 
     minWidth: 100,
@@ -40,7 +37,7 @@ const columns = [
   },
 
   {
-    field: "mobile_Number",
+    field: "mobile",
     headerName: "Mobile No.",
     minWidth: 100,
     flex: 1,
@@ -48,12 +45,37 @@ const columns = [
   {
     field: "role",
     headerName: "Role",
+    valueGetter: (params) => userTypes[params.row.role],
     minWidth: 100,
     flex: 1,
   },
   {
     field: "status",
     headerName: "Status",
+    renderCell: (params) => {
+      const status = params.row.status || "";
+      return (
+        <Typography
+          color={
+            status === "new"
+              ? "#FFE500"
+              : status === "approved"
+              ? "#4ABC04"
+              : status === "rejected"
+              ? "#FF0000"
+              : status === "expired"
+              ? "#7E0404"
+              :status === "pending"
+              ? "#0095FF"
+              : "#64b5f6"
+          }
+        >
+         
+        
+          {status}
+        </Typography>
+      );
+    },
     minWidth: 100,
     flex: 1,
   },
@@ -62,51 +84,50 @@ const columns = [
     headerName: "Action",
     renderCell: (params) => <More {...params} />,
     sortable: false,
-    minWidth: 80,
+    minWidth: 50,
     flex: 1,
   },
 ];
 
-const rows = [
-  {
-    employees_name:  "employees01",
-    id: "01",
-    sr_Manager: "abhishek",
-    email_Address: "sam@xyz.com",
-    mobile_Number: "+44 7300912119",
-    role: "Manager",
-    status: "new",
-    action: "View",
-  },
-  {
-    employees_name:  "employees01",
-    id: "02",
-    sr_Manager: "abhishek",
-    email_Address: "sam@xyz.com",
-    mobile_Number: "+44 7300912119",
-    role: "Manager",
-    status: "new",
-    action: "View",
-  },
-  
- 
-
-];
-
-
-
 export const User = () => {
-    const navigate = useNavigate()
+  const navigate = useNavigate();
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [paginationModel, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });
+  const [rowCountState, setRowCountState] = useState(0);
 
-  const handleAddUser = ()=>{
-      navigate("/HrManagement/addUser")
-  }
+  const handleAddUser = () => {
+    navigate("/HrManagement/addUser");
+  };
+
+  useEffect(() => {
+    const getUsers = async () => {
+      setLoading(true);
+      try {
+        const { data } = await API_AXIOS.get(
+          `${Apis.hrmsUser}?page=${paginationModel?.page + 1}`
+        );
+        setRows(data?.data);
+        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setLoading(false);
+    };
+
+    getUsers();
+  }, [paginationModel?.page]);
 
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
         <CommonHeader title={"Welcome Jason Porter!"} style={{ padding: 2 }}>
-          <CustomBottom onClick={handleAddUser} style={{width: "12%"}}>Add User</CustomBottom>
+          <CustomBottom onClick={handleAddUser} style={{ width: "12%" }}>
+            Add User
+          </CustomBottom>
         </CommonHeader>
         <Box sx={{ width: "100%", marginTop: "1rem", p: 2 }}>
           <Grid container rowSpacing={2} columnSpacing={4}>
@@ -134,7 +155,11 @@ export const User = () => {
           rows={rows}
           showDateFilter={false}
           title="Employees"
-          getRowId={(row) => row.id}
+          getRowId={(row) => row._id}
+          rowCountState={rowCountState}
+          paginationModel={paginationModel}
+          setPaginationModel={setPaginationModel}
+          loading={loading}
         />
       </Box>
     </>
@@ -164,7 +189,7 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to="">
+        <Link to={`/HrManagement/userDetails/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
       </Menu>

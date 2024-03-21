@@ -1,4 +1,5 @@
 
+import { Box } from "@mui/material";
 import React from "react";
 import { PieChart, Pie,  Cell,ResponsiveContainer  } from "recharts";
 
@@ -21,30 +22,17 @@ export const Progreessbar = ()  =>{
         innerRadius={20}
         outerRadius={30}
         dataKey="value"
-       
       >
         {data.map((entry, index) => (
-          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]}   />
+          
         ))}
         
       </Pie>
-      {/* <div style={{ display: "flex", flexDirection: "column" }}>
-        {data.map((entry, index) => (
-          <div key={`name-${index}`} style={{ display: "flex", alignItems: "center" }}>
-            <div
-              style={{
-                width: "10px",
-                height: "10px",
-                backgroundColor: COLORS[index % COLORS.length],
-                marginRight: "5px"
-              }}
-            />
-            <span>{entry.name}</span>
-          </div>
-        ))}
-      </div> */}
+      
       
     </PieChart>
+    
     
   </ResponsiveContainer>
   

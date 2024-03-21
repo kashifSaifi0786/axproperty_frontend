@@ -7,6 +7,8 @@ import { Box } from "@mui/material";
 const CustomDatePickerInput = ({
   style,
   InputProps,
+  value,
+  onChange,
   placeholder= "Date",
   ...props
 }) => {
@@ -14,6 +16,9 @@ const CustomDatePickerInput = ({
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Box>
         <DatePicker
+        value={value}
+        format="DD/MM/YYYY"
+        onChange={onChange}
           sx={{
             "& .MuiOutlinedInput-root": {
               "& .MuiOutlinedInput-notchedOutline": {
@@ -34,6 +39,7 @@ const CustomDatePickerInput = ({
           }}
           InputProps={{ ...InputProps, placeholder: placeholder }}
           defaultHighlight="From"
+        
           {...props}
         />
       </Box>

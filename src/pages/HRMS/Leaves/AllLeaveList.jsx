@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { Grid } from "@mui/material";
@@ -6,30 +6,26 @@ import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { Progreessbar } from "../../../components/HrManagements/ProgressBar";
 import { Card } from "../../../components/HrManagements/Card";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
-import { MoreVert } from "@mui/icons-material";
-import { Menu } from "@mui/material";
 import { Link } from "react-router-dom";
-import { MenuItem } from "@mui/material";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { useNavigate } from "react-router-dom";
+import { API_AXIOS } from "../../../http/interceptor";
+import Apis from "../../../utils/apis";
+import { formatDate } from "../../../utils/commonMethods";
 
 const columns = [
   {
-    field: "employees_name",
+    field: "name",
     headerName: "Employee Name",
-    minWidth: 100,
+    minWidth: 200,
     flex: 1,
   },
+
   {
-    field: "manager_name",
-    headerName: "Manager Name",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "applied_date",
+    field: "createdAt",
     headerName: "Applied Date",
-    minWidth: 100,
+    valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
+    minWidth: 150,
     flex: 1,
   },
   {
@@ -40,7 +36,7 @@ const columns = [
   },
 
   {
-    field: "leave_days",
+    field: "days",
     headerName: "Leave Days",
     minWidth: 50,
     flex: 1,
@@ -50,6 +46,25 @@ const columns = [
     field: "status",
     headerName: "Status",
     minWidth: 50,
+    renderCell: (params) => {
+      const status = params.row.status || "";
+      return (
+        <Typography
+          color={
+            status === "new"
+              ? "warning"
+              : status === "approved"
+              ? "success"
+              : status === 'rejected' 
+              ? 'error' : 
+              '#64b5f6'
+          }
+        >
+        
+          {status}
+        </Typography>
+      );
+    },
     flex: 1,
   },
   {
@@ -62,55 +77,38 @@ const columns = [
   },
 ];
 
-const rows = [
-  {
-    id: 1,
-    employees_name: "employees01",
-    manager_name: "manager01",
-    applied_date: "01/032024",
-    remarks: "it is a long established fa...",
-    leave_days: "03",
-    status: "Approved",
-    action: "View",
-  },
-  {
-    id: 2,
-    employees_name: "employees01",
-    manager_name: "manager01",
-    applied_date: "01/032024",
-    remarks: "it is a long established fa...",
-    leave_days: "03",
-    status: "Approved",
-    action: "View",
-  },
-  {
-    id: 3,
-    employees_name: "employees01",
-    manager_name: "manager01",
-    applied_date: "01/032024",
-    remarks: "it is a long established fa...",
-    leave_days: "03",
-    status: "Approved",
-    action: "View",
-  },
-  {
-    id: 4,
-    employees_name: "employees01",
-    manager_name: "manager01",
-    applied_date: "01/032024",
-    remarks: "it is a long established fa...",
-    leave_days: "03",
-    status: "Approved",
-    action: "View",
-  },
-];
-
 export const AllLeaveList = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [paginationModel, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });
+  const [rowCountState, setRowCountState] = useState(0);
 
-   const handleLeaveApply = ()=> {
-        navigate("/HrManagement/addLeave")
-   } 
+  useEffect(() => {
+    const getUsers = async () => {
+      setLoading(true);
+      try {
+        const { data } = await API_AXIOS.get(
+          `${Apis.hrmsLeave}?page=${paginationModel?.page + 1}`
+        );
+        setRows(data?.data);
+        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setLoading(false);
+    };
+
+    getUsers();
+  }, [paginationModel?.page]);
+
+  const handleLeaveApply = () => {
+    navigate("/HrManagement/addLeave");
+  };
+
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <CommonHeader title={"Welcome Jason Porter!"} style={{ padding: 2 }} />
@@ -135,56 +133,44 @@ export const AllLeaveList = () => {
           </Grid>
         </Grid>
       </Box>
-      <CustomBox style={{ border: "1px solid #463812", marginTop: "1rem" }}>
+      <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "1rem" }}>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography
             sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
           >
-            Apply for Leave
+            Apply For Leave
           </Typography>
-          <CustomBottom style={{ width: "18%" }} onClick={handleLeaveApply}>Apply Leave</CustomBottom>
+          <CustomBottom style={{ width: "18%" }} onClick={handleLeaveApply}>
+            Apply Leave
+          </CustomBottom>
         </Box>
       </CustomBox>
       <HrBasicTable
-        style={{marginTop: "2rem !important"}}
+        style={{ marginTop: "2rem !important" }}
         columns={columns}
         rows={rows}
         showDateFilter={false}
         title="Leave"
-        getRowId={(row) => row.id}
+        getRowId={(row) => row._id}
+        rowCountState={rowCountState}
+        paginationModel={paginationModel}
+        setPaginationModel={setPaginationModel}
+        loading={loading}
       />
     </Box>
   );
 };
 
 const More = (params) => {
-  const [anchorEl, setAnchorEl] = React.useState(null);
-
-  const open = Boolean(anchorEl);
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
 
   return (
     <>
-      <Link style={{ textDecoration: "none", color: "#FFC857" }}>View</Link>
-      <Menu
-        id="basic-menu"
-        anchorEl={anchorEl}
-        open={open}
-        onClose={handleClose}
-        MenuListProps={{
-          "aria-labelledby": "basic-button",
-        }}
+      <Link
+        to={`/HrManagement/leaveDetails/${params.row._id}`}
+        style={{ textDecoration: "none", color: "#FFC857" }}
       >
-        <Link to="">
-          <MenuItem>View Details</MenuItem>
-        </Link>
-      </Menu>
+        View
+      </Link>
     </>
   );
 };

@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Box, Grid, useScrollTrigger } from "@mui/material";
+import React, { useState, useEffect } from "react";
+import { Box, Divider, Grid, useScrollTrigger } from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
@@ -10,8 +10,16 @@ import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTit
 import fileImage from "../../../assets/fileImage.svg";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
+import { useParams, useNavigate } from "react-router-dom";
+import { API_AXIOS } from "../../../http/interceptor";
+import Apis from "../../../utils/apis";
+import { formatDate } from "../../../utils/commonMethods";
+import { userTypes } from "../../../utils/menuItems";
 
 export const LeaveDetails = () => {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const [leaveDetails, setLeaveDetails] = useState({});
   const [open, setOpen] = useState({
     openApproved: false,
     openRejected: false,
@@ -24,10 +32,31 @@ export const LeaveDetails = () => {
     }));
   };
 
+  
+
+  useEffect(() => {
+    const getData = async () => {
+      try {
+        const { data } = await API_AXIOS.get(
+          `${Apis.getHrmsLeaveDetails}/${id}`
+        );
+        setLeaveDetails(data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    getData();
+  }, [id]);
+
+  const handleBack = () => {
+    window.history.back();
+  }
+
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
-        <BackBox />
+        <BackBox onClick={handleBack} />
         <CustomBox style={{ border: "1px solid #463812" }}>
           <CommonHeader title={"Leave Details"}>
             <Box sx={{ display: "flex", gap: 1 }}>
@@ -60,25 +89,25 @@ export const LeaveDetails = () => {
               <DetailsSubTitle title={"Name"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Heena"} />
+              <DetailsSubTitleName name={leaveDetails?.name || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Role"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Admin "} />
+              <DetailsSubTitleName name={leaveDetails?.role || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Mobile Number"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"+44 447384232"} />
+              <DetailsSubTitleName name={leaveDetails?.mobile || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Email Address"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Heena@34gmail.com"} />
+              <DetailsSubTitleName name={leaveDetails?.emmail || "NA"} />
             </Grid>
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
@@ -89,31 +118,35 @@ export const LeaveDetails = () => {
               <DetailsSubTitle title={"Reason"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"1 Charter Way"} />
+              <DetailsSubTitleName name={leaveDetails?.reason || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Total Days"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Liskeared"} />
+              <DetailsSubTitleName name={leaveDetails?.days || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Start Date"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Devon"} />
+              <DetailsSubTitleName
+                name={formatDate(leaveDetails?.startDate) || "NA"}
+              />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"End Date"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"16/3/2024"} />
+              <DetailsSubTitleName
+                name={formatDate(leaveDetails?.endDate) || "NA"}
+              />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Remarks"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"PI24 4HX"} />
+              <DetailsSubTitleName name={leaveDetails?.remarks || "NA"} />
             </Grid>
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
@@ -150,32 +183,38 @@ export const LeaveDetails = () => {
               </DetailsSubTitleName>
             </Grid>
           </Grid>
+
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Respondent Details"} />
             </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Name"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Manager01"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Role"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={"Manager"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Remarks"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={
-                  "it is a long established fact that a reader will be distrated by the readable content of a page when looking at its Layouts"
-                }
-              />
-            </Grid>
+            {leaveDetails?.respondentDetails?.map((data, index ) => {
+              return (
+                <React.Fragment key={data._id}>
+                  <Grid item xs={6} md={4} mt={2}>
+                    <DetailsSubTitle title={"Name"} />
+                  </Grid>
+                  <Grid item xs={6} md={8} mt={2}>
+                    <DetailsSubTitleName name={data?.name || "NA"} />
+                  </Grid>
+                  <Grid item xs={6} md={4}>
+                    <DetailsSubTitle title={"Role"} />
+                  </Grid>
+                  <Grid item xs={6} md={8}>
+                    <DetailsSubTitleName name={userTypes[data?.role] || "NA"} />
+                  </Grid>
+                  <Grid item xs={6} md={4}>
+                    <DetailsSubTitle title={"Remarks"} />
+                  </Grid>
+                  <Grid item xs={6} md={8}>
+                    <DetailsSubTitleName name={data.remarks || "NA"} />
+                  </Grid>
+                 {(index !==  leaveDetails?.respondentDetails?.lenght - 1) && <Grid item xs={12}>
+                    <Divider />
+                  </Grid>}
+                </React.Fragment>
+              );
+            })}
           </Grid>
         </CustomBox>
       </Box>

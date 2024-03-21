@@ -11,6 +11,7 @@ const CustomTextInput = ({
   placeholder,
   onClick,
   onChange,
+  disabled = false,
   name,
   error,
   value,
@@ -19,6 +20,8 @@ const CustomTextInput = ({
   ...props
 }) => {
   const isError = !!error;
+  
+  
   return (
     <Box>
       <Typography
@@ -36,17 +39,16 @@ const CustomTextInput = ({
         {label}
       </Typography>
       <TextField
+        disabled={disabled}
         placeholder={placeholder}
         name={name}
         size="small"
-        onClick={onClick}
         onChange={onChange}
         multiline={!!multiline}
         rows={rows}
         value={value}
         sx={{
           width: "100%",
-          
           borderColor: "1px solid #463812",
           backgroundColor: "#FDFDF9",
           "& .MuiOutlinedInput-root": {

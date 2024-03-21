@@ -10,84 +10,151 @@ import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import CustomDatePickerInput from "../../../components/HrManagements/CustomDatePickerInput";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 import CustomFileInput from "../../../components/HrManagements/CustomFileInput";
+import { Formik } from "formik";
+import { API_AXIOS } from "../../../http/interceptor";
+import Apis from "../../../utils/apis";
+import { useSelector } from "react-redux";
+import { userTypes } from "../../../utils/menuItems";
+import { toast } from "react-toastify";
+import dayjs from "dayjs";
 
 export const AddLeave = () => {
   const navigate = useNavigate();
-  const [role, setRole] = useState({});
+  const { auth } = useSelector((state) => state.auth);
+  // const [attachmentDocument, setAttachmentDocument] = ([])
 
-  const handleChange = (event) => {
-    setRole(event.target.value);
-  };
+  const [values, setValues] = useState({
+    // user: "",
+    name: auth?.name || "",
+    lastName: auth?.lastName || "",
+    role: userTypes[auth?.role] || "",
+    reason: "",
+    startDate: dayjs(Date.now()) || "",
+    endDate:  dayjs(Date.now()) || "",
+    // attachments: ""
+    remarks: "",
+  });
 
-  const handleBack = () => {
-    navigate("/HrManagement/leaves");
-  };
+  // const handleBack = () => {
+  //   navigate("/HrManagement/leaves");
+  // };
 
-  const handleSubmit = ()=>{
-    navigate("/HrManagement/leaveDetails")
+  const handleBack = ()=>{
+    window.history.back();
   }
 
-  const selectRole = [{ role1: "role1" }, { role2: "role2" }];
+ 
 
+ 
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <BackBox onClick={handleBack} />
-      <CustomBox style={{border: "1px solid #463812"}}>
-        <CommonHeader title={"Leave Application"} />
-        <Grid container rowSpacing={3} columnSpacing={4} mt={1}>
-          <Grid item xs={12} sm={6} md={6}>
-            <CustomTextInput label={"Fisrt Name"} placeholder={"Frist Name"} />
-          </Grid>
-          <Grid item xs={12} sm={6} md={6}>
-            <CustomTextInput label={"Last Name"} placeholder={"Last Name"} />
-          </Grid>
-          <Grid item xs={12} sm={6} md={6}>
-            <CustomSelect
-              value={role}
-              handleChange={handleChange}
-              label="Select role"
-              items={selectRole}
-            />
-          </Grid>
-          <Grid item xs={12} sm={12} md={12}>
-               <CustomTextInput
-                 label={"Reason For leave"}
-                 rows={3}
-                 multiline={true}
-                 placeholder={"Type Here..."}
+      <Formik
+        initialValues={values}
+        enableReinitialize
+        onSubmit={async (values) => {
+          console.log("vlaue", values);
+          try {
+            const {data} = await API_AXIOS.post(`${Apis.hrmsLeave}`, {
+              ...values,
+              ...({role: auth?.role})
+            });
+            toast.success(data?.message)
+            navigate("/HrManagement/leaves");
+          } catch (err) {
+            toast.error(err?.response?.data)
+            console.log("err", err);
+          }
+        }}
+      >
+        {({ values, handleChange,setFieldValue, handleSubmit }) => (
+          <form onSubmit={handleSubmit}>
+            <CustomBox style={{ border: "1px solid #463812" }}>
+              <CommonHeader title={"Leave Application"} />
+              <Grid container rowSpacing={3} columnSpacing={4} mt={1}>
+                <Grid item xs={12} sm={6} md={6}>
+                  <CustomTextInput
+                    label={"Fisrt Name"}
+                    disabled
+                    name={"name"}
+                    placeholder={"Frist Name"}
+                    value={values.name}
+                    onChange={handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={6}>
+                  <CustomTextInput
+                    label={"Last Name"}
+                    disabled
+                    placeholder={"Last Name"}
+                    name={"lastName"}
+                    value={values.lastName}
+                    onChange={handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={6}>
+                  <CustomTextInput
+                    label={"Role"}
+                    placeholder={"Role"}
+                    disabled
+                    name={"role"}
+                    value={values.role}
+                    onChange={handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={12} md={12}>
+                  <CustomTextInput
+                    label={"Reason For leave"}
+                    rows={3}
+                    placeholder={"Type Here..."}
+                    name={"reason"}
+                    multiline={true}
+                    value={values.reason}
+                    onChange={handleChange}
+                  />
+                </Grid>
 
-                />
-          </Grid>
-          <Grid item xs={12} sm={6} md={6}>
-            <CustomSelect
-              value={role}
-              handleChange={handleChange}
-              label="Select Total Days of Leave"
-              items={selectRole}
-            />
-          </Grid>
-          <Grid item xs={12} sm={6} md={6}>
-              <SimpleDatePicker label={"Start Date"}/>
-          </Grid>
-          <Grid item xs={12} sm={6} md={6}>
-              <SimpleDatePicker label={"End Date"}/>
-          </Grid>
-          <Grid item xs={12} sm={12} md={12}>
-            <CustomFileInput/>
-          </Grid>
-          <Grid item xs={12} sm={12} md={12}>
-             <CustomTextInput 
-             label={"Special Remarks"}
-              placeholder={"Type Here..."}
-              rows={4}
-              multiline={true}
-
-             />
-
-          </Grid>
-        </Grid>
-        <CustomBottom style={{marginTop: "2rem", width: "20%"}} onClick={handleSubmit}>Submit</CustomBottom>
-      </CustomBox>
+                <Grid item xs={12} sm={6} md={6}>
+                  <SimpleDatePicker
+                    label={"Start Date"}
+                    value={values.startDate}
+                    onChange= {(newValue => setFieldValue("startDate", newValue))}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={6}>
+                  <SimpleDatePicker
+                    label={"End Date"}
+                    value={values.endDate}
+                    onChange={(newValue) => setFieldValue("endDate", newValue)}
+                  />
+                </Grid>
+                {/* <Grid item xs={12} sm={12} md={12}>
+                  <CustomFileInput 
+                  file="file"
+                   onChange={handleChange} />
+                </Grid> */}
+                <Grid item xs={12} sm={12} md={12}>
+                  <CustomTextInput
+                    label={"Special Remarks"}
+                    name="remarks"
+                    value={values.remarks}
+                    placeholder={"Type Here..."}
+                    rows={4}
+                    multiline={true}
+                    onChange={handleChange}
+                  />
+                </Grid>
+              </Grid>
+              <CustomBottom
+                style={{ marginTop: "2rem", width: "20%" }}
+                type="submit"
+              >
+                Submit
+              </CustomBottom>
+            </CustomBox>
+          </form>
+        )}
+      </Formik>
     </Box>
   );
 };

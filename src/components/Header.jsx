@@ -32,6 +32,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import Slide from "@mui/material/Slide";
 import SearchIcon from "@mui/icons-material/Search";
 import AdvanceSearch from "./AdvanceSearch";
+import DashboardIcon from '@mui/icons-material/Dashboard';
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return (
@@ -202,6 +203,14 @@ const Header = () => {
                 </Box>
               </Link>
             )}
+            <Link to={"HrManagement/dashboard"}>
+              <Box sx={{ display: "flex" }}>
+                <MenuItem>
+                  <DashboardIcon sx={{ color: "#FFC857" }} />
+                </MenuItem>
+                <MenuItem>GoToHRMS</MenuItem>
+              </Box>
+            </Link>
             <Box sx={{ display: "flex" }} onClick={handleLogout}>
               <MenuItem>
                 <LogoutIcon sx={{ color: "#FFC857" }} />
