@@ -40,7 +40,8 @@ const Apis = {
   getAvailableRoles: baseUrl + "hrms/user/getAvailableRoles",
   hrmsLeave: baseUrl + "hrms/leave",
   getHrmsUserDetails: baseUrl + 'hrms/user/getUserDetailsById',
-  getHrmsLeaveDetails: baseUrl + "hrms/leave/getDetailsById"
+  getHrmsLeaveDetails: baseUrl + "hrms/leave/getDetailsById",
+  sendInvitation: baseUrl + "hrms/user/sendInvitation"
   
 
 

@@ -35,9 +35,7 @@ export const AddLeave = () => {
     remarks: "",
   });
 
-  // const handleBack = () => {
-  //   navigate("/HrManagement/leaves");
-  // };
+  
 
   const handleBack = ()=>{
     window.history.back();
@@ -57,7 +55,7 @@ export const AddLeave = () => {
           try {
             const {data} = await API_AXIOS.post(`${Apis.hrmsLeave}`, {
               ...values,
-              ...({role: auth?.role})
+              ...({role: auth?.role, email: auth?.email})
             });
             toast.success(data?.message)
             navigate("/HrManagement/leaves");

@@ -10,6 +10,7 @@ import { MoreVert } from '@mui/icons-material'
 import {Menu} from '@mui/material'
 import { Link } from 'react-router-dom'
 import {MenuItem} from '@mui/material'
+import CustomGraph from '../../../components/HrManagements/CustomGraph'
 
 
 const columns = [
@@ -133,8 +134,14 @@ export const Attendence = () => {
             <Grid item xs={12} sm={6} md={6}>
               <CustomBox style={{ border: "none" }}>
                 <Box>
-                  <Typography>Total Employees</Typography>
-                  <Progreessbar />
+                <CustomGraph
+                      graphTitle={"Total Employees"}
+                      pieHeight={140}
+                      legendPosition={"bottom"}
+                      labels={["ALL", "PRESENT", "ABSENT", "LEAVE", "HALFDAY"]}
+                      colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FF0000","#FFE500"]}
+                      series={[100, 20, 40, 40, 20]}
+                    />
                 </Box>
               </CustomBox>
             </Grid>

@@ -4,12 +4,14 @@ import { Box} from "@mui/material";
 
 const ConfirmDialog = ({
   open,
+  id,
   children,
 }) => {
   return (
     <>
       <CustomDialog
         open={open}
+        id={id}
         sx={{ padding: "4rem 4rem" }}
       >
         <Box>

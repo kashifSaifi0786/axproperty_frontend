@@ -95,19 +95,19 @@ export const LeaveDetails = () => {
               <DetailsSubTitle title={"Role"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={leaveDetails?.role || "NA"} />
+              <DetailsSubTitleName name={userTypes[leaveDetails?.role] || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Mobile Number"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={leaveDetails?.mobile || "NA"} />
+              <DetailsSubTitleName name={leaveDetails?.user?.mobile || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Email Address"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={leaveDetails?.emmail || "NA"} />
+              <DetailsSubTitleName name={leaveDetails?.user?.email || "NA"} />
             </Grid>
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>

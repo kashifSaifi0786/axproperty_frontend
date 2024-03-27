@@ -13,11 +13,8 @@
 //   width: "100%",
 //   height: "100%",
 //   transform: "translateY(-50%)",
- 
+
 // });
-
-
-
 
 // export default function CustomGraph({ color, data }) {
 //   return (
@@ -26,52 +23,81 @@
 //       {...size}
 //       colors={color}
 //     >
-     
-      
+
 //     </CustomPieChart>
 //   );
 // }
 
+import { Box, Typography } from "@mui/material";
+import React from "react";
+import ReactApexChart from "react-apexcharts";
 
-
-
-import React from 'react';
-import ReactApexChart from 'react-apexcharts';
-
-const CustomGraph = () => {
+const CustomGraph = ({ colors, labels, series, graphTitle, pieHeight, pieWidth,legendPosition }) => {
   const options = {
     chart: {
-      type: 'donut'
+      type: "donut",
     },
-    labels: ['PRESENT', 'ON LEAVE', 'HALF DAY', 'ABSENT'],
-    series: [44, 55, 13, 43],
+    labels: labels,
+    series: series,
     dataLabels: {
-      enabled: false
+      enabled: false,
     },
-    // colors: ['#CDE7F', '#4ABC04', '#0095FF', '#FF0000'],
-    colors: ['#FF5733', '#33FF57', '#5733FF', 'black'],
-    responsive: [{
-      breakpoint: 480,
-      options: {
-        chart: {
-          width: 200
+    colors: colors,
+    responsive: [
+      {
+        options: {
+          chart: {
+            width: "100%",
+            //height: "100%",
+
+          },
+          legend: {
+            position: "left",
+            
+          },
         },
-        legend: {
-          position: 'left'
-        }
-      }
-    }]
+      },
+    ],
+    legend: {
+      show: true,
+      fontSize: "9px",
+      labels: {
+        colors: "#8F9BB3",
+      },
+      position: legendPosition,
+      //horizontalAlign: 'right',
+      onItemClick: {
+        toggleDataSeries: false,
+      },
+      onItemHover: {
+        highlightDataSeries: false,
+      },
+    },
   };
 
   return (
-  <>
-    <ReactApexChart options={options} series={options.series} type="donut" height={200} />
-  </>
+    <>
+      <Typography
+        sx={{
+          color: "#000000",
+          fontSize: "20px",
+          fontWeight: "700",
+          borderBottom: "1px solid #463812",
+        }}
+      >
+        {graphTitle}
+      </Typography>
+      <Box sx={{ marginTop: "1rem" }}>
+        <ReactApexChart
+          options={options}
+          series={options.series}
+          width={pieWidth}
+          height={pieHeight}
+          type="donut"
+        />
+      </Box>
+    </>
   );
 };
 
-
 export default CustomGraph;
-
-
-

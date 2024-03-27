@@ -6,91 +6,32 @@ import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { Progreessbar } from "../../../components/HrManagements/ProgressBar";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { Menu } from "@mui/material";
-import { DataArray, MoreVert } from "@mui/icons-material";
+import { MoreVert } from "@mui/icons-material";
 import { MenuItem } from "@mui/material";
 import { Link } from "react-router-dom";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { userTypes } from "../../../utils/menuItems";
+import { statusObj, userTypes } from "../../../utils/menuItems";
+import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
+import CustomTextInput from "../../../components/HrManagements/CustomInput";
+import CustomGraph from "../../../components/HrManagements/CustomGraph";
+import { toast } from "react-toastify";
 
-const columns = [
-  {
-    field: "name",
-    headerName: "Employee Name",
-    minWidth: 200,
-    flex: 1,
-  },
-  {
-    field: "customId",
-    headerName: "ID",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "email",
-    headerName: "Email Address",
-
-    minWidth: 100,
-    flex: 1,
-  },
-
-  {
-    field: "mobile",
-    headerName: "Mobile No.",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "role",
-    headerName: "Role",
-    valueGetter: (params) => userTypes[params.row.role],
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "status",
-    headerName: "Status",
-    renderCell: (params) => {
-      const status = params.row.status || "";
-      return (
-        <Typography
-          color={
-            status === "new"
-              ? "#FFE500"
-              : status === "approved"
-              ? "#4ABC04"
-              : status === "rejected"
-              ? "#FF0000"
-              : status === "expired"
-              ? "#7E0404"
-              :status === "pending"
-              ? "#0095FF"
-              : "#64b5f6"
-          }
-        >
-         
-        
-          {status}
-        </Typography>
-      );
-    },
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 50,
-    flex: 1,
-  },
-];
+const statusColor = {
+  new: "#FFE500",
+  pending: "#0095FF",
+  approved: "#4ABC04",
+  rejected: "#7E0404",
+};
 
 export const User = () => {
   const navigate = useNavigate();
+   const [openExpired, setOpenExpired] = useState(false);
+   const [expiredId, setExpiredId] = useState("")
+   
+  
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -98,6 +39,7 @@ export const User = () => {
     pageSize: 10,
   });
   const [rowCountState, setRowCountState] = useState(0);
+  const [remark, setRemark] = useState("")
 
   const handleAddUser = () => {
     navigate("/HrManagement/addUser");
@@ -121,6 +63,105 @@ export const User = () => {
     getUsers();
   }, [paginationModel?.page]);
 
+  const handleExpired = (id) => {
+    setExpiredId(id)
+    setOpenExpired((prevState) => !prevState);
+  };
+
+  const columns = [
+    {
+      field: "name",
+      headerName: "Employee Name",
+      minWidth: 200,
+      flex: 1,
+    },
+    {
+      field: "customId",
+      headerName: "ID",
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "email",
+      headerName: "Email Address",
+      minWidth: 100,
+      flex: 1,
+    },
+
+    {
+      field: "mobile",
+      headerName: "Mobile No.",
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "role",
+      headerName: "Role",
+      valueGetter: (params) => userTypes[params?.row?.role],
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      renderCell: (params) => {
+        let status = params?.row?.status || "";
+        let expire = params?.row?.isExpire || "";
+        return (
+          <Typography
+            onClick={() => (expire ? handleExpired(params.row._id) : undefined)}
+            color={statusColor[status]}
+          >
+            {status}
+            {expire && (
+              <span
+                style={{
+                  color: "#7E0404",
+                  fontSize: 13,
+                  fontWeight: "600",
+                  cursor: "pointer",
+                }}
+              >{` (Expired)`}</span>
+            )}
+          </Typography>
+        );
+      },
+      minWidth: 200,
+      flex: 1,
+    },
+    {
+      field: "action",
+      headerName: "Action",
+      renderCell: (params) => <More {...params} />,
+      sortable: false,
+      minWidth: 50,
+      flex: 1,
+    },
+  ];
+
+  const handleChange = (e)=>{
+    setRemark(e.target.value)
+  }
+
+ const handleSubmit = async()=>{
+    try{
+      const {data} = await API_AXIOS.post(`${Apis.sendInvitation}/${expiredId}`, {remark});
+      console.log("data", data)
+      toast.success(data?.message)
+      // navigate
+      // handleExpired()
+      setPaginationModel({
+        page: 0,
+        pageSize: 10,
+      })
+
+    }catch(err){
+      console.log(err)
+    }
+ }
+
+
+
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -134,8 +175,26 @@ export const User = () => {
             <Grid item xs={12} sm={6} md={6}>
               <CustomBox style={{ border: "none" }}>
                 <Box>
-                  <Typography>Total Employees</Typography>
-                  <Progreessbar />
+                  <CustomGraph
+                    graphTitle={"Total Employees"}
+                    legendPosition={"bottom"}
+                    pieHeight={140}
+                    labels={[
+                      "TOTAL",
+                      "APPROVED",
+                      "REJECTED",
+                      "PENDING",
+                      
+                    ]}
+                    colors={[
+                      "#CDE7FF",
+                      "#FF5733",
+                      "#33FF57",
+                      "#5733FF",
+                      
+                    ]}
+                    series={[100, 30, 20, 40]}
+                  />
                 </Box>
               </CustomBox>
             </Grid>
@@ -162,13 +221,36 @@ export const User = () => {
           loading={loading}
         />
       </Box>
+      <ConfirmDialog open={openExpired}>
+        <CommonHeader title={"Link Expired"}>
+          <CustomBottom
+            hoverColor={"#C10404"}
+            style={{ backgroundColor: "#C10404", gap: 10 }}
+            onClick={() => handleExpired()}
+          >
+            Cancel
+          </CustomBottom>
+        </CommonHeader>
+        <CustomTextInput
+          labelStyle={{ marginTop: "2rem" }}
+          label={"Remarks"}
+          placeholder={"Type Here....."}
+          multiline={2}
+          value={remark}
+          onChange={handleChange}
+          rows={3}
+        />
+        <CustomBottom style={{ marginTop: "2rem", width: "40%" }} onClick={handleSubmit}>
+        
+          Resend Form
+        </CustomBottom>
+      </ConfirmDialog>
     </>
   );
 };
 
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
-
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);

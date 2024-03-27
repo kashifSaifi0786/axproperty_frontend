@@ -36,7 +36,7 @@ export const HrAddUser = () => {
     const getSeniorManager = async () => {
       try {
         const { data } = await API_AXIOS.get(
-          `${Apis.hrmsUser}?page=all&search=sr`
+          `${Apis.hrmsUser}/getSrManagers`
         );
         setSrManagerOption(
           data?.data?.map((us) => ({ value: us._id, label: us.name }))
@@ -112,9 +112,11 @@ export const HrAddUser = () => {
               ...values,
               ...formData,
             });
+           // const userData = await API_AXIOS.post(`${Apis}`)
             toast.success(data?.message)
             navigate("/HrManagement/users");
           } catch (err) {
+            toast.error(err.response.data)
             console.log("err", err);
           }
         }}

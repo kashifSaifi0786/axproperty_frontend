@@ -12,6 +12,9 @@ import { useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
+import { useSelector } from "react-redux";
+import { AllAgentLeave } from "./AllAgentLeave";
+import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
 const columns = [
   {
@@ -55,12 +58,11 @@ const columns = [
               ? "warning"
               : status === "approved"
               ? "success"
-              : status === 'rejected' 
-              ? 'error' : 
-              '#64b5f6'
+              : status === "rejected"
+              ? "error"
+              : "#64b5f6"
           }
         >
-        
           {status}
         </Typography>
       );
@@ -79,6 +81,7 @@ const columns = [
 
 export const AllLeaveList = () => {
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -111,58 +114,82 @@ export const AllLeaveList = () => {
 
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
-      <CommonHeader title={"Welcome Jason Porter!"} style={{ padding: 2 }} />
-      <Box sx={{ width: "100%", marginTop: "1rem", p: 2 }}>
-        <Grid container rowSpacing={2} columnSpacing={4}>
-          <Grid item xs={12} sm={6} md={6}>
-            <CustomBox style={{ border: "none" }}>
-              <Box>
-                <Typography>Total Employees</Typography>
-                <Progreessbar />
-              </Box>
-            </CustomBox>
-          </Grid>
-          <Grid item xs={6} sm={3.5} md={2}>
-            <Card employeeNum={"150"} type={"Total Employees"} />
-          </Grid>
-          <Grid item xs={6} sm={3.5} md={2}>
-            <Card employeeNum={"09"} type={"Employees on Leave"} />
-          </Grid>
-          <Grid item xs={6} sm={3.5} md={2}>
-            <Card employeeNum={"09"} type={"Employees Absent"} />
-          </Grid>
-        </Grid>
-      </Box>
-      <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "1rem" }}>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Typography
-            sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
+      {auth?.role === "sup_admin" && (
+        <React.Fragment>
+          <CommonHeader
+            title={"Welcome Jason Porter!"}
+            style={{ padding: 2 }}
+          />
+          <Box sx={{ width: "100%", marginTop: "1rem", p: 2 }}>
+            <Grid container rowSpacing={2} columnSpacing={4}>
+              <Grid item xs={12} sm={6} md={6}>
+                <CustomBox style={{ border: "none" }}>
+                  <CustomGraph
+                    graphTitle={"Total Leaves"}
+                    pieHeight={140}
+                    pieWidth={"100%"}
+                    legendPosition={"bottom"}
+                    labels={["ALL", "APPROVE", "REJECTED", "PENDING"]}
+                    colors={[
+                      "#CDE7FF",
+                      "#4ABC04",
+                      "#FF0000",
+                      "#0095FF",
+                     
+                    ]}
+                    series={[100, 20, 40, 40]}
+                  />
+                  {/* <Box>
+                  <Typography>Total Employees</Typography>
+                  <Progreessbar />
+                </Box> */}
+                </CustomBox>
+              </Grid>
+              <Grid item xs={6} sm={3.5} md={2}>
+                <Card employeeNum={"150"} type={"Total Employees"} />
+              </Grid>
+              <Grid item xs={6} sm={3.5} md={2}>
+                <Card employeeNum={"09"} type={"Employees on Leave"} />
+              </Grid>
+              <Grid item xs={6} sm={3.5} md={2}>
+                <Card employeeNum={"09"} type={"Employees Absent"} />
+              </Grid>
+            </Grid>
+          </Box>
+          <CustomBox
+            style={{ border: "0.5px solid #cfcecb", marginTop: "1rem" }}
           >
-            Apply For Leave
-          </Typography>
-          <CustomBottom style={{ width: "18%" }} onClick={handleLeaveApply}>
-            Apply Leave
-          </CustomBottom>
-        </Box>
-      </CustomBox>
-      <HrBasicTable
-        style={{ marginTop: "2rem !important" }}
-        columns={columns}
-        rows={rows}
-        showDateFilter={false}
-        title="Leave"
-        getRowId={(row) => row._id}
-        rowCountState={rowCountState}
-        paginationModel={paginationModel}
-        setPaginationModel={setPaginationModel}
-        loading={loading}
-      />
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Typography
+                sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
+              >
+                Apply For Leave
+              </Typography>
+              <CustomBottom style={{ width: "18%" }} onClick={handleLeaveApply}>
+                Apply Leave
+              </CustomBottom>
+            </Box>
+          </CustomBox>
+          <HrBasicTable
+            style={{ marginTop: "2rem !important" }}
+            columns={columns}
+            rows={rows}
+            showDateFilter={false}
+            title="Leave"
+            getRowId={(row) => row._id}
+            rowCountState={rowCountState}
+            paginationModel={paginationModel}
+            setPaginationModel={setPaginationModel}
+            loading={loading}
+          />
+        </React.Fragment>
+      )}
+      {auth?.role === "agent" && <AllAgentLeave />}
     </Box>
   );
 };
 
 const More = (params) => {
-
   return (
     <>
       <Link

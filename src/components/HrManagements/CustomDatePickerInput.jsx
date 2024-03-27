@@ -26,6 +26,7 @@ const CustomDatePickerInput = ({
                 
               },
               height: "35px",
+              
               boxShadow: "0.9375px 0.9375px 2.8125px 0px #00000026",
               backgroundColor: "#FCFAFA",
               "&:hover fieldset": {

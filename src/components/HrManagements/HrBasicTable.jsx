@@ -9,9 +9,6 @@ import React from "react";
 import { CustomBox } from "./CustomBox";
 import CustomDatePickerInput from "./CustomDatePickerInput";
 
-
-
-
 const HrBasicTable = ({
   columns = [],
   rows = [],
@@ -29,7 +26,6 @@ const HrBasicTable = ({
   loading = false,
   ...props
 }) => {
-  
   return (
     <CustomBox
       style={{
@@ -80,7 +76,7 @@ const HrBasicTable = ({
   );
 };
 
-const CustomToolbar = ({ title, showDateFilter,searchFilter }) => {
+const CustomToolbar = ({ title, showDateFilter, searchFilter }) => {
   return (
     <GridToolbarContainer
       sx={{
@@ -89,7 +85,7 @@ const CustomToolbar = ({ title, showDateFilter,searchFilter }) => {
         marginBottom: "1.5rem",
       }}
     >
-      <Grid container rowSpacing={2} columnSpacing={4} mt={1}>
+      {/* <Grid container rowSpacing={2} columnSpacing={4} mt={1}>
         <Grid item xs={12} sm={6} md={4}>
           <Box>
             {title && (
@@ -114,7 +110,31 @@ const CustomToolbar = ({ title, showDateFilter,searchFilter }) => {
             )}
           </Box>
         </Grid>
-      </Grid>
+      </Grid> */}
+
+      
+        <Box>
+          {title && (
+            <Box
+              sx={{
+                fontWeight: 700,
+                fontSize: { xs: "1rem", md: "1.5rem" },
+              }}
+            >
+              {title}
+            </Box>
+          )}
+        </Box>
+
+        <Box sx={{ display: "flex", gap: 2, justifyContent: "end" }}>
+          {showDateFilter && <CustomDatePickerInput placeholder="From" />}
+          {showDateFilter && <CustomDatePickerInput placeholder="To" />}
+          {showDateFilter && <GridToolbarExport />}
+          {searchFilter && (
+            <GridToolbarQuickFilter variant="outlined" size="small" />
+          )}
+        </Box>
+      
     </GridToolbarContainer>
   );
 };

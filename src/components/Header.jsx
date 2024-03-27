@@ -208,7 +208,7 @@ const Header = () => {
                 <MenuItem>
                   <DashboardIcon sx={{ color: "#FFC857" }} />
                 </MenuItem>
-                <MenuItem>GoToHRMS</MenuItem>
+                <MenuItem>HRMS</MenuItem>
               </Box>
             </Link>
             <Box sx={{ display: "flex" }} onClick={handleLogout}>
