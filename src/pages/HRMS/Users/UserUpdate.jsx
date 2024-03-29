@@ -7,35 +7,29 @@ import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { useNavigate } from "react-router-dom";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import CheckBox from "../../../components/HrManagements/CustomCheckBox";
+import { API_AXIOS } from "../../../http/interceptor";
+import Apis from "../../../utils/apis";
+import { useSearchParams } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export const UserUpdate = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [remark, setRemark] = useState("");
-  // const [checkboxes, setCheckboxes] = useState({
-  //   firstName: false,
-  //   lastName: false,
-  //   mobileNumber: false,
-  //   emailAddress: false,
-  //   houseFlatAddress: false,
-  //   city: false,
-  //   country: false,
-  //   postCode: false,
-  //   addressProof: false,
-  //   nameOfBank: false,
-  //   nameOnBankAccount: false,
-  //   accountNo: false,
-  // });
+  const id = searchParams.get("id");
+  
 
-  const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
+  const [isEditable, setIsEditable] = useState([]);
+  
   const handleCheckboxChange = (name) => {
-    const updatedCheckboxes = [...selectedCheckboxes];
+    const updatedCheckboxes = [...isEditable];
     if (updatedCheckboxes.includes(name)) {
       const index = updatedCheckboxes.indexOf(name);
       updatedCheckboxes.splice(index, 1);
     } else {
       updatedCheckboxes.push(name);
     }
-    setSelectedCheckboxes(updatedCheckboxes);
+    setIsEditable(updatedCheckboxes);
   };
 
   const handleChange = (e) => {
@@ -46,20 +40,19 @@ export const UserUpdate = () => {
     window.history.back();
   };
 
-  // const handleCheckboxChange = (name) => {
-  //   setCheckboxes({ ...checkboxes, [name]: !checkboxes[name] });
-  // };
-
-  const handleUserUpdateSubmit = () => {
-    let value = { remark, selectedCheckboxes };
-    console.log("value", value);
-    //  try{
-
-    //  }catch(err){
-    //   console.log("err")
-    //  }
+  const handleUserUpdateSubmit = async() => {
+    try {
+      const { data } = await API_AXIOS.post(`${Apis.accessUpdate}/${id}`,{isEditable, remark});
+      console.log("updatedata", data)
+      toast.success(data?.message)
+      navigate("/HrManagement/users")
+    } catch (err) {
+      toast.error(err?.response?.data)
+      console.log("err");
+    }
   };
 
+  
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -88,63 +81,63 @@ export const UserUpdate = () => {
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
             <CheckBox
               label={"Frist Name"}
-              checked={selectedCheckboxes.includes("firstName")}
-              onChange={() => handleCheckboxChange("firstName")}
+              checked={isEditable.includes("name")}
+              onChange={() => handleCheckboxChange("name")}
             />
             <CheckBox
               label={"Last Name"}
-              checked={selectedCheckboxes.includes("lastName")}
+              checked={isEditable.includes("lastName")}
               onChange={() => handleCheckboxChange("lastName")}
             />
             <CheckBox
               label={"Mobile Number"}
-              checked={selectedCheckboxes.includes("mobileNumber")}
-              onChange={() => handleCheckboxChange("mobileNumber")}
+              checked={isEditable.includes("mobile")}
+              onChange={() => handleCheckboxChange("mobile")}
             />
             <CheckBox
               label={"Email Address"}
-              checked={selectedCheckboxes.includes("emailAddress")}
-              onChange={() => handleCheckboxChange("emailAddress")}
+              checked={isEditable.includes("email")}
+              onChange={() => handleCheckboxChange("email")}
             />
             <CheckBox
               label={"House/Flat Address"}
-              checked={selectedCheckboxes.includes("houseFlatAddress")}
-              onChange={() => handleCheckboxChange("houseFlatAddress")}
+              checked={isEditable.includes("flat")}
+              onChange={() => handleCheckboxChange("flat")}
             />
             <CheckBox
               label={"City"}
-              checked={selectedCheckboxes.includes("city")}
+              checked={isEditable.includes("city")}
               onChange={() => handleCheckboxChange("city")}
             />
             <CheckBox
               label={"Country"}
-              checked={selectedCheckboxes.includes("country")}
+              checked={isEditable.includes("country")}
               onChange={() => handleCheckboxChange("country")}
             />
             <CheckBox
               label={"Post code"}
-              checked={selectedCheckboxes.includes("postCode")}
+              checked={isEditable.includes("postCode")}
               onChange={() => handleCheckboxChange("postCode")}
             />
             <CheckBox
               label={"Address Proof"}
-              checked={selectedCheckboxes.includes("addressProof")}
+              checked={isEditable.includes("addressProof")}
               onChange={() => handleCheckboxChange("addressProof")}
             />
             <CheckBox
               label={"Name Of Bank"}
-              checked={selectedCheckboxes.includes("nameOfBank")}
-              onChange={() => handleCheckboxChange("nameOfBank")}
+              checked={isEditable.includes("bankName")}
+              onChange={() => handleCheckboxChange("bankName")}
             />
-            <CheckBox
+            {/* <CheckBox
               label={"Name On Bank Account"}
               checked={selectedCheckboxes.includes("nameOnBankAccount")}
               onChange={() => handleCheckboxChange("nameOnBankAccount")}
-            />
+            /> */}
             <CheckBox
               label={"Account No."}
-              checked={selectedCheckboxes.includes("accountNo")}
-              onChange={() => handleCheckboxChange("accountNo")}
+              checked={isEditable.includes("accountNumber")}
+              onChange={() => handleCheckboxChange("accountNumber")}
             />
           </Box>
           <CustomBottom
@@ -152,7 +145,7 @@ export const UserUpdate = () => {
               width: "20%",
               marginTop: "2rem",
               "@media(max-width: 600px)": {
-                width: "100% !important"
+                width: "100% !important",
               },
             }}
             onClick={handleUserUpdateSubmit}

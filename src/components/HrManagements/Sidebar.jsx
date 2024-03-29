@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
@@ -17,6 +17,7 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import Logo from "../../assets/AuthLogo.svg";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -75,26 +76,25 @@ const DrawerHeader = styled("div")(({ theme }) => ({
   justifyContent: "flex-end",
 }));
 
-
-
 export default function Sidebar() {
   const theme = useTheme();
-  const [open, setOpen] = useState(true);
+  const { auth } = useSelector((state) => state.auth);
+  const [open, setOpen] = useState(window.innerWidth > 600);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
   const location = useLocation();
+  
 
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 600);
+      setOpen(window.innerWidth > 600); 
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
     return () => {
-     
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
-  }, []);
+  }, [isMobile, open]);
 
-  
   const handleDrawerOpen = () => {
     setOpen(true);
   };
@@ -102,6 +102,10 @@ export default function Sidebar() {
   const handleDrawerClose = () => {
     setOpen(false);
   };
+
+  
+
+  
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -146,17 +150,20 @@ export default function Sidebar() {
               src={Logo}
             ></Typography>
           </IconButton>
-         {isMobile && <IconButton onClick={handleDrawerClose}>
-            {theme.direction === "ltr" ? (
-              <ChevronLeftIcon />
-            ) : (
-              <ChevronRightIcon />
-            )}
-          </IconButton>}
+          {isMobile && (
+            <IconButton onClick={handleDrawerClose}>
+              {theme.direction === "ltr" ? (
+                <ChevronLeftIcon />
+              ) : (
+                <ChevronRightIcon />
+              )}
+            </IconButton>
+          )}
         </DrawerHeader>
-
         <List>
-          {HrmsSideBarList.map((list, index) => (
+          {HrmsSideBarList.filter(
+            (item) => !(auth?.role === "agent" && item.text === "Users")
+          ).map((list, index) => (
             <Link
               key={index}
               to={list.link}
@@ -173,7 +180,8 @@ export default function Sidebar() {
                   display: "block",
                   borderRadius: "10px",
                   "&:hover": {
-                    backgroundColor: location.pathname === list.link ?"#fff": "#eacf98",
+                    backgroundColor:
+                      location.pathname === list.link ? "#fff" : "#eacf98",
                   },
                 }}
               >

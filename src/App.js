@@ -67,6 +67,11 @@ function App() {
       path: "/auth/forget",
       element: <Forget />,
     },
+    {
+      path: "userApplication",
+      element: <UserApplication/>
+
+    },
 
     {
       path: "/HrManagement",
@@ -113,11 +118,7 @@ function App() {
           path: "leaveDetails/:id",
           element: <LeaveDetails/>
         },
-        {
-          path: "userApplication",
-          element: <UserApplication/>
-
-        }
+       
       ]
     },
     {

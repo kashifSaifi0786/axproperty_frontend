@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Box, Divider, Grid, useScrollTrigger } from "@mui/material";
+import { Box, Divider, Grid} from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
@@ -95,7 +95,7 @@ export const LeaveDetails = () => {
               <DetailsSubTitle title={"Role"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userTypes[leaveDetails?.role] || "NA"} />
+              <DetailsSubTitleName name={userTypes[leaveDetails?.user?.role] || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Mobile Number"} />
@@ -209,7 +209,7 @@ export const LeaveDetails = () => {
                   <Grid item xs={6} md={8}>
                     <DetailsSubTitleName name={data.remarks || "NA"} />
                   </Grid>
-                 {(index !==  leaveDetails?.respondentDetails?.lenght - 1) && <Grid item xs={12}>
+                 {(index !==  leaveDetails?.respondentDetails?.length - 1) && <Grid item xs={12}>
                     <Divider />
                   </Grid>}
                 </React.Fragment>

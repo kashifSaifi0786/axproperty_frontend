@@ -234,7 +234,6 @@ const AddBooking = () => {
 
             const formData = new FormData();
             formData.append("data", JSON.stringify(values));
-
             formData.append("passport", passport);
             formData.append("passport2", passport2);
             formData.append("emiratesID", emiratesID);

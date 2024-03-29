@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { Card } from "../../../components/HrManagements/Card";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
@@ -18,6 +18,7 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
 import { toast } from "react-toastify";
+import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 
 const statusColor = {
   new: "#FFE500",
@@ -28,10 +29,9 @@ const statusColor = {
 
 export const User = () => {
   const navigate = useNavigate();
-   const [openExpired, setOpenExpired] = useState(false);
-   const [expiredId, setExpiredId] = useState("")
-   
-  
+  const [openExpired, setOpenExpired] = useState(false);
+  const [expiredId, setExpiredId] = useState("");
+
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -39,7 +39,7 @@ export const User = () => {
     pageSize: 10,
   });
   const [rowCountState, setRowCountState] = useState(0);
-  const [remark, setRemark] = useState("")
+  const [remark, setRemark] = useState("");
 
   const handleAddUser = () => {
     navigate("/HrManagement/addUser");
@@ -64,7 +64,7 @@ export const User = () => {
   }, [paginationModel?.page]);
 
   const handleExpired = (id) => {
-    setExpiredId(id)
+    setExpiredId(id);
     setOpenExpired((prevState) => !prevState);
   };
 
@@ -88,12 +88,12 @@ export const User = () => {
       flex: 1,
     },
 
-    {
-      field: "mobile",
-      headerName: "Mobile No.",
-      minWidth: 100,
-      flex: 1,
-    },
+    // {
+    //   field: "mobile",
+    //   headerName: "Mobile No.",
+    //   minWidth: 100,
+    //   flex: 1,
+    // },
     {
       field: "role",
       headerName: "Role",
@@ -106,27 +106,51 @@ export const User = () => {
       headerName: "Status",
       renderCell: (params) => {
         let status = params?.row?.status || "";
-        let expire = params?.row?.isExpire || "";
+        // let expire = params?.row?.isExpire || "";
         return (
           <Typography
-            onClick={() => (expire ? handleExpired(params.row._id) : undefined)}
+            // onClick={() => (expire ? handleExpired(params.row._id) : undefined)}
             color={statusColor[status]}
           >
             {status}
-            {expire && (
+            {/* {expire && (
               <span
                 style={{
-                  color: "#7E0404",
+                  
                   fontSize: 13,
                   fontWeight: "600",
                   cursor: "pointer",
                 }}
               >{` (Expired)`}</span>
-            )}
+            )} */}
           </Typography>
         );
       },
       minWidth: 200,
+      flex: 1,
+    },
+    {
+      field: "invitation",
+      headerName: "Invitation",
+      renderCell: (params) => {
+        const isInvited = params.row.isInvited;
+        let expire = params?.row?.isExpire || "";
+        return (
+          <Box sx={{display: "flex", gap:1, alignItems: 'center'}}>
+            <Button
+              variant="outlined"
+              size="small"
+              onClick={() =>
+                isInvited ? handleExpired(params.row._id) : undefined
+              }
+            >
+              {isInvited ? "Re-Invite" : "Invite"}
+            </Button>
+            {expire &&<FiberManualRecordIcon fontSize={"8"} sx={{color: "red",}}/>}
+          </Box>
+        );
+      },
+      minWidth: 150,
       flex: 1,
     },
     {
@@ -139,28 +163,28 @@ export const User = () => {
     },
   ];
 
-  const handleChange = (e)=>{
-    setRemark(e.target.value)
-  }
+  const handleChange = (e) => {
+    setRemark(e.target.value);
+  };
 
- const handleSubmit = async()=>{
-    try{
-      const {data} = await API_AXIOS.post(`${Apis.sendInvitation}/${expiredId}`, {remark});
-      console.log("data", data)
-      toast.success(data?.message)
+  const handleSubmit = async () => {
+    try {
+      const { data } = await API_AXIOS.post(
+        `${Apis.sendInvitation}/${expiredId}`,
+        { remark }
+      );
+      console.log("data", data);
+      toast.success(data?.message);
       // navigate
       // handleExpired()
       setPaginationModel({
         page: 0,
         pageSize: 10,
-      })
-
-    }catch(err){
-      console.log(err)
+      });
+    } catch (err) {
+      console.log(err);
     }
- }
-
-
+  };
 
   return (
     <>
@@ -179,20 +203,8 @@ export const User = () => {
                     graphTitle={"Total Employees"}
                     legendPosition={"bottom"}
                     pieHeight={140}
-                    labels={[
-                      "TOTAL",
-                      "APPROVED",
-                      "REJECTED",
-                      "PENDING",
-                      
-                    ]}
-                    colors={[
-                      "#CDE7FF",
-                      "#FF5733",
-                      "#33FF57",
-                      "#5733FF",
-                      
-                    ]}
+                    labels={["TOTAL", "APPROVED", "REJECTED", "PENDING"]}
+                    colors={["#CDE7FF", "#FF5733", "#33FF57", "#5733FF"]}
                     series={[100, 30, 20, 40]}
                   />
                 </Box>
@@ -240,8 +252,10 @@ export const User = () => {
           onChange={handleChange}
           rows={3}
         />
-        <CustomBottom style={{ marginTop: "2rem", width: "40%" }} onClick={handleSubmit}>
-        
+        <CustomBottom
+          style={{ marginTop: "2rem", width: "40%" }}
+          onClick={handleSubmit}
+        >
           Resend Form
         </CustomBottom>
       </ConfirmDialog>

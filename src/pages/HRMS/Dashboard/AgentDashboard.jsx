@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Card, Grid, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
@@ -8,6 +8,7 @@ import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { Link } from "react-router-dom";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
+import { Card } from "../../../components/HrManagements/Card"
 
 const columns = [
   {
@@ -129,8 +130,7 @@ export const AgentDashboard = () => {
           <CustomBottom onClick={()=> handleCheck("openCheck_out")}>Check-out</CustomBottom>
         </Box>
       </CommonHeader>
-      <Box sx={{ marginTop: "2rem" }}>
-        <Grid container rowSpacing={2} columnSpacing={4}>
+        <Grid container rowSpacing={2} columnSpacing={2} mt={2}>
           <Grid item xs={6} sm={3} md={2.4}>
             <Card employeeNum={"300"} type={"Total Working Days"} />
           </Grid>
@@ -147,61 +147,36 @@ export const AgentDashboard = () => {
             <Card employeeNum={"09"} type={"Unused Leave"} />
           </Grid>
         </Grid>
-      </Box>
+     
       <Box sx={{ marginTop: "2rem" }}>
         <Grid container rowSpacing={2} columnSpacing={4}>
           <Grid item xs={12} md={4}>
             <CustomBox style={{ border: "1px solid #cfcecb" }}>
-              <Typography
-                sx={{
-                  color: "#000000",
-                  fontSize: "20px",
-                  fontWeight: "700",
-                  borderBottom: "1px solid #463812",
-                }}
-              >
-                Working Days
-              </Typography>
               <CustomGraph
-                labels={["WORKING DAYS", "PUBLIC HOLIDAYS"]}
-                colors={["#CDE7FF", "#4ABC04"]}
-                series={[60, 40]}
+                graphTitle={"Working Days"}
+                legendPosition={"bottom"}
+                labels={["All","WORKING DAYS", "PUBLIC HOLIDAYS"]}
+                colors={["#CDE7FF", "#4ABC04","#FF0000"]}
+                series={[60, 40, 20]}
               />
             </CustomBox>
           </Grid>
           <Grid item xs={12} md={4}>
             <CustomBox style={{ border: "1px solid #cfcecb" }}>
-              <Typography
-                sx={{
-                  color: "#000000",
-                  fontSize: "20px",
-                  fontWeight: "700",
-                  borderBottom: "1px solid #463812",
-                }}
-              >
-                Total Leaves
-              </Typography>
               <CustomGraph
-                labels={["TOTAL", "PRESENT", "PENDING", "REJECTED"]}
-                colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FF0000"]}
-                series={[100, 20, 40, 40]}
+               legendPosition={"bottom"}
+                graphTitle={"Total Leaves"}
+                labels={["ALL", "APPROVED", "REJECTED"]}
+                colors={["#CDE7FF", "#4ABC04", "#FF0000"]}
+                series={[100, 80, 40, ]}
               />
             </CustomBox>
           </Grid>
           <Grid item xs={12} md={4}>
             <CustomBox style={{ border: "1px solid #cfcecb" }}>
-              <Typography
-                sx={{
-                  color: "#000000",
-                  fontSize: "20px",
-                  fontWeight: "700",
-                  borderBottom: "1px solid #463812",
-                }}
-              >
-                Attendance
-              </Typography>
-
               <CustomGraph
+               graphTitle={"Attendance"}
+               legendPosition={"right"}
                 labels={["TOTAL", "PRESENT", "ON LEAVE", "HALF DAY", "ABSENT"]}
                 colors={["#CDE7FF", "#FF5733", "#33FF57", "#5733FF", "black"]}
                 series={[100, 30, 20, 40, 10]}

@@ -15,6 +15,8 @@ import { formatDate } from "../../../utils/commonMethods";
 import { useSelector } from "react-redux";
 import { AllAgentLeave } from "./AllAgentLeave";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
+import { userTypes } from "../../../utils/menuItems";
+
 
 const columns = [
   {
@@ -50,7 +52,7 @@ const columns = [
     headerName: "Status",
     minWidth: 50,
     renderCell: (params) => {
-      const status = params.row.status || "";
+      const status = [params.row.status] || "";
       return (
         <Typography
           color={
@@ -63,7 +65,7 @@ const columns = [
               : "#64b5f6"
           }
         >
-          {status}
+          {[status]}
         </Typography>
       );
     },

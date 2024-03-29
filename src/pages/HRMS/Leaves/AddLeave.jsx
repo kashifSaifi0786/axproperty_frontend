@@ -144,7 +144,9 @@ export const AddLeave = () => {
                 </Grid>
               </Grid>
               <CustomBottom
-                style={{ marginTop: "2rem", width: "20%" }}
+                style={{ marginTop: "2rem", width: "20%", "@media(max-width: 600px)":{
+                  width: "100%"
+                } }}
                 type="submit"
               >
                 Submit

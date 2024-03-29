@@ -1,10 +1,7 @@
-
 import React from "react";
 import TextField from "@mui/material/TextField";
-import { Typography,InputAdornment } from "@mui/material";
+import { Typography, InputAdornment } from "@mui/material";
 import uploadImage from "../../assets/uploadImage.svg";
-
-
 
 const CustomFileInput = ({
   label,
@@ -12,13 +9,12 @@ const CustomFileInput = ({
   borderRadius,
   labelStyle,
   placeholder,
-  onFileChange,
+  onChange,
   accept,
- 
+  multiple,
+
   ...props
 }) => {
-  
-
   return (
     <>
       <Typography
@@ -32,12 +28,14 @@ const CustomFileInput = ({
       >
         {label}
       </Typography>
+      {/* <input type="file" accept="image/*" multiple onChange={onChange} /> */}
       <TextField
         placeholder={placeholder}
+        multiple
         size="small"
         type="file"
-        inputProps={{ accept }} 
-        onChange={onFileChange}
+        inputProps={{multiple: true }} 
+        onChange={onChange}
         sx={{
            width: "100%",
            "& .MuiOutlinedInput-root": {

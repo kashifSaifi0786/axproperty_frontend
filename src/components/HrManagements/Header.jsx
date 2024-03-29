@@ -18,9 +18,10 @@ import CustomMenu from "./CustomMenu";
 
 export const Header = () => {
   const location = useLocation();
-  let arrayPath = location.pathname.split("/");
-  let header = arrayPath.at(-1);
+  let path = location.pathname.split("/");
+  let header = path.at(-1);
   const CapitalHeader = header.charAt(0).toUpperCase() + header.slice(1);
+  console.log("path", location.pathname)
 
   const notificationData = [
     {
