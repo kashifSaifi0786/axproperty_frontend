@@ -43,7 +43,12 @@ const Apis = {
   getHrmsLeaveDetails: baseUrl + "hrms/leave/getDetailsById",
   sendInvitation: baseUrl + "hrms/user/sendInvitation",
   accessUpdate: baseUrl + "hrms/user/accessUpdate",
-  updateUser: baseUrl + "hrms/user/updateUserById"
+  updateUser: baseUrl + "hrms/user/updateUserById",
+  hrmsLeaveDasbordData: baseUrl + "hrms/leave/dashboardData",
+  hrmsLeaveApprove: baseUrl + "hrms/leave/leaveApprovedById",
+  hrmsLeaveReject: baseUrl + "hrms/leave/leaveRejectById"
+  
+
   
 
   

@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 
 export const UserApplication = () => {
   const [searchParams] = useSearchParams();
+  const [loading, setLoading] = useState(false)
   const id = searchParams.get("id");
   const token = searchParams.get("token");
   const name = searchParams.get("name");
@@ -21,6 +22,7 @@ export const UserApplication = () => {
   const [bankStatements, setBankStatements] = useState([]);
   const [addressProof, setAddressProof] = useState([]);
   const [user, setUser] = useState({});
+  const [sendData, setSendData] = useState({});
   const [values, setValues] = useState({
     name: name || "",
     lastName: lastName || "",
@@ -64,7 +66,6 @@ export const UserApplication = () => {
             accountNumber: data?.bankDetails?.accountNumber || "",
           },
         }));
-        console.log("data", data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -74,43 +75,60 @@ export const UserApplication = () => {
       getData();
     }
   }, [id]);
-  console.log("userJaved", user);
+
+  console.log("user", user);
+
   return (
     <Box sx={{ width: "100%" }}>
       <Formik
         initialValues={values}
         enableReinitialize
         onSubmit={async (values) => {
-          let sendData = {};
-          user?.isEditable?.forEach((el, i) => {
-            sendData[el] = values[el];
+           setLoading(true)
+          let data = {};
+          user?.isEditable?.forEach((el) => {
+            if (!!values[el]) {
+              data[el] = values[el];
+            } else {
+              let noKey = ["address", "bankDetails"];
+              noKey.forEach((x) => {
+                for (const key in values[x]) {
+                  if (el === key) {
+                    let dd = {
+                      [el]: values[x][key],
+                    };
+                    data[x] = { ...data[x], ...dd };
+                  }
+                }
+              });
+            }
           });
-          console.log("sendData", sendData);
-          // const formData = new FormData();
-          // formData.append("data", JSON.stringify(values));
-          // formData.append("token", token);
-          // const addressProofArr = Object?.values(addressProof) || [];
-          // const bankStatementsArr = Object?.values(bankStatements) || [];
+          const formData = new FormData();
+          formData.append("data", JSON.stringify(data));
+          formData.append("token", token);
 
-          // addressProofArr?.forEach((proof) => {
-          //   formData.append("addressProof", proof);
-          // });
+          const addressProofArr = Object?.values(addressProof) || [];
+          const bankStatementsArr = Object?.values(bankStatements) || [];
+          
 
-          // bankStatementsArr?.forEach((statement) => {
-          //   formData.append("bankStatements", statement);
-          // });
+          addressProofArr?.forEach((proof) => {
+            formData.append("addressProof", proof);
+          });
 
-          // try {
-          //   const { data } = await API_AXIOS_MULTIPART.post(
-          //     `${Apis.updateUser}/${id}`,
-          //     formData
-          //   );
-          //   console.log("data", data);
-          //   toast.success(data.message);
-          // } catch (err) {
-          //   console.log(err);
-          //   toast.error(err.response.data);
-          // }
+          bankStatementsArr?.forEach((statement) => {
+            formData.append("bankStatements", statement);
+          });
+
+          try {
+            const { data } = await API_AXIOS_MULTIPART.post(
+              `${Apis.updateUser}/${id}`,
+              formData
+            );
+            toast.success(data.message);
+          } catch (err) {
+            console.log(err);
+            toast.error(err.response.data);
+          }
         }}
       >
         {({ values, errors, handleBlur, handleChange, handleSubmit }) => (
@@ -198,6 +216,7 @@ export const UserApplication = () => {
                     placeholder={"Address Line2"}
                     value={values.address.flatAddress}
                     onChange={handleChange}
+                    disabled={!user?.isEditable?.includes("flatAddress")}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
@@ -207,6 +226,7 @@ export const UserApplication = () => {
                     placeholder={"City"}
                     value={values.address.city}
                     onChange={handleChange}
+                    disabled={!user?.isEditable?.includes("city")}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
@@ -216,6 +236,7 @@ export const UserApplication = () => {
                     placeholder={"Country"}
                     value={values.address.country}
                     onChange={handleChange}
+                    disabled={!user?.isEditable?.includes("country")}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
@@ -225,16 +246,18 @@ export const UserApplication = () => {
                     placeholder={"Postal Code"}
                     value={values.address.postCode}
                     onChange={handleChange}
+                    disabled={!user?.isEditable?.includes("postCode")}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <CustomFileInput
                     label={"Address Proof"}
-                    file="file"
+                    file="addressProof"
                     onChange={(e) => {
                       //console.log("image",e.target.files)
                       setAddressProof(e.target.files);
                     }}
+                    disabled={!user?.isEditable?.includes("addressProof")}
                   />
                 </Grid>
               </Grid>
@@ -257,6 +280,7 @@ export const UserApplication = () => {
                     placeholder={"Enter Bank Name"}
                     value={values.bankDetails.bankName}
                     onChange={handleChange}
+                    disabled={!user?.isEditable?.includes("bankName")}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
@@ -266,6 +290,7 @@ export const UserApplication = () => {
                     placeholder={"Enter Name on Bank Account"}
                     value={values.bankDetails.nameOnBank}
                     onChange={handleChange}
+                    disabled={!user?.isEditable?.includes("nameOnBank")}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
@@ -275,6 +300,7 @@ export const UserApplication = () => {
                     name="bankDetails.accountNumber"
                     value={values.bankDetails.accountNumber}
                     onChange={handleChange}
+                    disabled={!user?.isEditable?.includes("accountNumber")}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
@@ -284,6 +310,7 @@ export const UserApplication = () => {
                     name="bankDetails.sortCode"
                     value={values.bankDetails.sortCode}
                     onChange={handleChange}
+                    disabled={!user?.isEditable?.includes("sortCode")}
                   />
                 </Grid>
                 <Grid item xs={12} sm={12} md={12}>
@@ -309,6 +336,7 @@ export const UserApplication = () => {
                   },
                 }}
                 type="submit"
+                loading={loading}
               >
                 Submit
               </CustomBottom>

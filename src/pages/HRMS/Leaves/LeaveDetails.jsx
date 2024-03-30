@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Box, Divider, Grid} from "@mui/material";
+import { Box, Divider, Grid } from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
@@ -20,6 +20,7 @@ export const LeaveDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const [leaveDetails, setLeaveDetails] = useState({});
+  const [leaveType, setLeaveType] = useState({})
   const [open, setOpen] = useState({
     openApproved: false,
     openRejected: false,
@@ -31,8 +32,6 @@ export const LeaveDetails = () => {
       [type]: !prevState[type],
     }));
   };
-
-  
 
   useEffect(() => {
     const getData = async () => {
@@ -49,9 +48,27 @@ export const LeaveDetails = () => {
     getData();
   }, [id]);
 
+
+  const handleApprovedLeave = async(id, type) => {
+     if(type === "openApproved" || type === "openRejected"){
+      try {
+        const {data} = await API_AXIOS.post(
+          type === "openApproved"
+            ? `${Apis.hrmsLeaveApprove}/${id}`
+            : `${Apis.hrmsLeaveReject}/${id}`,
+      
+        );
+        console.log("data", data);
+      } catch (err) {
+        console.log("err", err);
+      }
+     }
+  };
+
+
   const handleBack = () => {
     window.history.back();
-  }
+  };
 
   return (
     <>
@@ -95,7 +112,9 @@ export const LeaveDetails = () => {
               <DetailsSubTitle title={"Role"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userTypes[leaveDetails?.user?.role] || "NA"} />
+              <DetailsSubTitleName
+                name={userTypes[leaveDetails?.user?.role] || "NA"}
+              />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Mobile Number"} />
@@ -188,7 +207,7 @@ export const LeaveDetails = () => {
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Respondent Details"} />
             </Grid>
-            {leaveDetails?.respondentDetails?.map((data, index ) => {
+            {leaveDetails?.respondentDetails?.map((data, index) => {
               return (
                 <React.Fragment key={data._id}>
                   <Grid item xs={6} md={4} mt={2}>
@@ -209,9 +228,11 @@ export const LeaveDetails = () => {
                   <Grid item xs={6} md={8}>
                     <DetailsSubTitleName name={data.remarks || "NA"} />
                   </Grid>
-                 {(index !==  leaveDetails?.respondentDetails?.length - 1) && <Grid item xs={12}>
-                    <Divider />
-                  </Grid>}
+                  {index !== leaveDetails?.respondentDetails?.length - 1 && (
+                    <Grid item xs={12}>
+                      <Divider />
+                    </Grid>
+                  )}
                 </React.Fragment>
               );
             })}
@@ -228,7 +249,6 @@ export const LeaveDetails = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-
         <CustomTextInput
           labelStyle={{ marginTop: "2rem" }}
           label={"Remarks"}
@@ -236,7 +256,10 @@ export const LeaveDetails = () => {
           multiline={2}
           rows={3}
         />
-        <CustomBottom style={{ marginTop: "2rem", width: "25%" }}>
+        <CustomBottom
+          style={{ marginTop: "2rem", width: "25%" }}
+          onClick={() => handleApprovedLeave("openApproved")}
+        >
           Submit
         </CustomBottom>
       </ConfirmDialog>
@@ -258,7 +281,7 @@ export const LeaveDetails = () => {
           multiline={2}
           rows={3}
         />
-        <CustomBottom style={{ marginTop: "2rem", width: "25%" }}>
+        <CustomBottom style={{ marginTop: "2rem", width: "25%" }} onClick={()=> handleApprovedLeave("openRejected")}>
           Submit
         </CustomBottom>
       </ConfirmDialog>

@@ -58,6 +58,9 @@ export const Header = () => {
           color: "#222B45",
           fontSize: "20px",
           fontWeight: "800",
+          "@media(max-width: 600px)":{
+            display: "none"
+          }
         }}
       >
         {CapitalHeader}
@@ -191,22 +194,22 @@ export const Header = () => {
           </Box>
         </CustomMenu>
         <CustomMenu buttonLabel={<PersonIcon sx={{ color: "#231F20" }} />}>
-          <Box sx={{ padding: "0rem 1rem" }}>
-            <Box sx={{ display: "flex", gap: 1 }}>
+          <Box sx={{ padding: "0.2rem 1rem", display: "flex", flexDirection: "column", gap: 1 }}>
+            <Box sx={{ display: "flex", gap:2, alignItems: "center" }}>
               <PersonIcon sx={{ color: "#8F9BB3" }} />
-              <MenuItem
-                sx={{ color: "#463812", fontSize: "13px", fontWeight: "400" }}
+              <Typography
+                sx={{ color: "#463812", fontSize: "14px", fontWeight: "400" }}
               >
                 View Profile
-              </MenuItem>
+              </Typography>
             </Box>
-            <Box sx={{ display: "flex" }}>
-              <LogoutIcon sx={{ color: "#8F9BB3", gap: 1 }} />
-              <MenuItem
-                sx={{ color: "#463812", fontSize: "13px", fontWeight: "400" }}
+            <Box sx={{ display: "flex", gap:2,alignItems: "center"  }}>
+              <LogoutIcon sx={{ color: "#8F9BB3"}} />
+              <Typography
+                sx={{ color: "#463812", fontSize: "14px", fontWeight: "400" }}
               >
                 Logout
-              </MenuItem>
+              </Typography>
             </Box>
           </Box>
         </CustomMenu>

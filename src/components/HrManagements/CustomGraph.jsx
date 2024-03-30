@@ -61,10 +61,13 @@ const CustomGraph = ({ colors, labels, series, graphTitle, pieHeight, pieWidth,l
     legend: {
       show: true,
       fontSize: "9px",
+      
       labels: {
         colors: "#8F9BB3",
       },
       position: legendPosition,
+      top: "0px",
+     
       //horizontalAlign: 'right',
       onItemClick: {
         toggleDataSeries: false,

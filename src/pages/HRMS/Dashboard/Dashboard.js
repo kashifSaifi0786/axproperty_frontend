@@ -175,7 +175,9 @@ export const HrDashboard = () => {
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "2rem" }}>
-        {auth?.role === "sup_admin" && (
+        {auth?.role === "agent" ? (
+          <AgentDashboard />
+        ) : (
           <React.Fragment>
             <CommonHeader title={"Welcome Jason Porter!"} />
             <Box sx={{ marginTop: "2rem" }}>
@@ -224,7 +226,7 @@ export const HrDashboard = () => {
                   </CustomBox>
                 </Grid>
                 <Grid item xs={12} md={4}>
-                  <CustomBox style={{ border: "1px solid #cfcecb"}}>
+                  <CustomBox style={{ border: "1px solid #cfcecb" }}>
                     <CustomGraph
                       graphTitle={"Working Days"}
                       legendPosition={"right"}
@@ -235,7 +237,7 @@ export const HrDashboard = () => {
                   </CustomBox>
                 </Grid>
                 <Grid item xs={12} md={4}>
-                  <CustomBox style={{ border: "1px solid #cfcecb"}}>
+                  <CustomBox style={{ border: "1px solid #cfcecb" }}>
                     <CustomGraph
                       graphTitle={" Leaves"}
                       pieHeight={140}
@@ -285,9 +287,8 @@ export const HrDashboard = () => {
               </Grid>
             </Grid>
           </React.Fragment>
+          
         )}
-        {auth?.role === "agent" && <AgentDashboard />}
-        
       </Box>
     </>
   );
@@ -298,10 +299,7 @@ const More = (params) => {
 
   return (
     <>
-      <Link
-        to={""}
-        style={{ textDecoration: "none", color: "#FFC857" }}
-      >
+      <Link to={""} style={{ textDecoration: "none", color: "#FFC857" }}>
         View
       </Link>
     </>

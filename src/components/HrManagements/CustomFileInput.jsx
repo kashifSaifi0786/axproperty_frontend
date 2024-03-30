@@ -10,6 +10,7 @@ const CustomFileInput = ({
   labelStyle,
   placeholder,
   onChange,
+  disable=false,
   accept,
   multiple,
 
@@ -35,6 +36,7 @@ const CustomFileInput = ({
         size="small"
         type="file"
         inputProps={{multiple: true }} 
+        disabled={disable}
         onChange={onChange}
         sx={{
            width: "100%",

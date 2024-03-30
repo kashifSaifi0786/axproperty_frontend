@@ -84,6 +84,7 @@ const columns = [
 export const AllLeaveList = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
+  const [leaveData, setLeaveData] = useState([])
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -110,14 +111,36 @@ export const AllLeaveList = () => {
     getUsers();
   }, [paginationModel?.page]);
 
+  useEffect(() => {
+    const getLeave = async () => {
+      setLoading(true);
+      try {
+        const { data } = await API_AXIOS.get(
+          `${Apis.hrmsLeaveDasbordData}`
+        );
+        setLeaveData(data?.data)
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setLoading(false);
+    };
+    getLeave();
+  }, []);
+
+ 
+
+
   const handleLeaveApply = () => {
     navigate("/HrManagement/addLeave");
   };
 
+ 
+
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
-      {auth?.role === "sup_admin" && (
-        <React.Fragment>
+      {auth?.role === "agent" ? (
+          <AllAgentLeave/>
+      ):  <React.Fragment>
           <CommonHeader
             title={"Welcome Jason Porter!"}
             style={{ padding: 2 }}
@@ -130,16 +153,17 @@ export const AllLeaveList = () => {
                     graphTitle={"Total Leaves"}
                     pieHeight={140}
                     pieWidth={"100%"}
-                    legendPosition={"bottom"}
-                    labels={["ALL", "APPROVE", "REJECTED", "PENDING"]}
+                    legendPosition={"right"}
+                     labels={Object.keys(leaveData)}
                     colors={[
                       "#CDE7FF",
                       "#4ABC04",
                       "#FF0000",
                       "#0095FF",
+                      "red"
                      
                     ]}
-                    series={[100, 20, 40, 40]}
+                    series={Object.values(leaveData)}
                   />
                   {/* <Box>
                   <Typography>Total Employees</Typography>
@@ -151,7 +175,8 @@ export const AllLeaveList = () => {
                 <Card employeeNum={"150"} type={"Total Employees"} />
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
-                <Card employeeNum={"09"} type={"Employees on Leave"} />
+              {console.log(leaveData.employeesOnLeave)}
+                <Card employeeNum={leaveData?.employeesOnLeave || 0} type={"Employees on Leave"} />
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
                 <Card employeeNum={"09"} type={"Employees Absent"} />
@@ -184,9 +209,8 @@ export const AllLeaveList = () => {
             setPaginationModel={setPaginationModel}
             loading={loading}
           />
-        </React.Fragment>
-      )}
-      {auth?.role === "agent" && <AllAgentLeave />}
+        </React.Fragment>}
+      {/* {auth?.role === "agent" && <AllAgentLeave />} */}
     </Box>
   );
 };

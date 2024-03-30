@@ -43,7 +43,6 @@ export const UserUpdate = () => {
   const handleUserUpdateSubmit = async() => {
     try {
       const { data } = await API_AXIOS.post(`${Apis.accessUpdate}/${id}`,{isEditable, remark});
-      console.log("updatedata", data)
       toast.success(data?.message)
       navigate("/HrManagement/users")
     } catch (err) {
@@ -52,7 +51,6 @@ export const UserUpdate = () => {
     }
   };
 
-  
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -94,11 +92,11 @@ export const UserUpdate = () => {
               checked={isEditable.includes("mobile")}
               onChange={() => handleCheckboxChange("mobile")}
             />
-            <CheckBox
+            {/* <CheckBox
               label={"Email Address"}
               checked={isEditable.includes("email")}
               onChange={() => handleCheckboxChange("email")}
-            />
+            /> */}
             <CheckBox
               label={"House/Flat Address"}
               checked={isEditable.includes("flat")}

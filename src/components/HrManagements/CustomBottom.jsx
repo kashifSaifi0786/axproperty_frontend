@@ -1,9 +1,9 @@
-import { Button} from '@mui/material';
+import { Button,CircularProgress} from '@mui/material';
 import React from 'react';
 
 
 
-export const CustomBottom = ({ children,hoverColor, onClick, style, Submit, ...props }) => {
+export const CustomBottom = ({ children,hoverColor, onClick, style, loading, Submit, ...props }) => {
   return (
     <Button {...props}
       onClick={onClick}
@@ -31,7 +31,7 @@ export const CustomBottom = ({ children,hoverColor, onClick, style, Submit, ...p
         ...style
       }}
     >
-      {children}
+      {loading ? <CircularProgress sx={{ padding: "8px" }} />: children}
     </Button>
   );
 };
