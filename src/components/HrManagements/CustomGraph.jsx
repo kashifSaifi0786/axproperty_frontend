@@ -1,74 +1,75 @@
-// import * as React from "react";
-// import { PieChart, Label } from "@mui/x-charts/PieChart";
-// import { ResponsiveChartContainer } from "@mui/x-charts/ResponsiveChartContainer";
-// import { useDrawingArea } from "@mui/x-charts/hooks";
-// import { styled } from "@mui/system"; // Import styled from @mui/system
-
-// const size = {
-//   width: 200,
-//   height: 200,
-// };
-
-// const CustomPieChart = styled(PieChart)({
-//   width: "100%",
-//   height: "100%",
-//   transform: "translateY(-50%)",
-
-// });
-
-// export default function CustomGraph({ color, data }) {
-//   return (
-//     <CustomPieChart
-//       series={[{ data, innerRadius: 20 }]}
-//       {...size}
-//       colors={color}
-//     >
-
-//     </CustomPieChart>
-//   );
-// }
-
 import { Box, Typography } from "@mui/material";
 import React from "react";
 import ReactApexChart from "react-apexcharts";
+const capitalizeFirstLetter = (string) => {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+};
 
-const CustomGraph = ({ colors, labels, series, graphTitle, pieHeight, pieWidth,legendPosition }) => {
+const CustomGraph = ({
+  colors,
+  labels,
+  series,
+  graphTitle,
+  pieHeight,
+  pieWidth,
+  legendPosition,
+}) => {
+  const capitalizedLabels = labels.map((label) => capitalizeFirstLetter(label));
   const options = {
     chart: {
       type: "donut",
+      width: "100%",
+      offsetX: 0,
+      
+      offsetY: 0,
+      parentHeightOffset: 0,
+      height: "100%",
+      redrawOnParentResize: false,
+      
     },
-    labels: labels,
-    series: series,
     dataLabels: {
       enabled: false,
     },
+
+    labels: capitalizedLabels,
+    noData: {
+      text: "No Data Found",
+      align: "center",
+      verticalAlign: "center",
+      offsetX: 0,
+      offsetY: 0,
+      style: {
+        color: "black",
+        fontSize: "15px",
+      },
+    },
+
+    series: series ? series : [],
     colors: colors,
+
     responsive: [
       {
+        breakpoint: 600,
         options: {
           chart: {
-            width: "100%",
-            //height: "100%",
-
+            height: "100%",
           },
           legend: {
-            position: "left",
-            
+            position: "right",
           },
         },
       },
     ],
     legend: {
       show: true,
-      fontSize: "9px",
-      
-      labels: {
-        colors: "#8F9BB3",
-      },
+
+      fontSize: "14px",
       position: legendPosition,
-      top: "0px",
-     
-      //horizontalAlign: 'right',
+      
+      width: "100%",
+      height: "100%",
+      horizontalAlign: "center",
+      verticalAlign: "center",
       onItemClick: {
         toggleDataSeries: false,
       },
@@ -76,6 +77,17 @@ const CustomGraph = ({ colors, labels, series, graphTitle, pieHeight, pieWidth,l
         highlightDataSeries: false,
       },
     },
+    yaxis:{
+      show: true,
+      maxWidth: 160,
+      minWidth: 100,
+      labels:{
+        show: true,
+
+        align: "right"
+      }
+
+    }
   };
 
   return (

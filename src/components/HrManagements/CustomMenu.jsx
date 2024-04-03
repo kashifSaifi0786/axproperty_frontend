@@ -1,6 +1,7 @@
 import React from "react";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
+import { Box } from "@mui/material";
 
 export default function CustomMenu({ buttonLabel, children }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -15,7 +16,7 @@ export default function CustomMenu({ buttonLabel, children }) {
   };
 
   return (
-    <>
+    <Box>
       <Button
         id="basic-button"
         aria-controls={open ? "basic-menu" : undefined}
@@ -38,6 +39,6 @@ export default function CustomMenu({ buttonLabel, children }) {
       >
         {children}
       </Menu>
-    </>
+    </Box>
   );
 }

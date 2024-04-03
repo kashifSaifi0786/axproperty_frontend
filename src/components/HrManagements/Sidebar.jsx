@@ -161,8 +161,8 @@ export default function Sidebar() {
           )}
         </DrawerHeader>
         <List>
-          {HrmsSideBarList.filter(
-            (item) => !(auth?.role === "agent" && item.text === "Users")
+          {HrmsSideBarList?.filter(
+            (item) => !(auth?.role === "agent" && item?.text === "Users")
           ).map((list, index) => (
             <Link
               key={index}

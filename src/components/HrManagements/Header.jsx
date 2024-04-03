@@ -6,22 +6,23 @@ import {
   Menu,
   MenuItem,
   Divider,
+  Badge,
 } from "@mui/material";
 import { InputAdornment } from "@mui/material";
 import { IconButton } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import PersonIcon from "@mui/icons-material/Person";
-import { useLocation } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import LogoutIcon from "@mui/icons-material/Logout";
 import CustomMenu from "./CustomMenu";
 
 export const Header = () => {
   const location = useLocation();
+  const { id } = useParams();
   let path = location.pathname.split("/");
   let header = path.at(-1);
   const CapitalHeader = header.charAt(0).toUpperCase() + header.slice(1);
-  console.log("path", location.pathname)
 
   const notificationData = [
     {
@@ -53,65 +54,91 @@ export const Header = () => {
         flexGrow: 1,
       }}
     >
-      <Typography
-        sx={{
-          color: "#222B45",
-          fontSize: "20px",
-          fontWeight: "800",
-          "@media(max-width: 600px)":{
-            display: "none"
-          }
-        }}
-      >
-        {CapitalHeader}
-      </Typography>
+      {id ? (
+        <Typography sx={{ color: "#fff" }}>.</Typography>
+      ) : (
+        <Typography
+          sx={{
+            color: "#222B45",
+            fontSize: "20px",
+            fontWeight: "800",
+            "@media(max-width: 600px)": {
+              display: "none",
+            },
+          }}
+        >
+          {CapitalHeader}
+        </Typography>
+      )}
       <Box
         sx={{
           display: "flex",
           gap: "10px",
           alignItems: "center",
+          justifyContent: "center",
         }}
       >
-        <TextField
-          placeholder="Search..."
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <IconButton size="small">
-                  <SearchIcon sx={{ fontSize: "1.2rem" }} />
-                </IconButton>
-              </InputAdornment>
-            ),
-            style: {
-              borderRadius: "0.5rem",
-              backgroundColor: "#F9F9F9",
-              borderBottom: "none !important",
-            },
-            inputProps: {
+        <Box>
+          <TextField
+            placeholder="Search..."
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <IconButton size="small">
+                    <SearchIcon sx={{ fontSize: "1.2rem" }} />
+                  </IconButton>
+                </InputAdornment>
+              ),
               style: {
-                height: "1.5rem",
-                padding: "4px",
+                borderRadius: "0.5rem",
+                backgroundColor: "#F9F9F9",
+                borderBottom: "none !important",
               },
-            },
-          }}
-          sx={{
-            width: "100%",
-            "@media(max-width: 600px)": {
-              width: "70%",
-            },
-          }}
-        />
+              inputProps: {
+                style: {
+                  height: "1.5rem",
+                  padding: "4px",
+                },
+              },
+            }}
+            sx={{
+              width: "100%",
+              "@media(max-width: 600px)": {
+                width: "70%",
+              },
+            }}
+          />
+        </Box>
 
         <CustomMenu
-          buttonLabel={<NotificationsIcon sx={{ color: "#231F20" }} />}
+          buttonLabel={
+            <Badge color="error" variant="dot">
+              <NotificationsIcon sx={{ color: "#231F20" }} />
+            </Badge>
+            // <Box sx={{ position: "relative" }}>
+            //   <NotificationsIcon sx={{ color: "#231F20" }} />
+            //   <Badge
+            //     color="error"
+            //     variant="dot"
+            //     sx={{
+            //       position: "absolute",
+            //       top: 4,
+            //       right: 6,
+            //       width: 8,
+            //       height: 8,
+            //     }}
+            //   />
+            // </Box>
+          }
         >
           <Box
             sx={{
               padding: "0rem 1.5rem",
               width: "600px",
               textAlign: "center",
+              justifyContent: "right",
               "@media(max-width: 600px)": {
-                  width: "fit-content",
+                width: "fit-content",
               },
             }}
           >
@@ -194,8 +221,22 @@ export const Header = () => {
           </Box>
         </CustomMenu>
         <CustomMenu buttonLabel={<PersonIcon sx={{ color: "#231F20" }} />}>
-          <Box sx={{ padding: "0.2rem 1rem", display: "flex", flexDirection: "column", gap: 1 }}>
-            <Box sx={{ display: "flex", gap:2, alignItems: "center" }}>
+          <Box
+            sx={{
+              padding: "0.2rem 1rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: 1,
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                gap: 2,
+                alignItems: "center",
+                cursor: "pointer",
+              }}
+            >
               <PersonIcon sx={{ color: "#8F9BB3" }} />
               <Typography
                 sx={{ color: "#463812", fontSize: "14px", fontWeight: "400" }}
@@ -203,8 +244,15 @@ export const Header = () => {
                 View Profile
               </Typography>
             </Box>
-            <Box sx={{ display: "flex", gap:2,alignItems: "center"  }}>
-              <LogoutIcon sx={{ color: "#8F9BB3"}} />
+            <Box
+              sx={{
+                display: "flex",
+                gap: 2,
+                alignItems: "center",
+                cursor: "pointer",
+              }}
+            >
+              <LogoutIcon sx={{ color: "#8F9BB3" }} />
               <Typography
                 sx={{ color: "#463812", fontSize: "14px", fontWeight: "400" }}
               >

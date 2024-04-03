@@ -11,6 +11,7 @@ import { useSearchParams } from "react-router-dom";
 import { API_AXIOS, API_AXIOS_MULTIPART } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { toast } from "react-toastify";
+import { FamilyRestroomTwoTone } from "@mui/icons-material";
 
 export const UserApplication = () => {
   const [searchParams] = useSearchParams();
@@ -22,7 +23,6 @@ export const UserApplication = () => {
   const [bankStatements, setBankStatements] = useState([]);
   const [addressProof, setAddressProof] = useState([]);
   const [user, setUser] = useState({});
-  const [sendData, setSendData] = useState({});
   const [values, setValues] = useState({
     name: name || "",
     lastName: lastName || "",
@@ -76,7 +76,7 @@ export const UserApplication = () => {
     }
   }, [id]);
 
-  console.log("user", user);
+  
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -84,14 +84,14 @@ export const UserApplication = () => {
         initialValues={values}
         enableReinitialize
         onSubmit={async (values) => {
-           setLoading(true)
+          
           let data = {};
           user?.isEditable?.forEach((el) => {
             if (!!values[el]) {
               data[el] = values[el];
             } else {
               let noKey = ["address", "bankDetails"];
-              noKey.forEach((x) => {
+              noKey?.forEach((x) => {
                 for (const key in values[x]) {
                   if (el === key) {
                     let dd = {
@@ -120,6 +120,7 @@ export const UserApplication = () => {
           });
 
           try {
+            setLoading(true)
             const { data } = await API_AXIOS_MULTIPART.post(
               `${Apis.updateUser}/${id}`,
               formData
@@ -129,6 +130,7 @@ export const UserApplication = () => {
             console.log(err);
             toast.error(err.response.data);
           }
+          setLoading(false)
         }}
       >
         {({ values, errors, handleBlur, handleChange, handleSubmit }) => (
@@ -254,7 +256,6 @@ export const UserApplication = () => {
                     label={"Address Proof"}
                     file="addressProof"
                     onChange={(e) => {
-                      //console.log("image",e.target.files)
                       setAddressProof(e.target.files);
                     }}
                     disabled={!user?.isEditable?.includes("addressProof")}

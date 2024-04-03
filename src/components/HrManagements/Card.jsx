@@ -8,8 +8,8 @@ export const Card = ({employeeNum, type, style}) => {
       style={{...style}}
     >
       <Box sx={{ textAlign: "center" }}>
-        <Typography sx={{color: "#463812", fontSize: "2rem", fontWeight: "700", fontFamily: "italic"}}>{employeeNum}</Typography>
-        <Typography sx={{color: "#463812", fontWeight: "600", fontSize: "13px"}}>{type}</Typography>
+        <Typography sx={{color: "#463812", fontSize: "2.2rem", fontWeight: "700", fontFamily: "italic"}}>{employeeNum}</Typography>
+        <Typography sx={{color: "#463812", fontWeight: "400", fontSize: "15px", fontFamily: "Open Sans"}}>{type}</Typography>
       </Box>
     </CustomBox>
   );

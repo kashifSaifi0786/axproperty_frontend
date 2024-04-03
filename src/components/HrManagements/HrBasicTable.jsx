@@ -23,7 +23,9 @@ const HrBasicTable = ({
   rowCountState,
   paginationModel,
   setPaginationModel,
+  hideFooterPagination=false,
   loading = false,
+  footer = undefined,
   ...props
 }) => {
   return (
@@ -31,7 +33,7 @@ const HrBasicTable = ({
       style={{
         boxShadow: "3px 4px 10px 0px #00000012",
         borderRadius: "5px",
-        marginTop: "1rem",
+        marginTop: "2rem",
         ...style,
       }}
     >
@@ -56,6 +58,7 @@ const HrBasicTable = ({
         }}
         disableColumnMenu
         disableRowSelectionOnClick
+        hideFooterPagination={hideFooterPagination}
         slotProps={{
           baseButton: {
             sx: {},
@@ -70,6 +73,7 @@ const HrBasicTable = ({
         }}
         slots={{
           toolbar: CustomToolbar,
+          footer
         }}
       />
     </CustomBox>

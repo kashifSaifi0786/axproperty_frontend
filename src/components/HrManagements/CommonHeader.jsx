@@ -7,11 +7,14 @@ export const CommonHeader = ({ title, children, style }) => {
       <Typography
         sx={{
           color: "#222B45",
-          fontSize: "1.1rem",
+          fontSize: "1.5rem",
           fontWeight: "600",
           borderBottom: "1px solid #FFC857",
-          marginBottom: "12px",
-          width: "fit-content"
+          width: "fit-content",
+          "@media(max-width: 600px)":{
+            fontSize: "1rem",
+          },
+          ...style
         }}
       >
         {title}

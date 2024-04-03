@@ -19,11 +19,14 @@ const CustomFileInput = ({
   return (
     <>
       <Typography
-        style={{
-          marginBottom: "4px",
+        sx={{
           color: "#000000",
-          fontWeight: "500",
+          fontWeight: "600",
           fontSize: "15px",
+          marginBottom: "2px",
+          "@media(max-width:600px)": {
+            fontSize: "13px",
+          },
           ...labelStyle,
         }}
       >

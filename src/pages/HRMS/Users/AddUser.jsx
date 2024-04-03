@@ -12,10 +12,12 @@ import { Formik } from "formik";
 import Apis from "../../../utils/apis";
 import { HrmsAddUserSchema } from "../../../utils/validation";
 import { toast } from "react-toastify";
+import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 
 export const HrAddUser = () => {
   const navigate = useNavigate();
   const [srManagerOption, setSrManagerOption] = useState([]);
+  const [loading, setLoading] = useState(false)
   const [teamOption, setTeamOption] = useState([]);
   const [roleOption, setRoleOption] = useState([]);
 
@@ -107,7 +109,9 @@ export const HrAddUser = () => {
         enableReinitialize
         // validationSchema={HrmsAddUserSchema}
         onSubmit={async (values) => {
+
           try {
+            setLoading(true)
             const { data } = await API_AXIOS.post(`${Apis.hrmsUser}`, {
               ...values,
               ...formData,
@@ -119,16 +123,17 @@ export const HrAddUser = () => {
             toast.error(err.response.data)
             console.log("err", err);
           }
+          setLoading(false)
         }}
       >
-        {({ values, errors,  handleBlur, handleChange, handleSubmit }) => (
+        {({ values, errors,  handleBlur, setFieldValue, handleChange, handleSubmit }) => (
           <form onSubmit={handleSubmit}>
             <CustomBox style={{ border: "1px solid #463812" }}>
               <CommonHeader title={"Add User"} />
               <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
                 <Grid item xs={12} sm={6} md={6}>
                   <CustomTextInput
-                    label="First Name"
+                    label="First Name(As per Passport)"
                     name="name"
                     placeholder="First Name"
                     value={values.name}
@@ -138,7 +143,7 @@ export const HrAddUser = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <CustomTextInput
-                    label="Last Name"
+                    label="Last Name(As per Passport)"
                     name="lastName"
                     placeholder="Last Name"
                     value={values.lastName}
@@ -146,6 +151,16 @@ export const HrAddUser = () => {
                     
                   />
                 </Grid>
+                <Grid item xs={12} sm={6} md={6}>
+                  <CustomTextInput
+                    label={"Mobile Number"}
+                    name="mobile"
+                    placeholder="Mobile Number"
+                    value={values.mobile}
+                    onChange={handleChange}
+                  />
+                </Grid>
+
                 <Grid item xs={12} sm={6} md={6}>
                   <CustomTextInput
                     label={"Email Address"}
@@ -159,13 +174,25 @@ export const HrAddUser = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <CustomTextInput
-                    label={"Mobile Number"}
-                    name="mobile"
-                    placeholder="Mobile Number"
-                    value={values.mobile}
+                    label={"Salary"}
+                    name="salary"
+                    placeholder="0.00"
+                    value={values.salary}
                     onChange={handleChange}
+                    onBlur={handleBlur}
+                    // error={errors.email}
                   />
                 </Grid>
+                 <Grid item xs={12} sm={6} md={6}>
+                  <SimpleDatePicker
+                    label={"Date of Joining"}
+                    value={values.joiningDate}
+                    onChange={(newValue) =>
+                      setFieldValue("joiningDate", newValue)
+                    }
+                  />
+                </Grid> 
+                 
                 <Grid item xs={12} sm={6} md={6}>
                   <CustomSelect
                     value={formData.srManager}
@@ -215,6 +242,7 @@ export const HrAddUser = () => {
                 style={{ marginTop: "2rem", width: "30%", "@media(max-width: 600px)":{
                   width: "100%"
                 } }}
+                loading={loading}
                 type="submit"
               >
                 Send For Completion

@@ -1394,7 +1394,7 @@ const BookingDetails = () => {
                         key={item}
                         alt="imagereview"
                         style={{ height: 30, width: 30, cursor: "pointer" }}
-                        onClick={() => handleReviewOpen(item)}
+                        
                       />
                     ))
                   : null}

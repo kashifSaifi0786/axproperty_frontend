@@ -17,12 +17,12 @@ const CustomDialog = ({
         '& .MuiDialog-paper': {
           borderRadius: "7.5px",
           boxShadow: "2.8125px 2.8125px 8.4375px 0px #0000002E",
-          width: "50%",
+          width: "100%",
           "@media(max-width: 600px)":{
            width: "100%"
           }
         },
-        ...sx
+        // ...sx
       }}
       open={open}
       onClose={handleClose}

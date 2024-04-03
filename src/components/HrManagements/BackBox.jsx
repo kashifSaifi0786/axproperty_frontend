@@ -12,6 +12,9 @@ export const BackBox = ({ onClick }) => {
           borderBottom: "1px solid black",
           contain: "fit-content",
           width: "7%",
+          "@media(max-width: 600px)":{
+            width: "20%"
+          },
           cursor: "pointer",
         }}
       >

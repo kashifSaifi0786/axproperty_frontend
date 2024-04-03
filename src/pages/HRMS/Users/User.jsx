@@ -18,7 +18,9 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
 import { toast } from "react-toastify";
-import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
+import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
+import { HrmsStatusObj } from "../../../utils/menuItems";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
 const statusColor = {
   new: "#FFE500",
@@ -31,6 +33,7 @@ export const User = () => {
   const navigate = useNavigate();
   const [openExpired, setOpenExpired] = useState(false);
   const [expiredId, setExpiredId] = useState("");
+  const [userDashboardData, setUserDashboardData] = useState([]);
 
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -72,7 +75,7 @@ export const User = () => {
     {
       field: "name",
       headerName: "Employee Name",
-      minWidth: 200,
+      minWidth: 100,
       flex: 1,
     },
     {
@@ -84,7 +87,7 @@ export const User = () => {
     {
       field: "email",
       headerName: "Email Address",
-      minWidth: 100,
+      minWidth: 200,
       flex: 1,
     },
 
@@ -112,7 +115,7 @@ export const User = () => {
             // onClick={() => (expire ? handleExpired(params.row._id) : undefined)}
             color={statusColor[status]}
           >
-            {status}
+            {HrmsStatusObj[status]}
             {/* {expire && (
               <span
                 style={{
@@ -126,7 +129,7 @@ export const User = () => {
           </Typography>
         );
       },
-      minWidth: 200,
+      minWidth: 100,
       flex: 1,
     },
     {
@@ -136,18 +139,29 @@ export const User = () => {
         const isInvited = params.row.isInvited;
         let expire = params?.row?.isExpire || "";
         return (
-          <Box sx={{display: "flex", gap:1, alignItems: 'center'}}>
-            <Button
-              variant="outlined"
-              size="small"
-              onClick={() =>
-                isInvited ? handleExpired(params.row._id) : undefined
-              }
-            >
-              {isInvited ? "Re-Invite" : "Invite"}
-            </Button>
-            {expire &&<FiberManualRecordIcon fontSize={"8"} sx={{color: "red",}}/>}
-          </Box>
+          <>
+            {params?.row?.status === "approved" ? (
+              <CheckCircleIcon
+                fontSize="20"
+                sx={{ color: "green", mx: "auto" }}
+              />
+            ) : (
+              <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+                <Button
+                  variant="outlined"
+                  size="small"
+                  onClick={() =>
+                    isInvited ? handleExpired(params.row._id) : undefined
+                  }
+                >
+                  {isInvited ? "Re-Invite" : "Invite"}
+                </Button>
+                {expire && (
+                  <FiberManualRecordIcon fontSize={"8"} sx={{ color: "red" }} />
+                )}
+              </Box>
+            )}
+          </>
         );
       },
       minWidth: 150,
@@ -186,38 +200,66 @@ export const User = () => {
     }
   };
 
+  useEffect(() => {
+    const getUserData = async () => {
+      try {
+        const { data } = await API_AXIOS.get(`${Apis.hrmsUserDasbordData}`);
+        setUserDashboardData(data?.data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+    getUserData();
+  }, []);
+
   return (
     <>
-      <Box sx={{ width: "100%", marginTop: "1rem" }}>
-        <CommonHeader title={"Welcome Jason Porter!"} style={{ padding: 2 }}>
-          <CustomBottom onClick={handleAddUser} style={{ width: "12%" }}>
+      <Box sx={{ width: "100%"}}>
+        <CommonHeader title={"Welcome Jason Porter!"} style={{  borderBottom: "none !important" }}>
+          <CustomBottom onClick={handleAddUser} style={{ width: "12%"}}>
             Add User
           </CustomBottom>
         </CommonHeader>
-        <Box sx={{ width: "100%", marginTop: "1rem", p: 2 }}>
+        <Box sx={{ width: "100%", marginTop: "2rem" }}>
           <Grid container rowSpacing={2} columnSpacing={4}>
             <Grid item xs={12} sm={6} md={6}>
               <CustomBox style={{ border: "none" }}>
-                <Box>
-                  <CustomGraph
-                    graphTitle={"Total Employees"}
-                    legendPosition={"bottom"}
-                    pieHeight={140}
-                    labels={["TOTAL", "APPROVED", "REJECTED", "PENDING"]}
-                    colors={["#CDE7FF", "#FF5733", "#33FF57", "#5733FF"]}
-                    series={[100, 30, 20, 40]}
-                  />
-                </Box>
+                <CustomGraph
+                  graphTitle={"Total Employees"}
+                  legendPosition={"right"}
+                  pieHeight={"100%"}
+                  labels={Object?.keys(userDashboardData)}
+                  colors={[
+                    "#CDE7FF",
+                    "#FF5733",
+                    "#33FF57",
+                    "#5733FF",
+                    "#FFE500",
+                  ]}
+                  series={Object?.values(userDashboardData)}
+                />
               </CustomBox>
             </Grid>
             <Grid item xs={6} sm={3.5} md={2}>
-              <Card employeeNum={"150"} type={"Total Employees"} />
+              <Card
+                style={{ padding: "65px 32px", "@media(max-width: 600px)": {padding: "30px 32px"} }}
+                employeeNum={userDashboardData?.total || 0}
+                type={"Total Employees"}
+              />
             </Grid>
             <Grid item xs={6} sm={3.5} md={2}>
-              <Card employeeNum={"09"} type={"Employees on Leave"} />
+              <Card
+                style={{ padding: "65px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
+                employeeNum={"09"}
+                type={"Employees on Leave"}
+              />
             </Grid>
             <Grid item xs={6} sm={3.5} md={2}>
-              <Card employeeNum={"09"} type={"Employees Absent"} />
+              <Card
+                style={{ padding: "65px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
+                employeeNum={"09"}
+                type={"Employees Absent"}
+              />
             </Grid>
           </Grid>
         </Box>

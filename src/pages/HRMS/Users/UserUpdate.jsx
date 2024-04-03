@@ -16,6 +16,7 @@ export const UserUpdate = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [remark, setRemark] = useState("");
+  const [loading, setLoading] = useState(false)
   const id = searchParams.get("id");
   
 
@@ -42,6 +43,7 @@ export const UserUpdate = () => {
 
   const handleUserUpdateSubmit = async() => {
     try {
+      setLoading(true)
       const { data } = await API_AXIOS.post(`${Apis.accessUpdate}/${id}`,{isEditable, remark});
       toast.success(data?.message)
       navigate("/HrManagement/users")
@@ -49,6 +51,7 @@ export const UserUpdate = () => {
       toast.error(err?.response?.data)
       console.log("err");
     }
+    setLoading(false)
   };
 
   return (
@@ -146,6 +149,7 @@ export const UserUpdate = () => {
                 width: "100% !important",
               },
             }}
+            loading={loading}
             onClick={handleUserUpdateSubmit}
           >
             Submit

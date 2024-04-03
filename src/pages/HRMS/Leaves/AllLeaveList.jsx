@@ -16,13 +16,20 @@ import { useSelector } from "react-redux";
 import { AllAgentLeave } from "./AllAgentLeave";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
 import { userTypes } from "../../../utils/menuItems";
+import { HrmsStatusObj } from "../../../utils/menuItems";
 
+const statusColor = {
+  approved: "#4ABC04",
+  pending: "#0095FF",
+  rejected: "#FF0000",
+  forwarded: "#000080",
+};
 
-const columns = [
+export const columns = [
   {
     field: "name",
     headerName: "Employee Name",
-    minWidth: 200,
+    minWidth: 150,
     flex: 1,
   },
 
@@ -54,18 +61,8 @@ const columns = [
     renderCell: (params) => {
       const status = [params.row.status] || "";
       return (
-        <Typography
-          color={
-            status === "new"
-              ? "warning"
-              : status === "approved"
-              ? "success"
-              : status === "rejected"
-              ? "error"
-              : "#64b5f6"
-          }
-        >
-          {[status]}
+        <Typography color={statusColor[status]}>
+          {HrmsStatusObj[status]}
         </Typography>
       );
     },
@@ -84,7 +81,7 @@ const columns = [
 export const AllLeaveList = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
-  const [leaveData, setLeaveData] = useState([])
+  const [leaveData, setLeaveData] = useState([]);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -113,78 +110,79 @@ export const AllLeaveList = () => {
 
   useEffect(() => {
     const getLeave = async () => {
-      setLoading(true);
       try {
-        const { data } = await API_AXIOS.get(
-          `${Apis.hrmsLeaveDasbordData}`
-        );
-        setLeaveData(data?.data)
+        const { data } = await API_AXIOS.get(`${Apis.hrmsLeaveDasbordData}`);
+        setLeaveData(data?.data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
-      setLoading(false);
     };
     getLeave();
   }, []);
-
- 
-
 
   const handleLeaveApply = () => {
     navigate("/HrManagement/addLeave");
   };
 
- 
-
   return (
-    <Box sx={{ width: "100%", marginTop: "1rem" }}>
+    <Box sx={{ width: "100%" }}>
       {auth?.role === "agent" ? (
-          <AllAgentLeave/>
-      ):  <React.Fragment>
-          <CommonHeader
-            title={"Welcome Jason Porter!"}
-            style={{ padding: 2 }}
-          />
-          <Box sx={{ width: "100%", marginTop: "1rem", p: 2 }}>
+        <AllAgentLeave />
+      ) : (
+        <React.Fragment>
+          <Box sx={{ display: "flex", "@media(max-width: 600px)":{
+            justifyContent: "center"
+          }}}>
+            <Typography
+              sx={{
+                color: "#222B45",
+                fontSize: "1.5rem",
+                fontWeight: "600",
+                width: "fit-content",
+              }}
+            >
+              Welcome Jason Porter!
+            </Typography>
+          </Box>
+          <Box sx={{ width: "100%", marginTop: "2rem"}}>
             <Grid container rowSpacing={2} columnSpacing={4}>
               <Grid item xs={12} sm={6} md={6}>
                 <CustomBox style={{ border: "none" }}>
                   <CustomGraph
                     graphTitle={"Total Leaves"}
-                    pieHeight={140}
-                    pieWidth={"100%"}
+                    pieHeight={"100%"}
                     legendPosition={"right"}
-                     labels={Object.keys(leaveData)}
-                    colors={[
-                      "#CDE7FF",
-                      "#4ABC04",
-                      "#FF0000",
-                      "#0095FF",
-                      "red"
-                     
-                    ]}
+                    labels={Object.keys(leaveData)}
+                    colors={["#CDE7FF", "#4ABC04", "#FF0000", "#0095FF", "red"]}
                     series={Object.values(leaveData)}
                   />
-                  {/* <Box>
-                  <Typography>Total Employees</Typography>
-                  <Progreessbar />
-                </Box> */}
                 </CustomBox>
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
-                <Card employeeNum={"150"} type={"Total Employees"} />
+                <Card
+                  style={{ padding: "68px 18px" }}
+                  employeeNum={"150"}
+                  type={"Total Employees"}
+                />
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
-              {console.log(leaveData.employeesOnLeave)}
-                <Card employeeNum={leaveData?.employeesOnLeave || 0} type={"Employees on Leave"} />
+                <Card
+                  style={{ padding: "68px 18px" }}
+                  employeeNum={leaveData?.employeesOnLeave || 0}
+                  type={"Employees on Leave"}
+                />
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
-                <Card employeeNum={"09"} type={"Employees Absent"} />
+                <Card
+                  style={{ padding: "68px 18px" }}
+                  employeeNum={"09"}
+                  type={"Employees Absent"}
+                />
               </Grid>
             </Grid>
           </Box>
           <CustomBox
-            style={{ border: "0.5px solid #cfcecb", marginTop: "1rem" }}
+            style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}
           >
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <Typography
@@ -209,7 +207,8 @@ export const AllLeaveList = () => {
             setPaginationModel={setPaginationModel}
             loading={loading}
           />
-        </React.Fragment>}
+        </React.Fragment>
+      )}
       {/* {auth?.role === "agent" && <AllAgentLeave />} */}
     </Box>
   );

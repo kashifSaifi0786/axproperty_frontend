@@ -223,3 +223,14 @@ export const bookingEntryStatusObj = {
   spa_signed: "SPA signed by both parties",
   rejected: "Rejected",
 };
+
+
+export const HrmsStatusObj = {
+  new: "New",
+  approved: "Approved",
+  rejected: "Rejected",
+  pending: "Pending",
+  forwarded: "Forwarded"
+ 
+ 
+};

@@ -15,12 +15,16 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
 import { userTypes } from "../../../utils/menuItems";
+import { toast } from "react-toastify";
 
 export const LeaveDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const [leaveDetails, setLeaveDetails] = useState({});
-  const [leaveType, setLeaveType] = useState({})
+  const [loading, setLoading] = useState(false);
+  const [remarks, setRemarks] = useState("");
+  const [openImage, setOpenImage] = useState(false);
+  const [url, setUrl] = useState("");
   const [open, setOpen] = useState({
     openApproved: false,
     openRejected: false,
@@ -48,23 +52,40 @@ export const LeaveDetails = () => {
     getData();
   }, [id]);
 
-
-  const handleApprovedLeave = async(id, type) => {
-     if(type === "openApproved" || type === "openRejected"){
+  const handleApprovedAndReject = async (id, type) => {
+    if (type === "openApproved" || type === "openRejected") {
       try {
-        const {data} = await API_AXIOS.post(
+        setLoading(true);
+        const { data } = await API_AXIOS.post(
           type === "openApproved"
             ? `${Apis.hrmsLeaveApprove}/${id}`
             : `${Apis.hrmsLeaveReject}/${id}`,
-      
+          { remarks }
         );
-        console.log("data", data);
+
+        toast.success(data?.message);
+        navigate("/HrManagement/leaves");
+        setOpen((prevState) => ({
+          ...prevState,
+          [type]: false,
+        }));
       } catch (err) {
+        toast.error(err.response?.data);
         console.log("err", err);
       }
-     }
+      setLoading(false);
+    }
   };
 
+  const handleReviewClose = () => {
+    setOpenImage(false);
+    setUrl("");
+  };
+
+  const handleReviewOpen = (url) => {
+    setUrl(url);
+    setOpenImage(true);
+  };
 
   const handleBack = () => {
     window.history.back();
@@ -178,31 +199,28 @@ export const LeaveDetails = () => {
             <Grid item xs={8} md={8}>
               <DetailsSubTitleName>
                 <Box sx={{ display: "flex", gap: 2 }}>
-                  <img
-                    src={fileImage}
-                    alt=""
-                    style={{ width: 35, height: 35 }}
-                  ></img>
-                  <img
-                    src={fileImage}
-                    alt=""
-                    style={{ width: 35, height: 35 }}
-                  ></img>
-                  <img
-                    src={fileImage}
-                    alt=""
-                    style={{ width: 35, height: 35 }}
-                  ></img>
-                  <img
-                    src={fileImage}
-                    alt=""
-                    style={{ width: 35, height: 35 }}
-                  ></img>
+                  {leaveDetails?.attachments?.length > 0
+                    ? leaveDetails?.attachments?.map((data) => {
+                        return (
+                          <img
+                            src={data || fileImage}
+                            key={data}
+                            alt=""
+                            style={{ width: 35, height: 35, cursor: "pointer" }}
+                            onClick={() => handleReviewOpen(data)}
+                          ></img>
+                        );
+                      })
+                    : null}
                 </Box>
               </DetailsSubTitleName>
             </Grid>
           </Grid>
-
+          {/* Image view Popup start */}
+          <ConfirmDialog open={openImage} handleClose={handleReviewClose}>
+            <img src={url} alt="img" style={{ width: 300, height: 300 }} />
+          </ConfirmDialog>
+          {/* Image view Popup end*/}
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Respondent Details"} />
@@ -253,37 +271,56 @@ export const LeaveDetails = () => {
           labelStyle={{ marginTop: "2rem" }}
           label={"Remarks"}
           placeholder={"Type Here....."}
+          value={remarks}
+          onChange={(e) => setRemarks(e.target.value)}
           multiline={2}
           rows={3}
         />
         <CustomBottom
-          style={{ marginTop: "2rem", width: "25%" }}
-          onClick={() => handleApprovedLeave("openApproved")}
+          style={{
+            marginTop: "2rem",
+            width: "25%",
+            "@media(max-width: 600px)": {
+              width: "100%",
+            },
+          }}
+          loading={loading}
+          onClick={() => handleApprovedAndReject(id, "openApproved")}
         >
           Submit
         </CustomBottom>
       </ConfirmDialog>
       <ConfirmDialog open={open.openRejected}>
-        <CommonHeader title={"Leave Application Rejected"}>
-          <CustomBottom
-            hoverColor={"#C10404"}
-            style={{ backgroundColor: "#C10404", gap: 10 }}
-            onClick={() => handleToggle("openRejected")}
-          >
-            Cancel
-          </CustomBottom>
-        </CommonHeader>
+        <Box>
+          <CommonHeader title={"Leave Application Rejected"}>
+            <CustomBottom
+              hoverColor={"#C10404"}
+              style={{ backgroundColor: "#C10404", gap: 10 }}
+              onClick={() => handleToggle("openRejected")}
+            >
+              Cancel
+            </CustomBottom>
+          </CommonHeader>
 
-        <CustomTextInput
-          labelStyle={{ marginTop: "2rem" }}
-          label={"Remarks"}
-          placeholder={"Type Here....."}
-          multiline={2}
-          rows={3}
-        />
-        <CustomBottom style={{ marginTop: "2rem", width: "25%" }} onClick={()=> handleApprovedLeave("openRejected")}>
-          Submit
-        </CustomBottom>
+          <CustomTextInput
+            labelStyle={{ marginTop: "2rem" }}
+            label={"Remarks"}
+            placeholder={"Type Here....."}
+            value={remarks}
+            onChange={(e) => setRemarks(e.target.value)}
+            multiline={2}
+            rows={3}
+          />
+          <CustomBottom
+            style={{ marginTop: "2rem", width: "25%","@media(max-width: 600px)": {
+              width: "100%",
+            }, }}
+            loading={loading}
+            onClick={() => handleApprovedAndReject(id, "openRejected")}
+          >
+            Submit
+          </CustomBottom>
+        </Box>
       </ConfirmDialog>
     </>
   );

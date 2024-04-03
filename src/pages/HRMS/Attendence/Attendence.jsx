@@ -1,17 +1,16 @@
-import React from 'react'
-import { Box, Typography } from '@mui/material'
-import { CommonHeader } from '../../../components/HrManagements/CommonHeader'
-import {Grid} from '@mui/material'
-import { CustomBox } from '../../../components/HrManagements/CustomBox'
-import { Progreessbar } from '../../../components/HrManagements/ProgressBar'
-import {Card} from "../../../components/HrManagements/Card"
-import HrBasicTable from '../../../components/HrManagements/HrBasicTable'
-import { MoreVert } from '@mui/icons-material'
-import {Menu} from '@mui/material'
-import { Link } from 'react-router-dom'
-import {MenuItem} from '@mui/material'
-import CustomGraph from '../../../components/HrManagements/CustomGraph'
-
+import React from "react";
+import { Box, Typography } from "@mui/material";
+import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
+import { Grid } from "@mui/material";
+import { CustomBox } from "../../../components/HrManagements/CustomBox";
+import { Progreessbar } from "../../../components/HrManagements/ProgressBar";
+import { Card } from "../../../components/HrManagements/Card";
+import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
+import { MoreVert } from "@mui/icons-material";
+import { Menu } from "@mui/material";
+import { Link } from "react-router-dom";
+import { MenuItem } from "@mui/material";
+import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
 const columns = [
   {
@@ -70,7 +69,7 @@ const columns = [
 
 const rows = [
   {
-    employees_name:  "employees01",
+    employees_name: "employees01",
     id: "00201",
     role: "Manager",
     email_Address: "sam@xyz.com",
@@ -80,7 +79,7 @@ const rows = [
     action: "View",
   },
   {
-    employees_name:  "employees02",
+    employees_name: "employees02",
     id: "0202",
     role: "Manager",
     email_Address: "sam@xyz.com",
@@ -90,7 +89,7 @@ const rows = [
     action: "View",
   },
   {
-    employees_name:  "employees03",
+    employees_name: "employees03",
     id: "0320",
     role: "Agent",
     email_Address: "sam@xyz.com",
@@ -100,7 +99,7 @@ const rows = [
     action: "View",
   },
   {
-    employees_name:  "employees02",
+    employees_name: "employees02",
     id: "0202",
     role: "Agent",
     email_Address: "sam@xyz.com",
@@ -110,7 +109,7 @@ const rows = [
     action: "View",
   },
   {
-    employees_name:  "employees03",
+    employees_name: "employees03",
     id: "0320",
     role: "Agent",
     email_Address: "sam@xyz.com",
@@ -119,53 +118,79 @@ const rows = [
     status: "Present",
     action: "View",
   },
-  
-  
- 
-
 ];
 
 export const Attendence = () => {
   return (
-    <Box sx={{ width: "100%", marginTop: "1rem" }}>
-        <CommonHeader title={"Welcome Jason Porter!"} style={{ padding: 2 }}/>
-        <Box sx={{ width: "100%", marginTop: "1rem", p: 2 }}>
-          <Grid container rowSpacing={2} columnSpacing={4}>
-            <Grid item xs={12} sm={6} md={6}>
-              <CustomBox style={{ border: "none" }}>
-                <Box>
+    <Box sx={{ width: "100%" }}>
+      <Box sx={{ display: "flex", "@media(max-width: 600px)":{
+          justifyContent: "center"
+      }}}>
+        <Typography
+          sx={{
+            color: "#222B45",
+            fontSize: "1.5rem",
+            fontWeight: "600",
+            width: "fit-content",
+          }}
+        >
+          Welcome Jason Porter!
+        </Typography>
+      </Box>
+      <Box sx={{ width: "100%", marginTop: "2rem" }}>
+        <Grid container rowSpacing={2} columnSpacing={4}>
+          <Grid item xs={12} sm={6} md={6}>
+            <CustomBox style={{ border: "none" }}>
+              <Box>
                 <CustomGraph
-                      graphTitle={"Total Employees"}
-                      pieHeight={140}
-                      legendPosition={"bottom"}
-                      labels={["ALL", "PRESENT", "ABSENT", "LEAVE", "HALFDAY"]}
-                      colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FF0000","#FFE500"]}
-                      series={[100, 20, 40, 40, 20]}
-                    />
-                </Box>
-              </CustomBox>
-            </Grid>
-            <Grid item xs={6} sm={3.5} md={2}>
-              <Card employeeNum={"150"} type={"Total Employees"} />
-            </Grid>
-            <Grid item xs={6} sm={3.5} md={2}>
-              <Card employeeNum={"09"} type={"Employees on Leave"} />
-            </Grid>
-            <Grid item xs={6} sm={3.5} md={2}>
-              <Card employeeNum={"09"} type={"Employees Absent"} />
-            </Grid>
+                  graphTitle={"Total Employees"}
+                  pieHeight={140}
+                  legendPosition={"right"}
+                  labels={["ALL", "PRESENT", "ABSENT", "LEAVE", "HALFDAY"]}
+                  colors={[
+                    "#CDE7FF",
+                    "#4ABC04",
+                    "#0095FF",
+                    "#FF0000",
+                    "#FFE500",
+                  ]}
+                  series={[100, 20, 40, 40, 20]}
+                />
+              </Box>
+            </CustomBox>
           </Grid>
-        </Box>
-        <HrBasicTable
-          columns={columns}
-          rows={rows}
-          title="Attendence"
-          getRowId={(row) => row.id}
-        />
-          
+          <Grid item xs={6} sm={3.5} md={2}>
+            <Card
+              employeeNum={"150"}
+              type={"Total Employees"}
+              style={{ padding: "61px 18px" }}
+            />
+          </Grid>
+          <Grid item xs={6} sm={3.5} md={2}>
+            <Card
+              employeeNum={"09"}
+              type={"Employees on Leave"}
+              style={{ padding: "61px 18px" }}
+            />
+          </Grid>
+          <Grid item xs={6} sm={3.5} md={2}>
+            <Card
+              employeeNum={"09"}
+              type={"Employees Absent"}
+              style={{ padding: "61px 18px" }}
+            />
+          </Grid>
+        </Grid>
+      </Box>
+      <HrBasicTable
+        columns={columns}
+        rows={rows}
+        title="Attendence"
+        getRowId={(row) => row.id}
+      />
     </Box>
-  )
-}
+  );
+};
 
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -180,7 +205,7 @@ const More = (params) => {
 
   return (
     <>
-      <Link style={{textDecoration: "none", color: "#FFC857"}}>View</Link>
+      <Link style={{ textDecoration: "none", color: "#FFC857" }}>View</Link>
       <Menu
         id="basic-menu"
         anchorEl={anchorEl}

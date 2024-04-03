@@ -11,7 +11,7 @@ import CustomDatePickerInput from "../../../components/HrManagements/CustomDateP
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 import CustomFileInput from "../../../components/HrManagements/CustomFileInput";
 import { Formik } from "formik";
-import { API_AXIOS } from "../../../http/interceptor";
+import { API_AXIOS, API_AXIOS_MULTIPART } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { useSelector } from "react-redux";
 import { userTypes } from "../../../utils/menuItems";
@@ -21,7 +21,8 @@ import dayjs from "dayjs";
 export const AddLeave = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
-  // const [attachmentDocument, setAttachmentDocument] = ([])
+  const [attachment, setAttachment] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const [values, setValues] = useState({
     // user: "",
@@ -30,20 +31,15 @@ export const AddLeave = () => {
     role: userTypes[auth?.role] || "",
     reason: "",
     startDate: dayjs(Date.now()) || "",
-    endDate:  dayjs(Date.now()) || "",
+    endDate: dayjs(Date.now()) || "",
     // attachments: ""
     remarks: "",
   });
 
-  
-
-  const handleBack = ()=>{
+  const handleBack = () => {
     window.history.back();
-  }
+  };
 
- 
-
- 
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <BackBox onClick={handleBack} />
@@ -51,21 +47,29 @@ export const AddLeave = () => {
         initialValues={values}
         enableReinitialize
         onSubmit={async (values) => {
-          console.log("vlaue", values);
+          const formData = new FormData();
+          formData.append("data", JSON.stringify(values));
+          const attachmentArr = Object?.values(attachment) || [];
+          attachmentArr?.forEach((attachment) => {
+            formData.append("attachments", attachment);
+          });
+
           try {
-            const {data} = await API_AXIOS.post(`${Apis.hrmsLeave}`, {
-              ...values,
-              ...({role: auth?.role, email: auth?.email})
-            });
-            toast.success(data?.message)
+            setLoading(true);
+            const { data } = await API_AXIOS_MULTIPART.post(
+              `${Apis.hrmsLeave}`,
+              formData
+            );
+            toast.success(data?.message);
             navigate("/HrManagement/leaves");
           } catch (err) {
-            toast.error(err?.response?.data)
+            toast.error(err?.response?.data);
             console.log("err", err);
           }
+          setLoading(false);
         }}
       >
-        {({ values, handleChange,setFieldValue, handleSubmit }) => (
+        {({ values, handleChange, setFieldValue, handleSubmit }) => (
           <form onSubmit={handleSubmit}>
             <CustomBox style={{ border: "1px solid #463812" }}>
               <CommonHeader title={"Leave Application"} />
@@ -116,7 +120,9 @@ export const AddLeave = () => {
                   <SimpleDatePicker
                     label={"Start Date"}
                     value={values.startDate}
-                    onChange= {(newValue => setFieldValue("startDate", newValue))}
+                    onChange={(newValue) =>
+                      setFieldValue("startDate", newValue)
+                    }
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
@@ -126,11 +132,15 @@ export const AddLeave = () => {
                     onChange={(newValue) => setFieldValue("endDate", newValue)}
                   />
                 </Grid>
-                {/* <Grid item xs={12} sm={12} md={12}>
-                  <CustomFileInput 
-                  file="file"
-                   onChange={handleChange} />
-                </Grid> */}
+                <Grid item xs={12} sm={12} md={12}>
+                  <CustomFileInput
+                    label={"Attach Supported Document"}
+                    file="attachment"
+                    onChange={(e) => {
+                      setAttachment(e.target.files);
+                    }}
+                  />
+                </Grid>
                 <Grid item xs={12} sm={12} md={12}>
                   <CustomTextInput
                     label={"Special Remarks"}
@@ -144,9 +154,14 @@ export const AddLeave = () => {
                 </Grid>
               </Grid>
               <CustomBottom
-                style={{ marginTop: "2rem", width: "20%", "@media(max-width: 600px)":{
-                  width: "100%"
-                } }}
+                style={{
+                  marginTop: "2rem",
+                  width: "20%",
+                  "@media(max-width: 600px)": {
+                    width: "100%",
+                  },
+                }}
+                loading={loading}
                 type="submit"
               >
                 Submit
