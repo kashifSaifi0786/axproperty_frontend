@@ -8,7 +8,7 @@ const DetailsSubTitle = ({ title }) => {
     <Typography
       sx={{
        color: "#000000",
-        fontSize: "16px",
+        fontSize: "17px",
         fontWeight: "400",
         font: "inter",
         "@media(max-width:600px)":{

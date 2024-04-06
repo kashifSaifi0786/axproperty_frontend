@@ -49,6 +49,10 @@ const Apis = {
   hrmsLeaveReject: baseUrl + "hrms/leave/leaveRejectById",
   hrmsUserApprove: baseUrl + "hrms/user/approveById",
   hrmsUserDasbordData: baseUrl + "hrms/user/dashboardData",
+  todaysMeetings:  baseUrl + "meeting/getTodaysMeetings",
+  getDeveloperOptions: baseUrl + "developer/getDeveloperOptions",
+  remotePunch: baseUrl + "hrms/att/remotePunch",
+  getAttendance: baseUrl + "hrms/att"
   
 
   

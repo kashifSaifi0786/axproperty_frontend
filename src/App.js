@@ -103,7 +103,7 @@ function App() {
           element: <Attendence/>
         },
         {
-          path: "attendenceDetails",
+          path: "attendenceDetails/:id",
           element: <AttendenceDetails/>
         },
         {

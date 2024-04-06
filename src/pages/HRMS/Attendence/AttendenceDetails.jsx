@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Grid } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
@@ -9,9 +9,11 @@ import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTit
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
+import { useSelector } from "react-redux";
 
 export const AttendenceDetails = () => {
   const [open, setOpen] = useState(false);
+  const { auth } = useSelector((state) => state.auth);
   const [selectedValue, setSelectedValue] = useState("status");
   //const [status, setStatus] = useState([{option1: "option1"}]);
 
@@ -33,19 +35,62 @@ export const AttendenceDetails = () => {
     setOpen(false);
   };
 
+  const handleBack = () => {
+    window.history.back();
+  };
+
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
-      <BackBox />
-      <CustomBox style={{ padding: 5 }}>
+      <BackBox onClick={handleBack} />
+      <CustomBox style={{ padding: 5, borderColor: "#463812"
+ }}>
         <CommonHeader title={"Details"}>
-          <CustomBottom onClick={handleOpen} style={{width: "18%"}}>Update Status</CustomBottom>
+          <CustomBottom onClick={handleOpen} style={{ width: "18%"
+          
+          }}>
+            Update Status
+          </CustomBottom>
         </CommonHeader>
         <Grid container rowSpacing={2} columnSpacing={4} mt={1}>
           <Grid item xs={6} sm={6} md={4}>
             <DetailsSubTitle title={"Status"} />
           </Grid>
           <Grid item xs={6} sm={6} md={8}>
-            <DetailsSubTitleName name={"Present"} />
+            {/* <DetailsSubTitleName name={"Present"} /> */}
+            <Box
+              sx={{
+                display: "flex",
+                gap: 2,
+                color: "#000000",
+                alignItems: "center",
+              }}
+            >
+              <Typography sx={{ fontWeight: "600", fontSize: "16px" }}>
+                :
+              </Typography>
+              <Box sx={{display: "flex"}}>
+                <Typography
+                  sx={{
+                    fontWeight: "700",
+                    fontSize: "15px",
+                    color: "#4ABC04",
+                    "@media(max-width: 600px)": {
+                      fontSize: "10px",
+                    },
+                  }}
+                >
+                  Present
+                </Typography>
+                <Typography  sx={{
+                    fontWeight: "700",
+                    fontSize: "15px",
+                    color: "#000000",
+                    "@media(max-width: 600px)": {
+                      fontSize: "10px",
+                    },
+                  }}>(In Office)</Typography>
+              </Box>
+            </Box>
           </Grid>
           <Grid item xs={6} sm={6} md={4}>
             <DetailsSubTitle title={"Date"} />
@@ -108,7 +153,7 @@ export const AttendenceDetails = () => {
           </CustomBottom>
         </CommonHeader>
         <CustomSelect
-          labelStyle={{marginTop: "1rem"}}
+          labelStyle={{ marginTop: "1rem" }}
           value={selectedValue}
           handleChange={handleChange}
           label="Select Status"
@@ -121,7 +166,11 @@ export const AttendenceDetails = () => {
           multiline={2}
           rows={3}
         />
-        <CustomBottom style={{marginTop: "2rem", width: "25%"}}>Update</CustomBottom>
+        <CustomBottom style={{ marginTop: "2rem", width: "25%", "@media(max-width: 600px)":{
+              width: "100%"
+          }  }}>
+          Update
+        </CustomBottom>
       </ConfirmDialog>
     </Box>
   );

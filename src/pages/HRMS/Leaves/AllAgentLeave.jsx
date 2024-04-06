@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
@@ -7,134 +7,182 @@ import { Card } from "../../../components/HrManagements/Card";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { Link, useNavigate } from "react-router-dom";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
+import { columns } from "./AllLeaveList";
+import { API_AXIOS } from "../../../http/interceptor";
+import Apis from "../../../utils/apis";
 
-const columns = [
-  {
-    field: "app_id",
-    headerName: "App ID",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "applied_date",
-    headerName: "Applied Date",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "submited_to",
-    headerName: "Submited To",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "remark",
-    headerName: "Remarks",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "status",
-    headerName: "Status",
-    renderCell: (params) => {
-      const status = params.row.status || "";
-      return (
-        <Typography
-          color={
-            status === "Approved"
-              ? "#4ABC04"
-              : status === "Rejected"
-              ? "#FF0000"
-              : "#64b5f6"
-          }
-        >
-          {status}
-        </Typography>
-      );
-    },
-    minWidth: 100,
-    flex: 1,
-  },
+// const columns = [
+//   {
+//     field: "app_id",
+//     headerName: "App ID",
+//     minWidth: 100,
+//     flex: 1,
+//   },
+//   {
+//     field: "applied_date",
+//     headerName: "Applied Date",
+//     minWidth: 100,
+//     flex: 1,
+//   },
+//   {
+//     field: "submited_to",
+//     headerName: "Submited To",
+//     minWidth: 100,
+//     flex: 1,
+//   },
+//   {
+//     field: "remark",
+//     headerName: "Remarks",
+//     minWidth: 100,
+//     flex: 1,
+//   },
+//   {
+//     field: "status",
+//     headerName: "Status",
+//     renderCell: (params) => {
+//       const status = params.row.status || "";
+//       return (
+//         <Typography
+//           color={
+//             status === "Approved"
+//               ? "#4ABC04"
+//               : status === "Rejected"
+//               ? "#FF0000"
+//               : "#64b5f6"
+//           }
+//         >
+//           {status}
+//         </Typography>
+//       );
+//     },
+//     minWidth: 100,
+//     flex: 1,
+//   },
 
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 80,
-    flex: 1,
-  },
-];
+//   {
+//     field: "action",
+//     headerName: "Action",
+//     renderCell: (params) => <More {...params} />,
+//     sortable: false,
+//     minWidth: 80,
+//     flex: 1,
+//   },
+// ];
 
-const rows = [
-  {
-    id: 1,
-    app_id: "002",
-    applied_date: "10/10/10",
-    submited_to: "manager01",
-    remark: "Remarks",
-    status: "Approved",
-    action: "View",
-  },
-  {
-    id: 2,
-    app_id: "003",
-    applied_date: "10/10/10",
-    submited_to: "manager01",
-    remark: "Remarks",
-    status: "Rejected",
-    action: "View",
-  },
-  {
-    id: 3,
-    app_id: "004",
-    applied_date: "10/10/10",
-    submited_to: "manager01",
-    remark: "Remarks",
-    status: "Rejected",
-    action: "View",
-  },
-];
+// const rows = [
+//   {
+//     id: 1,
+//     app_id: "002",
+//     applied_date: "10/10/10",
+//     submited_to: "manager01",
+//     remark: "Remarks",
+//     status: "Approved",
+//     action: "View",
+//   },
+//   {
+//     id: 2,
+//     app_id: "003",
+//     applied_date: "10/10/10",
+//     submited_to: "manager01",
+//     remark: "Remarks",
+//     status: "Rejected",
+//     action: "View",
+//   },
+//   {
+//     id: 3,
+//     app_id: "004",
+//     applied_date: "10/10/10",
+//     submited_to: "manager01",
+//     remark: "Remarks",
+//     status: "Rejected",
+//     action: "View",
+//   },
+// ];
 
 export const AllAgentLeave = () => {
   const navigate = useNavigate();
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [paginationModel, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });
+  const [rowCountState, setRowCountState] = useState(0);
 
   const handleLeaveApply = () => {
     navigate("/HrManagement/addLeave");
   };
 
+  useEffect(() => {
+    const getUsers = async () => {
+      setLoading(true);
+      try {
+        const { data } = await API_AXIOS.get(
+          `${Apis.hrmsLeave}?page=${paginationModel?.page + 1}`
+        );
+        setRows(data?.data);
+        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setLoading(false);
+    };
+
+    getUsers();
+  }, [paginationModel?.page]);
+
+
   return (
     <Box>
-      <CommonHeader title={"Welcome Jason Porter!"} style={{ padding: 2 }} />
+      <Box
+        sx={{
+          display: "flex",
+          "@media(max-width: 600px)": {
+            justifyContent: "center",
+          },
+        }}
+      >
+        <Typography
+          sx={{
+            color: "#222B45",
+            fontSize: "1.5rem",
+            fontWeight: "600",
+            width: "fit-content",
+          }}
+        >
+          Welcome Jason Porter!
+        </Typography>
+      </Box>
       <Box sx={{ marginTop: "2rem" }}>
-        <Grid container rowSpacing={2} columnSpacing={4}>
+        <Grid container rowSpacing={2} columnSpacing={3}>
           <Grid item xs={12} md={4.5}>
             <CustomBox style={{ border: "1px solid #cfcecb" }}>
               <CustomGraph
                 graphTitle={"Total Leaves"}
                 legendPosition={"right"}
+                pieHeight={"100%"}
                 labels={["ALL", "APPROVED", "PENDING", "REJECTED"]}
                 colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FF0000"]}
                 series={[100, 20, 40, 40]}
               />
             </CustomBox>
           </Grid>
-          <Grid item xs={4} sm={6} md={3}>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+          <Grid item xs={12} sm={6} md={3}>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <Card
+                style={{ padding: "1px" }}
                 employeeNum={"18"}
                 type={"Total Leaves"}
-                style={{ padding: "6px" }}
               />
               <Card
                 employeeNum={"03"}
                 type={"Used Leave"}
-                style={{ padding: "6px" }}
+                style={{ padding: "1px" }}
               />
               <Card
                 employeeNum={"15"}
                 type={"Unused Leave"}
-                style={{ padding: "6px" }}
+                style={{ padding: "1spx" }}
               />
             </Box>
           </Grid>
@@ -143,6 +191,7 @@ export const AllAgentLeave = () => {
               <CustomGraph
                 graphTitle={"Attendence"}
                 legendPosition={"right"}
+                pieHeight={"100%"}
                 labels={["TOTAL", "PRESENT", "ON LEAVE", "HALF DAY", "ABSENT"]}
                 colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FFE500", "#FF0000"]}
                 series={[100, 30, 20, 40, 10]}
@@ -151,7 +200,7 @@ export const AllAgentLeave = () => {
           </Grid>
         </Grid>
       </Box>
-      <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "1rem" }}>
+      <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography
             sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
@@ -165,27 +214,30 @@ export const AllAgentLeave = () => {
       </CustomBox>
       <Grid container rowSpacing={2} columnSpacing={2} mt={1}>
         <Grid item xs={12} sm={12} md={12}>
-          <HrBasicTable
+        <HrBasicTable
             columns={columns}
             rows={rows}
             showDateFilter={false}
-            onlyHeader={false}
-            title="Leave Application Status"
-            getRowId={(row) => row.id}
+            title="Leave"
+            getRowId={(row) => row._id}
+            rowCountState={rowCountState}
+            paginationModel={paginationModel}
+            setPaginationModel={setPaginationModel}
+            loading={loading}
           />
         </Grid>
       </Grid>
-
     </Box>
   );
 };
 
 const More = (params) => {
-  //console.log("params", params)
-
   return (
     <>
-      <Link to={""} style={{ textDecoration: "none", color: "#FFC857" }}>
+      <Link
+        to={`/HrManagement/leaveDetails/${params.row._id}`}
+        style={{ textDecoration: "none", color: "#FFC857" }}
+      >
         View
       </Link>
     </>

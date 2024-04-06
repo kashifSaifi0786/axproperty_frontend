@@ -2,31 +2,34 @@ import React from "react";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DatePicker } from "@mui/x-date-pickers";
-import { Box } from "@mui/material";
+import { Box, IconButton, InputAdornment, Typography } from "@mui/material";
+import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 
 const CustomDatePickerInput = ({
   style,
   InputProps,
   value,
   onChange,
-  placeholder= "Date",
+  placeholder = "Date",
   ...props
 }) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <Box>
+      
         <DatePicker
-        value={value}
-        format="DD/MM/YYYY"
-        onChange={onChange}
+          value={value}
+          format="DD/MM/YYYY"
+          onChange={onChange}
           sx={{
             "& .MuiOutlinedInput-root": {
               "& .MuiOutlinedInput-notchedOutline": {
                 border: "none",
-                
               },
               height: "35px",
-              
+
+              "@media(max-width: 600px)": {
+                fontSize: "12px",
+              },
               boxShadow: "0.9375px 0.9375px 2.8125px 0px #00000026",
               backgroundColor: "#FCFAFA",
               "&:hover fieldset": {
@@ -38,12 +41,15 @@ const CustomDatePickerInput = ({
               ...style,
             },
           }}
-          InputProps={{ ...InputProps, placeholder: placeholder }}
+          InputProps={{
+            ...InputProps,
+            placeholder: placeholder,
+            endIcon: <CalendarTodayIcon />
+          }}
           defaultHighlight="From"
-        
           {...props}
         />
-      </Box>
+      
     </LocalizationProvider>
   );
 };

@@ -75,7 +75,7 @@ export const User = () => {
     {
       field: "name",
       headerName: "Employee Name",
-      minWidth: 100,
+      minWidth: 150,
       flex: 1,
     },
     {

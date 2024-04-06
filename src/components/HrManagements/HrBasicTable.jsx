@@ -116,29 +116,26 @@ const CustomToolbar = ({ title, showDateFilter, searchFilter }) => {
         </Grid>
       </Grid> */}
 
-      
         <Box>
           {title && (
             <Box
               sx={{
                 fontWeight: 700,
-                fontSize: { xs: "1rem", md: "1.5rem" },
+                fontSize: { xs: "1rem", md: "1.2rem" },
               }}
             >
               {title}
             </Box>
           )}
         </Box>
-
         <Box sx={{ display: "flex", gap: 2, justifyContent: "end" }}>
           {showDateFilter && <CustomDatePickerInput placeholder="From" />}
           {showDateFilter && <CustomDatePickerInput placeholder="To" />}
           {showDateFilter && <GridToolbarExport />}
           {searchFilter && (
-            <GridToolbarQuickFilter variant="outlined" size="small" />
+            <GridToolbarQuickFilter variant="outlined" size="small"/>
           )}
         </Box>
-      
     </GridToolbarContainer>
   );
 };

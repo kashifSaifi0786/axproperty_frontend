@@ -186,10 +186,6 @@ export const HrDashboard = () => {
   const [leaves, setLeave] = useState([]);
   const [loading, setLoading] = useState(false);
   const [leaveData, setLeaveData] = useState([]);
-  // const [paginationModel, setPaginationModel] = useState({
-  //   page: 0,
-  //   pageSize: 10,
-  // });
   const [rowCountState, setRowCountState] = useState(0);
 
   useEffect(() => {
@@ -207,15 +203,15 @@ export const HrDashboard = () => {
       setLoading(false);
     };
     const getAllLeaves = async () => {
-      // setLoading(true);
+      
       try {
         const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
         setLeave(data?.data);
-        // setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+       
       } catch (error) {
         console.error("Error fetching data:", error);
       }
-      // setLoading(false);
+     
     };
 
     getAllLeaves();
@@ -234,29 +230,9 @@ export const HrDashboard = () => {
     getLeave();
   }, []);
 
-  const data = [
-    { value: 5, label: "Present" },
-    { value: 10, label: "On Leave" },
-    { value: 15, label: "Half Day" },
-    { value: 20, label: "Absent" },
-  ];
+  
 
-  const color = ["#4ABC04", "#0095FF", "#FF0000", "#FFE500", "#CDE7FF"];
-
-  const data1 = [
-    { value: 5, label: "Working Days" },
-    { value: 10, label: "Public Hollydays" },
-  ];
-
-  const color1 = ["#CDE7FF", "#4ABC04"];
-
-  const data2 = [
-    { value: 5, label: "Present" },
-    { value: 10, label: "Pending" },
-    { value: 15, label: "Rejected" },
-  ];
-
-  const color2 = ["#FF0000", "#FFE500", "#CDE7FF"];
+  
 
   return (
     <>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useCallback } from "react";
 import {
   Box,
   Typography,
@@ -10,16 +10,21 @@ import {
 } from "@mui/material";
 import { InputAdornment } from "@mui/material";
 import { IconButton } from "@mui/material";
+import { useDispatch } from "react-redux";
 import SearchIcon from "@mui/icons-material/Search";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import PersonIcon from "@mui/icons-material/Person";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useParams, useNavigate } from "react-router-dom";
+import { logout } from "../../store/reducers/auth";
 import LogoutIcon from "@mui/icons-material/Logout";
 import CustomMenu from "./CustomMenu";
+
 
 export const Header = () => {
   const location = useLocation();
   const { id } = useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate()
   let path = location.pathname.split("/");
   let header = path.at(-1);
   const CapitalHeader = header.charAt(0).toUpperCase() + header.slice(1);
@@ -44,6 +49,12 @@ export const Header = () => {
       time: "02 AM",
     },
   ];
+
+  const handleLogout = useCallback(() => {
+    localStorage.clear();
+    dispatch(logout());
+    navigate("/");
+  }, [dispatch, navigate]);
 
   return (
     <Box
@@ -104,31 +115,32 @@ export const Header = () => {
             sx={{
               width: "100%",
               "@media(max-width: 600px)": {
-                width: "70%",
+                width: "100%",
               },
             }}
           />
         </Box>
 
         <CustomMenu
+         style={{marginTop: "8px"}}
           buttonLabel={
-            <Badge color="error" variant="dot">
-              <NotificationsIcon sx={{ color: "#231F20" }} />
-            </Badge>
-            // <Box sx={{ position: "relative" }}>
+            // <Badge color="error" variant="dot">
             //   <NotificationsIcon sx={{ color: "#231F20" }} />
-            //   <Badge
-            //     color="error"
-            //     variant="dot"
-            //     sx={{
-            //       position: "absolute",
-            //       top: 4,
-            //       right: 6,
-            //       width: 8,
-            //       height: 8,
-            //     }}
-            //   />
-            // </Box>
+            // </Badge>
+            <Box sx={{ position: "relative" }}>
+              <NotificationsIcon sx={{ color: "#231F20" }} />
+              <Badge
+                color="error"
+                variant="dot"
+                sx={{
+                  position: "absolute",
+                  top: 4,
+                  right: 6,
+                  width: 8,
+                  height: 8,
+                }}
+              />
+            </Box>
           }
         >
           <Box
@@ -229,7 +241,7 @@ export const Header = () => {
               gap: 1,
             }}
           >
-            <Box
+            {/* <Box
               sx={{
                 display: "flex",
                 gap: 2,
@@ -243,7 +255,7 @@ export const Header = () => {
               >
                 View Profile
               </Typography>
-            </Box>
+            </Box> */}
             <Box
               sx={{
                 display: "flex",
@@ -251,6 +263,7 @@ export const Header = () => {
                 alignItems: "center",
                 cursor: "pointer",
               }}
+              onClick={handleLogout}
             >
               <LogoutIcon sx={{ color: "#8F9BB3" }} />
               <Typography

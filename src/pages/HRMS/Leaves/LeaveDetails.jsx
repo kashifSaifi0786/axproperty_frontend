@@ -16,9 +16,11 @@ import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
 import { userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
+import {useSelector} from "react-redux"
 
 export const LeaveDetails = () => {
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
   const [leaveDetails, setLeaveDetails] = useState({});
   const [loading, setLoading] = useState(false);
@@ -62,7 +64,6 @@ export const LeaveDetails = () => {
             : `${Apis.hrmsLeaveReject}/${id}`,
           { remarks }
         );
-
         toast.success(data?.message);
         navigate("/HrManagement/leaves");
         setOpen((prevState) => ({
@@ -97,7 +98,7 @@ export const LeaveDetails = () => {
         <BackBox onClick={handleBack} />
         <CustomBox style={{ border: "1px solid #463812" }}>
           <CommonHeader title={"Leave Details"}>
-            <Box sx={{ display: "flex", gap: 1 }}>
+           {auth?.role !== "agent" && <Box sx={{ display: "flex", gap: 1 }}>
               <CustomBottom
                 onClick={() => handleToggle("openApproved")}
                 style={{ padding: "0px 15px" }}
@@ -117,7 +118,7 @@ export const LeaveDetails = () => {
               >
                 Reject
               </CustomBottom>
-            </Box>
+            </Box>}
           </CommonHeader>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>

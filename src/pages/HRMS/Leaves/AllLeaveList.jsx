@@ -29,7 +29,7 @@ export const columns = [
   {
     field: "name",
     headerName: "Employee Name",
-    minWidth: 150,
+    minWidth: 200,
     flex: 1,
   },
 
@@ -209,7 +209,7 @@ export const AllLeaveList = () => {
           />
         </React.Fragment>
       )}
-      {/* {auth?.role === "agent" && <AllAgentLeave />} */}
+      
     </Box>
   );
 };
