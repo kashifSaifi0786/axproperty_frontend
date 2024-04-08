@@ -14,7 +14,9 @@ const API_AXIOS = axios.create({
   baseURL: Apis.baseUrl,
   headers: {
     "Content-Type": "application/json",
+   
   },
+  
 });
 
 const API_AXIOS_MULTIPART = axios.create({

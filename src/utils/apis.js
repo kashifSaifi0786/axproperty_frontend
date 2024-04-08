@@ -1,4 +1,9 @@
-let baseUrl = process.env.REACT_APP_BASE_URL;
+ //let baseUrl = process.env.REACT_APP_BASE_URL;
+let baseUrl = "https://axproperty-api-new.onrender.com/api/"
+// let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
+
+
+
 
 const Apis = {
   baseUrl,
@@ -52,7 +57,10 @@ const Apis = {
   todaysMeetings:  baseUrl + "meeting/getTodaysMeetings",
   getDeveloperOptions: baseUrl + "developer/getDeveloperOptions",
   remotePunch: baseUrl + "hrms/att/remotePunch",
-  getAttendance: baseUrl + "hrms/att"
+  getAttendance: baseUrl + "hrms/att",
+  hrmsRaiseIssues: baseUrl + "hrms/att/issueRaiseById",
+  getAttDetails: baseUrl + "hrms/att/getDetailsById",
+  attUpdateStatus: baseUrl + "hrms/att/updateStatusById"
   
 
   

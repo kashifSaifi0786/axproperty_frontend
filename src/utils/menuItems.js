@@ -230,7 +230,28 @@ export const HrmsStatusObj = {
   approved: "Approved",
   rejected: "Rejected",
   pending: "Pending",
-  forwarded: "Forwarded"
- 
+  forwarded: "Forwarded",
+  present: "Present",
+  absent: "Absent",
+  leave: "Leave"
  
 };
+
+export const statusColor = {
+  present: "#4ABC04",
+  new: "#FFE500",
+  absent: "#FF0000",
+  leave: "#0095FF",
+  approved: "#4ABC04",
+  pending: "#0095FF",
+  rejected: "#FF0000",
+  forwarded: "#000080",
+};
+
+export const punchType = {
+    office: "Office",
+    remote: "Remote",
+    leave: "Leave"
+}
+
+

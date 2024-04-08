@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Box, Grid, Typography } from "@mui/material";
-import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
+// import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
 import { Card } from "../../../components/HrManagements/Card";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { Link, useNavigate } from "react-router-dom";
-import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
-import { columns } from "./AllLeaveList";
+// import { columns } from "./AllLeaveList";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
+import AllLeaveList from "../../../components/HrManagements/AllLeaveList";
 
 // const columns = [
 //   {
@@ -131,7 +131,6 @@ export const AllAgentLeave = () => {
     getUsers();
   }, [paginationModel?.page]);
 
-
   return (
     <Box>
       <Box
@@ -214,7 +213,7 @@ export const AllAgentLeave = () => {
       </CustomBox>
       <Grid container rowSpacing={2} columnSpacing={2} mt={1}>
         <Grid item xs={12} sm={12} md={12}>
-        <HrBasicTable
+          {/* <HrBasicTable
             columns={columns}
             rows={rows}
             showDateFilter={false}
@@ -224,22 +223,23 @@ export const AllAgentLeave = () => {
             paginationModel={paginationModel}
             setPaginationModel={setPaginationModel}
             loading={loading}
-          />
+          /> */}
+          <AllLeaveList title={"Leave"}/>
         </Grid>
       </Grid>
     </Box>
   );
 };
 
-const More = (params) => {
-  return (
-    <>
-      <Link
-        to={`/HrManagement/leaveDetails/${params.row._id}`}
-        style={{ textDecoration: "none", color: "#FFC857" }}
-      >
-        View
-      </Link>
-    </>
-  );
-};
+// const More = (params) => {
+//   return (
+//     <>
+//       <Link
+//         to={`/HrManagement/leaveDetails/${params.row._id}`}
+//         style={{ textDecoration: "none", color: "#FFC857" }}
+//       >
+//         View
+//       </Link>
+//     </>
+//   );
+// };

@@ -6,6 +6,20 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
 import { formatTime } from "../../../utils/commonMethods";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
+import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
+import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
+import CustomTextInput from "../../../components/HrManagements/CustomInput";
+import { toast } from "react-toastify";
+import { HrmsStatusObj } from "../../../utils/menuItems";
+
+const statusColor = {
+  present: "#4ABC04",
+  absent: "#FF0000",
+  leave: "#0095FF"
+  
+};
 
 const columns = [
   {
@@ -18,8 +32,16 @@ const columns = [
   {
     field: "punchedIn",
     headerName: "Punch-In",
-    valueGetter: (params) => `${formatTime(params.row.punchedIn)}`,
-
+    valueGetter: (params) => {
+      const status = params.row.status;
+      if (status === "leave") {
+        return "Leave";
+      } else if (status === "absent") {
+        return "Absent";
+      } else {
+        return `${formatTime(params.row.punchedIn)}`;
+      }
+    },
     minWidth: 100,
     flex: 1,
   },
@@ -42,9 +64,16 @@ const columns = [
   {
     field: "status",
     headerName: "Status",
+    renderCell: (params) => {
+      const status = [params.row.status] || "";
+      return (
+        <Typography color={statusColor[status]}>
+          {HrmsStatusObj[status]}
+        </Typography>
+      );
+    },
     minWidth: 100,
     flex: 1,
-   
   },
 
   {
@@ -57,9 +86,7 @@ const columns = [
     field: "raise",
     headerName: "",
     minWidth: 100,
-    renderCell: (params) => (
-      <Link style={{ color: "#FFC857" }}>Raise-Issues</Link>
-    ),
+    renderCell: (params) => <RiaseIssues {...params} />,
     flex: 1,
   },
 
@@ -73,48 +100,8 @@ const columns = [
   },
 ];
 
-// const rows = [
-//   {
-//     id: 1,
-//     date: "1/4/2024",
-//     punch_In: "10:10 am",
-//     punch_Out: "7:00 pm",
-//     status: "Present",
-//     remark: "It is a long stablished",
-//     raise: "Raise Issues",
-//     action: "View",
-//   },
-//   {
-//     id: 2,
-//     date: "1/4/2024",
-//     punch_In: "10:10 am",
-//     punch_Out: "7:00 pm",
-//     status: "Present",
-//     remark: "It is a long stablished",
-//     raise: "Raise Issues",
-//     action: "View",
-//   },
-//   {
-//     id: 3,
-//     date: "1/4/2024",
-//     punch_In: "10:10 am",
-//     punch_Out: "7:00 pm",
-//     status: "Present",
-//     remark: "It is a long stablished",
-//     raise: "Raise Issues",
-//     action: "View",
-//   },
-//   {
-//     id: 4,
-//     date: "1/4/2024",
-//     punch_In: "10:10 am",
-//     punch_Out: "7:00 pm",
-//     status: "Present",
-//     remark: "It is a long stablished",
-//     raise: "Raise Issues",
-//     action: "View",
-//   },
-// ];
+
+
 
 export const AgentAttendence = () => {
   const [rows, setRows] = useState([]);
@@ -126,7 +113,7 @@ export const AgentAttendence = () => {
   const [rowCountState, setRowCountState] = useState(0);
 
   useEffect(() => {
-    const getUsers = async () => {
+    const getAttendance = async () => {
       setLoading(true);
       try {
         const { data } = await API_AXIOS.get(
@@ -140,7 +127,7 @@ export const AgentAttendence = () => {
       setLoading(false);
     };
 
-    getUsers();
+    getAttendance();
   }, [paginationModel?.page]);
 
   return (
@@ -167,7 +154,8 @@ export const AgentAttendence = () => {
       <HrBasicTable
         columns={columns}
         rows={rows}
-        title="March,24"
+        title={<TitleWithIcon />}
+        exportHide={false}
         getRowId={(row) => row._id}
         rowCountState={rowCountState}
         paginationModel={paginationModel}
@@ -178,15 +166,96 @@ export const AgentAttendence = () => {
   );
 };
 
+const TitleWithIcon = () => {
+  return (
+    <Box sx={{ display: "flex", alignItems: "center" }}>
+      <Typography variant="h6" component="div">
+        March,24
+      </Typography>
+      <CalendarMonthIcon sx={{ color: "black" }} />
+    </Box>
+  );
+};
+
 const More = (params) => {
+  return (
+    <Link
+      to={`/HrManagement/attendenceDetails/${params?.row?._id}`}
+      style={{ textDecoration: "none", color: "#FFC857" }}
+    >
+      View
+    </Link>
+  );
+};
+
+const RiaseIssues = (params) => {
+  const [openDialog, setOpenDialog] = useState(false);
+  const [remarks, setRemarks] = useState("")
+  const handleOpenDialog = (id) => {
+    setOpenDialog(true);
+  };
+
+  const handleCloseDialog = (id) => {
+    setOpenDialog(false);
+  };
+
+  const handleSubmit =  async(id)=>{
+    try {
+      const { data } = await API_AXIOS.post(
+        `${Apis.hrmsRaiseIssues}/${id}`, {remarks}
+      );
+
+      toast.success(data?.message)
+      
+    } catch (error) {
+      toast.error(error?.response?.data)
+      console.error("Error fetching data:", error);
+    }
+   
+  }
+
   return (
     <>
       <Link
-        to={`/HrManagement/attendenceDetails/${params.row.id}`}
-        style={{ textDecoration: "none", color: "#FFC857" }}
+        onClick={() => handleOpenDialog(params?.row?._id)}
+        style={{ color: "#FFC857", cursor: "pointer" }}
       >
-        View
+        Raise_Issues
       </Link>
+      <ConfirmDialog open={openDialog} onClose={handleCloseDialog}>
+        <Box>
+          <CommonHeader title={"Raise An Issue"}>
+            <CustomBottom
+              hoverColor={"#C10404"}
+              style={{ backgroundColor: "#C10404", gap: 10 }}
+              onClick={handleCloseDialog}
+            >
+              Cancel
+            </CustomBottom>
+          </CommonHeader>
+          <CustomTextInput
+            labelStyle={{ marginTop: "2rem" }}
+            label={"Remarks"}
+            values={remarks}
+            onChange={(e)  => setRemarks(e.target.value)}
+            placeholder={"Type Here....."}
+            multiline={2}
+            rows={3}
+          />
+          <CustomBottom
+            style={{
+              marginTop: "2rem",
+              width: "25%",
+              "@media(max-width: 600px)": {
+                width: "100%",
+              },
+            }}
+            onClick={() =>handleSubmit(params?.row?._id)}
+          >
+            Submit
+          </CustomBottom>
+        </Box>
+      </ConfirmDialog>
     </>
   );
 };

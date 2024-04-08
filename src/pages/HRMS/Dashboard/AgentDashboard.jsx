@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Grid} from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
-import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
+//import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { Link } from "react-router-dom";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
@@ -13,150 +13,66 @@ import CheckBox from "../../../components/HrManagements/CustomCheckBox";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import CheckInComponent from "../../../components/HrManagements/CheckInComponent";
-import { columns } from "../../HRMS/Leaves/AllLeaveList";
-import { formatDate } from "../../../utils/commonMethods";
+//import { columns } from "../../HRMS/Leaves/AllLeaveList";
+//import { formatDate } from "../../../utils/commonMethods";
+import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
+import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
 
-// const columns = [
+
+// const columnsOnLeave = [
 //   {
-//     field: "app_id",
-//     headerName: "App ID",
-//     minWidth: 100,
+//     field: "name",
+//     headerName: "Employee Name",
+//     minWidth: 150,
 //     flex: 1,
 //   },
+
 //   {
-//     field: "applied_date",
+//     field: "createdAt",
 //     headerName: "Applied Date",
-//     minWidth: 100,
+//     valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
+//     minWidth: 150,
 //     flex: 1,
 //   },
+//   // {
+//   //   field: "remarks",
+//   //   headerName: "Remarks",
+//   //   minWidth: 250,
+//   //   flex: 1,
+//   // },
+
 //   {
-//     field: "submited_to",
-//     headerName: "Submited To",
-//     minWidth: 100,
-//     flex: 1,
-//   },
-//   {
-//     field: "remark",
-//     headerName: "Remarks",
-//     minWidth: 100,
-//     flex: 1,
-//   },
-//   {
-//     field: "status",
-//     headerName: "Status",
-//     renderCell: (params) => {
-//       const status = params.row.status || "";
-//       return (
-//         <Typography
-//           color={
-//             status === "Approved"
-//               ? "#4ABC04"
-//               : status === "Rejected"
-//               ? "#FF0000"
-//               : "#64b5f6"
-//           }
-//         >
-//           {status}
-//         </Typography>
-//       );
-//     },
-//     minWidth: 100,
+//     field: "days",
+//     headerName: "Leave Days",
+//     minWidth: 50,
 //     flex: 1,
 //   },
 
+//   // {
+//   //   field: "status",
+//   //   headerName: "Status",
+//   //   minWidth: 50,
+//   //   renderCell: (params) => {
+//   //     const status = [params.row.status] || "";
+//   //     return (
+//   //       <Typography color={statusColor[status]}>
+//   //         {HrmsStatusObj[status]}
+//   //       </Typography>
+//   //     );
+//   //   },
+//   //   flex: 1,
+//   // },
 //   {
 //     field: "action",
 //     headerName: "Action",
 //     renderCell: (params) => <More {...params} />,
 //     sortable: false,
-//     minWidth: 80,
+//     minWidth: 50,
 //     flex: 1,
 //   },
 // ];
 
-const columnsOnLeave = [
-  {
-    field: "name",
-    headerName: "Employee Name",
-    minWidth: 150,
-    flex: 1,
-  },
 
-  {
-    field: "createdAt",
-    headerName: "Applied Date",
-    valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
-    minWidth: 150,
-    flex: 1,
-  },
-  // {
-  //   field: "remarks",
-  //   headerName: "Remarks",
-  //   minWidth: 250,
-  //   flex: 1,
-  // },
-
-  {
-    field: "days",
-    headerName: "Leave Days",
-    minWidth: 50,
-    flex: 1,
-  },
-
-  // {
-  //   field: "status",
-  //   headerName: "Status",
-  //   minWidth: 50,
-  //   renderCell: (params) => {
-  //     const status = [params.row.status] || "";
-  //     return (
-  //       <Typography color={statusColor[status]}>
-  //         {HrmsStatusObj[status]}
-  //       </Typography>
-  //     );
-  //   },
-  //   flex: 1,
-  // },
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 50,
-    flex: 1,
-  },
-];
-
-
-// const rows = [
-//   {
-//     id: 1,
-//     app_id: "002",
-//     applied_date: "10/10/10",
-//     submited_to: "manager01",
-//     remark: "Remarks",
-//     status: "Approved",
-//     action: "View",
-//   },
-//   {
-//     id: 2,
-//     app_id: "003",
-//     applied_date: "10/10/10",
-//     submited_to: "manager01",
-//     remark: "Remarks",
-//     status: "Rejected",
-//     action: "View",
-//   },
-//   {
-//     id: 3,
-//     app_id: "004",
-//     applied_date: "10/10/10",
-//     submited_to: "manager01",
-//     remark: "Remarks",
-//     status: "Rejected",
-//     action: "View",
-//   },
-// ];
 
 export const AgentDashboard = () => {
   const [openCheck, setOpenCheck] = useState({
@@ -165,10 +81,10 @@ export const AgentDashboard = () => {
   });
   const [selectedOption, setSelectedOption] = useState("Meeting");
   const [developer, setDeveloper] = useState([]);
-  const [leaves, setLeave] = useState([]);
+  //const [leaves, setLeave] = useState([]);
   const [todayMeeting, setTodayMeeting] = useState([]);
-  const [leaveData, setLeaveData] = useState([]);
-  const [rowCountState, setRowCountState] = useState(0);
+  // const [leaveData, setLeaveData] = useState([]);
+  // const [rowCountState, setRowCountState] = useState(0);
 
   const [formData, setFormData] = useState({
     meeting: "",
@@ -211,20 +127,20 @@ export const AgentDashboard = () => {
     setFormData((state) => ({ ...state, [e.target.name]: e.target.value }));
   };
 
-  useEffect(() => {
-    const getAllLeaves = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
-        setLeave(data?.data);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
+  // useEffect(() => {
+  //   const getAllLeaves = async () => {
+  //     try {
+  //       const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
+  //       setLeave(data?.data);
+  //     } catch (error) {
+  //       console.error("Error fetching data:", error);
+  //     }
       
-    };
+  //   };
 
-    getAllLeaves();
+  //   getAllLeaves();
     
-  }, []);
+  // }, []);
 
   return (
     <Box>
@@ -317,7 +233,7 @@ export const AgentDashboard = () => {
             </CustomBox>
           </Grid>
           <Grid item xs={12} md={4.5}>
-            <CustomBox style={{ border: "1px solid #cfcecb" }}>
+            {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
               <CustomGraph
                 graphTitle={"Attendence"}
                 legendPosition={"right"}
@@ -326,13 +242,14 @@ export const AgentDashboard = () => {
                 colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FFE500", "#FF0000"]}
                 series={[100, 30, 20, 40, 200]}
               />
-            </CustomBox>
+            </CustomBox> */}
+            <AttendanceGraph/>
           </Grid>
         </Grid>
       </Box>
       <Grid container rowSpacing={2} columnSpacing={2}>
         <Grid item xs={12} sm={12} md={12}>
-          <HrBasicTable
+          {/* <HrBasicTable
             columns={columns}
             rows={leaves}
             showDateFilter={false}
@@ -346,7 +263,8 @@ export const AgentDashboard = () => {
               pageSize: 10,
             }}
           
-          />
+          /> */}
+          <AllLeaveList1 title={"Leave List"}/>
         </Grid>
       </Grid>
       {/*Check in */}
@@ -415,31 +333,31 @@ export const AgentDashboard = () => {
   );
 };
 
-const More = (params) => {
-  return (
-    <Link
-      to={`/HrManagement/leaveDetails/${params.row._id}`}
-      style={{ textDecoration: "none", color: "#FFC857" }}
-    >
-      View
-    </Link>
-  );
-};
-const moreFooter = (link) => {
-  return (
-    <Link
-      style={{
-        textDecoration: "none",
-        background: "#FFC857",
-        color: "#fff",
-        padding: "3px 10px",
-        marginLeft: "auto",
-        borderRadius: 5,
-      }}
-      to={link}
-    >
-      More
-    </Link>
-  );
-};
+// const More = (params) => {
+//   return (
+//     <Link
+//       to={`/HrManagement/leaveDetails/${params.row._id}`}
+//       style={{ textDecoration: "none", color: "#FFC857" }}
+//     >
+//       View
+//     </Link>
+//   );
+// };
+// const moreFooter = (link) => {
+//   return (
+//     <Link
+//       style={{
+//         textDecoration: "none",
+//         background: "#FFC857",
+//         color: "#fff",
+//         padding: "3px 10px",
+//         marginLeft: "auto",
+//         borderRadius: 5,
+//       }}
+//       to={link}
+//     >
+//       More
+//     </Link>
+//   );
+// };
 

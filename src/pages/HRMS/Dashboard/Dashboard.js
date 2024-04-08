@@ -1,27 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import { Card } from "../../../components/HrManagements/Card";
-import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
-//import CustomGraph from "../../../components/HrManagements/CustomGraph";
-import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { Link } from "react-router-dom";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
-import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { AgentDashboard } from "./AgentDashboard";
 import { useSelector } from "react-redux";
 import { formatDate } from "../../../utils/commonMethods";
-import { HrmsStatusObj } from "../../../utils/menuItems";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { columns } from "../../HRMS/Leaves/AllLeaveList";
+import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
+import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
+import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
 
-const statusColor = {
-  approved: "#4ABC04",
-  pending: "#0095FF",
-  rejected: "#FF0000",
-  forwarded: "#000080",
-};
+
 
 const columnsOnLeave = [
   {
@@ -100,50 +92,7 @@ const columns1 = [
   },
 ];
 
-const columnsLeaveList = [
-  {
-    field: "employees_name",
-    headerName: "Employee Name",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "manager_name",
-    headerName: "Manager Name",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "applied_date",
-    headerName: "Applied Date",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "status",
-    headerName: "Status",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 80,
-    flex: 1,
-  },
-];
 
-const rows = [
-  {
-    id: 1,
-    employees_name: "employees01",
-    manager_name: "manager_name",
-    applied_Date: "abhishek",
-    action: "View",
-  },
-];
 const rows1 = [
   {
     id: 1,
@@ -153,39 +102,13 @@ const rows1 = [
   },
 ];
 
-const rowLeaveList = [
-  {
-    id: 1,
-    employees_name: "employees01",
-    manager_name: "manager_name",
-    applied_date: "applied_date",
-    status: "status",
-    action: "View",
-  },
-  {
-    id: 2,
-    employees_name: "employees01",
-    manager_name: "manager_name",
-    applied_date: "applied_date",
-    status: "status",
-    action: "View",
-  },
-  {
-    id: 3,
-    employees_name: "employees01",
-    manager_name: "manager_name",
-    applied_date: "applied_date",
-    status: "status",
-    action: "View",
-  },
-];
 
-export const HrDashboard = () => {
+
+ const HrDashboard = () => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
-  const [leaves, setLeave] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [leaveData, setLeaveData] = useState([]);
+  // const [leaveData, setLeaveData] = useState([]);
   const [rowCountState, setRowCountState] = useState(0);
 
   useEffect(() => {
@@ -195,6 +118,7 @@ export const HrDashboard = () => {
         const { data } = await API_AXIOS.get(
           `${Apis.hrmsLeave}?page=1&search=approved&today=${true}`
         );
+        console.log("data", data)
         setRows(data?.data);
         setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
       } catch (error) {
@@ -202,35 +126,33 @@ export const HrDashboard = () => {
       }
       setLoading(false);
     };
-    const getAllLeaves = async () => {
+    // const getAllLeaves = async () => {
       
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
-        setLeave(data?.data);
+    //   try {
+    //     const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
+    //     setLeave(data?.data);
        
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
+    //   } catch (error) {
+    //     console.error("Error fetching data:", error);
+    //   }
      
-    };
+    // };
 
-    getAllLeaves();
+    // getAllLeaves();
     getLeaves();
   }, []);
 
-  useEffect(() => {
-    const getLeave = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsLeaveDasbordData}`);
-        setLeaveData(data?.data);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    getLeave();
-  }, []);
-
-  
+  // useEffect(() => {
+  //   const getLeave = async () => {
+  //     try {
+  //       const { data } = await API_AXIOS.get(`${Apis.hrmsLeaveDasbordData}`);
+  //       setLeaveData(data?.data);
+  //     } catch (error) {
+  //       console.error("Error fetching data:", error);
+  //     }
+  //   };
+  //   getLeave();
+  // }, []);
 
   
 
@@ -283,7 +205,7 @@ export const HrDashboard = () => {
             <Box sx={{ marginTop: "2rem" }}>
               <Grid container rowSpacing={2} columnSpacing={2}>
                 <Grid item xs={12} md={4}>
-                  <Box
+                  {/* <Box
                     sx={{
                       boxShadow: "3px 4px 10px 0px #00000012",
                       border: "0.5px solid #d8d6d2",
@@ -312,7 +234,8 @@ export const HrDashboard = () => {
                       ]}
                       series={[100, 30, 20, 40, 10]}
                     />
-                  </Box>
+                  </Box> */}
+                  <AttendanceGraph/>
                 </Grid>
                 <Grid item xs={12} md={4}>
                   <Box
@@ -335,7 +258,7 @@ export const HrDashboard = () => {
                   </Box>
                 </Grid>
                 <Grid item xs={12}  md={4}>
-                  <Box
+                  {/* <Box
                     sx={{
                       boxShadow: "3px 4px 10px 0px #00000012",
                       border: "0.5px solid #d8d6d2",
@@ -358,7 +281,8 @@ export const HrDashboard = () => {
                       ]}
                       series={Object.values(leaveData)}
                     />
-                  </Box>
+                  </Box> */}
+                    <LeaveGraph title={"Leave"}/>
                 </Grid>
               </Grid>
             </Box>
@@ -397,7 +321,7 @@ export const HrDashboard = () => {
             </Grid>
             <Grid container rowSpacing={2} columnSpacing={2}>
               <Grid item xs={12} sm={12} md={12}>
-                <HrBasicTable
+                {/* <HrBasicTable
                   columns={columns}
                   rows={leaves}
                   showDateFilter={false}
@@ -411,7 +335,8 @@ export const HrDashboard = () => {
                     pageSize: 10,
                   }}
                   loading={loading}
-                />
+                /> */}
+                <AllLeaveList1 title={"Leave List"}/>
               </Grid>
             </Grid>
           </React.Fragment>
@@ -420,6 +345,8 @@ export const HrDashboard = () => {
     </>
   );
 };
+
+export default HrDashboard
 
 const More = (params) => {
   return (

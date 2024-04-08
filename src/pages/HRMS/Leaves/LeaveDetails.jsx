@@ -18,7 +18,7 @@ import { userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import {useSelector} from "react-redux"
 
-export const LeaveDetails = () => {
+ const LeaveDetails = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
@@ -326,3 +326,5 @@ export const LeaveDetails = () => {
     </>
   );
 };
+
+export default LeaveDetails

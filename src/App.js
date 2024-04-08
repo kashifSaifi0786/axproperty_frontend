@@ -10,26 +10,37 @@ import MainLayout from "./layouts/MainLayout";
 // import UserList from "./pages/Users/UserList";
 import "./App.css";
 import { Box } from "@mui/material";
-
+import Login from "./pages/Login";
 /*HR Management*/
 import HrmsMainLayout from "./layouts/HrmsMainLayout";
-import { HrDashboard } from "./pages/HRMS/Dashboard/Dashboard";
-import { HrAddUser } from "./pages/HRMS/Users/AddUser";
-import { Attendence } from "./pages/HRMS/Attendence/Attendence";
-
-
-//lazy loading
-import Login from "./pages/Login";
-import { User } from "./pages/HRMS/Users/User";
-import { UserDetails } from "./pages/HRMS/Users/UserDetails";
-import { UserUpdate } from "./pages/HRMS/Users/UserUpdate";
-import { AttendenceDetails } from "./pages/HRMS/Attendence/AttendenceDetails";
-import { AllLeaveList } from "./pages/HRMS/Leaves/AllLeaveList";
-import { AddLeave } from "./pages/HRMS/Leaves/AddLeave";
-import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
+//import { HrDashboard } from "./pages/HRMS/Dashboard/Dashboard";
+//import { HrAddUser } from "./pages/HRMS/Users/AddUser";
+//import { Attendence } from "./pages/HRMS/Attendence/Attendence";
+//import { User } from "./pages/HRMS/Users/User";
+//import { UserDetails } from "./pages/HRMS/Users/UserDetails";
+//import { UserUpdate } from "./pages/HRMS/Users/UserUpdate";
+//import { AttendenceDetails } from "./pages/HRMS/Attendence/AttendenceDetails";
+//import { AllLeaveList } from "./pages/HRMS/Leaves/AllLeaveList";
+//import { AddLeave } from "./pages/HRMS/Leaves/AddLeave";
+//import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
 import { UserApplication } from "./pages/HRMS/Users/UserApplication";
 
+const HrDashboard = Loadable(lazy(() => import("./pages/HRMS/Dashboard/Dashboard")));
+const HrAddUser = Loadable(lazy(() => import("./pages/HRMS/Users/AddUser")));
+const Attendence = Loadable(lazy(() => import("./pages/HRMS/Attendence/Attendence")));
+const User = Loadable(lazy(() => import("./pages/HRMS/Users/User")));
+const UserDetails = Loadable(lazy(() => import("./pages/HRMS/Users/UserDetails")));
+const UserUpdate = Loadable(lazy(() => import("./pages/HRMS/Users/UserUpdate")));
+const AttendenceDetails = Loadable(lazy(() => import("./pages/HRMS/Attendence/AttendenceDetails")));
+const AllLeaveList = Loadable(lazy(() => import("./pages/HRMS/Leaves/AllLeaveList")));
+const AddLeave = Loadable(lazy(() => import("./pages/HRMS/Leaves/AddLeave")));
+const LeaveDetails = Loadable(lazy(() => import("./pages/HRMS/Leaves/LeaveDetails")));
+
+
+
+
 // const Login = Loadable(lazy(() => import("./pages/Login")));
+
 const Forget = Loadable(lazy(() => import("./pages/Forget/ForgetPassword")));
 const Dashboard = Loadable(lazy(() => import("./pages/Dashboard")));
 const UserList = Loadable(lazy(() => import("./pages/Users/UserList")));

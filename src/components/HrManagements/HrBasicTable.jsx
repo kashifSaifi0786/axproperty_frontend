@@ -16,7 +16,7 @@ const HrBasicTable = ({
   style,
   sx,
   title,
-  exportHide,
+  exportHide= true,
   showDateFilter = true,
   searchFilter = true,
   customButtons,
@@ -128,7 +128,7 @@ const CustomToolbar = ({ title, showDateFilter, searchFilter }) => {
             </Box>
           )}
         </Box>
-        <Box sx={{ display: "flex", gap: 2, justifyContent: "end" }}>
+        <Box sx={{ display: "flex", gap: 2, justifyContent: "end", width: "80%" }}>
           {showDateFilter && <CustomDatePickerInput placeholder="From" />}
           {showDateFilter && <CustomDatePickerInput placeholder="To" />}
           {showDateFilter && <GridToolbarExport />}

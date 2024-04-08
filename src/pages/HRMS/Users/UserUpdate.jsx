@@ -12,7 +12,7 @@ import Apis from "../../../utils/apis";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-export const UserUpdate = () => {
+ const UserUpdate = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [remark, setRemark] = useState("");
@@ -159,3 +159,5 @@ export const UserUpdate = () => {
     </>
   );
 };
+
+export default UserUpdate

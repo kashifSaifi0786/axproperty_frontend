@@ -1,0 +1,125 @@
+import React, { useState, useEffect } from "react";
+import {Typography } from "@mui/material";
+import HrBasicTable from "./HrBasicTable";
+import { Link } from "react-router-dom";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import { formatDate } from "../../utils/commonMethods";
+import { HrmsStatusObj } from "../../utils/menuItems";
+
+const statusColor = {
+  approved: "#4ABC04",
+  pending: "#0095FF",
+  rejected: "#FF0000",
+  forwarded: "#000080",
+};
+
+export const columns = [
+  {
+    field: "name",
+    headerName: "Employee Name",
+    minWidth: 200,
+    flex: 1,
+  },
+
+  {
+    field: "createdAt",
+    headerName: "Applied Date",
+    valueGetter: (params) => `${formatDate(params?.row?.createdAt)}`,
+    minWidth: 150,
+    flex: 1,
+  },
+  {
+    field: "remarks",
+    headerName: "Remarks",
+    minWidth: 250,
+    flex: 1,
+  },
+
+  {
+    field: "days",
+    headerName: "Leave Days",
+    minWidth: 50,
+    flex: 1,
+  },
+
+  {
+    field: "status",
+    headerName: "Status",
+    minWidth: 50,
+    renderCell: (params) => {
+      const status = [params?.row?.status] || "";
+      return (
+        <Typography color={statusColor[status]}>
+          {HrmsStatusObj[status]}
+        </Typography>
+      );
+    },
+    flex: 1,
+  },
+  {
+    field: "action",
+    headerName: "Action",
+    renderCell: (params) => <More {...params} />,
+    sortable: false,
+    minWidth: 50,
+    flex: 1,
+  },
+];
+
+const AllLeaveList = ({title}) => {
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [paginationModel, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });
+  const [rowCountState, setRowCountState] = useState(0);
+
+  useEffect(() => {
+    const getLeave = async () => {
+      setLoading(true);
+      try {
+        const { data } = await API_AXIOS.get(
+          `${Apis.hrmsLeave}?page=${paginationModel?.page + 1}`
+        );
+        setRows(data?.data);
+        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setLoading(false);
+    };
+
+    getLeave();
+  }, [paginationModel?.page]);
+
+ 
+  return (
+    <HrBasicTable
+      style={{ marginTop: "2rem !important" }}
+      columns={columns}
+      rows={rows}
+      showDateFilter={false}
+      title={title}
+      getRowId={(row) => row._id}
+      rowCountState={rowCountState}
+      paginationModel={paginationModel}
+      setPaginationModel={setPaginationModel}
+      loading={loading}
+    />
+  );
+};
+export default AllLeaveList;
+const More = (params) => {
+  return (
+    <>
+      <Link
+        to={`/HrManagement/leaveDetails/${params.row._id}`}
+        style={{ textDecoration: "none", color: "#FFC857" }}
+      >
+        View
+      </Link>
+    </>
+  );
+};

@@ -17,7 +17,7 @@ import { userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 
-export const UserDetails = () => {
+ const UserDetails = () => {
   const navigate = useNavigate();
   const [userDetails, setUserDetails] = useState({});
   const [loading, setLoading] = useState(false);
@@ -368,3 +368,4 @@ export const UserDetails = () => {
     </>
   );
 };
+export default UserDetails

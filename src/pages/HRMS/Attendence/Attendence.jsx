@@ -1,28 +1,35 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
-import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { Grid } from "@mui/material";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
-import { Progreessbar } from "../../../components/HrManagements/ProgressBar";
 import { Card } from "../../../components/HrManagements/Card";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
-import { MoreVert } from "@mui/icons-material";
-import { Menu } from "@mui/material";
+// import { MoreVert } from "@mui/icons-material";
+// import { Menu } from "@mui/material";
 import { Link } from "react-router-dom";
-import { MenuItem } from "@mui/material";
+// import { MenuItem } from "@mui/material";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
 import { AgentAttendence } from "./AgentAttendence";
 import { useSelector } from "react-redux";
+import { API_AXIOS } from "../../../http/interceptor";
+import Apis from "../../../utils/apis";
+import { HrmsStatusObj } from "../../../utils/menuItems";
+// import { formatDate } from "../../../utils/commonMethods";
+import { punchType } from "../../../utils/menuItems";
+import { userTypes } from "../../../utils/menuItems";
+import { statusColor } from "../../../utils/menuItems";
+
+
 
 const columns = [
   {
-    field: "employees_name",
+    field: "name",
     headerName: "Employee Name",
-    minWidth: 150,
+    minWidth: 100,
     flex: 1,
   },
   {
-    field: "id",
+    field: "customId",
     headerName: "ID",
     minWidth: 50,
     flex: 1,
@@ -30,11 +37,12 @@ const columns = [
   {
     field: "role",
     headerName: "Role",
+    valueGetter: (params) => userTypes[params?.row?.role],
     minWidth: 100,
     flex: 1,
   },
   {
-    field: "email_Address",
+    field: "email",
     headerName: "Email Address",
 
     minWidth: 150,
@@ -42,20 +50,36 @@ const columns = [
   },
 
   {
-    field: "mobile_Number",
+    field: "mobile",
     headerName: "Mobile No.",
-    minWidth: 150,
+    minWidth: 100,
     flex: 1,
   },
   {
-    field: "punch_Type",
+    field: "punchedInType",
     headerName: "Punch Type",
-    minWidth: 100,
+    renderCell: (params) => {
+      const punchedInType = [params.row.punchedInType] || "";
+      return (
+        <Typography >
+          {punchType[punchedInType]}
+        </Typography>
+      );
+    },
+    minWidth: 150,
     flex: 1,
   },
   {
     field: "status",
     headerName: "Status",
+    renderCell: (params) => {
+      const status = [params.row.status] || "";
+      return (
+        <Typography color={statusColor[status]}>
+          {HrmsStatusObj[status]}
+        </Typography>
+      );
+    },
     minWidth: 50,
     flex: 1,
   },
@@ -69,61 +93,37 @@ const columns = [
   },
 ];
 
-const rows = [
-  {
-    employees_name: "employees01",
-    id: "00201",
-    role: "Manager",
-    email_Address: "sam@xyz.com",
-    mobile_Number: "+44 7300912119",
-    punch_Type: "Remote",
-    status: "Present",
-    action: "View",
-  },
-  {
-    employees_name: "employees02",
-    id: "0202",
-    role: "Manager",
-    email_Address: "sam@xyz.com",
-    mobile_Number: "+44 7300912119",
-    punch_Type: "Remote",
-    status: "Absent",
-    action: "View",
-  },
-  {
-    employees_name: "employees03",
-    id: "0320",
-    role: "Agent",
-    email_Address: "sam@xyz.com",
-    mobile_Number: "+44 7300912119",
-    punch_Type: "Remote",
-    status: "Present",
-    action: "View",
-  },
-  {
-    employees_name: "employees02",
-    id: "0202",
-    role: "Agent",
-    email_Address: "sam@xyz.com",
-    mobile_Number: "+44 7300912119",
-    punch_Type: "Remote",
-    status: "Absent",
-    action: "View",
-  },
-  {
-    employees_name: "employees03",
-    id: "0320",
-    role: "Agent",
-    email_Address: "sam@xyz.com",
-    mobile_Number: "+44 7300912119",
-    punch_Type: "Remote",
-    status: "Present",
-    action: "View",
-  },
-];
 
-export const Attendence = () => {
+
+const Attendence = () => {
   const { auth } = useSelector((state) => state.auth);
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [paginationModel, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });
+  const [rowCountState, setRowCountState] = useState(0);
+
+  useEffect(() => {
+    const getAttendance = async () => {
+      setLoading(true);
+      try {
+        const { data } = await API_AXIOS.get(
+          `${Apis.getAttendance}?page=${paginationModel?.page + 1}`
+        );
+        setRows(data?.data);
+        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setLoading(false);
+    };
+
+    getAttendance();
+  }, [paginationModel?.page]);
+
+
   return (
     <Box sx={{ width: "100%" }}>
       {auth?.role === "agent" ? (
@@ -198,20 +198,23 @@ export const Attendence = () => {
             columns={columns}
             rows={rows}
             title="Attendence"
-            getRowId={(row) => row.id}
+            getRowId={(row) => row._id}
+            rowCountState={rowCountState}
+            paginationModel={paginationModel}
+            setPaginationModel={setPaginationModel}
+            loading={loading}
           />
         </React.Fragment>
       )}
     </Box>
   );
 };
-
+export default Attendence;
 const More = (params) => {
- 
   return (
     <>
       <Link
-        to={`/HrManagement/attendenceDetails/${params.row.id}`}
+        to={`/HrManagement/attendenceDetails/${params?.row?._id}`}
         style={{ textDecoration: "none", color: "#FFC857" }}
       >
         View

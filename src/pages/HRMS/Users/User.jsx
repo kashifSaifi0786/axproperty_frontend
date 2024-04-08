@@ -3,7 +3,6 @@ import { Box, Button, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { Card } from "../../../components/HrManagements/Card";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
-import { Progreessbar } from "../../../components/HrManagements/ProgressBar";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { Menu } from "@mui/material";
 import { MoreVert } from "@mui/icons-material";
@@ -13,7 +12,7 @@ import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { statusObj, userTypes } from "../../../utils/menuItems";
+import { userTypes } from "../../../utils/menuItems";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
@@ -21,15 +20,16 @@ import { toast } from "react-toastify";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import { HrmsStatusObj } from "../../../utils/menuItems";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { statusColor } from "../../../utils/menuItems";
 
-const statusColor = {
-  new: "#FFE500",
-  pending: "#0095FF",
-  approved: "#4ABC04",
-  rejected: "#7E0404",
-};
+// const statusColor = {
+//   new: "#FFE500",
+//   pending: "#0095FF",
+//   approved: "#4ABC04",
+//   rejected: "#7E0404",
+// };
 
-export const User = () => {
+ const User = () => {
   const navigate = useNavigate();
   const [openExpired, setOpenExpired] = useState(false);
   const [expiredId, setExpiredId] = useState("");
@@ -55,6 +55,7 @@ export const User = () => {
         const { data } = await API_AXIOS.get(
           `${Apis.hrmsUser}?page=${paginationModel?.page + 1}`
         );
+        console.log("UserList", data)
         setRows(data?.data);
         setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
       } catch (error) {
@@ -228,7 +229,7 @@ export const User = () => {
                   graphTitle={"Total Employees"}
                   legendPosition={"right"}
                   pieHeight={"100%"}
-                  labels={Object?.keys(userDashboardData)}
+                  labels={Object?.keys(userDashboardData || {})}
                   colors={[
                     "#CDE7FF",
                     "#FF5733",
@@ -236,7 +237,7 @@ export const User = () => {
                     "#5733FF",
                     "#FFE500",
                   ]}
-                  series={Object?.values(userDashboardData)}
+                  series={Object?.values(userDashboardData || {})}
                 />
               </CustomBox>
             </Grid>
@@ -304,6 +305,8 @@ export const User = () => {
     </>
   );
 };
+
+export default User
 
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);

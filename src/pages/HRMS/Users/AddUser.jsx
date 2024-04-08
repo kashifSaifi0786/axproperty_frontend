@@ -10,11 +10,10 @@ import { useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import { Formik } from "formik";
 import Apis from "../../../utils/apis";
-import { HrmsAddUserSchema } from "../../../utils/validation";
 import { toast } from "react-toastify";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 
-export const HrAddUser = () => {
+ const HrAddUser = () => {
   const navigate = useNavigate();
   const [srManagerOption, setSrManagerOption] = useState([]);
   const [loading, setLoading] = useState(false)
@@ -254,3 +253,5 @@ export const HrAddUser = () => {
     </Box>
   );
 };
+
+export default HrAddUser

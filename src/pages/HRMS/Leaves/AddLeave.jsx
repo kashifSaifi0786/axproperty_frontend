@@ -18,7 +18,7 @@ import { userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import dayjs from "dayjs";
 
-export const AddLeave = () => {
+const AddLeave = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const [attachment, setAttachment] = useState([]);
@@ -173,3 +173,5 @@ export const AddLeave = () => {
     </Box>
   );
 };
+
+export default AddLeave
