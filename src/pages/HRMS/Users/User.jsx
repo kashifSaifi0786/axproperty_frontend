@@ -251,14 +251,14 @@ import { statusColor } from "../../../utils/menuItems";
             <Grid item xs={6} sm={3.5} md={2}>
               <Card
                 style={{ padding: "65px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
-                employeeNum={"09"}
+                employeeNum={userDashboardData?.leave || 0}
                 type={"Employees on Leave"}
               />
             </Grid>
             <Grid item xs={6} sm={3.5} md={2}>
               <Card
                 style={{ padding: "65px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
-                employeeNum={"09"}
+                employeeNum={userDashboardData?.absent || 0}
                 type={"Employees Absent"}
               />
             </Grid>

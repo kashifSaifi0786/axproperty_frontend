@@ -12,8 +12,7 @@ import Apis from "../../../utils/apis";
 import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
-
-
+import AbsentUser from "../../../components/HrManagements/Dashboard/AbsentUser";
 
 const columnsOnLeave = [
   {
@@ -92,24 +91,22 @@ const columns1 = [
   },
 ];
 
+// const rows1 = [
+//   {
+//     id: 1,
+//     employees_name: "employees01",
+//     manager_name: "manager_name",
+//     action: "View",
+//   },
+// ];
 
-const rows1 = [
-  {
-    id: 1,
-    employees_name: "employees01",
-    manager_name: "manager_name",
-    action: "View",
-  },
-];
-
-
-
- const HrDashboard = () => {
+const HrDashboard = () => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   // const [leaveData, setLeaveData] = useState([]);
   const [rowCountState, setRowCountState] = useState(0);
+  const [data, setData] = useState({});
 
   useEffect(() => {
     const getLeaves = async () => {
@@ -118,7 +115,7 @@ const rows1 = [
         const { data } = await API_AXIOS.get(
           `${Apis.hrmsLeave}?page=1&search=approved&today=${true}`
         );
-        console.log("data", data)
+        console.log("data", data);
         setRows(data?.data);
         setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
       } catch (error) {
@@ -127,15 +124,15 @@ const rows1 = [
       setLoading(false);
     };
     // const getAllLeaves = async () => {
-      
+
     //   try {
     //     const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
     //     setLeave(data?.data);
-       
+
     //   } catch (error) {
     //     console.error("Error fetching data:", error);
     //   }
-     
+
     // };
 
     // getAllLeaves();
@@ -154,7 +151,19 @@ const rows1 = [
   //   getLeave();
   // }, []);
 
-  
+  useEffect(() => {
+    const getDashboardData = async () => {
+      try {
+        const { data } = await API_AXIOS.get(`${Apis.hrmsDashboard}`);
+        console.log('fetch', data)
+        setData(data?.data || {});
+      } catch (err) {
+        console.log("Dashboard error", err);
+      }
+    };
+
+    getDashboardData()
+  }, []);
 
   return (
     <>
@@ -167,7 +176,7 @@ const rows1 = [
               sx={{
                 display: "flex",
                 "@media(max-width: 600px)": {
-                  justifyContent: "center"
+                  justifyContent: "center",
                 },
               }}
             >
@@ -186,19 +195,19 @@ const rows1 = [
             <Box sx={{ marginTop: "2rem" }}>
               <Grid container rowSpacing={2} columnSpacing={2}>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"44"} type={"Present Employee"} />
+                  <Card employeeNum={data?.present || '0'} type={"Present Employee"} />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"03"} type={"Employees on Leave"} />
+                  <Card employeeNum={data?.leave || '0'} type={"Employees on Leave"} />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"03"} type={"Employees Absent"} />
+                  <Card employeeNum={data?.absent || '0'} type={"Employees Absent"} />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"03"} type={"Remote Checked-in"} />
+                  <Card employeeNum={data?.remoteCheckIn || '0'} type={"Remote Checked-in"} />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"09"} type={"Leave Application"} />
+                  <Card employeeNum={data?.leaveApplications || '0'} type={"Leave Application"} />
                 </Grid>
               </Grid>
             </Box>
@@ -235,7 +244,7 @@ const rows1 = [
                       series={[100, 30, 20, 40, 10]}
                     />
                   </Box> */}
-                  <AttendanceGraph/>
+                  <AttendanceGraph />
                 </Grid>
                 <Grid item xs={12} md={4}>
                   <Box
@@ -257,7 +266,7 @@ const rows1 = [
                     />
                   </Box>
                 </Grid>
-                <Grid item xs={12}  md={4}>
+                <Grid item xs={12} md={4}>
                   {/* <Box
                     sx={{
                       boxShadow: "3px 4px 10px 0px #00000012",
@@ -282,7 +291,7 @@ const rows1 = [
                       series={Object.values(leaveData)}
                     />
                   </Box> */}
-                    <LeaveGraph title={"Leave"}/>
+                  <LeaveGraph title={"Leave"} />
                 </Grid>
               </Grid>
             </Box>
@@ -308,7 +317,8 @@ const rows1 = [
                 />
               </Grid>
               <Grid item xs={12} sm={12} md={5.5}>
-                <HrBasicTable
+                <AbsentUser />
+                {/* <HrBasicTable
                   columns={columns1}
                   rows={rows1}
                   showDateFilter={false}
@@ -316,7 +326,7 @@ const rows1 = [
                   onlyHeader={false}
                   title="Employees On Absent Todays"
                   getRowId={(row) => row.id}
-                />
+                /> */}
               </Grid>
             </Grid>
             <Grid container rowSpacing={2} columnSpacing={2}>
@@ -336,7 +346,7 @@ const rows1 = [
                   }}
                   loading={loading}
                 /> */}
-                <AllLeaveList1 title={"Leave List"}/>
+                <AllLeaveList1 title={"Leave List"} />
               </Grid>
             </Grid>
           </React.Fragment>
@@ -346,7 +356,7 @@ const rows1 = [
   );
 };
 
-export default HrDashboard
+export default HrDashboard;
 
 const More = (params) => {
   return (
@@ -359,7 +369,7 @@ const More = (params) => {
   );
 };
 
-const moreFooter = (link) => {
+export const moreFooter = (link) => {
   return (
     <Link
       style={{

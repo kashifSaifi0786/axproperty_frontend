@@ -6,63 +6,87 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { getDeveloper } from "../../store/reducers/developer";
 import LoadButton from "../../components/LoadButton";
+import { Formik } from "formik";
+import MapAuto from "../../components/MapAuto";
+import Map from "../../components/Map";
 
 const AddDeveloper = ({ id, handleClose }) => {
-  const [name, setName] = useState("");
+  const [values, setValues] = useState({
+    name: "",
+    location: "",
+    coordinates: { lat: null, lng: null },
+  });
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
-  const handleSubmit = useCallback(async () => {
-    if (!name) return;
-    setLoading(true);
-    try {
-      if (id) {
-        await API_AXIOS.post(`${Apis.developerUpdateById}/${id}`, { name });
-      } else {
-        await API_AXIOS.post(Apis.developer, { name });
-      }
-
-      dispatch(getDeveloper());
-      handleClose();
-    } catch (err) {
-      toast.error(err?.response?.data);
-    }
-    setLoading(false);
-  }, [name, dispatch, handleClose, id]);
-
   return (
-    <div>
-      <TextField
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        label="Developers Name"
-        fullWidth
-        name="clientEmail"
-        size="small"
-        sx={{ mt: 1 }}
-      />
+    <Formik
+      initialValues={values}
+      onSubmit={async (values) => {
+        if (!values.name) return;
+        setLoading(true);
+        try {
+          if (id) {
+            await API_AXIOS.post(`${Apis.developerUpdateById}/${id}`, values);
+          } else {
+            await API_AXIOS.post(Apis.developer, values);
+          }
 
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          mt: 2,
-        }}
-      >
-        <Button onClick={handleClose} variant="contained" color="primary">
-          Back
-        </Button>
-        <LoadButton
-          loading={loading}
-          onClick={handleSubmit}
-          variant="contained"
-          color="custom"
-        >
-          Submit
-        </LoadButton>
-      </Box>
-    </div>
+          dispatch(getDeveloper());
+          handleClose();
+        } catch (err) {
+          toast.error(err?.response?.data);
+        }
+        setLoading(false);
+      }}
+    >
+      {({ values, handleChange, setFieldValue, handleSubmit }) => (
+        <form onSubmit={handleSubmit}>
+          <Box sx={{ minWidth: 350, maxWidth: 400 }}>
+            <TextField
+              value={values.name}
+              onChange={handleChange}
+              label="Developers Name"
+              fullWidth
+              name="name"
+              size="small"
+              sx={{ mt: 1 }}
+            />
+
+            <Box sx={{ my: 1 }}>
+              <MapAuto
+                location={values.location}
+                setCoordinates={setFieldValue}
+                setLocation={setFieldValue}
+              />
+            </Box>
+
+            <Map coordinates={values.coordinates} height={"250px"} />
+
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                mt: 2,
+              }}
+            >
+              <Button onClick={handleClose} variant="contained" color="primary">
+                Back
+              </Button>
+              <LoadButton
+                loading={loading}
+                variant="contained"
+                color="custom"
+                type="submit"
+              >
+                Submit
+              </LoadButton>
+            </Box>
+          </Box>
+        </form>
+      )}
+    </Formik>
   );
 };
 

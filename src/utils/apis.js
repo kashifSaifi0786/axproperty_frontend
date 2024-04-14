@@ -1,9 +1,6 @@
- //let baseUrl = process.env.REACT_APP_BASE_URL;
-let baseUrl = "https://axproperty-api-new.onrender.com/api/"
+let baseUrl = process.env.REACT_APP_BASE_URL;
+// let baseUrl = "https://axproperty-api-new.onrender.com/api/"
 // let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
-
-
-
 
 const Apis = {
   baseUrl,
@@ -44,7 +41,7 @@ const Apis = {
   getTeamBySrManager: baseUrl + "hrms/user/getTeamsBySrManager",
   getAvailableRoles: baseUrl + "hrms/user/getAvailableRoles",
   hrmsLeave: baseUrl + "hrms/leave",
-  getHrmsUserDetails: baseUrl + 'hrms/user/getUserDetailsById',
+  getHrmsUserDetails: baseUrl + "hrms/user/getUserDetailsById",
   getHrmsLeaveDetails: baseUrl + "hrms/leave/getDetailsById",
   sendInvitation: baseUrl + "hrms/user/sendInvitation",
   accessUpdate: baseUrl + "hrms/user/accessUpdate",
@@ -54,25 +51,14 @@ const Apis = {
   hrmsLeaveReject: baseUrl + "hrms/leave/leaveRejectById",
   hrmsUserApprove: baseUrl + "hrms/user/approveById",
   hrmsUserDasbordData: baseUrl + "hrms/user/dashboardData",
-  todaysMeetings:  baseUrl + "meeting/getTodaysMeetings",
+  todaysMeetings: baseUrl + "meeting/getTodaysMeetings",
   getDeveloperOptions: baseUrl + "developer/getDeveloperOptions",
   remotePunch: baseUrl + "hrms/att/remotePunch",
   getAttendance: baseUrl + "hrms/att",
   hrmsRaiseIssues: baseUrl + "hrms/att/issueRaiseById",
   getAttDetails: baseUrl + "hrms/att/getDetailsById",
-  attUpdateStatus: baseUrl + "hrms/att/updateStatusById"
-  
-
-  
-  
-
-  
-
-  
-
-
-
-  
+  attUpdateStatus: baseUrl + "hrms/att/updateStatusById",
+  hrmsDashboard: baseUrl + "hrms/dashboard",
 };
 
 export default Apis;

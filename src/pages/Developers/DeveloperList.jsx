@@ -31,6 +31,12 @@ const DeveloperList = () => {
     {
       field: "name",
       headerName: "Name",
+      minWidth: 200,
+      // flex: 1,
+    },
+    {
+      field: "location",
+      headerName: "Location",
       minWidth: 180,
       flex: 1,
     },
