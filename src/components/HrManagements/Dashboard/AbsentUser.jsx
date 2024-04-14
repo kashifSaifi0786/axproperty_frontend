@@ -36,7 +36,7 @@ const AbsentUser = () => {
     setLoading(true);
     try {
       const { data } = await API_AXIOS.get(
-        `${Apis.getAttendance}?search=absent&page=1&today${true}`
+        `${Apis.getAttendance}?search=absent&page=1&today=${true}`
       );
       setData(data?.data);
     } catch (err) {

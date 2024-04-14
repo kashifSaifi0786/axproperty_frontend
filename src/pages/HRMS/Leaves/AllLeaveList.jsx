@@ -164,21 +164,21 @@ export const columns = [
               <Grid item xs={6} sm={3.5} md={2}>
                 <Card
                   style={{ padding: "62px 18px" }}
-                  employeeNum={"150"}
+                  employeeNum={leaveData?.total || 0}
                   type={"Total Employees"}
                 />
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
                 <Card
                   style={{ padding: "62px 18px" }}
-                  employeeNum={leaveData?.employeesOnLeave || 0}
+                  employeeNum={leaveData?.leave || 0}
                   type={"Employees on Leave"}
                 />
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
                 <Card
                   style={{ padding: "62px 18px" }}
-                  employeeNum={"09"}
+                  employeeNum={leaveData?.absent || 0}
                   type={"Employees Absent"}
                 />
               </Grid>

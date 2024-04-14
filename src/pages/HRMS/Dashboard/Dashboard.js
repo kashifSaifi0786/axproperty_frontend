@@ -67,39 +67,6 @@ const columnsOnLeave = [
   },
 ];
 
-const columns1 = [
-  {
-    field: "employees_name",
-    headerName: "Employee Name",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "manager_name",
-    headerName: "Manager Name",
-    minWidth: 100,
-    flex: 1,
-  },
-
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 80,
-    flex: 1,
-  },
-];
-
-// const rows1 = [
-//   {
-//     id: 1,
-//     employees_name: "employees01",
-//     manager_name: "manager_name",
-//     action: "View",
-//   },
-// ];
-
 const HrDashboard = () => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
@@ -155,14 +122,14 @@ const HrDashboard = () => {
     const getDashboardData = async () => {
       try {
         const { data } = await API_AXIOS.get(`${Apis.hrmsDashboard}`);
-        console.log('fetch', data)
+        console.log("fetch", data);
         setData(data?.data || {});
       } catch (err) {
         console.log("Dashboard error", err);
       }
     };
 
-    getDashboardData()
+    getDashboardData();
   }, []);
 
   return (
@@ -195,19 +162,34 @@ const HrDashboard = () => {
             <Box sx={{ marginTop: "2rem" }}>
               <Grid container rowSpacing={2} columnSpacing={2}>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={data?.present || '0'} type={"Present Employee"} />
+                  <Card
+                    employeeNum={data?.present || "0"}
+                    type={"Present Employee"}
+                  />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={data?.leave || '0'} type={"Employees on Leave"} />
+                  <Card
+                    employeeNum={data?.leave || "0"}
+                    type={"Employees on Leave"}
+                  />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={data?.absent || '0'} type={"Employees Absent"} />
+                  <Card
+                    employeeNum={data?.absent || "0"}
+                    type={"Employees Absent"}
+                  />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={data?.remoteCheckIn || '0'} type={"Remote Checked-in"} />
+                  <Card
+                    employeeNum={data?.remoteCheckIn || "0"}
+                    type={"Remote Checked-in"}
+                  />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={data?.leaveApplications || '0'} type={"Leave Application"} />
+                  <Card
+                    employeeNum={data?.leaveApplications || "0"}
+                    type={"Leave Application"}
+                  />
                 </Grid>
               </Grid>
             </Box>
@@ -318,15 +300,6 @@ const HrDashboard = () => {
               </Grid>
               <Grid item xs={12} sm={12} md={5.5}>
                 <AbsentUser />
-                {/* <HrBasicTable
-                  columns={columns1}
-                  rows={rows1}
-                  showDateFilter={false}
-                  searchFilter={false}
-                  onlyHeader={false}
-                  title="Employees On Absent Todays"
-                  getRowId={(row) => row.id}
-                /> */}
               </Grid>
             </Grid>
             <Grid container rowSpacing={2} columnSpacing={2}>

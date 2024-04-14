@@ -1,11 +1,10 @@
-
 import React, { useEffect, useState } from "react";
 import { Box } from "@mui/material";
 import CustomGraph from "./CustomGraph";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 
-const LeaveGraph = ({title}) => {
+const LeaveGraph = ({ title }) => {
   const [leaveData, setLeaveData] = useState([]);
 
   useEffect(() => {
@@ -34,9 +33,14 @@ const LeaveGraph = ({title}) => {
         graphTitle={title}
         pieHeight={"100%"}
         legendPosition={"right"}
-        labels={Object?.keys(leaveData || {})}
+        labels={["Total", "Approved", "Rejected", "Pending"]}
         colors={["#CDE7FF", "#4ABC04", "#FF0000", "#FFE500", "blue"]}
-        series={Object?.values(leaveData || {})}
+        series={[
+          leaveData?.totalLeaves || 0,
+          leaveData?.approved || 0,
+          leaveData?.rejected || 0,
+          leaveData?.pending | 0,
+        ]}
       />
     </Box>
   );

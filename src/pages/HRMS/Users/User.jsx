@@ -33,7 +33,7 @@ import { statusColor } from "../../../utils/menuItems";
   const navigate = useNavigate();
   const [openExpired, setOpenExpired] = useState(false);
   const [expiredId, setExpiredId] = useState("");
-  const [userDashboardData, setUserDashboardData] = useState([]);
+  const [userDashboardData, setUserDashboardData] = useState({});
 
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -229,15 +229,23 @@ import { statusColor } from "../../../utils/menuItems";
                   graphTitle={"Total Employees"}
                   legendPosition={"right"}
                   pieHeight={"100%"}
-                  labels={Object?.keys(userDashboardData || {})}
+                  // labels={Object?.keys(userDashboardData || {})}
+                  labels={['Total', 'Approved', 'Rejected', 'Pending', 'New']}
                   colors={[
                     "#CDE7FF",
-                    "#FF5733",
                     "#33FF57",
+                    "#FF5733",
                     "#5733FF",
                     "#FFE500",
                   ]}
-                  series={Object?.values(userDashboardData || {})}
+                  series={[
+                    userDashboardData?.total || 0,
+                    userDashboardData?.approved || 0,
+                    userDashboardData?.rejected || 0,
+                    userDashboardData?.pending || 0,
+                    userDashboardData?.new || 0,
+
+                  ]}
                 />
               </CustomBox>
             </Grid>
