@@ -19,13 +19,9 @@ import { AllAgentLeave } from "./AllAgentLeave";
 import { HrmsStatusObj } from "../../../utils/menuItems";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
+import { statusColor } from "../../../utils/menuItems";
 
-const statusColor = {
-  approved: "#4ABC04",
-  pending: "#0095FF",
-  rejected: "#FF0000",
-  forwarded: "#000080",
-};
+
 
 export const columns = [
   {

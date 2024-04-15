@@ -31,6 +31,8 @@ import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker
     email: "deepak12@gmail.com",
     mobile: "7084930106",
     teamName: "team",
+    joiningDate: "",
+    salary: ""
   });
 
   useEffect(() => {
@@ -108,6 +110,7 @@ import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker
         enableReinitialize
         // validationSchema={HrmsAddUserSchema}
         onSubmit={async (values) => {
+          
 
           try {
             setLoading(true)

@@ -16,9 +16,9 @@ import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
 import { userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
-import {useSelector} from "react-redux"
+import { useSelector } from "react-redux";
 
- const LeaveDetails = () => {
+const LeaveDetails = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
@@ -98,27 +98,29 @@ import {useSelector} from "react-redux"
         <BackBox onClick={handleBack} />
         <CustomBox style={{ border: "1px solid #463812" }}>
           <CommonHeader title={"Leave Details"}>
-           {auth?.role !== "agent" && <Box sx={{ display: "flex", gap: 1 }}>
-              <CustomBottom
-                onClick={() => handleToggle("openApproved")}
-                style={{ padding: "0px 15px" }}
-              >
-                Approve
-              </CustomBottom>
-              <CustomBottom
-                onClick={() => handleToggle("openRejected")}
-                hoverColor={{ background: "none", color: "#FFC857" }}
-                style={{
-                  border: "1.5px solid #FFC857",
-                  boxShadow: "none",
-                  padding: "0px 15px",
-                  background: "none",
-                  color: "#FFC857",
-                }}
-              >
-                Reject
-              </CustomBottom>
-            </Box>}
+            {auth?.role !== "agent" && (
+              <Box sx={{ display: "flex", gap: 1 }}>
+                <CustomBottom
+                  onClick={() => handleToggle("openApproved")}
+                  style={{ padding: "0px 15px" }}
+                >
+                  Approve
+                </CustomBottom>
+                <CustomBottom
+                  onClick={() => handleToggle("openRejected")}
+                  hoverColor={{ background: "none", color: "#FFC857" }}
+                  style={{
+                    border: "1.5px solid #FFC857",
+                    boxShadow: "none",
+                    padding: "0px 15px",
+                    background: "none",
+                    color: "#FFC857",
+                  }}
+                >
+                  Reject
+                </CustomBottom>
+              </Box>
+            )}
           </CommonHeader>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
@@ -207,7 +209,7 @@ import {useSelector} from "react-redux"
                             src={data || fileImage}
                             key={data}
                             alt=""
-                            style={{ width: 35, height: 35, cursor: "pointer" }}
+                            style={{ width: 35, height: 35, cursor: "pointer", borderRadius: "5px" }}
                             onClick={() => handleReviewOpen(data)}
                           ></img>
                         );
@@ -219,13 +221,20 @@ import {useSelector} from "react-redux"
           </Grid>
           {/* Image view Popup start */}
           <ConfirmDialog open={openImage} handleClose={handleReviewClose}>
-            <img src={url} alt="img" style={{ width: 300, height: 300 }} />
+            <img
+              src={url}
+              alt="img"
+              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "5px" }}
+              loading="Lazy"
+            />
           </ConfirmDialog>
           {/* Image view Popup end*/}
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-            <Grid item xs={12} md={12}>
-              <DetailsHeader heading={"Respondent Details"} />
-            </Grid>
+            {leaveDetails?.respondentDetails?.length > 0 && (
+              <Grid item xs={12} md={12}>
+                <DetailsHeader heading={"Respondent Details"} />
+              </Grid>
+            )}
             {leaveDetails?.respondentDetails?.map((data, index) => {
               return (
                 <React.Fragment key={data._id}>
@@ -313,9 +322,13 @@ import {useSelector} from "react-redux"
             rows={3}
           />
           <CustomBottom
-            style={{ marginTop: "2rem", width: "25%","@media(max-width: 600px)": {
-              width: "100%",
-            }, }}
+            style={{
+              marginTop: "2rem",
+              width: "25%",
+              "@media(max-width: 600px)": {
+                width: "100%",
+              },
+            }}
             loading={loading}
             onClick={() => handleApprovedAndReject(id, "openRejected")}
           >
@@ -327,4 +340,4 @@ import {useSelector} from "react-redux"
   );
 };
 
-export default LeaveDetails
+export default LeaveDetails;

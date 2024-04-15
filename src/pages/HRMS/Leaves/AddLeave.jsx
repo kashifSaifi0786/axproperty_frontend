@@ -21,7 +21,7 @@ import dayjs from "dayjs";
 const AddLeave = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
-  const [attachment, setAttachment] = useState([]);
+ const [attachment, setAttachment] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const [values, setValues] = useState({
@@ -35,6 +35,9 @@ const AddLeave = () => {
     // attachments: ""
     remarks: "",
   });
+
+  
+  
 
   const handleBack = () => {
     window.history.back();

@@ -10,6 +10,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import AllLeaveList from "../../../components/HrManagements/AllLeaveList";
+import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 
 // const columns = [
 //   {
@@ -155,7 +156,7 @@ export const AllAgentLeave = () => {
       <Box sx={{ marginTop: "2rem" }}>
         <Grid container rowSpacing={2} columnSpacing={3}>
           <Grid item xs={12} md={4.5}>
-            <CustomBox style={{ border: "1px solid #cfcecb" }}>
+            {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
               <CustomGraph
                 graphTitle={"Total Leaves"}
                 legendPosition={"right"}
@@ -164,7 +165,8 @@ export const AllAgentLeave = () => {
                 colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FF0000"]}
                 series={[100, 20, 40, 40]}
               />
-            </CustomBox>
+            </CustomBox> */}
+            <LeaveGraph title={"Total Leave"}/>
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
             <Box sx={{ display: "flex", flexDirection: "column", gap: "4px" }}>

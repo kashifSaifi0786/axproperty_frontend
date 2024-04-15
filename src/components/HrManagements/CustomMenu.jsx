@@ -16,8 +16,9 @@ export default function CustomMenu({ buttonLabel, children, style }) {
   };
 
   return (
-    <Typography sx={{ ...style }}>
-      <Button
+    <Box sx={{ ...style }}>
+      <Typography
+        sx={{cursor: "pointer"}}
         id="basic-button"
         aria-controls={open ? "basic-menu" : undefined}
         aria-haspopup="true"
@@ -25,7 +26,7 @@ export default function CustomMenu({ buttonLabel, children, style }) {
         onClick={handleClick}
       >
         {buttonLabel}
-      </Button>
+      </Typography>
       <Menu
         id="basic-menu"
         anchorEl={anchorEl}
@@ -44,6 +45,6 @@ export default function CustomMenu({ buttonLabel, children, style }) {
       >
         {children}
       </Menu>
-    </Typography>
+    </Box>
   );
 }

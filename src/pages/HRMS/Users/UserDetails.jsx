@@ -16,8 +16,9 @@ import Apis from "../../../utils/apis";
 import { userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
+import { formatDate } from "../../../utils/commonMethods";
 
- const UserDetails = () => {
+const UserDetails = () => {
   const navigate = useNavigate();
   const [userDetails, setUserDetails] = useState({});
   const [loading, setLoading] = useState(false);
@@ -72,20 +73,30 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
   };
 
   return (
-    <>
+    
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
         <BackBox onClick={handleGoBack} />
-        <CustomBox style={{ p:3, "@media(max-width: 600px)":{
-          p:2
-        }}}>
-          <CommonHeader title={"User Details"} style={{"@media(max-width: 600px)":{
-            fontSize: "11px"
-          }}}>
+        <CustomBox
+          style={{
+            p: 3,
+            border: "0.2px solid #463812",
+            "@media(max-width: 600px)": {
+              p: 2,
+            },
+          }}
+        >
+          <CommonHeader
+            title={"User Details"}
+            style={{
+              "@media(max-width: 600px)": {
+                fontSize: "11px",
+              },
+            }}
+          >
             <Box sx={{ display: "flex", gap: 1 }}>
               <CustomBottom
                 style={{
                   padding: "0px 15px",
-                  
                 }}
                 loading={loading}
                 onClick={() => handleApprovedAccept(id)}
@@ -101,7 +112,6 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
                   padding: "0px 15px",
                   background: "none",
                   color: "#FFC857",
-                  
                 }}
               >
                 Send For Update
@@ -146,7 +156,9 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
               <DetailsSubTitle title={"D.O.B"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.dateOfBirth || "NA"} />
+              <DetailsSubTitleName
+                name={formatDate(userDetails?.DOB) || "NA"}
+              />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Date of Joining"} />
@@ -169,13 +181,17 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
               <DetailsSubTitle title={"Current Address"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.address?.flat || "NA"} />
+              <DetailsSubTitleName
+                name={userDetails?.address?.currentAdd || "NA"}
+              />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Permanent Address"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.address?.permanent || "NA"} />
+              <DetailsSubTitleName
+                name={userDetails?.address?.permAdd || "NA"}
+              />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"City"} />
@@ -246,7 +262,7 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
             </Grid>
             <Grid item xs={6} md={8}>
               <DetailsSubTitleName
-                name={userDetails?.bankDetails?.Emergency || "NA"}
+                name={userDetails?.emergency?.egcName || "NA"}
               />
             </Grid>
             <Grid item xs={6} md={4}>
@@ -254,7 +270,7 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
             </Grid>
             <Grid item xs={6} md={8}>
               <DetailsSubTitleName
-                name={userDetails?.bankDetails?.mobile || "NA"}
+                name={userDetails?.emergency?.egcMobile || "NA"}
               />
             </Grid>
             <Grid item xs={6} md={4}>
@@ -262,10 +278,9 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
             </Grid>
             <Grid item xs={6} md={8}>
               <DetailsSubTitleName
-                name={userDetails?.bankDetails?.relation || "NA"}
+                name={userDetails?.emergency?.egcRelation || "NA"}
               />
             </Grid>
-            
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
@@ -276,7 +291,7 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
             </Grid>
             <Grid item xs={6} md={8}>
               <DetailsSubTitleName
-                name={userDetails?.bankDetails?.passportNumber || "NA"}
+                name={userDetails?.passport?.passNumber || "NA"}
               />
             </Grid>
             <Grid item xs={6} md={4}>
@@ -284,7 +299,9 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
             </Grid>
             <Grid item xs={6} md={8}>
               <DetailsSubTitleName
-                name={userDetails?.bankDetails?.issueDate || "NA"}
+                name={
+                  formatDate(userDetails?.passport?.passDateOfIssue) || "NA"
+                }
               />
             </Grid>
             <Grid item xs={6} md={4}>
@@ -292,26 +309,23 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
             </Grid>
             <Grid item xs={6} md={8}>
               <DetailsSubTitleName
-                name={userDetails?.bankDetails?.expiryDate || "NA"}
+                name={formatDate(userDetails?.passport?.passExpiry) || "NA"}
               />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Visa Type"} />
             </Grid>
             <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.bankDetails?.visaType || "NA"}
-              />
+              <DetailsSubTitleName name={userDetails?.visa?.vType || "NA"} />
             </Grid>
             <Grid item xs={6} md={4}>
               <DetailsSubTitle title={"Visa Expiry Date"} />
             </Grid>
             <Grid item xs={6} md={8}>
               <DetailsSubTitleName
-                name={userDetails?.bankDetails?.visaExpiryDate || "NA"}
+                name={formatDate(userDetails?.visa?.vExpiry) || "NA"}
               />
             </Grid>
-            
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
@@ -329,18 +343,28 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
                           <img
                             src={data || fileImage}
                             alt=""
-                            style={{ width: 35, height: 35 }}
+                            style={{ width: 35, height: 35, cursor: "pointer", borderRadius: "5px" }}
                             onClick={() => handleReviewOpen(data)}
                           ></img>
                         );
                       })
-                    : "NA"}
+                    : null}
                 </Box>
               </DetailsSubTitleName>
             </Grid>
             {/* Image view Popup start */}
             <ConfirmDialog open={openImage} handleClose={handleReviewClose}>
-              <img src={url} alt="img" style={{ width: 300, height: 300 }} />
+              <img
+                src={url}
+                alt="img"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  borderRadius: "5px"
+                }}
+               loading="lazy"
+              />
             </ConfirmDialog>
             {/* Image view Popup end*/}
             <Grid item xs={4} md={4} mt={2}>
@@ -365,7 +389,7 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
           </Grid>
         </CustomBox>
       </Box>
-    </>
+    
   );
 };
-export default UserDetails
+export default UserDetails;

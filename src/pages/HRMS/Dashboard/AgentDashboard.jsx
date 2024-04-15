@@ -12,65 +12,67 @@ import { Card } from "../../../components/HrManagements/Card";
 import CheckBox from "../../../components/HrManagements/CustomCheckBox";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import CheckInComponent from "../../../components/HrManagements/CheckInComponent";
-//import { columns } from "../../HRMS/Leaves/AllLeaveList";
-//import { formatDate } from "../../../utils/commonMethods";
+import RemotePunch from "../../../components/HrManagements/RemotePunch";
+import { columns } from "../../HRMS/Leaves/AllLeaveList";
+import { formatDate } from "../../../utils/commonMethods";
 import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
+import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
+import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
 
 
-// const columnsOnLeave = [
-//   {
-//     field: "name",
-//     headerName: "Employee Name",
-//     minWidth: 150,
-//     flex: 1,
-//   },
+const columnsOnLeave = [
+  {
+    field: "name",
+    headerName: "Employee Name",
+    minWidth: 150,
+    flex: 1,
+  },
 
-//   {
-//     field: "createdAt",
-//     headerName: "Applied Date",
-//     valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
-//     minWidth: 150,
-//     flex: 1,
-//   },
-//   // {
-//   //   field: "remarks",
-//   //   headerName: "Remarks",
-//   //   minWidth: 250,
-//   //   flex: 1,
-//   // },
+  {
+    field: "createdAt",
+    headerName: "Applied Date",
+    valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
+    minWidth: 150,
+    flex: 1,
+  },
+  // {
+  //   field: "remarks",
+  //   headerName: "Remarks",
+  //   minWidth: 250,
+  //   flex: 1,
+  // },
 
-//   {
-//     field: "days",
-//     headerName: "Leave Days",
-//     minWidth: 50,
-//     flex: 1,
-//   },
+  {
+    field: "days",
+    headerName: "Leave Days",
+    minWidth: 50,
+    flex: 1,
+  },
 
-//   // {
-//   //   field: "status",
-//   //   headerName: "Status",
-//   //   minWidth: 50,
-//   //   renderCell: (params) => {
-//   //     const status = [params.row.status] || "";
-//   //     return (
-//   //       <Typography color={statusColor[status]}>
-//   //         {HrmsStatusObj[status]}
-//   //       </Typography>
-//   //     );
-//   //   },
-//   //   flex: 1,
-//   // },
-//   {
-//     field: "action",
-//     headerName: "Action",
-//     renderCell: (params) => <More {...params} />,
-//     sortable: false,
-//     minWidth: 50,
-//     flex: 1,
-//   },
-// ];
+  // {
+  //   field: "status",
+  //   headerName: "Status",
+  //   minWidth: 50,
+  //   renderCell: (params) => {
+  //     const status = [params.row.status] || "";
+  //     return (
+  //       <Typography color={statusColor[status]}>
+  //         {HrmsStatusObj[status]}
+  //       </Typography>
+  //     );
+  //   },
+  //   flex: 1,
+  // },
+  {
+    field: "action",
+    headerName: "Action",
+    renderCell: (params) => <More {...params} />,
+    sortable: false,
+    minWidth: 50,
+    flex: 1,
+  },
+];
 
 
 
@@ -81,7 +83,7 @@ export const AgentDashboard = () => {
   });
   const [selectedOption, setSelectedOption] = useState("Meeting");
   const [developer, setDeveloper] = useState([]);
-  //const [leaves, setLeave] = useState([]);
+  // const [leaves, setLeave] = useState([]);
   const [todayMeeting, setTodayMeeting] = useState([]);
   // const [leaveData, setLeaveData] = useState([]);
   // const [rowCountState, setRowCountState] = useState(0);
@@ -264,7 +266,8 @@ export const AgentDashboard = () => {
             }}
           
           /> */}
-          <AllLeaveList1 title={"Leave List"}/>
+          <DashbordLeaveList/>
+        
         </Grid>
       </Grid>
       {/*Check in */}
@@ -278,7 +281,7 @@ export const AgentDashboard = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <CheckInComponent />
+        <RemotePunch openCheck={openCheck} />
       </ConfirmDialog>
       {/*Check Out */}
       <ConfirmDialog open={openCheck.openCheck_out}>
@@ -291,73 +294,37 @@ export const AgentDashboard = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <Box sx={{ display: "flex", gap: 10, merginTop: "1rem" }}>
-          <CheckBox
-            label={"Meeting"}
-            checked={selectedOption === "Meeting"}
-            onChange={() => handleCheckboxChange("Meeting")}
-          />
-          <CheckBox
-            label={"Developer"}
-            checked={selectedOption === "Developer"}
-            onChange={() => handleCheckboxChange("Developer")}
-          />
-        </Box>
-
-        {selectedOption === "Meeting" && (
-          <CustomSelect
-            value={formData.meeting}
-            labelStyle={{ marginTop: "1rem" }}
-            name="meeting"
-            handleChange={handleFormChange}
-            label="Select Meeting"
-            items={todayMeeting}
-          />
-        )}
-        {selectedOption === "Developer" && (
-          <CustomSelect
-            value={formData.developer}
-            labelStyle={{ marginTop: "1rem" }}
-            name="developer"
-            handleChange={handleFormChange}
-            // handleBlur={handleBlur}
-            label="Select Developer"
-            items={developer}
-          />
-        )}
-        <CustomBottom style={{ marginTop: "2rem", width: "40%" }}>
-          Submit
-        </CustomBottom>
+        <RemotePunch openCheck={openCheck} />
       </ConfirmDialog>
     </Box>
   );
 };
 
-// const More = (params) => {
-//   return (
-//     <Link
-//       to={`/HrManagement/leaveDetails/${params.row._id}`}
-//       style={{ textDecoration: "none", color: "#FFC857" }}
-//     >
-//       View
-//     </Link>
-//   );
-// };
-// const moreFooter = (link) => {
-//   return (
-//     <Link
-//       style={{
-//         textDecoration: "none",
-//         background: "#FFC857",
-//         color: "#fff",
-//         padding: "3px 10px",
-//         marginLeft: "auto",
-//         borderRadius: 5,
-//       }}
-//       to={link}
-//     >
-//       More
-//     </Link>
-//   );
-// };
+const More = (params) => {
+  return (
+    <Link
+      to={`/HrManagement/leaveDetails/${params.row._id}`}
+      style={{ textDecoration: "none", color: "#FFC857" }}
+    >
+      View
+    </Link>
+  );
+};
+const moreFooter = (link) => {
+  return (
+    <Link
+      style={{
+        textDecoration: "none",
+        background: "#FFC857",
+        color: "#fff",
+        padding: "3px 10px",
+        marginLeft: "auto",
+        borderRadius: 5,
+      }}
+      to={link}
+    >
+      More
+    </Link>
+  );
+};
 

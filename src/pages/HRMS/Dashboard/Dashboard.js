@@ -11,8 +11,9 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
-import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
-
+// import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
+// import { columns } from "../../../components/HrManagements/AllLeaveList";
+import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
 
 
 const columnsOnLeave = [
@@ -92,7 +93,6 @@ const columns1 = [
   },
 ];
 
-
 const rows1 = [
   {
     id: 1,
@@ -102,13 +102,11 @@ const rows1 = [
   },
 ];
 
-
-
- const HrDashboard = () => {
+const HrDashboard = () => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
-  // const [leaveData, setLeaveData] = useState([]);
+  //  const [leaveData, setLeaveData] = useState([]);
   const [rowCountState, setRowCountState] = useState(0);
 
   useEffect(() => {
@@ -118,7 +116,7 @@ const rows1 = [
         const { data } = await API_AXIOS.get(
           `${Apis.hrmsLeave}?page=1&search=approved&today=${true}`
         );
-        console.log("data", data)
+        console.log("data", data);
         setRows(data?.data);
         setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
       } catch (error) {
@@ -127,37 +125,27 @@ const rows1 = [
       setLoading(false);
     };
     // const getAllLeaves = async () => {
-      
+
     //   try {
     //     const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
-    //     setLeave(data?.data);
-       
+    //     setLeaveData(data?.data);
+
     //   } catch (error) {
     //     console.error("Error fetching data:", error);
     //   }
-     
+
     // };
 
     // getAllLeaves();
     getLeaves();
   }, []);
 
-  // useEffect(() => {
-  //   const getLeave = async () => {
-  //     try {
-  //       const { data } = await API_AXIOS.get(`${Apis.hrmsLeaveDasbordData}`);
-  //       setLeaveData(data?.data);
-  //     } catch (error) {
-  //       console.error("Error fetching data:", error);
-  //     }
-  //   };
-  //   getLeave();
-  // }, []);
-
   
 
+ 
+
   return (
-    <>
+    
       <Box sx={{ width: "100%" }}>
         {auth?.role === "agent" ? (
           <AgentDashboard />
@@ -167,7 +155,7 @@ const rows1 = [
               sx={{
                 display: "flex",
                 "@media(max-width: 600px)": {
-                  justifyContent: "center"
+                  justifyContent: "center",
                 },
               }}
             >
@@ -202,40 +190,12 @@ const rows1 = [
                 </Grid>
               </Grid>
             </Box>
+            
             <Box sx={{ marginTop: "2rem" }}>
               <Grid container rowSpacing={2} columnSpacing={2}>
                 <Grid item xs={12} md={4}>
-                  {/* <Box
-                    sx={{
-                      boxShadow: "3px 4px 10px 0px #00000012",
-                      border: "0.5px solid #d8d6d2",
-                      borderRadius: "10px",
-                      backgroundColor: "#FFFFFF",
-                      padding: "10px 10px",
-                    }}
-                  >
-                    <CustomGraph
-                      graphTitle={"Attendance"}
-                      pieHeight={"100%"}
-                      legendPosition={"right"}
-                      labels={[
-                        "TOTAL",
-                        "PRESENT",
-                        "ON LEAVE",
-                        "HALF DAY",
-                        "ABSENT",
-                      ]}
-                      colors={[
-                        "#CDE7FF",
-                        "#4ABC04",
-                        "#0095FF",
-                        "#FFE500",
-                        "#FF0000",
-                      ]}
-                      series={[100, 30, 20, 40, 10]}
-                    />
-                  </Box> */}
-                  <AttendanceGraph/>
+                  
+                  <AttendanceGraph />
                 </Grid>
                 <Grid item xs={12} md={4}>
                   <Box
@@ -257,32 +217,9 @@ const rows1 = [
                     />
                   </Box>
                 </Grid>
-                <Grid item xs={12}  md={4}>
-                  {/* <Box
-                    sx={{
-                      boxShadow: "3px 4px 10px 0px #00000012",
-                      border: "0.5px solid #d8d6d2",
-                      borderRadius: "10px",
-                      backgroundColor: "#FFFFFF",
-                      padding: "10px 10px",
-                    }}
-                  >
-                    <CustomGraph
-                      graphTitle={"Leaves"}
-                      pieHeight={"100%"}
-                      legendPosition={"right"}
-                      labels={Object.keys(leaveData)}
-                      colors={[
-                        "#CDE7FF",
-                        "#4ABC04",
-                        "#FF0000",
-                        "#FFE500",
-                        "blue",
-                      ]}
-                      series={Object.values(leaveData)}
-                    />
-                  </Box> */}
-                    <LeaveGraph title={"Leave"}/>
+                <Grid item xs={12} md={4}>
+                 
+                  <LeaveGraph title={"Leave"} />
                 </Grid>
               </Grid>
             </Box>
@@ -303,7 +240,6 @@ const rows1 = [
                     page: 0,
                     pageSize: 10,
                   }}
-                  // setPaginationModel={setPaginationModel}
                   loading={loading}
                 />
               </Grid>
@@ -323,7 +259,7 @@ const rows1 = [
               <Grid item xs={12} sm={12} md={12}>
                 {/* <HrBasicTable
                   columns={columns}
-                  rows={leaves}
+                  rows={leaveData}
                   showDateFilter={false}
                   onlyHeader={false}
                   title="Leave List"
@@ -336,17 +272,18 @@ const rows1 = [
                   }}
                   loading={loading}
                 /> */}
-                <AllLeaveList1 title={"Leave List"}/>
+                <DashbordLeaveList/>
+               
               </Grid>
             </Grid>
           </React.Fragment>
         )}
       </Box>
-    </>
+    
   );
 };
 
-export default HrDashboard
+export default HrDashboard;
 
 const More = (params) => {
   return (

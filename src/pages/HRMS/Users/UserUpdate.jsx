@@ -12,16 +12,15 @@ import Apis from "../../../utils/apis";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
- const UserUpdate = () => {
+const UserUpdate = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [remark, setRemark] = useState("");
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
   const id = searchParams.get("id");
-  
 
   const [isEditable, setIsEditable] = useState([]);
-  
+
   const handleCheckboxChange = (name) => {
     const updatedCheckboxes = [...isEditable];
     if (updatedCheckboxes.includes(name)) {
@@ -41,17 +40,20 @@ import { toast } from "react-toastify";
     window.history.back();
   };
 
-  const handleUserUpdateSubmit = async() => {
+  const handleUserUpdateSubmit = async () => {
     try {
-      setLoading(true)
-      const { data } = await API_AXIOS.post(`${Apis.accessUpdate}/${id}`,{isEditable, remark});
-      toast.success(data?.message)
-      navigate("/HrManagement/users")
+      setLoading(true);
+      const { data } = await API_AXIOS.post(`${Apis.accessUpdate}/${id}`, {
+        isEditable,
+        remark,
+      });
+      toast.success(data?.message);
+      navigate("/HrManagement/users");
     } catch (err) {
-      toast.error(err?.response?.data)
+      toast.error(err?.response?.data);
       console.log("err");
     }
-    setLoading(false)
+    setLoading(false);
   };
 
   return (
@@ -95,15 +97,25 @@ import { toast } from "react-toastify";
               checked={isEditable.includes("mobile")}
               onChange={() => handleCheckboxChange("mobile")}
             />
-            {/* <CheckBox
+            <CheckBox
               label={"Email Address"}
               checked={isEditable.includes("email")}
               onChange={() => handleCheckboxChange("email")}
-            /> */}
+            />
+            <CheckBox
+              label={"D.O.B"}
+              checked={isEditable.includes("DOB")}
+              onChange={() => handleCheckboxChange("DOB")}
+            />
             <CheckBox
               label={"House/Flat Address"}
-              checked={isEditable.includes("flat")}
-              onChange={() => handleCheckboxChange("flat")}
+              checked={isEditable.includes("currentAdd")}
+              onChange={() => handleCheckboxChange("currentAdd")}
+            />
+            <CheckBox
+              label={"Address Line2"}
+              checked={isEditable.includes("permAdd")}
+              onChange={() => handleCheckboxChange("permAdd")}
             />
             <CheckBox
               label={"City"}
@@ -125,20 +137,63 @@ import { toast } from "react-toastify";
               checked={isEditable.includes("addressProof")}
               onChange={() => handleCheckboxChange("addressProof")}
             />
+             
             <CheckBox
               label={"Name Of Bank"}
               checked={isEditable.includes("bankName")}
               onChange={() => handleCheckboxChange("bankName")}
             />
-            {/* <CheckBox
+            <CheckBox
               label={"Name On Bank Account"}
-              checked={selectedCheckboxes.includes("nameOnBankAccount")}
+              checked={isEditable.includes("nameOnBankAccount")}
               onChange={() => handleCheckboxChange("nameOnBankAccount")}
-            /> */}
+            />
             <CheckBox
               label={"Account No."}
               checked={isEditable.includes("accountNumber")}
               onChange={() => handleCheckboxChange("accountNumber")}
+            />
+
+
+            <CheckBox
+              label={"Emergency Contact's name"}
+              checked={isEditable.includes("egcName")}
+              onChange={() => handleCheckboxChange("egcName")}
+            />
+             <CheckBox
+              label={"Emergency Contact's Mobile Number"}
+              checked={isEditable.includes("egcMobile")}
+              onChange={() => handleCheckboxChange("egcMobile")}
+            />
+             <CheckBox
+              label={"relation"}
+              checked={isEditable.includes("egcRelation")}
+              onChange={() => handleCheckboxChange("egcRelation")}
+            />
+             <CheckBox
+              label={"Passport Number"}
+              checked={isEditable.includes("passNumber")}
+              onChange={() => handleCheckboxChange("passNumber")}
+            />
+             <CheckBox
+              label={"Issue Date"}
+              checked={isEditable.includes("passDateOfIssue")}
+              onChange={() => handleCheckboxChange("passDateOfIssue")}
+            />
+             <CheckBox
+              label={"Expiry Date"}
+              checked={isEditable.includes("passExpiry")}
+              onChange={() => handleCheckboxChange("passExpiry")}
+            />
+             <CheckBox
+              label={"Visa Type"}
+              checked={isEditable.includes("vType")}
+              onChange={() => handleCheckboxChange("vType")}
+            />
+             <CheckBox
+              label={"Visa Expity Date"}
+              checked={isEditable.includes("vExpiry")}
+              onChange={() => handleCheckboxChange("vExpiry")}
             />
           </Box>
           <CustomBottom
@@ -160,4 +215,4 @@ import { toast } from "react-toastify";
   );
 };
 
-export default UserUpdate
+export default UserUpdate;

@@ -112,7 +112,7 @@ const AttendenceDetails = () => {
                     },
                   }}
                 >
-                  (In Office)
+                  (In-office)
                 </Typography>
               </Box>
             </Box>

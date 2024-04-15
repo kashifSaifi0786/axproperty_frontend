@@ -224,7 +224,6 @@ export const bookingEntryStatusObj = {
   rejected: "Rejected",
 };
 
-
 export const HrmsStatusObj = {
   new: "New",
   approved: "Approved",
@@ -233,8 +232,8 @@ export const HrmsStatusObj = {
   forwarded: "Forwarded",
   present: "Present",
   absent: "Absent",
-  leave: "Leave"
- 
+  leave: "Leave",
+  halfDay: "Half Day",
 };
 
 export const statusColor = {
@@ -246,12 +245,11 @@ export const statusColor = {
   pending: "#0095FF",
   rejected: "#FF0000",
   forwarded: "#000080",
+  halfDay: "#FFE500",
 };
 
 export const punchType = {
-    office: "Office",
-    remote: "Remote",
-    leave: "Leave"
-}
-
-
+  office: "In-office",
+  remote: "Remote",
+  leave: "Leave",
+};

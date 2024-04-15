@@ -2,13 +2,14 @@ import { CustomBottom } from "./CustomBottom";
 import CheckBox from "./CustomCheckBox";
 import React, { useCallback, useEffect, useState } from "react";
 import { Box } from "@mui/material";
-import CustomSelect from "../../components/HrManagements/CustomSelect";
+import CustomSelect from "./CustomSelect";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
-import {toast} from "react-toastify"
+import { toast } from "react-toastify";
 
-const CheckInComponent = () => {
+const RemotePunch = ({ openCheck }) => {
   const [selected, setSelected] = useState("Meeting");
+  const [loading, setLoading] = useState(false);
   const [developer, setDeveloper] = useState([]);
   const [todayMeeting, setTodayMeeting] = useState([]);
   const [currentLocation, setCurrentLocation] = useState({});
@@ -60,20 +61,39 @@ const CheckInComponent = () => {
   }, []);
 
   const handleSubmit = async () => {
+    const punchIn = openCheck.openCheck_in === true;
+    const punchOut = openCheck.openCheck_out === true;
     try {
-      const { data } = await API_AXIOS.post(`${Apis.remotePunch}`, {...formData, selected, coor: currentLocation, type: "punchOut"});
-
+      let type;
+      if (punchIn) {
+        type = "punchIn";
+      } else if (punchOut) {
+        type = "punchOut";
+      }
+      const { data } = await API_AXIOS.post(`${Apis.remotePunch}`, {
+        ...formData,
+        selected,
+        coor: currentLocation,
+        type,
+      });
       console.log("data", data);
-      toast.success(data?.message)
-      
+      toast.success(data?.message);
     } catch (err) {
-      toast.error(err?.response?.data)
+      toast.error(err?.response?.data);
       console.log("error", err);
     }
+    // try {
+    //   const { data } = await API_AXIOS.post(`${Apis.remotePunch}`, {...formData, selected, coor: currentLocation, type: "punchOut"});
+    //   console.log("data", data);
+    //   toast.success(data?.message)
+
+    // } catch (err) {
+    //   toast.error(err?.response?.data)
+    //   console.log("error", err);
+    // }
   };
 
-  console.log("formData", formData)
- 
+  console.log("openCheck", openCheck);
 
   return (
     <React.Fragment>
@@ -120,4 +140,4 @@ const CheckInComponent = () => {
   );
 };
 
-export default CheckInComponent;
+export default RemotePunch;

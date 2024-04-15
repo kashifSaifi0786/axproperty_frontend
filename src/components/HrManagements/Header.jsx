@@ -1,13 +1,5 @@
-import React, { useState,useCallback } from "react";
-import {
-  Box,
-  Typography,
-  TextField,
-  Menu,
-  MenuItem,
-  Divider,
-  Badge,
-} from "@mui/material";
+import React, { useCallback, useEffect, useState } from "react";
+import { Box, Typography, TextField, Badge, MenuItem } from "@mui/material";
 import { InputAdornment } from "@mui/material";
 import { IconButton } from "@mui/material";
 import { useDispatch } from "react-redux";
@@ -18,43 +10,41 @@ import { useLocation, useParams, useNavigate } from "react-router-dom";
 import { logout } from "../../store/reducers/auth";
 import LogoutIcon from "@mui/icons-material/Logout";
 import CustomMenu from "./CustomMenu";
-
+import { HrmsNotification } from "./HrmsNotification";
 
 export const Header = () => {
   const location = useLocation();
   const { id } = useParams();
   const dispatch = useDispatch();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   let path = location.pathname.split("/");
   let header = path.at(-1);
   const CapitalHeader = header.charAt(0).toUpperCase() + header.slice(1);
-
-  const notificationData = [
-    {
-      type: "D",
-      messagetype: "Leave Request",
-      massage: "Lorem Ipsum is simply dummy text of the printing",
-      time: "02.0 AM",
-    },
-    {
-      type: "A",
-      messagetype: "Leave Request",
-      massage: "Lorem Ipsum is simply dummy text of the printing",
-      time: "06.0 PM",
-    },
-    {
-      type: "D",
-      messagetype: "Leave Request",
-      massage: "Lorem Ipsum is simply dummy text of the printing",
-      time: "02 AM",
-    },
-  ];
 
   const handleLogout = useCallback(() => {
     localStorage.clear();
     dispatch(logout());
     navigate("/");
   }, [dispatch, navigate]);
+
+
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop =  document.documentElement.scrollTop;
+      if (scrollTop > 0) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
     <Box
@@ -63,6 +53,10 @@ export const Header = () => {
         justifyContent: "space-between",
         alignItems: "center",
         flexGrow: 1,
+        position: 'sticky',
+        top: 0,
+        padding: 2,
+        borderBottom:  isScrolled ? " 1px solid #e4e2e0" : 'none'
       }}
     >
       {id ? (
@@ -84,9 +78,10 @@ export const Header = () => {
       <Box
         sx={{
           display: "flex",
-          gap: "10px",
+          gap: "2rem",
           alignItems: "center",
           justifyContent: "center",
+          
         }}
       >
         <Box>
@@ -122,12 +117,9 @@ export const Header = () => {
         </Box>
 
         <CustomMenu
-         style={{marginTop: "8px"}}
+          style={{ marginTop: "8px" }}
           buttonLabel={
-            // <Badge color="error" variant="dot">
-            //   <NotificationsIcon sx={{ color: "#231F20" }} />
-            // </Badge>
-            <Box sx={{ position: "relative" }}>
+            <Box sx={{ position: "relative", padding: "0px" }}>
               <NotificationsIcon sx={{ color: "#231F20" }} />
               <Badge
                 color="error"
@@ -143,96 +135,9 @@ export const Header = () => {
             </Box>
           }
         >
-          <Box
-            sx={{
-              padding: "0rem 1.5rem",
-              width: "600px",
-              textAlign: "center",
-              justifyContent: "right",
-              "@media(max-width: 600px)": {
-                width: "fit-content",
-              },
-            }}
-          >
-            <Typography
-              sx={{ color: "#463812", fontSize: "25px", fontWeight: "700" }}
-            >
-              Notification
-            </Typography>
-            <Divider sx={{ marginTop: "1rem" }}>Today</Divider>
-            {notificationData.map((data, index) => {
-              return (
-                <Box
-                  key={index}
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    border: "1px solid #A0A0A0",
-                    borderRadius: "10px",
-                    padding: 1,
-                    marginTop: "1rem",
-                    marginBottom: "1.5rem",
-                  }}
-                >
-                  <Box sx={{ display: "flex", gap: 2 }}>
-                    <Box
-                      sx={{
-                        backgroundColor: "#F9837C",
-                        padding: "20px 20px",
-                        width: 10,
-                        height: 10,
-                        borderRadius: "50%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <Typography sx={{ color: "#fff", textAlign: "center" }}>
-                        {data?.type}
-                      </Typography>
-                    </Box>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        textAlign: "left",
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          color: "#463812",
-                          fontSize: "14px",
-                          fontWeight: "700",
-                        }}
-                      >
-                        {data?.messagetype}
-                      </Typography>
-                      <Typography
-                        sx={{
-                          color: "#898989",
-                          fontSize: "13px",
-                          fontWeight: "400",
-                        }}
-                      >
-                        {data?.massage}
-                      </Typography>
-                    </Box>
-                  </Box>
-                  <Typography
-                    sx={{
-                      color: "#898989",
-                      fontSize: "10px",
-                      fontWeight: "400",
-                    }}
-                  >
-                    {data?.time}
-                  </Typography>
-                </Box>
-              );
-            })}
-          </Box>
+          <HrmsNotification />
         </CustomMenu>
-        <CustomMenu buttonLabel={<PersonIcon sx={{ color: "#231F20" }} />}>
+        <CustomMenu buttonLabel={<PersonIcon sx={{ color: "#231F20", marginTop: "5px" }} />}>
           <Box
             sx={{
               padding: "0.2rem 1rem",

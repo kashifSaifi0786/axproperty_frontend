@@ -18,6 +18,7 @@ import { HrmsStatusObj } from "../../../utils/menuItems";
 import { punchType } from "../../../utils/menuItems";
 import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
+import TotalEmp from "../../../components/HrManagements/TotalEmp";
 
 
 
@@ -30,7 +31,7 @@ const columns = [
   },
   {
     field: "customId",
-    headerName: "ID",
+    headerName: "Id",
     minWidth: 50,
     flex: 1,
   },
@@ -149,7 +150,7 @@ const Attendence = () => {
               Welcome Jason Porter!
             </Typography>
           </Box>
-          <Box sx={{ width: "100%", marginTop: "2rem" }}>
+          {/* <Box sx={{ width: "100%", marginTop: "2rem" }}>
             <Grid container rowSpacing={2} columnSpacing={4}>
               <Grid item xs={12} sm={6} md={6}>
                 <CustomBox style={{ border: "none" }}>
@@ -193,7 +194,8 @@ const Attendence = () => {
                 />
               </Grid>
             </Grid>
-          </Box>
+          </Box> */}
+          <TotalEmp/>
           <HrBasicTable
             columns={columns}
             rows={rows}

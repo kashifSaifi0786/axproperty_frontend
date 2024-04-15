@@ -10,7 +10,8 @@ import {toast} from "react-toastify"
 
 
 const AttUpdateStatus = () => {
-  const [selectedValue, setSelectedValue] = useState("status");
+  const [status, setSelectedValue] = useState("status");
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const {id} = useParams()
   const [remarks, setRemarks] = useState("")
@@ -21,35 +22,36 @@ const AttUpdateStatus = () => {
   };
 
 
-  const status = [
+  const updateStatus = [
     { value: "absent", label: "Absent" },
     { value: "present", label: "Present" },
     { value: "halfDay", label: "Half Day" },
     { value: "leave", label: "Leave" },
   ]
 
-  const handleSubmit = async() => {
-    console.log("values", selectedValue, remarks)
+  const handleSubmit = async(id) => {
     try {
-      const { data } = await API_AXIOS.post(`${Apis.attUpdateStatus}/${id}`, {selectedValue, remarks});
+      setLoading(true)
+      const { data } = await API_AXIOS.post(`${Apis.attUpdateStatus}/${id}`, {status, remarks});
       toast.success(data?.message)
       navigate("/HrManagement/attendence")
     } catch (err) {
       toast.error(err?.response?.data)
       console.log("error", err);
     }
+    setLoading(false)
   };
 
 
-
+  
   return (
     <>
       <CustomSelect
         labelStyle={{ marginTop: "1rem" }}
-        value={selectedValue}
+        value={status}
         handleChange={handleChange}
         label="Select Status"
-        items={status}
+        items={updateStatus}
       />
       <CustomTextInput
         labelStyle={{ marginTop: "2rem" }}
@@ -68,7 +70,8 @@ const AttUpdateStatus = () => {
             width: "100%",
           },
         }}
-        onClick={handleSubmit}
+        onClick={()=>handleSubmit(id)}
+        loading={loading}
       >
         Update
       </CustomBottom>

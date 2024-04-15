@@ -129,8 +129,12 @@ const CustomToolbar = ({ title, showDateFilter, searchFilter }) => {
           )}
         </Box>
         <Box sx={{ display: "flex", gap: 2, justifyContent: "end", width: "80%" }}>
-          {showDateFilter && <CustomDatePickerInput placeholder="From" />}
-          {showDateFilter && <CustomDatePickerInput placeholder="To" />}
+        {showDateFilter && (
+          <>
+            <CustomDatePickerInput placeholder="From" />
+            <CustomDatePickerInput placeholder="To" />
+          </>
+        )}
           {showDateFilter && <GridToolbarExport />}
           {searchFilter && (
             <GridToolbarQuickFilter variant="outlined" size="small"/>

@@ -13,13 +13,9 @@ import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import { toast } from "react-toastify";
 import { HrmsStatusObj } from "../../../utils/menuItems";
+import { statusColor } from "../../../utils/menuItems";
 
-const statusColor = {
-  present: "#4ABC04",
-  absent: "#FF0000",
-  leave: "#0095FF"
-  
-};
+
 
 const columns = [
   {
@@ -32,14 +28,19 @@ const columns = [
   {
     field: "punchedIn",
     headerName: "Punch-In",
-    valueGetter: (params) => {
+    renderCell: (params) => {
       const status = params.row.status;
       if (status === "leave") {
-        return "Leave";
+        return <Typography sx={{color: "#0095FF"}}>Leave</Typography>;
       } else if (status === "absent") {
-        return "Absent";
-      } else {
-        return `${formatTime(params.row.punchedIn)}`;
+        return <Typography sx={{color: "#FF0000"}}>Absent</Typography>;
+      } 
+      else if (status === "present")  {
+        return <Typography sx={{color: "#4ABC04"}}>{formatTime(params.row.punchedIn)}</Typography>;
+      }
+      else if (status === "halfDay"){
+        return <Typography sx={{color: "#4ABC04"}}>{formatTime(params.row.punchedIn)}</Typography>;
+
       }
     },
     minWidth: 100,
@@ -48,14 +49,19 @@ const columns = [
   {
     field: "punchedOut",
     headerName: "Punch-Out",
-    valueGetter: (params) => {
+    renderCell: (params) => {
       const status = params.row.status;
       if (status === "leave") {
-        return "Leave";
+        return <Typography sx={{color: "#0095FF"}}>Leave</Typography>;
       } else if (status === "absent") {
-        return "Absent";
-      } else {
-        return `${formatTime(params.row.punchedOut)}`;
+        return <Typography sx={{color: "#FF0000"}}>Absent</Typography>;
+      } 
+      else if (status === "present")  {
+        return <Typography sx={{color: "#4ABC04"}}>{formatTime(params.row.punchedOut)}</Typography>;
+      }
+      else if (status === "halfDay"){
+        return <Typography sx={{color: "#FF0000"}}>{formatTime(params.row.punchedOut)}</Typography>;
+
       }
     },
     minWidth: 100,
@@ -77,7 +83,7 @@ const columns = [
   },
 
   {
-    field: "remark",
+    field: "remarks",
     headerName: "Remark",
     minWidth: 200,
     flex: 1,
@@ -190,6 +196,7 @@ const More = (params) => {
 
 const RiaseIssues = (params) => {
   const [openDialog, setOpenDialog] = useState(false);
+  const [loading, setLoading] = useState(false)
   const [remarks, setRemarks] = useState("")
   const handleOpenDialog = (id) => {
     setOpenDialog(true);
@@ -201,16 +208,19 @@ const RiaseIssues = (params) => {
 
   const handleSubmit =  async(id)=>{
     try {
+      setLoading(true)
       const { data } = await API_AXIOS.post(
         `${Apis.hrmsRaiseIssues}/${id}`, {remarks}
       );
 
       toast.success(data?.message)
-      
+       handleCloseDialog(id)
+       window.location.reload();
     } catch (error) {
       toast.error(error?.response?.data)
       console.error("Error fetching data:", error);
     }
+    setLoading(false)
    
   }
 
@@ -251,6 +261,7 @@ const RiaseIssues = (params) => {
               },
             }}
             onClick={() =>handleSubmit(params?.row?._id)}
+            loading={loading}
           >
             Submit
           </CustomBottom>
