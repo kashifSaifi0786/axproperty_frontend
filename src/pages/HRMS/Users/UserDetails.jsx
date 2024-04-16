@@ -298,7 +298,7 @@ const UserDetails = () => {
           </Grid>
           <Grid item xs={6} md={8}>
             <DetailsSubTitleName
-              name={relationType[userDetails?.emergency?.egcRelation] || "NA"}
+              name={userDetails?.emergency?.egcRelation || "NA"}
             />
           </Grid>
         </Grid>
@@ -398,6 +398,55 @@ const UserDetails = () => {
               <Box sx={{ display: "flex", gap: 2 }}>
                 {userDetails?.bankStatements?.map((data) => {
                   console.log("data", data);
+                  return (
+                    <img
+                      src={data || fileImage}
+                      alt=""
+                      style={{
+                        width: 35,
+                        height: 35,
+                        cursor: "pointer",
+                        borderRadius: "5px",
+                      }}
+                      onClick={() => handleReviewOpen(data)}
+                    ></img>
+                  );
+                })}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          <Grid item xs={4} md={4} mt={2}>
+            <DetailsSubTitle title={"Passport File"} />
+          </Grid>
+          <Grid item xs={8} md={8} mt={2}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.passportFile?.map((data) => {
+                 
+                  return (
+                    <img
+                      src={data || fileImage}
+                      alt=""
+                      style={{
+                        width: 35,
+                        height: 35,
+                        cursor: "pointer",
+                        borderRadius: "5px",
+                      }}
+                      onClick={() => handleReviewOpen(data)}
+                    ></img>
+                  );
+                })}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          <Grid item xs={4} md={4} mt={2}>
+            <DetailsSubTitle title={"Visa File"} />
+          </Grid>
+          <Grid item xs={8} md={8} mt={2}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.visaFile?.map((data) => {
                   return (
                     <img
                       src={data || fileImage}

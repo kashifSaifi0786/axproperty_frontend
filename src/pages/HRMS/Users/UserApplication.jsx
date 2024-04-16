@@ -192,7 +192,7 @@ console.log("user", user)
           }}
         />
         <HorizontalStepper activeStep={currentStep} />
-        {currentStep === 0 && (
+        {currentStep === 0 &&  (
           <PersonalInfo onNext={handleNextStep} onPrev={handlePrevStep}  user={user}/>
         )}
         {currentStep === 1 && (

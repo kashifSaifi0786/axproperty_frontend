@@ -58,6 +58,7 @@ const Apis = {
   hrmsRaiseIssues: baseUrl + "hrms/att/issueRaiseById",
   getAttDetails: baseUrl + "hrms/att/getDetailsById",
   attUpdateStatus: baseUrl + "hrms/att/updateStatusById",
+  // Attendance Dashboard api
   hrmsDashboard: baseUrl + "hrms/dashboard",
 };
 

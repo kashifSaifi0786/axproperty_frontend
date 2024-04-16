@@ -140,10 +140,12 @@ import CustomGraph from "../../../components/HrManagements/CustomGraph";
         return (
           <>
             {params?.row?.status === "approved" ? (
-              <CheckCircleIcon
-                fontSize="20"
-                sx={{ color: "green", mx: "auto" }}
+            
+             <Box sx={{display: "flex", marginLeft: "25px"}}>
+             <CheckCircleIcon
+                sx={{ color: "green", width: "25px", height: "25px" }}
               />
+             </Box>
             ) : (
               <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
                 <Button

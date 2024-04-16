@@ -83,7 +83,7 @@ const UserUpdate = () => {
           </Typography>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
             <CheckBox
-              label={"Frist Name"}
+              label={"First Name"}
               checked={isEditable.includes("name")}
               onChange={() => handleCheckboxChange("name")}
             />

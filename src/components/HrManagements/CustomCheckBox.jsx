@@ -17,13 +17,14 @@ const BpCheckedIcon = styled(BpIcon)({
 });
 
 const CheckBox = (props) => {
-  const { label, iconStyle, labelStyle, checked, onChange, ...checkboxProps } = props;
+  const { label, iconStyle, labelStyle, checked, onChange, disabled = false,  ...checkboxProps} = props;
 
   return (
     <FormControlLabel
       control={
         <Checkbox
           {...checkboxProps}
+          disabled={disabled}
           disableRipple
           checked={checked}
           onChange={onChange}

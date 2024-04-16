@@ -147,7 +147,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             onChange={handleInputChange}
             placeholder={"Passport Number"}
             disabled={
-              user?.isFilled && !user?.isEditable?.includes("passNumber")
+               !user?.isEditable?.includes("passNumber")
             }
           />
         </Grid>
@@ -165,7 +165,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
               }))
             }
             disabled={
-              user?.isFilled && !user?.isEditable?.includes("passDateOfIssue")
+               !user?.isEditable?.includes("passDateOfIssue")
             }
           />
         </Grid>
@@ -183,7 +183,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
               }))
             }
             disabled={
-              user?.isFilled && !user?.isEditable?.includes("passExpiry")
+               !user?.isEditable?.includes("passExpiry")
             }
           />
         </Grid>
@@ -193,7 +193,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             handleChange={handleSelcted}
             label="Visa Type"
             items={visaOption}
-            disabled={user?.isFilled && !user?.isEditable?.includes("vType")}
+            disabled={ !user?.isEditable?.includes("vType")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -209,7 +209,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("vExpiry")}
+            disabled={ !user?.isEditable?.includes("vExpiry")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>

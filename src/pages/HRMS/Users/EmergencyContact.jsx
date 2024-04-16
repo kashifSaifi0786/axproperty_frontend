@@ -72,6 +72,10 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
       value: "sister",
       label: "Sister",
     },
+    {
+      value: "other",
+      label: "Other",
+    },
   ];
 
   const handleSummit = async () => {
@@ -133,7 +137,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
             value={values.emergency.egcName}
             placeholder={"Name"}
             onChange={handleInputChange}
-            disabled={user?.isFilled && !user?.isEditable?.includes("egcName")}
+            disabled={!user?.isEditable?.includes("egcName")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -144,11 +148,23 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
             placeholder={"Mobile Number"}
             onChange={handleInputChange}
             disabled={
-              user?.isFilled && !user?.isEditable?.includes("egcMobile")
+              !user?.isEditable?.includes("egcMobile")
             }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
+          <CustomTextInput
+            label={"Relation"}
+            name="emergency.egcRelation"
+            value={values.emergency.egcRelation}
+            placeholder={"Relation"}
+            onChange={handleInputChange}
+            disabled={
+               !user?.isEditable?.includes("egcRelation")
+            }
+          />
+        </Grid>
+        {/* <Grid item xs={12} sm={6} md={6}>
           <CustomSelect
             value={values.emergency.egcRelation}
             handleChange={handleSelectChange}
@@ -158,7 +174,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
               user?.isFilled && !user?.isEditable?.includes("egcRelation")
             }
           />
-        </Grid>
+        </Grid> */}
       </Grid>
       <Box sx={{ display: "flex", justifyContent: "space-between", mt: 2 }}>
         <CustomBottom

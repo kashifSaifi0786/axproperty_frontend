@@ -79,10 +79,10 @@ const AddLeave = () => {
               <Grid container rowSpacing={3} columnSpacing={4} mt={1}>
                 <Grid item xs={12} sm={6} md={6}>
                   <CustomTextInput
-                    label={"Fisrt Name"}
+                    label={"First Name"}
                     disabled
                     name={"name"}
-                    placeholder={"Frist Name"}
+                    placeholder={"First Name"}
                     value={values.name}
                     onChange={handleChange}
                   />
