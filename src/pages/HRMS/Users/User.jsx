@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button,  Card,  Grid,  Typography } from "@mui/material";
+import { Box, Button, Card, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 // import { Card } from "../../../components/HrManagements/Card";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
@@ -25,9 +25,7 @@ import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
-
-
- const User = () => {
+const User = () => {
   const navigate = useNavigate();
   const [openExpired, setOpenExpired] = useState(false);
   const [expiredId, setExpiredId] = useState("");
@@ -41,33 +39,53 @@ import CustomGraph from "../../../components/HrManagements/CustomGraph";
   });
   const [rowCountState, setRowCountState] = useState(0);
   const [remark, setRemark] = useState("");
+  const [search, setSearch] = useState("");
 
   const handleAddUser = () => {
     navigate("/HrManagement/addUser");
   };
 
-  useEffect(() => {
-    const getUsers = async () => {
-      setLoading(true);
-      try {
-        const { data } = await API_AXIOS.get(
-          `${Apis.hrmsUser}?page=${paginationModel?.page + 1}`
-        );
-        setRows(data?.data);
-        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-      setLoading(false);
-    };
+  const getUsers = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.get(
+        `${Apis.hrmsUser}`,
+        {
+          params: {
+            page: paginationModel?.page + 1,
+            search,
+          },
+        }
+      );
+      setRows(data?.data);
+      setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+    setLoading(false);
+  };
 
+  useEffect(() => {
     getUsers();
   }, [paginationModel?.page]);
+
+  useEffect(() => {
+    const myTimeout = setTimeout(getUsers, 1000);
+
+    return () => {
+      clearTimeout(myTimeout);
+    };
+  }, [search]);
 
   const handleExpired = (id) => {
     setExpiredId(id);
     setOpenExpired((prevState) => !prevState);
   };
+
+  const handleSearchChange = (v) => {
+    setSearch(v);
+    setPaginationModel(state => ({...state, page: 0}))
+  }
 
 
   const columns = [
@@ -184,22 +202,22 @@ import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
   const handleSubmit = async () => {
     try {
-      setLoading(true)
+      setLoading(true);
       const { data } = await API_AXIOS.post(
         `${Apis.sendInvitation}/${expiredId}`,
         { remark }
       );
       toast.success(data?.message);
-      setOpenExpired(false)
+      setOpenExpired(false);
       setPaginationModel({
         page: 0,
         pageSize: 10,
       });
     } catch (err) {
-      toast.error(err?.response?.date)
+      toast.error(err?.response?.date);
       console.log(err);
     }
-    setLoading(false)
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -214,13 +232,15 @@ import CustomGraph from "../../../components/HrManagements/CustomGraph";
     getUserData();
   }, []);
 
-  // console.log("userDashboardData", userDashboardData)
-
+  
   return (
     <>
-      <Box sx={{ width: "100%"}}>
-        <CommonHeader title={"Welcome Jason Porter!"} style={{  borderBottom: "none !important" }}>
-          <CustomBottom onClick={handleAddUser} style={{ width: "12%"}}>
+      <Box sx={{ width: "100%" }}>
+        <CommonHeader
+          title={"Welcome Jason Porter!"}
+          style={{ borderBottom: "none !important" }}
+        >
+          <CustomBottom onClick={handleAddUser} style={{ width: "12%" }}>
             Add User
           </CustomBottom>
         </CommonHeader>
@@ -275,7 +295,7 @@ import CustomGraph from "../../../components/HrManagements/CustomGraph";
             </Grid>
           </Grid>
         </Box> */}
-        <TotalEmp/>
+        <TotalEmp />
         <HrBasicTable
           columns={columns}
           rows={rows}
@@ -285,6 +305,7 @@ import CustomGraph from "../../../components/HrManagements/CustomGraph";
           rowCountState={rowCountState}
           paginationModel={paginationModel}
           setPaginationModel={setPaginationModel}
+          handleSearchChange={handleSearchChange}
           loading={loading}
         />
       </Box>
@@ -319,7 +340,7 @@ import CustomGraph from "../../../components/HrManagements/CustomGraph";
   );
 };
 
-export default User
+export default User;
 
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
