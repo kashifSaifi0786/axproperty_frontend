@@ -8,19 +8,34 @@ import { columns } from "../../pages/HRMS/Leaves/AllLeaveList";
 const DashbordLeaveList = () => {
   const [rowCountState, setRowCountState] = useState(0);
   const [leaves, setLeave] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
-    const getAllLeaves = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
-        setLeave(data?.data);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
+    if (search?.length === 0) getAllLeaves();
 
-    getAllLeaves();
-  }, []);
+    const myTimeout =
+      search?.length > 0 &&
+      setTimeout(async () => {
+        await getAllLeaves();
+      }, 1000);
+    return () => {
+      clearTimeout(myTimeout);
+    };
+  }, [search]);
+
+  const getAllLeaves = async () => {
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}`, {
+        params: {
+          page: 1,
+          search,
+        },
+      });
+      setLeave(data?.data);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
   return (
     <HrBasicTable
       columns={columns}
@@ -31,6 +46,7 @@ const DashbordLeaveList = () => {
       getRowId={(row) => row._id}
       rowCountState={rowCountState}
       footer={() => moreFooter("/HrManagement/leaves")}
+      handleSearchChange={setSearch}
       paginationModel={{
         page: 0,
         pageSize: 10,

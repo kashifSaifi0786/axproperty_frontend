@@ -1,4 +1,4 @@
-import { Box, Grid } from "@mui/material";
+import { Box, Grid, TextField } from "@mui/material";
 import {
   DataGrid,
   GridToolbarContainer,
@@ -16,16 +16,19 @@ const HrBasicTable = ({
   style,
   sx,
   title,
-  exportHide= true,
+  exportHide = true,
   showDateFilter = true,
   searchFilter = true,
   customButtons,
   rowCountState,
   paginationModel,
   setPaginationModel,
-  hideFooterPagination=false,
+  hideFooterPagination = false,
   loading = false,
   footer = undefined,
+  handleSearchChange,
+  setStartDate,
+  setEndDate,
   ...props
 }) => {
   return (
@@ -69,18 +72,28 @@ const HrBasicTable = ({
             showDateFilter,
             searchFilter,
             exportHide,
+            handleSearchChange,
+            setStartDate,
+            setEndDate,
           },
         }}
         slots={{
           toolbar: CustomToolbar,
-          footer
+          footer,
         }}
       />
     </CustomBox>
   );
 };
 
-const CustomToolbar = ({ title, showDateFilter, searchFilter }) => {
+const CustomToolbar = ({
+  title,
+  showDateFilter,
+  searchFilter,
+  handleSearchChange,
+  setStartDate,
+  setEndDate,
+}) => {
   return (
     <GridToolbarContainer
       sx={{
@@ -116,30 +129,51 @@ const CustomToolbar = ({ title, showDateFilter, searchFilter }) => {
         </Grid>
       </Grid> */}
 
-        <Box>
-          {title && (
-            <Box
-              sx={{
-                fontWeight: 700,
-                fontSize: { xs: "1rem", md: "1.2rem" },
-              }}
-            >
-              {title}
-            </Box>
-          )}
-        </Box>
-        <Box sx={{ display: "flex", gap: 2, justifyContent: "end", width: "80%" }}>
+      <Box>
+        {title && (
+          <Box
+            sx={{
+              fontWeight: 700,
+              fontSize: { xs: "1rem", md: "1.2rem" },
+            }}
+          >
+            {title}
+          </Box>
+        )}
+      </Box>
+      <Box
+        sx={{ display: "flex", gap: 2, justifyContent: "end", width: "80%" }}
+      >
         {showDateFilter && (
           <>
-            <CustomDatePickerInput placeholder="From" />
-            <CustomDatePickerInput placeholder="To" />
+            <CustomDatePickerInput
+              placeholder="From"
+              onChange={(v) => {
+                if (setStartDate) {
+                  setStartDate(v);
+                }
+              }}
+            />
+            <CustomDatePickerInput
+              placeholder="To"
+              onChange={(v) => {
+                if (setEndDate) {
+                  setEndDate(v);
+                }
+              }}
+            />
           </>
         )}
-          {showDateFilter && <GridToolbarExport />}
-          {searchFilter && (
+        {showDateFilter && <GridToolbarExport />}
+        <TextField
+          size="small"
+          placeholder="Search"
+          onChange={(e) => handleSearchChange(e.target.value)}
+        />
+        {/* {searchFilter && (
             <GridToolbarQuickFilter variant="outlined" size="small"/>
-          )}
-        </Box>
+          )} */}
+      </Box>
     </GridToolbarContainer>
   );
 };

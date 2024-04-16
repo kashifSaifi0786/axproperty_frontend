@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import HrBasicTable from "./HrBasicTable";
 import { Link } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
@@ -67,7 +67,7 @@ export const columns = [
   },
 ];
 
-const AllLeaveList = ({title}) => {
+const AllLeaveList = ({ title }) => {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -75,26 +75,43 @@ const AllLeaveList = ({title}) => {
     pageSize: 10,
   });
   const [rowCountState, setRowCountState] = useState(0);
+  const [search, setSearch] = useState("");
+
+  const getLeave = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}`, {
+        params: {
+          page: paginationModel?.page + 1,
+          search,
+        },
+      });
+      setRows(data?.data);
+      setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+    setLoading(false);
+  };
 
   useEffect(() => {
-    const getLeave = async () => {
-      setLoading(true);
-      try {
-        const { data } = await API_AXIOS.get(
-          `${Apis.hrmsLeave}?page=${paginationModel?.page + 1}`
-        );
-        setRows(data?.data);
-        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-      setLoading(false);
-    };
-
     getLeave();
   }, [paginationModel?.page]);
 
- 
+  useEffect(() => {
+      const myTimeout = setTimeout(async () => {
+        await getLeave();
+      }, 1000);
+      return () => {
+        clearTimeout(myTimeout);
+      };
+  }, [search]);
+
+  const handleSearch = (v) => {
+    setSearch(v);
+    setPaginationModel((state) => ({ ...state, page: 0 }));
+  };
+
   return (
     <HrBasicTable
       style={{ marginTop: "2rem !important" }}
@@ -106,6 +123,7 @@ const AllLeaveList = ({title}) => {
       rowCountState={rowCountState}
       paginationModel={paginationModel}
       setPaginationModel={setPaginationModel}
+      handleSearchChange={(v) => handleSearch(v)}
       loading={loading}
     />
   );

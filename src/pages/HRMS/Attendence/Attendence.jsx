@@ -91,31 +91,98 @@ const columns = [
 const Attendence = () => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
+  const [issueData, setIssueData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [issueLoading, setIssueLoading] = useState(false);
   const [dashboardData, setDashboardData] = useState({});
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
   });
+  const [issuePaginationModel, setIssuePaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });
   const [rowCountState, setRowCountState] = useState(0);
+  const [issueCountState, setIssueCountState] = useState(0);
+  const [attSearch, setAttSearch] = useState("");
+  const [issueSearch, setIssueSearch] = useState("");
+  const [attStartDate, setAttStartDate] = useState(null);
+  const [attEndDate, setAttEndDate] = useState(null);
+  const [issueStartDate, setIssueStartDate] = useState(null);
+  const [issueEndDate, setIssueEndDate] = useState(null);
+
+  const getAttendance = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.getAttendance}`, {
+        params: {
+          page: paginationModel?.page + 1,
+          search: attSearch,
+          startDate: attStartDate ?? "",
+          endDate: attEndDate ?? "",
+        },
+      });
+      setRows(data?.data);
+      setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+    setLoading(false);
+  };
 
   useEffect(() => {
-    const getAttendance = async () => {
-      setLoading(true);
-      try {
-        const { data } = await API_AXIOS.get(
-          `${Apis.getAttendance}?page=${paginationModel?.page + 1}`
-        );
-        setRows(data?.data);
-        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-      setLoading(false);
-    };
-
     getAttendance();
   }, [paginationModel?.page]);
+
+  useEffect(() => {
+    const myTimeout = setTimeout(getAttendance, 1000);
+
+    return () => {
+      clearTimeout(myTimeout);
+    };
+  }, [attSearch, attStartDate, attEndDate]);
+
+  const getIssueData = async () => {
+    setIssueLoading(true);
+    try {
+      const { data } = await API_AXIOS.get(
+        `${Apis.getAttendance}`,
+
+        {
+          params: {
+            page: issuePaginationModel?.page + 1,
+            issue: true,
+            search: issueSearch,
+            startDate: issueStartDate ?? "",
+            endDate: issueEndDate ?? "",
+          },
+        }
+      );
+      setIssueData(data?.data);
+      setIssueCountState((prev) => data?.pagination?.totalItem ?? prev);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+    setIssueLoading(false);
+  };
+
+  useEffect(() => {
+    getIssueData();
+  }, [issuePaginationModel?.page]);
+
+  useEffect(() => {
+    const myTimeout = setTimeout(getIssueData, 1000);
+
+    return () => {
+      clearTimeout(myTimeout);
+    };
+  }, [issueSearch, issueStartDate, issueEndDate]);
+
+  const handleSearchChange = (v, setValue, setPaginationModel) => {
+    setValue(v);
+    setPaginationModel((state) => ({ ...state, page: 0 }));
+  };
 
   const getDashboardData = async () => {
     try {
@@ -206,7 +273,8 @@ const Attendence = () => {
               </Grid>
             </Grid>
           </Box> */}
-          <TotalEmp/>
+          <TotalEmp />
+          {/* attendance */}
           <HrBasicTable
             columns={columns}
             rows={rows}
@@ -215,7 +283,36 @@ const Attendence = () => {
             rowCountState={rowCountState}
             paginationModel={paginationModel}
             setPaginationModel={setPaginationModel}
+            handleSearchChange={(v) =>
+              handleSearchChange(v, setAttSearch, setPaginationModel)
+            }
+            setStartDate={(v) =>
+              handleSearchChange(v, setAttStartDate, setPaginationModel)
+            }
+            setEndDate={(v) =>
+              handleSearchChange(v, setAttEndDate, setPaginationModel)
+            }
             loading={loading}
+          />
+          {/* issue */}
+          <HrBasicTable
+            columns={columns}
+            rows={issueData}
+            title="Issues"
+            getRowId={(row) => row._id}
+            rowCountState={issueCountState}
+            paginationModel={issuePaginationModel}
+            setPaginationModel={setIssuePaginationModel}
+            handleSearchChange={(v) =>
+              handleSearchChange(v, setIssueData, setIssuePaginationModel)
+            }
+            setStartDate={(v) =>
+              handleSearchChange(v, setIssueStartDate, setIssuePaginationModel)
+            }
+            setEndDate={(v) =>
+              handleSearchChange(v, setIssueEndDate, setIssuePaginationModel)
+            }
+            loading={issueLoading}
           />
         </React.Fragment>
       )}
