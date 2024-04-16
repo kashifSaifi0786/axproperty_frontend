@@ -177,7 +177,7 @@ export const UserApplication = () => {
   }, [id]);
 
 
-
+console.log("user", user)
 
 
   return (

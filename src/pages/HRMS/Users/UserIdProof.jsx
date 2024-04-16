@@ -1,4 +1,4 @@
-import React, {useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Grid, Typography } from "@mui/material";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
@@ -9,29 +9,44 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { API_AXIOS_MULTIPART } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { toast } from "react-toastify";
-import dayjs from "dayjs"
-
+import dayjs from "dayjs";
+import CustomFileInput from "../../../components/HrManagements/CustomFileInput";
 
 const UserIdProof = ({ onNext, onPrev, user }) => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-   const id = searchParams.get("id");
+  const id = searchParams.get("id");
   const [loading, setLoading] = useState(false);
-   const token = searchParams.get("token");
+  const token = searchParams.get("token");
+  const [passportFile, setPassportFile] = useState([])
+  const [visaFile, setVisaFile] = useState([])
+
 
   const [values, setValues] = useState({
     passport: {
-      passNumber:  user?.passport?.passNumber  || "",
-      passDateOfIssue: dayjs(user?.passport?.passDateOfIssue) || "",
-      passExpiry:  dayjs(user?.passport?.passExpiry) || "",
+      passNumber: "",
+      passDateOfIssue: "",
+      passExpiry: "",
     },
     visa: {
-      vType:  user?.visa?.vType || "",
-      vExpiry: dayjs(user?.visa?.vExpiry) || "",
+      vType: "",
+      vExpiry: "",
     },
   });
 
-  
+  useEffect(() => {
+    setValues((state) => ({
+      passport: {
+        passNumber: user?.passport?.passNumber || "",
+        passDateOfIssue: dayjs(user?.passport?.passDateOfIssue) || "",
+        passExpiry: dayjs(user?.passport?.passExpiry) || "",
+      },
+      visa: {
+        vType: user?.visa?.vType || "",
+        vExpiry: dayjs(user?.visa?.vExpiry) || "",
+      },
+    }));
+  }, [user]);
 
   const handleSelcted = (event) => {
     const selectedVisa = event.target.value;
@@ -43,8 +58,6 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
       },
     }));
   };
-
-  
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -58,11 +71,13 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
     }));
   };
 
+  const visaOption = [
+    { value: "visit", label: "Visit" },
+    { value: "employment", label: "Employment" },
+    { value: "sponsor", label: "Sponsor" },
+  ];
 
-  const visaOption = [{ value: "visa", label: "Visa" }];
-
-
-  const handleSummit =  async() => {
+  const handleSummit = async () => {
     try {
       const userIdData = {};
       user?.isEditable?.forEach((el) => {
@@ -85,22 +100,31 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
       const formData = new FormData();
       formData.append("data", JSON.stringify(userIdData));
       formData.append("token", token);
-     
+      const passportFileArr = Object?.values(passportFile) || [];
+      const visaFileArr =  Object?.values(visaFile) || [];
+
+
+      passportFileArr?.forEach((passport) => {
+        formData.append("passportFile", passport);
+      });
+      visaFileArr?.forEach((visa) => {
+        formData.append("visaFile", visa);
+      });
+
       setLoading(true);
       const { data } = await API_AXIOS_MULTIPART.post(
-        `${Apis.updateUser}/${id}`, formData
+        `${Apis.updateUser}/${id}`,
+        formData
       );
       toast.success(data.message);
-      navigate("/dashboard")
+      navigate("/dashboard");
     } catch (err) {
       console.log(err);
       toast.error(err.response.data);
     }
-    setLoading(false)
+    setLoading(false);
   };
 
-  
- 
   return (
     <>
       <Grid container rowSpacing={4} columnSpacing={4} mt={4}>
@@ -117,12 +141,14 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
           <CustomTextInput
-            label={"Passport passNumber"}
+            label={"Passport Number"}
             name="passport.passNumber"
             value={values.passport.passNumber}
             onChange={handleInputChange}
             placeholder={"Passport Number"}
-             disabled={user?.isFilled && !user?.isEditable?.includes("passNumber")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("passNumber")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -138,7 +164,9 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("passDateOfIssue")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("passDateOfIssue")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -154,7 +182,9 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("passExpiry")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("passExpiry")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -179,7 +209,33 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-             disabled={user?.isFilled && !user?.isEditable?.includes("vExpiry")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("vExpiry")}
+          />
+        </Grid>
+        <Grid item xs={12} sm={6} md={6}>
+          <CustomFileInput
+            label={"PassPort"}
+            file="passportFile"
+            onChange={(e) => {
+              setPassportFile(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
+          />
+        </Grid>
+        <Grid item xs={12} sm={6} md={6}>
+          <CustomFileInput
+            label={"Visa"}
+            file="visaFile"
+            onChange={(e) => {
+              setVisaFile(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
           />
         </Grid>
       </Grid>
@@ -224,7 +280,3 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
 };
 
 export default UserIdProof;
-
-
-
-

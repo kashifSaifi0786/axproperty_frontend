@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button,  Typography } from "@mui/material";
+import { Box, Button,  Card,  Grid,  Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 // import { Card } from "../../../components/HrManagements/Card";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
@@ -22,6 +22,8 @@ import { HrmsStatusObj } from "../../../utils/menuItems";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { statusColor } from "../../../utils/menuItems";
 import TotalEmp from "../../../components/HrManagements/TotalEmp";
+import { CustomBox } from "../../../components/HrManagements/CustomBox";
+import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
 
 
@@ -29,8 +31,7 @@ import TotalEmp from "../../../components/HrManagements/TotalEmp";
   const navigate = useNavigate();
   const [openExpired, setOpenExpired] = useState(false);
   const [expiredId, setExpiredId] = useState("");
- 
-  // const [userDashboardData, setUserDashboardData] = useState([]);
+  const [userDashboardData, setUserDashboardData] = useState({});
 
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -199,17 +200,17 @@ import TotalEmp from "../../../components/HrManagements/TotalEmp";
     setLoading(false)
   };
 
-  // useEffect(() => {
-  //   const getUserData = async () => {
-  //     try {
-  //       const { data } = await API_AXIOS.get(`${Apis.hrmsUserDasbordData}`);
-  //       setUserDashboardData(data?.data);
-  //     } catch (error) {
-  //       console.error("Error fetching data:", error);
-  //     }
-  //   };
-  //   getUserData();
-  // }, []);
+  useEffect(() => {
+    const getUserData = async () => {
+      try {
+        const { data } = await API_AXIOS.get(`${Apis.hrmsUserDasbordData}`);
+        setUserDashboardData(data?.data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+    getUserData();
+  }, []);
 
   // console.log("userDashboardData", userDashboardData)
 
@@ -221,6 +222,57 @@ import TotalEmp from "../../../components/HrManagements/TotalEmp";
             Add User
           </CustomBottom>
         </CommonHeader>
+        {/* <Box sx={{ width: "100%", marginTop: "2rem" }}>
+          <Grid container rowSpacing={2} columnSpacing={4}>
+            <Grid item xs={12} sm={6} md={6}>
+              <CustomBox style={{ border: "none" }}>
+                <CustomGraph
+                  graphTitle={"Total Employees"}
+                  legendPosition={"right"}
+                  pieHeight={"100%"}
+                  // labels={Object?.keys(userDashboardData || {})}
+                  labels={['Total', 'Approved', 'Rejected', 'Pending', 'New']}
+                  colors={[
+                    "#CDE7FF",
+                    "#33FF57",
+                    "#FF5733",
+                    "#5733FF",
+                    "#FFE500",
+                  ]}
+                  series={[
+                    userDashboardData?.total || 0,
+                    userDashboardData?.approved || 0,
+                    userDashboardData?.rejected || 0,
+                    userDashboardData?.pending || 0,
+                    userDashboardData?.new || 0,
+
+                  ]}
+                />
+              </CustomBox>
+            </Grid>
+            <Grid item xs={6} sm={3.5} md={2}>
+              <Card
+                style={{ padding: "65px 32px", "@media(max-width: 600px)": {padding: "30px 32px"} }}
+                employeeNum={userDashboardData?.total || 0}
+                type={"Total Employees"}
+              />
+            </Grid>
+            <Grid item xs={6} sm={3.5} md={2}>
+              <Card
+                style={{ padding: "65px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
+                employeeNum={userDashboardData?.leave || 0}
+                type={"Employees on Leave"}
+              />
+            </Grid>
+            <Grid item xs={6} sm={3.5} md={2}>
+              <Card
+                style={{ padding: "65px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
+                employeeNum={userDashboardData?.absent || 0}
+                type={"Employees Absent"}
+              />
+            </Grid>
+          </Grid>
+        </Box> */}
         <TotalEmp/>
         <HrBasicTable
           columns={columns}

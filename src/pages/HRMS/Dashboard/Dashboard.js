@@ -13,8 +13,7 @@ import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 // import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
 // import { columns } from "../../../components/HrManagements/AllLeaveList";
-import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
-
+import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";import AbsentUser from "../../../components/HrManagements/Dashboard/AbsentUser";
 
 const columnsOnLeave = [
   {
@@ -69,45 +68,13 @@ const columnsOnLeave = [
   },
 ];
 
-const columns1 = [
-  {
-    field: "employees_name",
-    headerName: "Employee Name",
-    minWidth: 100,
-    flex: 1,
-  },
-  {
-    field: "manager_name",
-    headerName: "Manager Name",
-    minWidth: 100,
-    flex: 1,
-  },
-
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 80,
-    flex: 1,
-  },
-];
-
-const rows1 = [
-  {
-    id: 1,
-    employees_name: "employees01",
-    manager_name: "manager_name",
-    action: "View",
-  },
-];
-
 const HrDashboard = () => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   //  const [leaveData, setLeaveData] = useState([]);
   const [rowCountState, setRowCountState] = useState(0);
+  const [data, setData] = useState({});
 
   useEffect(() => {
     const getLeaves = async () => {
@@ -116,7 +83,7 @@ const HrDashboard = () => {
         const { data } = await API_AXIOS.get(
           `${Apis.hrmsLeave}?page=1&search=approved&today=${true}`
         );
-        console.log("data", data);
+        console.log("data", data);;
         setRows(data?.data);
         setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
       } catch (error) {
@@ -126,6 +93,7 @@ const HrDashboard = () => {
     };
     // const getAllLeaves = async () => {
 
+
     //   try {
     //     const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
     //     setLeaveData(data?.data);
@@ -133,6 +101,7 @@ const HrDashboard = () => {
     //   } catch (error) {
     //     console.error("Error fetching data:", error);
     //   }
+
 
     // };
 
@@ -142,7 +111,19 @@ const HrDashboard = () => {
 
   
 
- 
+  useEffect(() => {
+    const getDashboardData = async () => {
+      try {
+        const { data } = await API_AXIOS.get(`${Apis.hrmsDashboard}`);
+        console.log("fetch", data);
+        setData(data?.data || {});
+      } catch (err) {
+        console.log("Dashboard error", err);
+      }
+    };
+
+    getDashboardData();
+  }, []);
 
   return (
     
@@ -174,19 +155,34 @@ const HrDashboard = () => {
             <Box sx={{ marginTop: "2rem" }}>
               <Grid container rowSpacing={2} columnSpacing={2}>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"44"} type={"Present Employee"} />
+                  <Card
+                    employeeNum={data?.present || "0"}
+                    type={"Present Employee"}
+                  />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"03"} type={"Employees on Leave"} />
+                  <Card
+                    employeeNum={data?.leave || "0"}
+                    type={"Employees on Leave"}
+                  />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"03"} type={"Employees Absent"} />
+                  <Card
+                    employeeNum={data?.absent || "0"}
+                    type={"Employees Absent"}
+                  />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"03"} type={"Remote Checked-in"} />
+                  <Card
+                    employeeNum={data?.remoteCheckIn || "0"}
+                    type={"Remote Checked-in"}
+                  />
                 </Grid>
                 <Grid item xs={6} sm={3} md={2.4}>
-                  <Card employeeNum={"09"} type={"Leave Application"} />
+                  <Card
+                    employeeNum={data?.leaveApplications || "0"}
+                    type={"Leave Application"}
+                  />
                 </Grid>
               </Grid>
             </Box>
@@ -244,15 +240,7 @@ const HrDashboard = () => {
                 />
               </Grid>
               <Grid item xs={12} sm={12} md={5.5}>
-                <HrBasicTable
-                  columns={columns1}
-                  rows={rows1}
-                  showDateFilter={false}
-                  searchFilter={false}
-                  onlyHeader={false}
-                  title="Employees On Absent Todays"
-                  getRowId={(row) => row.id}
-                />
+                <AbsentUser />
               </Grid>
             </Grid>
             <Grid container rowSpacing={2} columnSpacing={2}>
@@ -296,7 +284,7 @@ const More = (params) => {
   );
 };
 
-const moreFooter = (link) => {
+export const moreFooter = (link) => {
   return (
     <Link
       style={{

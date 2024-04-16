@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
@@ -15,11 +15,22 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
   const token = searchParams.get("token");
   const [values, setValues] = useState({
     emergency: {
-      egcMobile: user?.emergency?.egcMobile || "",
-      egcName: user?.emergency?.egcName || "",
-      egcRelation: user?.emergency?.egcRelation || "",
+      egcMobile:  "",
+      egcName:  "",
+      egcRelation:  "",
     },
   });
+
+  useEffect(()=>{
+    setValues((state) => ({
+      emergency: {
+        egcMobile: user?.emergency?.egcMobile || "",
+        egcName: user?.emergency?.egcName || "",
+        egcRelation: user?.emergency?.egcRelation || "",
+      },
+    }));
+
+  }, [user])
 
   const handleSelectChange = (event) => {
     const selectedRelation = event.target.value;
@@ -44,12 +55,26 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
     }));
   };
 
-  const relationOption = [{ value: "relation", label: "Relation" }];
+  const relationOption = [
+    {
+      value: "father",
+      label: "Father",
+    },
+    {
+      value: "mother",
+      label: "Mother",
+    },
+    {
+      value: "brother",
+      label: "Brother",
+    },
+    {
+      value: "sister",
+      label: "Sister",
+    },
+  ];
 
- 
-
-  const handleSummit = async() => {
-    
+  const handleSummit = async () => {
     try {
       const emergencyData = {};
       user?.isEditable?.forEach((el) => {
@@ -79,9 +104,8 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
         formData
       );
 
-      onNext()
+      onNext();
     } catch (err) {
-      
       console.log(err);
       toast.error(err.response.data);
     }
@@ -181,4 +205,3 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
 };
 
 export default EmergencyContact;
-

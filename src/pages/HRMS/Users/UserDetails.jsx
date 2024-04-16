@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Box } from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
@@ -13,7 +13,7 @@ import fileImage from "../../../assets/fileImage.svg";
 import { useParams } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { userTypes } from "../../../utils/menuItems";
+import { relationType, userTypes, visaType } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
@@ -62,334 +62,362 @@ const UserDetails = () => {
     setLoading(false);
   };
 
-  const handleReviewClose = () => {
+  const handleReviewClose = useCallback(() => {
     setOpenImage(false);
     setUrl("");
-  };
+  }, []);
 
-  const handleReviewOpen = (url) => {
+  const handleReviewOpen = useCallback((url) => {
     setUrl(url);
     setOpenImage(true);
-  };
+  }, []);
 
   return (
-    
-      <Box sx={{ width: "100%", marginTop: "1rem" }}>
-        <BackBox onClick={handleGoBack} />
-        <CustomBox
+    <Box sx={{ width: "100%", marginTop: "1rem" }}>
+      <BackBox onClick={handleGoBack} />
+      <CustomBox
+        style={{
+          p: 3,
+          border: "0.2px solid #463812",
+          "@media(max-width: 600px)": {
+            p: 2,
+          },
+        }}
+      >
+        <CommonHeader
+          title={"User Details"}
           style={{
-            p: 3,
-            border: "0.2px solid #463812",
             "@media(max-width: 600px)": {
-              p: 2,
+              fontSize: "11px",
             },
           }}
         >
-          <CommonHeader
-            title={"User Details"}
-            style={{
-              "@media(max-width: 600px)": {
-                fontSize: "11px",
-              },
-            }}
-          >
-            <Box sx={{ display: "flex", gap: 1 }}>
-              <CustomBottom
-                style={{
-                  padding: "0px 15px",
-                }}
-                loading={loading}
-                onClick={() => handleApprovedAccept(id)}
-              >
-                Accept
-              </CustomBottom>
-              <CustomBottom
-                onClick={handleSendtoUpdate}
-                hoverColor={{ background: "none", color: "#FFC857" }}
-                style={{
-                  border: "1.5px solid #FFC857",
-                  boxShadow: "none",
-                  padding: "0px 15px",
-                  background: "none",
-                  color: "#FFC857",
-                }}
-              >
-                Send For Update
-              </CustomBottom>
-            </Box>
-          </CommonHeader>
-          <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-            <Grid item xs={12} md={12}>
-              <DetailsHeader heading={"Personal Details"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Name"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={`${userDetails?.name || "NA"}  ${
-                  userDetails?.lastName || ""
-                }`}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Role"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userTypes[userDetails?.role] || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Mobile Number"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.mobile || "NA"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Email Address"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.email} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"D.O.B"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={formatDate(userDetails?.DOB) || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Date of Joining"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.dateOfJoining || "NA"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Salary"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.salary || "NA"} />
-            </Grid>
+          <Box sx={{ display: "flex", gap: 1 }}>
+            <CustomBottom
+              style={{
+                padding: "0px 15px",
+              }}
+              loading={loading}
+              onClick={() => handleApprovedAccept(id)}
+            >
+              Accept
+            </CustomBottom>
+            <CustomBottom
+              onClick={handleSendtoUpdate}
+              hoverColor={{ background: "none", color: "#FFC857" }}
+              style={{
+                border: "1.5px solid #FFC857",
+                boxShadow: "none",
+                padding: "0px 15px",
+                background: "none",
+                color: "#FFC857",
+              }}
+            >
+              Send For Update
+            </CustomBottom>
+          </Box>
+        </CommonHeader>
+        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid item xs={12} md={12}>
+            <DetailsHeader heading={"Personal Details"} />
           </Grid>
-          <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-            <Grid item xs={12} md={12}>
-              <DetailsHeader heading={"Address Details"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Current Address"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.address?.currentAdd || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Permanent Address"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.address?.permAdd || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"City"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.address?.city || "NA"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Country"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.address?.country || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Post Code"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.address?.postCode || "NA"}
-              />
-            </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Name"} />
           </Grid>
-          <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-            <Grid item xs={12} md={12}>
-              <DetailsHeader heading={"Bank Details"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Bank Name"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.bankDetails?.bankName || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Name on Bank A/C"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.bankDetails?.nameOnBank || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Sort Code"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.bankDetails?.sortCode || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Account Number"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.bankDetails?.accountNumber || "NA"}
-              />
-            </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={`${userDetails?.name || "NA"}  ${
+                userDetails?.lastName || ""
+              }`}
+            />
           </Grid>
-          <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-            <Grid item xs={12} md={12}>
-              <DetailsHeader heading={"Emergency Contact"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Name"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.emergency?.egcName || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Mobile Number"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.emergency?.egcMobile || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Relation"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.emergency?.egcRelation || "NA"}
-              />
-            </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Role"} />
           </Grid>
-          <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-            <Grid item xs={12} md={12}>
-              <DetailsHeader heading={"ID Proof"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Passport Number"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={userDetails?.passport?.passNumber || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Issue Date"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={
-                  formatDate(userDetails?.passport?.passDateOfIssue) || "NA"
-                }
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Expiry Date"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={formatDate(userDetails?.passport?.passExpiry) || "NA"}
-              />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Visa Type"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName name={userDetails?.visa?.vType || "NA"} />
-            </Grid>
-            <Grid item xs={6} md={4}>
-              <DetailsSubTitle title={"Visa Expiry Date"} />
-            </Grid>
-            <Grid item xs={6} md={8}>
-              <DetailsSubTitleName
-                name={formatDate(userDetails?.visa?.vExpiry) || "NA"}
-              />
-            </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={userTypes[userDetails?.role] || "NA"} />
           </Grid>
-          <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-            <Grid item xs={12} md={12}>
-              <DetailsHeader heading={"Attachments"} />
-            </Grid>
-            <Grid item xs={4} md={4}>
-              <DetailsSubTitle title={"Address Proof"} />
-            </Grid>
-            <Grid item xs={8} md={8}>
-              <DetailsSubTitleName>
-                <Box sx={{ display: "flex", gap: 2 }}>
-                  {userDetails?.addressProof?.length > 0
-                    ? userDetails?.addressProof?.map((data) => {
-                        return (
-                          <img
-                            src={data || fileImage}
-                            alt=""
-                            style={{ width: 35, height: 35, cursor: "pointer", borderRadius: "5px" }}
-                            onClick={() => handleReviewOpen(data)}
-                          ></img>
-                        );
-                      })
-                    : null}
-                </Box>
-              </DetailsSubTitleName>
-            </Grid>
-            {/* Image view Popup start */}
-            <ConfirmDialog open={openImage} handleClose={handleReviewClose}>
-              <img
-                src={url}
-                alt="img"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  borderRadius: "5px"
-                }}
-               loading="lazy"
-              />
-            </ConfirmDialog>
-            {/* Image view Popup end*/}
-            <Grid item xs={4} md={4} mt={2}>
-              <DetailsSubTitle title={"Bank Statement"} />
-            </Grid>
-            <Grid item xs={8} md={8} mt={2}>
-              <DetailsSubTitleName>
-                <Box sx={{ display: "flex", gap: 2 }}>
-                  {userDetails?.bankStatements?.map((data) => {
-                    console.log("data", data);
-                    return (
-                      <img
-                        src={data || fileImage}
-                        alt=""
-                        style={{ width: 35, height: 35 }}
-                      ></img>
-                    );
-                  })}
-                </Box>
-              </DetailsSubTitleName>
-            </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Mobile Number"} />
           </Grid>
-        </CustomBox>
-      </Box>
-    
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={userDetails?.mobile || "NA"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Email Address"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={userDetails?.email} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"D.O.B"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={formatDate(userDetails?.DOB) || "NA"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Date of Joining"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={formatDate(userDetails?.dateOfJoining) || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Salary"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={userDetails?.salary || "NA"} />
+          </Grid>
+        </Grid>
+        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid item xs={12} md={12}>
+            <DetailsHeader heading={"Current Address"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Address"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.currentAddress?.currentAdd || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"City"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={userDetails?.currentAddress?.currentCity || "NA"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Country"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={userDetails?.currentAddress?.currentCountry || "NA"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Post Code"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.currentAddress?.currentPostCode || "NA"}
+            />
+          </Grid>
+        </Grid>
+        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid item xs={12} md={12}>
+            <DetailsHeader heading={"Permanent Address"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Address"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.permAddress?.permAdd || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"City"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={userDetails?.permAddress?.permCity || "NA"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Country"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={userDetails?.permAddress?.permCountry || "NA"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Post Code"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.permAddress?.permPostCode || "NA"}
+            />
+          </Grid>
+        </Grid>
+        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid item xs={12} md={12}>
+            <DetailsHeader heading={"Bank Details"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Bank Name"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.bankDetails?.bankName || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Name on Bank A/C"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.bankDetails?.nameOnBank || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Sort Code"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.bankDetails?.sortCode || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Account Number"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.bankDetails?.accountNumber || "NA"}
+            />
+          </Grid>
+        </Grid>
+        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid item xs={12} md={12}>
+            <DetailsHeader heading={"Emergency Contact"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Name"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.emergency?.egcName || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Mobile Number"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.emergency?.egcMobile || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Relation"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={relationType[userDetails?.emergency?.egcRelation] || "NA"}
+            />
+          </Grid>
+        </Grid>
+        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid item xs={12} md={12}>
+            <DetailsHeader heading={"ID Proof"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Passport Number"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.passport?.passNumber || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Issue Date"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={formatDate(userDetails?.passport?.passDateOfIssue) || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Expiry Date"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={formatDate(userDetails?.passport?.passExpiry) || "NA"}
+            />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Visa Type"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName name={visaType[userDetails?.visa?.vType] || "NA"} />
+          </Grid>
+          <Grid item xs={6} md={4}>
+            <DetailsSubTitle title={"Visa Expiry Date"} />
+          </Grid>
+          <Grid item xs={6} md={8}>
+            <DetailsSubTitleName
+              name={formatDate(userDetails?.visa?.vExpiry) || "NA"}
+            />
+          </Grid>
+        </Grid>
+        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid item xs={12} md={12}>
+            <DetailsHeader heading={"Attachments"} />
+          </Grid>
+          <Grid item xs={4} md={4}>
+            <DetailsSubTitle title={"Address Proof"} />
+          </Grid>
+          <Grid item xs={8} md={8}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.addressProof?.length > 0
+                  ? userDetails?.addressProof?.map((data) => {
+                      return (
+                        <img
+                          src={data || fileImage}
+                          alt=""
+                          style={{
+                            width: 35,
+                            height: 35,
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                          }}
+                          onClick={() => handleReviewOpen(data)}
+                        ></img>
+                      );
+                    })
+                  : null}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          {/* Image view Popup start */}
+          <ConfirmDialog open={openImage} handleClose={handleReviewClose}>
+            <img
+              src={url}
+              alt="img"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "5px",
+              }}
+              loading="lazy"
+            />
+          </ConfirmDialog>
+          {/* Image view Popup end*/}
+          <Grid item xs={4} md={4} mt={2}>
+            <DetailsSubTitle title={"Bank Statement"} />
+          </Grid>
+          <Grid item xs={8} md={8} mt={2}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.bankStatements?.map((data) => {
+                  console.log("data", data);
+                  return (
+                    <img
+                      src={data || fileImage}
+                      alt=""
+                      style={{
+                        width: 35,
+                        height: 35,
+                        cursor: "pointer",
+                        borderRadius: "5px",
+                      }}
+                      onClick={() => handleReviewOpen(data)}
+                    ></img>
+                  );
+                })}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+        </Grid>
+      </CustomBox>
+    </Box>
   );
 };
 export default UserDetails;

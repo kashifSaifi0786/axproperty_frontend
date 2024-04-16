@@ -97,47 +97,61 @@ const UserUpdate = () => {
               checked={isEditable.includes("mobile")}
               onChange={() => handleCheckboxChange("mobile")}
             />
-            <CheckBox
+            {/* <CheckBox
               label={"Email Address"}
               checked={isEditable.includes("email")}
               onChange={() => handleCheckboxChange("email")}
-            />
+            /> */}
             <CheckBox
               label={"D.O.B"}
               checked={isEditable.includes("DOB")}
               onChange={() => handleCheckboxChange("DOB")}
             />
             <CheckBox
-              label={"House/Flat Address"}
+              label={"Current Address"}
               checked={isEditable.includes("currentAdd")}
               onChange={() => handleCheckboxChange("currentAdd")}
             />
             <CheckBox
-              label={"Address Line2"}
+              label={"Permanent Address"}
               checked={isEditable.includes("permAdd")}
               onChange={() => handleCheckboxChange("permAdd")}
             />
             <CheckBox
-              label={"City"}
-              checked={isEditable.includes("city")}
-              onChange={() => handleCheckboxChange("city")}
+              label={"Current City"}
+              checked={isEditable.includes("currentCity")}
+              onChange={() => handleCheckboxChange("currentCity")}
+            />
+             <CheckBox
+              label={"Permanent City"}
+              checked={isEditable.includes("permCity")}
+              onChange={() => handleCheckboxChange("permCity")}
             />
             <CheckBox
-              label={"Country"}
-              checked={isEditable.includes("country")}
-              onChange={() => handleCheckboxChange("country")}
+              label={"Current Country"}
+              checked={isEditable.includes("currentCountry")}
+              onChange={() => handleCheckboxChange("currentCountry")}
             />
             <CheckBox
-              label={"Post code"}
-              checked={isEditable.includes("postCode")}
-              onChange={() => handleCheckboxChange("postCode")}
+              label={"Permanent Country"}
+              checked={isEditable.includes("permCountry")}
+              onChange={() => handleCheckboxChange("permCountry")}
             />
             <CheckBox
+              label={"Current PostCode"}
+              checked={isEditable.includes("currentPostCode")}
+              onChange={() => handleCheckboxChange("currentPostCode")}
+            />
+            <CheckBox
+              label={"Permanent PostCode"}
+              checked={isEditable.includes("permPostCode")}
+              onChange={() => handleCheckboxChange("permPostCode")}
+            />
+            {/* <CheckBox
               label={"Address Proof"}
               checked={isEditable.includes("addressProof")}
               onChange={() => handleCheckboxChange("addressProof")}
-            />
-             
+            /> */}
             <CheckBox
               label={"Name Of Bank"}
               checked={isEditable.includes("bankName")}
@@ -145,16 +159,19 @@ const UserUpdate = () => {
             />
             <CheckBox
               label={"Name On Bank Account"}
-              checked={isEditable.includes("nameOnBankAccount")}
-              onChange={() => handleCheckboxChange("nameOnBankAccount")}
+              checked={isEditable.includes("nameOnBank")}
+              onChange={() => handleCheckboxChange("nameOnBank")}
             />
             <CheckBox
               label={"Account No."}
               checked={isEditable.includes("accountNumber")}
               onChange={() => handleCheckboxChange("accountNumber")}
             />
-
-
+             <CheckBox
+              label={"Sort Code"}
+              checked={isEditable.includes("sortCode")}
+              onChange={() => handleCheckboxChange("sortCode")}
+            />
             <CheckBox
               label={"Emergency Contact's name"}
               checked={isEditable.includes("egcName")}
@@ -166,7 +183,7 @@ const UserUpdate = () => {
               onChange={() => handleCheckboxChange("egcMobile")}
             />
              <CheckBox
-              label={"relation"}
+              label={"Relation"}
               checked={isEditable.includes("egcRelation")}
               onChange={() => handleCheckboxChange("egcRelation")}
             />

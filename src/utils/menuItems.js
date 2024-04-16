@@ -234,6 +234,8 @@ export const HrmsStatusObj = {
   absent: "Absent",
   leave: "Leave",
   halfDay: "Half Day",
+  leave: "Leave",
+  halfDay: "Half Day",
 };
 
 export const statusColor = {
@@ -253,3 +255,18 @@ export const punchType = {
   remote: "Remote",
   leave: "Leave",
 };
+
+export const visaType = {
+  visit: "Visit",
+  employment: "Employment",
+  sponsor: "Sponsor" ,
+}
+
+export const relationType = {
+  mother: "Mother",
+  father: "Father",
+  sister: "Sister" ,
+  brother: "Brother"
+}
+
+

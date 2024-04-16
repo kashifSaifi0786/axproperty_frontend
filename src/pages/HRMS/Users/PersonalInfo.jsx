@@ -26,20 +26,24 @@ export const PersonalInfo = ({ onNext, user }) => {
   const [values, setValues] = useState({
     name: name || "",
     lastName: lastName || "",
-    DOB: "",
-    email: "",
-    address: {
+    DOB: dayjs(user?.DOB) || "",
+    currentAddress: {
       currentAdd: "",
-      city: "",
-      country: "",
-      postCode: "",
-      permAdd: "",
+      currentCity:  "",
+      currentCountry:  "",
+      currentPostCode:  "",
+    },
+    permAddress: {
+      permAdd:  "",
+      permCity:  "",
+      permCountry: "",
+      permPostCode:  "",
     },
     bankDetails: {
-      nameOnBank: "",
+      nameOnBank:  "",
       bankName: "",
-      sortCode: "",
-      accountNumber: "",
+      sortCode:  "",
+      accountNumber:  "",
     },
   });
 
@@ -49,15 +53,18 @@ export const PersonalInfo = ({ onNext, user }) => {
     setValues((state) => ({
       name: user?.name || "",
       lastName: user?.lastName || "",
-      email: user?.email  || "",
       DOB: dayjs(user?.DOB) || "",
-
-      address: {
-        currentAdd: user?.address?.currentAdd || "",
-        city: user?.address?.city || "",
-        country: user?.address?.country || "",
-        postCode: user?.address?.postCode || "",
-        permAdd: user?.address?.permAdd || "",
+      currentAddress: {
+        currentAdd: user?.currentAddress?.currentAdd || "",
+        currentCity: user?.currentAddress?.currentCity || "",
+        currentCountry: user?.currentAddress?.currentCountry || "",
+        currentPostCode: user?.currentAddress?.currentPostCode || "",
+      },
+      permAddress: {
+        permAdd: user?.permAddress?.permAdd || "",
+        permCity: user?.permAddress?.permCity || "",
+        permCountry: user?.permAddress?.permCountry || "",
+        permPostCode: user?.permAddress?.permPostCode || "",
       },
       bankDetails: {
         nameOnBank: user?.bankDetails?.nameOnBank || "",
@@ -66,7 +73,7 @@ export const PersonalInfo = ({ onNext, user }) => {
         accountNumber: user?.bankDetails?.accountNumber || "",
       },
     }));
-  }, []);
+  }, [user]);
 
   
 
@@ -82,7 +89,7 @@ export const PersonalInfo = ({ onNext, user }) => {
             if (!!values[el]) {
               data[el] = values[el];
             } else {
-              let noKey = ["address", "bankDetails"];
+              let noKey = ["currentAddress", "permAddress", "bankDetails"];
               noKey?.forEach((x) => {
                 for (const key in values[x]) {
                   if (el === key) {
@@ -161,7 +168,7 @@ export const PersonalInfo = ({ onNext, user }) => {
                   }
                 />
               </Grid>
-              <Grid item xs={12} sm={6} md={6}>
+              {/* <Grid item xs={12} sm={6} md={6}>
                 <CustomTextInput
                   label={"Email Address"}
                   name="email"
@@ -172,7 +179,7 @@ export const PersonalInfo = ({ onNext, user }) => {
                     user?.isFilled && !user?.isEditable?.includes("email")
                   }
                 />
-              </Grid>
+              </Grid> */}
               {/* <Grid item xs={12} sm={6} md={6}>
                   <CustomSelect
                     //value={formData.srManager}
@@ -208,22 +215,22 @@ export const PersonalInfo = ({ onNext, user }) => {
                     fontWeight: "600",
                   }}
                 >
-                  ADDRESS INFORMATION
+                  CURRENT ADDRESS
                 </Typography>
               </Grid>
               <Grid item xs={12} sm={12} md={12}>
                 <CustomTextInput
                   label={"Current Address "}
-                  name="address.currentAdd"
+                  name="currentAddress.currentAdd"
                   placeholder={"House.no./Flat.no/Bulding Name"}
-                  value={values.address.currentAdd}
+                  value={values.currentAddress.currentAdd}
                   onChange={handleChange}
                   disabled={
                     user?.isFilled && !user?.isEditable?.includes("currentAdd")
                   }
                 />
               </Grid>
-              <Grid item xs={12} sm={12} md={12}>
+              {/* <Grid item xs={12} sm={12} md={12}>
                 <CustomTextInput
                   label={"Permanent Address"}
                   name="address.permAdd"
@@ -234,40 +241,40 @@ export const PersonalInfo = ({ onNext, user }) => {
                     user?.isFilled && !user?.isEditable?.includes("permAdd")
                   }
                 />
-              </Grid>
+              </Grid> */}
               <Grid item xs={12} sm={6} md={6}>
                 <CustomTextInput
                   label={"City"}
-                  name="address.city"
+                  name="currentAddress.currentCity"
                   placeholder={"City"}
-                  value={values.address.city}
+                  value={values.currentAddress.currentCity}
                   onChange={handleChange}
                   disabled={
-                    user?.isFilled && !user?.isEditable?.includes("city")
+                    user?.isFilled && !user?.isEditable?.includes("currentCity")
                   }
                 />
               </Grid>
               <Grid item xs={12} sm={6} md={6}>
                 <CustomTextInput
                   label={"Country"}
-                  name="address.country"
+                  name="currentAddress.currentCountry"
                   placeholder={"Country"}
-                  value={values.address.country}
+                  value={values.currentAddress.currentCountry}
                   onChange={handleChange}
                   disabled={
-                    user?.isFilled && !user?.isEditable?.includes("country")
+                    user?.isFilled && !user?.isEditable?.includes("currentCountry")
                   }
                 />
               </Grid>
               <Grid item xs={12} sm={6} md={6}>
                 <CustomTextInput
                   label={"Postal Code"}
-                  name="address.postCode"
+                  name="currentAddress.currentPostCode"
                   placeholder={"Postal Code"}
-                  value={values.address.postCode}
+                  value={values.currentAddress.currentPostCode}
                   onChange={handleChange}
                   disabled={
-                    user?.isFilled && !user?.isEditable?.includes("postCode")
+                    user?.isFilled && !user?.isEditable?.includes("currentPostCode")
                   }
                 />
               </Grid>
@@ -278,12 +285,86 @@ export const PersonalInfo = ({ onNext, user }) => {
                   onChange={(e) => {
                     setAddressProof(e.target.files);
                   }}
+                  // disabled={
+                  //   user?.isFilled &&
+                  //   !user?.isEditable?.includes("addressProof")
+                  // }
+                />
+              </Grid>
+            </Grid>
+            <Grid container rowSpacing={2} columnSpacing={4} mt={4}>
+              <Grid item xs={12} sm={12} md={12}>
+                <Typography
+                  sx={{
+                    color: "#202020",
+                    fontSize: "20px",
+                    fontWeight: "600",
+                  }}
+                >
+                  PERMAMENT ADDRESS
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={12} md={12}>
+                <CustomTextInput
+                  label={"Permanent Address"}
+                  name="permAddress.permAdd"
+                  placeholder={"Address Line2"}
+                  value={values.permAddress.permAdd}
+                  onChange={handleChange}
                   disabled={
-                    user?.isFilled &&
-                    !user?.isEditable?.includes("addressProof")
+                    user?.isFilled && !user?.isEditable?.includes("permAdd")
                   }
                 />
               </Grid>
+              <Grid item xs={12} sm={6} md={6}>
+                <CustomTextInput
+                  label={"City"}
+                  name="permAddress.permCity"
+                  placeholder={"City"}
+                  value={values.permAddress.permCity}
+                  onChange={handleChange}
+                  disabled={
+                    user?.isFilled && !user?.isEditable?.includes("permCity")
+                  }
+                />
+              </Grid>
+              <Grid item xs={12} sm={6} md={6}>
+                <CustomTextInput
+                  label={"Country"}
+                  name="permAddress.permCountry"
+                  placeholder={"Country"}
+                  value={values.permAddress.permCountry}
+                  onChange={handleChange}
+                  disabled={
+                    user?.isFilled && !user?.isEditable?.includes("permCountry")
+                  }
+                />
+              </Grid>
+              <Grid item xs={12} sm={6} md={6}>
+                <CustomTextInput
+                  label={"Postal Code"}
+                  name="permAddress.permPostCode"
+                  placeholder={"Postal Code"}
+                  value={values.permAddress.permPostCode}
+                  onChange={handleChange}
+                  disabled={
+                    user?.isFilled && !user?.isEditable?.includes("permPostCode")
+                  }
+                />
+              </Grid>
+              {/* <Grid item xs={12} sm={6} md={6}>
+                <CustomFileInput
+                  label={"Address Proof"}
+                  file="addressProof"
+                  onChange={(e) => {
+                    setAddressProof(e.target.files);
+                  }}
+                  // disabled={
+                  //   user?.isFilled &&
+                  //   !user?.isEditable?.includes("addressProof")
+                  // }
+                />
+              </Grid> */}
             </Grid>
             <Grid container rowSpacing={2} columnSpacing={4} mt={4}>
               <Grid item xs={12} sm={12} md={12}>
@@ -353,10 +434,10 @@ export const PersonalInfo = ({ onNext, user }) => {
                   onChange={(e) => {
                     setBankStatements(e.target.files);
                   }}
-                  disabled={
-                    user?.isFilled &&
-                    !user?.isEditable?.includes("bankStatements")
-                  }
+                  // disabled={
+                  //   user?.isFilled &&
+                  //   !user?.isEditable?.includes("bankStatements")
+                  // }
                 />
               </Grid>
             </Grid>

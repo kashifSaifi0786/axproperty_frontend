@@ -20,8 +20,6 @@ import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
 import TotalEmp from "../../../components/HrManagements/TotalEmp";
 
-
-
 const columns = [
   {
     field: "name",
@@ -61,11 +59,7 @@ const columns = [
     headerName: "Punch Type",
     renderCell: (params) => {
       const punchedInType = [params.row.punchedInType] || "";
-      return (
-        <Typography >
-          {punchType[punchedInType]}
-        </Typography>
-      );
+      return <Typography>{punchType[punchedInType]}</Typography>;
     },
     minWidth: 150,
     flex: 1,
@@ -94,12 +88,11 @@ const columns = [
   },
 ];
 
-
-
 const Attendence = () => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [dashboardData, setDashboardData] = useState({});
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
@@ -124,6 +117,18 @@ const Attendence = () => {
     getAttendance();
   }, [paginationModel?.page]);
 
+  const getDashboardData = async () => {
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.hrmsDashboard}`);
+      setDashboardData(data?.data || {});
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+    getDashboardData();
+  }, []);
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -163,32 +168,38 @@ const Attendence = () => {
                       colors={[
                         "#CDE7FF",
                         "#4ABC04",
-                        "#0095FF",
                         "#FF0000",
+                        "#0095FF",
                         "#FFE500",
                       ]}
-                      series={[100, 20, 40, 40, 20]}
+                      series={[
+                        dashboardData?.total || 0,
+                        dashboardData?.present || 0,
+                        dashboardData?.absent || 0,
+                        dashboardData?.leave | 0,
+                        dashboardData?.halfDay || 0,
+                      ]}
                     />
                   </Box>
                 </CustomBox>
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
                 <Card
-                  employeeNum={"150"}
+                  employeeNum={dashboardData?.total || "0"}
                   type={"Total Employees"}
                   style={{ padding: "61px 18px" }}
                 />
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
                 <Card
-                  employeeNum={"09"}
+                  employeeNum={dashboardData?.leave || "0"}
                   type={"Employees on Leave"}
                   style={{ padding: "61px 18px" }}
                 />
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
                 <Card
-                  employeeNum={"09"}
+                  employeeNum={dashboardData?.absent || "0"}
                   type={"Employees Absent"}
                   style={{ padding: "61px 18px" }}
                 />
