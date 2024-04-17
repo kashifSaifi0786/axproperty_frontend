@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
@@ -14,8 +14,6 @@ import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import { toast } from "react-toastify";
 import { HrmsStatusObj } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
-
-
 
 const columns = [
   {
@@ -31,16 +29,21 @@ const columns = [
     renderCell: (params) => {
       const status = params.row.status;
       if (status === "leave") {
-        return <Typography sx={{color: "#0095FF"}}>Leave</Typography>;
+        return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
       } else if (status === "absent") {
-        return <Typography sx={{color: "#FF0000"}}>Absent</Typography>;
-      } 
-      else if (status === "present")  {
-        return <Typography sx={{color: "#4ABC04"}}>{formatTime(params.row.punchedIn)}</Typography>;
-      }
-      else if (status === "halfDay"){
-        return <Typography sx={{color: "#4ABC04"}}>{formatTime(params.row.punchedIn)}</Typography>;
-
+        return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
+      } else if (status === "present") {
+        return (
+          <Typography sx={{ color: "#4ABC04" }}>
+            {formatTime(params.row.punchedIn)}
+          </Typography>
+        );
+      } else if (status === "halfDay") {
+        return (
+          <Typography sx={{ color: "#4ABC04" }}>
+            {formatTime(params.row.punchedIn)}
+          </Typography>
+        );
       }
     },
     minWidth: 100,
@@ -52,16 +55,21 @@ const columns = [
     renderCell: (params) => {
       const status = params.row.status;
       if (status === "leave") {
-        return <Typography sx={{color: "#0095FF"}}>Leave</Typography>;
+        return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
       } else if (status === "absent") {
-        return <Typography sx={{color: "#FF0000"}}>Absent</Typography>;
-      } 
-      else if (status === "present")  {
-        return <Typography sx={{color: "#4ABC04"}}>{formatTime(params.row.punchedOut)}</Typography>;
-      }
-      else if (status === "halfDay"){
-        return <Typography sx={{color: "#FF0000"}}>{formatTime(params.row.punchedOut)}</Typography>;
-
+        return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
+      } else if (status === "present") {
+        return (
+          <Typography sx={{ color: "#4ABC04" }}>
+            {formatTime(params.row.punchedOut)}
+          </Typography>
+        );
+      } else if (status === "halfDay") {
+        return (
+          <Typography sx={{ color: "#FF0000" }}>
+            {formatTime(params.row.punchedOut)}
+          </Typography>
+        );
       }
     },
     minWidth: 100,
@@ -90,7 +98,7 @@ const columns = [
   },
   {
     field: "raise",
-    headerName: "",
+    headerName: "Raise Issue",
     minWidth: 100,
     renderCell: (params) => <RiaseIssues {...params} />,
     flex: 1,
@@ -106,10 +114,8 @@ const columns = [
   },
 ];
 
-
-
-
-export const AgentAttendence = () => {
+const AgentAttendence = () => {
+  const { id } = useParams();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -117,28 +123,47 @@ export const AgentAttendence = () => {
     pageSize: 10,
   });
   const [rowCountState, setRowCountState] = useState(0);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
-    const getAttendance = async () => {
-      setLoading(true);
-      try {
-        const { data } = await API_AXIOS.get(
-          `${Apis.getAttendance}?page=${paginationModel?.page + 1}`
-        );
-        setRows(data?.data);
-        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-      setLoading(false);
-    };
-
     getAttendance();
   }, [paginationModel?.page]);
 
+  useEffect(() => {
+    const myTimeout = setTimeout(async () => {
+      await getAttendance();
+    }, 1000);
+    return () => {
+      clearTimeout(myTimeout);
+    };
+  }, [search]);
+
+  const handleSearch = (v) => {
+    setSearch(v);
+    setPaginationModel((state) => ({ ...state, page: 0 }));
+  };
+
+  const getAttendance = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.getAttendance}`, {
+        params: {
+          page: paginationModel?.page + 1,
+          userId: id,
+          search,
+        },
+      });
+      setRows(data?.data);
+      setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+    setLoading(false);
+  };
+
   return (
     <>
-      <Box
+      {/* <Box
         sx={{
           display: "flex",
           "@media(max-width: 600px)": {
@@ -156,7 +181,7 @@ export const AgentAttendence = () => {
         >
           Welcome Jason Porter!
         </Typography>
-      </Box>
+      </Box> */}
       <HrBasicTable
         columns={columns}
         rows={rows}
@@ -166,11 +191,14 @@ export const AgentAttendence = () => {
         rowCountState={rowCountState}
         paginationModel={paginationModel}
         setPaginationModel={setPaginationModel}
+        handleSearchChange={handleSearch}
         loading={loading}
       />
     </>
   );
 };
+
+export default AgentAttendence;
 
 const TitleWithIcon = () => {
   return (
@@ -196,8 +224,8 @@ const More = (params) => {
 
 const RiaseIssues = (params) => {
   const [openDialog, setOpenDialog] = useState(false);
-  const [loading, setLoading] = useState(false)
-  const [remarks, setRemarks] = useState("")
+  const [loading, setLoading] = useState(false);
+  const [remarks, setRemarks] = useState("");
   const handleOpenDialog = (id) => {
     setOpenDialog(true);
   };
@@ -206,23 +234,22 @@ const RiaseIssues = (params) => {
     setOpenDialog(false);
   };
 
-  const handleSubmit =  async(id)=>{
+  const handleSubmit = async (id) => {
     try {
-      setLoading(true)
-      const { data } = await API_AXIOS.post(
-        `${Apis.hrmsRaiseIssues}/${id}`, {remarks}
-      );
+      setLoading(true);
+      const { data } = await API_AXIOS.post(`${Apis.hrmsRaiseIssues}/${id}`, {
+        remarks,
+      });
 
-      toast.success(data?.message)
-       handleCloseDialog(id)
-       window.location.reload();
+      toast.success(data?.message);
+      handleCloseDialog(id);
+      window.location.reload();
     } catch (error) {
-      toast.error(error?.response?.data)
+      toast.error(error?.response?.data);
       console.error("Error fetching data:", error);
     }
-    setLoading(false)
-   
-  }
+    setLoading(false);
+  };
 
   return (
     <>
@@ -230,7 +257,7 @@ const RiaseIssues = (params) => {
         onClick={() => handleOpenDialog(params?.row?._id)}
         style={{ color: "#FFC857", cursor: "pointer" }}
       >
-        Raise_Issues
+        Raise Issues
       </Link>
       <ConfirmDialog open={openDialog} onClose={handleCloseDialog}>
         <Box>
@@ -247,7 +274,7 @@ const RiaseIssues = (params) => {
             labelStyle={{ marginTop: "2rem" }}
             label={"Remarks"}
             values={remarks}
-            onChange={(e)  => setRemarks(e.target.value)}
+            onChange={(e) => setRemarks(e.target.value)}
             placeholder={"Type Here....."}
             multiline={2}
             rows={3}
@@ -260,7 +287,7 @@ const RiaseIssues = (params) => {
                 width: "100%",
               },
             }}
-            onClick={() =>handleSubmit(params?.row?._id)}
+            onClick={() => handleSubmit(params?.row?._id)}
             loading={loading}
           >
             Submit

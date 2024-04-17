@@ -25,19 +25,33 @@ import HrmsMainLayout from "./layouts/HrmsMainLayout";
 //import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
 import { UserApplication } from "./pages/HRMS/Users/UserApplication";
 
-const HrDashboard = Loadable(lazy(() => import("./pages/HRMS/Dashboard/Dashboard")));
+const HrDashboard = Loadable(
+  lazy(() => import("./pages/HRMS/Dashboard/Dashboard"))
+);
 const HrAddUser = Loadable(lazy(() => import("./pages/HRMS/Users/AddUser")));
-const Attendence = Loadable(lazy(() => import("./pages/HRMS/Attendence/Attendence")));
+const Attendence = Loadable(
+  lazy(() => import("./pages/HRMS/Attendence/Attendence"))
+);
+const AgentAttendence = Loadable(
+  lazy(() => import("./pages/HRMS/Attendence/AgentAttendence"))
+);
 const User = Loadable(lazy(() => import("./pages/HRMS/Users/User")));
-const UserDetails = Loadable(lazy(() => import("./pages/HRMS/Users/UserDetails")));
-const UserUpdate = Loadable(lazy(() => import("./pages/HRMS/Users/UserUpdate")));
-const AttendenceDetails = Loadable(lazy(() => import("./pages/HRMS/Attendence/AttendenceDetails")));
-const AllLeaveList = Loadable(lazy(() => import("./pages/HRMS/Leaves/AllLeaveList")));
+const UserDetails = Loadable(
+  lazy(() => import("./pages/HRMS/Users/UserDetails"))
+);
+const UserUpdate = Loadable(
+  lazy(() => import("./pages/HRMS/Users/UserUpdate"))
+);
+const AttendenceDetails = Loadable(
+  lazy(() => import("./pages/HRMS/Attendence/AttendenceDetails"))
+);
+const AllLeaveList = Loadable(
+  lazy(() => import("./pages/HRMS/Leaves/AllLeaveList"))
+);
 const AddLeave = Loadable(lazy(() => import("./pages/HRMS/Leaves/AddLeave")));
-const LeaveDetails = Loadable(lazy(() => import("./pages/HRMS/Leaves/LeaveDetails")));
-
-
-
+const LeaveDetails = Loadable(
+  lazy(() => import("./pages/HRMS/Leaves/LeaveDetails"))
+);
 
 // const Login = Loadable(lazy(() => import("./pages/Login")));
 
@@ -80,57 +94,58 @@ function App() {
     },
     {
       path: "userApplication",
-      element: <UserApplication/>
-
+      element: <UserApplication />,
     },
 
     {
       path: "/HrManagement",
-      element: <HrmsMainLayout/>,
-      children:[
+      element: <HrmsMainLayout />,
+      children: [
         {
           path: "dashboard",
-          element: <HrDashboard/>
+          element: <HrDashboard />,
         },
         {
           path: "users",
-          element: <User/>
+          element: <User />,
         },
         {
           path: "addUser",
-          element: <HrAddUser/>
+          element: <HrAddUser />,
         },
         {
           path: "userDetails/:id",
-          element: <UserDetails/>
-
+          element: <UserDetails />,
         },
         {
           path: "userUpdate",
-          element: <UserUpdate/>
+          element: <UserUpdate />,
         },
         {
           path: "attendence",
-          element: <Attendence/>
+          element: <Attendence />,
+        },
+        {
+          path: "individualAtt/:id",
+          element: <AgentAttendence />,
         },
         {
           path: "attendenceDetails/:id",
-          element: <AttendenceDetails/>
+          element: <AttendenceDetails />,
         },
         {
           path: "leaves",
-          element: <AllLeaveList/>
+          element: <AllLeaveList />,
         },
         {
           path: "addLeave",
-          element: <AddLeave/>
+          element: <AddLeave />,
         },
         {
           path: "leaveDetails/:id",
-          element: <LeaveDetails/>
+          element: <LeaveDetails />,
         },
-       
-      ]
+      ],
     },
     {
       path: "/",
