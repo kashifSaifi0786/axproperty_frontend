@@ -7,13 +7,11 @@ import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
 import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTitleName";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
-// import CustomTextInput from "../../../components/HrManagements/CustomInput";
-// import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import { useSelector } from "react-redux";
 import { API_AXIOS } from "../../../http/interceptor";
 import { useParams } from "react-router-dom";
 import Apis from "../../../utils/apis";
-import { HrmsStatusObj } from "../../../utils/menuItems";
+import { HrmsStatusObj, userTypes } from "../../../utils/menuItems";
 import { formatDate } from "../../../utils/commonMethods";
 import { formatTime } from "../../../utils/commonMethods";
 import AttUpdateStatus from "../../../components/HrManagements/AttUpdateStatus";
@@ -64,7 +62,7 @@ const AttendenceDetails = () => {
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <BackBox onClick={handleBack} />
       <CustomBox style={{ padding: 5, borderColor: "#463812" }}>
-        <CommonHeader title={"Details"}>
+        <CommonHeader title={"Attendance Details"}>
           {auth?.role !== "agent" && (
             <CustomBottom onClick={handleOpen} style={{ width: "18%" }}>
               Update Status
@@ -123,6 +121,19 @@ const AttendenceDetails = () => {
           <Grid item xs={6} sm={6} md={8}>
             <DetailsSubTitleName name={formatDate(attendaceDetails?.createdAt || "")} />
           </Grid>
+          <Grid item xs={6} sm={6} md={4}>
+            <DetailsSubTitle title={"Name"} />
+          </Grid>
+          <Grid item xs={6} sm={6} md={8}>
+            <DetailsSubTitleName name={(attendaceDetails?.name) || "NA"} />
+          </Grid>
+          <Grid item xs={6} sm={6} md={4}>
+            <DetailsSubTitle title={"Role"} />
+          </Grid>
+          <Grid item xs={6} sm={6} md={8}>
+            <DetailsSubTitleName name={userTypes[attendaceDetails?.role] || "NA"} />
+          </Grid>
+
           <Grid item xs={6} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-In"} />
           </Grid>

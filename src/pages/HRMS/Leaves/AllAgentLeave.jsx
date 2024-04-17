@@ -173,15 +173,18 @@ export const AllAgentLeave = () => {
             <Box sx={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <Card
                 style={{ padding: "1px" }}
+                numstyle={{fontSize: "2rem"}}
                 employeeNum={"18"}
                 type={"Total Leaves"}
               />
               <Card
                 employeeNum={"03"}
+                numstyle={{fontSize: "2rem"}}
                 type={"Used Leave"}
                 style={{ padding: "1px" }}
               />
               <Card
+              numstyle={{fontSize: "2rem"}}
                 employeeNum={"15"}
                 type={"Unused Leave"}
                 style={{ padding: "0px" }}

@@ -17,10 +17,17 @@ import { statusColor } from "../../../utils/menuItems";
 
 const columns = [
   {
+    field: "name",
+    headerName: "Employee Name",
+    minWidth: 150,
+    flex: 1,
+  },
+
+  {
     field: "createdAt",
     headerName: "Date",
     valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
-    minWidth: 50,
+    minWidth: 100,
     flex: 1,
   },
   {

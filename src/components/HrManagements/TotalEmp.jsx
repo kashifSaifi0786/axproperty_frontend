@@ -31,7 +31,7 @@ const TotalEmp = () => {
             graphTitle={"Total Employees"}
             legendPosition={"right"}
             pieHeight={"100%"}
-            labels={["ALL", "APPROVED", "REJECTED", "PENDING"]}
+            labels={["ALL", "APPROVED", "REJECTED", "PENDING", "NEW"]}
             // labels={Object?.keys(userDashboardData || {})}
             colors={[
               "#CDE7FF",
@@ -45,7 +45,9 @@ const TotalEmp = () => {
               userDashboardData?.total || 0,
               userDashboardData?.approved || 0,
               userDashboardData?.rejected || 0,
-              userDashboardData?.pending | 0,
+              userDashboardData?.pending || 0,
+              userDashboardData?.new || 0
+
       
       ]}
           />
@@ -53,21 +55,21 @@ const TotalEmp = () => {
       </Grid>
       <Grid item xs={6} sm={3.5} md={2}>
         <Card
-          style={{ padding: "65px 32px", "@media(max-width: 600px)": {padding: "30px 32px"} }}
+          style={{ padding: "68px 32px", "@media(max-width: 600px)": {padding: "30px 32px"} }}
           employeeNum={userDashboardData?.total || 0}
           type={"Total Employees"}
         />
       </Grid>
       <Grid item xs={6} sm={3.5} md={2}>
         <Card
-          style={{ padding: "65px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
+          style={{ padding: "68px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
           employeeNum={userDashboardData?.leave || 0}
           type={"Employees on Leave"}
         />
       </Grid>
       <Grid item xs={6} sm={3.5} md={2}>
         <Card
-          style={{ padding: "65px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
+          style={{ padding: "68px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
           employeeNum={userDashboardData?.absent || 0}
           type={"Employees Absent"}
         />

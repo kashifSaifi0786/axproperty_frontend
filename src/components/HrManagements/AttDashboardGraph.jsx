@@ -45,7 +45,7 @@ const AttDashboardGraph = () => {
         <Grid item xs={6} sm={3.5} md={2}>
           <Card
             style={{
-              padding: "65px 32px",
+              padding: "68px 32px",
               "@media(max-width: 600px)": { padding: "30px 32px" },
             }}
             employeeNum={userAttendanceData?.total || 0}
@@ -55,7 +55,7 @@ const AttDashboardGraph = () => {
         <Grid item xs={6} sm={3.5} md={2}>
           <Card
             style={{
-              padding: "65px 32px",
+              padding: "68px 32px",
               "@media(max-width: 600px)": { padding: "30px 32px" },
             }}
             employeeNum={userAttendanceData?.leave || 0}
@@ -65,7 +65,7 @@ const AttDashboardGraph = () => {
         <Grid item xs={6} sm={3.5} md={2}>
           <Card
             style={{
-              padding: "65px 32px",
+              padding: "68px 32px",
               "@media(max-width: 600px)": { padding: "30px 32px" },
             }}
             employeeNum={userAttendanceData?.absent || 0}

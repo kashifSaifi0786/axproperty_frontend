@@ -72,6 +72,8 @@ const UserDetails = () => {
     setOpenImage(true);
   }, []);
 
+  
+
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <BackBox onClick={handleGoBack} />
@@ -153,14 +155,14 @@ const UserDetails = () => {
             <DetailsSubTitle title={"D.O.B"} />
           </Grid>
           <Grid item xs={6} md={8}>
-            <DetailsSubTitleName name={formatDate(userDetails?.DOB) || "NA"} />
+            <DetailsSubTitleName name={userDetails?.DOB ? formatDate(userDetails?.DOB) : "NA"} />
           </Grid>
           <Grid item xs={6} md={4}>
             <DetailsSubTitle title={"Date of Joining"} />
           </Grid>
           <Grid item xs={6} md={8}>
             <DetailsSubTitleName
-              name={formatDate(userDetails?.dateOfJoining) || "NA"}
+              name={ userDetails?.dateOfJoining ? formatDate(userDetails?.dateOfJoining): "NA"}
             />
           </Grid>
           <Grid item xs={6} md={4}>

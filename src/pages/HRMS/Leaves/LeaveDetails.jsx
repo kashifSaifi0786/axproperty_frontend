@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Box, Divider, Grid } from "@mui/material";
+import { Box, Divider, Grid, Typography } from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
@@ -14,7 +14,11 @@ import { useParams, useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
-import { userTypes } from "../../../utils/menuItems";
+import {
+  HrmsStatusObj,
+  statusColor,
+  userTypes,
+} from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
 
@@ -97,8 +101,28 @@ const LeaveDetails = () => {
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
         <BackBox onClick={handleBack} />
         <CustomBox style={{ border: "1px solid #463812" }}>
-          <CommonHeader title={"Leave Details"}>
-            {auth?.role !== "agent" && (
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Box sx={{ display: "flex", gap: 4, alignItems: "center" }}>
+              <Typography
+                sx={{
+                  color: "#222B45",
+                  fontSize: "1.5rem",
+                  fontWeight: "600",
+                  borderBottom: "1px solid #FFC857",
+                  width: "fit-content",
+                  "@media(max-width: 600px)": {
+                    fontSize: "1rem",
+                  },
+                }}
+              >
+                Leave Details
+              </Typography>
+              <Typography sx={{ color: statusColor[leaveDetails?.status] }}>
+                ({HrmsStatusObj[leaveDetails?.status]})
+              </Typography>
+            </Box>
+            {auth?.role === "agent" ? null : leaveDetails?.status !==
+              "approved" ? (
               <Box sx={{ display: "flex", gap: 1 }}>
                 <CustomBottom
                   onClick={() => handleToggle("openApproved")}
@@ -119,9 +143,17 @@ const LeaveDetails = () => {
                 >
                   Reject
                 </CustomBottom>
+                :
               </Box>
+            ) : (
+              <CustomBottom
+                hoverColor={"#C10404"}
+                style={{ padding: "0px 15px", backgroundColor: "#C10404" }}
+              >
+                Cancel
+              </CustomBottom>
             )}
-          </CommonHeader>
+          </Box>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Personal Details"} />
@@ -209,7 +241,12 @@ const LeaveDetails = () => {
                             src={data || fileImage}
                             key={data}
                             alt=""
-                            style={{ width: 35, height: 35, cursor: "pointer", borderRadius: "5px" }}
+                            style={{
+                              width: 35,
+                              height: 35,
+                              cursor: "pointer",
+                              borderRadius: "5px",
+                            }}
                             onClick={() => handleReviewOpen(data)}
                           ></img>
                         );
@@ -224,7 +261,12 @@ const LeaveDetails = () => {
             <img
               src={url}
               alt="img"
-              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "5px" }}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "5px",
+              }}
               loading="Lazy"
             />
           </ConfirmDialog>

@@ -130,21 +130,7 @@ export const AgentDashboard = () => {
     setFormData((state) => ({ ...state, [e.target.name]: e.target.value }));
   };
 
-  // useEffect(() => {
-  //   const getAllLeaves = async () => {
-  //     try {
-  //       const { data } = await API_AXIOS.get(`${Apis.hrmsLeave}?page=1`);
-  //       setLeave(data?.data);
-  //     } catch (error) {
-  //       console.error("Error fetching data:", error);
-  //     }
-      
-  //   };
-
-  //   getAllLeaves();
-    
-  // }, []);
-
+  
   return (
     <Box>
       <CommonHeader
@@ -224,52 +210,16 @@ export const AgentDashboard = () => {
             </CustomBox>
           </Grid> */}
           <Grid item xs={12} md={6}>
-            {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
-              <CustomGraph
-                legendPosition={"right"}
-                pieHeight={"100%"}
-                graphTitle={"Total Leaves"}
-                labels={["ALL", "APPROVED", "REJECTED"]}
-                colors={["#CDE7FF", "#4ABC04", "#FF0000"]}
-                series={[100, 80, 40]}
-              />
-            </CustomBox> */}
             <LeaveGraph title={"Total Leaves"}/>
           </Grid>
           <Grid item xs={12} md={6}>
-            {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
-              <CustomGraph
-                graphTitle={"Attendence"}
-                legendPosition={"right"}
-                pieHeight={"100%"}
-                labels={["TOTAL", "PRESENT", "ON LEAVE", "HALF DAY", "ABSENT"]}
-                colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FFE500", "#FF0000"]}
-                series={[100, 30, 20, 40, 200]}
-              />
-            </CustomBox> */}
             <AttendanceGraph/>
           </Grid>
         </Grid>
       </Box>
       <Grid container rowSpacing={2} columnSpacing={2}>
         <Grid item xs={12} sm={12} md={12}>
-          {/* <HrBasicTable
-            columns={columns}
-            rows={leaves}
-            showDateFilter={false}
-            onlyHeader={false}
-            title="Leave List"
-            getRowId={(row) => row._id}
-            rowCountState={rowCountState}
-            footer={() => moreFooter("/HrManagement/leaves")}
-            paginationModel={{
-              page: 0,
-              pageSize: 10,
-            }}
-          
-          /> */}
           <DashbordLeaveList/>
-        
         </Grid>
       </Grid>
       {/*Check in */}
@@ -312,21 +262,5 @@ const More = (params) => {
     </Link>
   );
 };
-const moreFooter = (link) => {
-  return (
-    <Link
-      style={{
-        textDecoration: "none",
-        background: "#FFC857",
-        color: "#fff",
-        padding: "3px 10px",
-        marginLeft: "auto",
-        borderRadius: 5,
-      }}
-      to={link}
-    >
-      More
-    </Link>
-  );
-};
+
 

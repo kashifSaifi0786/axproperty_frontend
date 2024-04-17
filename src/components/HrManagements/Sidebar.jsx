@@ -18,6 +18,7 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 import Logo from "../../assets/AuthLogo.svg";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -82,12 +83,11 @@ export default function Sidebar() {
   const [open, setOpen] = useState(window.innerWidth > 600);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
   const location = useLocation();
-  
 
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 600);
-      setOpen(window.innerWidth > 600); 
+      setOpen(window.innerWidth > 600);
     };
     window.addEventListener("resize", handleResize);
     return () => {
@@ -102,10 +102,6 @@ export default function Sidebar() {
   const handleDrawerClose = () => {
     setOpen(false);
   };
-
-  
-
-  
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -226,6 +222,21 @@ export default function Sidebar() {
             </Link>
           ))}
         </List>
+        <Box
+          sx={{
+            marginTop: "auto",
+            textAlign: "center",
+            marginBottom: "1.5rem",
+            display: "flex",
+            justifyContent: "center",
+            gap: 1,
+          }}
+        >
+          <Link to={"/"} style={{ padding: "2px", color: "#FFC857", alignItems: "center", display: "flex", gap:3 }}>
+            <ArrowBackIcon sx={{ color: "#FFC857"}} />
+            GO TO CRM
+          </Link>
+        </Box>
       </Drawer>
     </Box>
   );
