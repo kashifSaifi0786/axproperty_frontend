@@ -15,13 +15,13 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
   const token = searchParams.get("token");
   const [values, setValues] = useState({
     emergency: {
-      egcMobile:  "",
-      egcName:  "",
-      egcRelation:  "",
+      egcMobile: "",
+      egcName: "",
+      egcRelation: "",
     },
   });
 
-  useEffect(()=>{
+  useEffect(() => {
     setValues((state) => ({
       emergency: {
         egcMobile: user?.emergency?.egcMobile || "",
@@ -29,8 +29,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
         egcRelation: user?.emergency?.egcRelation || "",
       },
     }));
-
-  }, [user])
+  }, [user]);
 
   const handleSelectChange = (event) => {
     const selectedRelation = event.target.value;
@@ -100,7 +99,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
       });
       console.log("emergencyData", emergencyData);
       const formData = new FormData();
-      formData.append("data", JSON.stringify(emergencyData));
+      formData.append("data", JSON.stringify(user?.isFilled ? emergencyData : values));
       formData.append("token", token);
       setLoading(true);
       const { data } = await API_AXIOS_MULTIPART.post(
@@ -137,7 +136,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
             value={values.emergency.egcName}
             placeholder={"Name"}
             onChange={handleInputChange}
-            disabled={!user?.isEditable?.includes("egcName")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("egcName")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -148,7 +147,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
             placeholder={"Mobile Number"}
             onChange={handleInputChange}
             disabled={
-              !user?.isEditable?.includes("egcMobile")
+              user?.isFilled && !user?.isEditable?.includes("egcMobile")
             }
           />
         </Grid>
@@ -160,7 +159,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
             placeholder={"Relation"}
             onChange={handleInputChange}
             disabled={
-               !user?.isEditable?.includes("egcRelation")
+              user?.isFilled && !user?.isEditable?.includes("egcRelation")
             }
           />
         </Grid>

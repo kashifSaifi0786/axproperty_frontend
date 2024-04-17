@@ -162,7 +162,11 @@ export default function Sidebar() {
           ).map((list, index) => (
             <Link
               key={index}
-              to={list.link}
+              to={
+                list.customLink && auth?.role === "agent"
+                  ? `${list.customLink}/${auth?._id}`
+                  : list.link
+              }
               style={{
                 textDecoration: "none",
                 color: "inherit",
@@ -232,8 +236,17 @@ export default function Sidebar() {
             gap: 1,
           }}
         >
-          <Link to={"/"} style={{ padding: "2px", color: "#FFC857", alignItems: "center", display: "flex", gap:3 }}>
-            <ArrowBackIcon sx={{ color: "#FFC857"}} />
+          <Link
+            to={"/"}
+            style={{
+              padding: "2px",
+              color: "#FFC857",
+              alignItems: "center",
+              display: "flex",
+              gap: 3,
+            }}
+          >
+            <ArrowBackIcon sx={{ color: "#FFC857" }} />
             GO TO CRM
           </Link>
         </Box>
