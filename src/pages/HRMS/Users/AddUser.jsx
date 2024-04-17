@@ -6,7 +6,7 @@ import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { BackBox } from "../../../components/HrManagements/BackBox";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import { Formik, useFormik } from "formik";
 import Apis from "../../../utils/apis";
@@ -15,11 +15,12 @@ import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker
 
 const HrAddUser = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get("id");
   const [srManagerOption, setSrManagerOption] = useState([]);
   const [loading, setLoading] = useState(false);
   const [teamOption, setTeamOption] = useState([]);
   const [roleOption, setRoleOption] = useState([]);
-
   const { values, setFieldValue, handleChange, handleBlur, handleSubmit } =
     useFormik({
       initialValues: {
@@ -127,7 +128,6 @@ const HrAddUser = () => {
         <CustomBox style={{ border: "1px solid #463812" }}>
           <CommonHeader title={"Add User"} />
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-            {console.log("asds", values?.name)}
             <Grid item xs={12} sm={6} md={6}>
               <CustomTextInput
                 label="First Name(As per Passport)"

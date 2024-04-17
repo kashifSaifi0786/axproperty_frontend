@@ -21,7 +21,8 @@ import { statusColor } from "../../../utils/menuItems";
 import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
 
-const columns = [
+//columns
+const commonColumns = [
   {
     field: "name",
     headerName: "Employee Name",
@@ -79,10 +80,26 @@ const columns = [
     minWidth: 50,
     flex: 1,
   },
+];
+
+const columns = [
+  ...commonColumns,
   {
     field: "action",
     headerName: "Action",
     renderCell: (params) => <More {...params} />,
+    sortable: false,
+    minWidth: 50,
+    flex: 1,
+  },
+];
+
+const issueColumns = [
+  ...commonColumns,
+  {
+    field: "action",
+    headerName: "Action",
+    renderCell: (params) => <More {...params} type={"details"} />,
     sortable: false,
     minWidth: 50,
     flex: 1,
@@ -203,27 +220,27 @@ const Attendence = () => {
       {/* {auth?.role === "agent" ? (
         <AgentAttendence />
       ) : ( */}
-        <React.Fragment>
-          <Box
+      <React.Fragment>
+        <Box
+          sx={{
+            display: "flex",
+            "@media(max-width: 600px)": {
+              justifyContent: "center",
+            },
+          }}
+        >
+          <Typography
             sx={{
-              display: "flex",
-              "@media(max-width: 600px)": {
-                justifyContent: "center",
-              },
+              color: "#222B45",
+              fontSize: "1.5rem",
+              fontWeight: "600",
+              width: "fit-content",
             }}
           >
-            <Typography
-              sx={{
-                color: "#222B45",
-                fontSize: "1.5rem",
-                fontWeight: "600",
-                width: "fit-content",
-              }}
-            >
-              Welcome Jason Porter!
-            </Typography>
-          </Box>
-          {/* <Box sx={{ width: "100%", marginTop: "2rem" }}>
+            Welcome Jason Porter!
+          </Typography>
+        </Box>
+        {/* <Box sx={{ width: "100%", marginTop: "2rem" }}>
             <Grid container rowSpacing={2} columnSpacing={4}>
               <Grid item xs={12} sm={6} md={6}>
                 <CustomBox style={{ border: "none" }}>
@@ -274,58 +291,61 @@ const Attendence = () => {
               </Grid>
             </Grid>
           </Box> */}
-          <AttDashboardGraph/>
-          {/* attendance */}
-          <HrBasicTable
-            columns={columns}
-            rows={rows}
-            title="Attendence"
-            getRowId={(row) => row._id}
-            rowCountState={rowCountState}
-            paginationModel={paginationModel}
-            setPaginationModel={setPaginationModel}
-            handleSearchChange={(v) =>
-              handleSearchChange(v, setAttSearch, setPaginationModel)
-            }
-            setStartDate={(v) =>
-              handleSearchChange(v, setAttStartDate, setPaginationModel)
-            }
-            setEndDate={(v) =>
-              handleSearchChange(v, setAttEndDate, setPaginationModel)
-            }
-            loading={loading}
-          />
-          {/* issue */}
-          <HrBasicTable
-            columns={columns}
-            rows={issueData}
-            title="Issues"
-            getRowId={(row) => row._id}
-            rowCountState={issueCountState}
-            paginationModel={issuePaginationModel}
-            setPaginationModel={setIssuePaginationModel}
-            handleSearchChange={(v) =>
-              handleSearchChange(v, setIssueData, setIssuePaginationModel)
-            }
-            setStartDate={(v) =>
-              handleSearchChange(v, setIssueStartDate, setIssuePaginationModel)
-            }
-            setEndDate={(v) =>
-              handleSearchChange(v, setIssueEndDate, setIssuePaginationModel)
-            }
-            loading={issueLoading}
-          />
-        </React.Fragment>
+        <AttDashboardGraph />
+        {/* attendance */}
+        <HrBasicTable
+          columns={columns}
+          rows={rows}
+          title="Attendence"
+          getRowId={(row) => row._id}
+          rowCountState={rowCountState}
+          paginationModel={paginationModel}
+          setPaginationModel={setPaginationModel}
+          handleSearchChange={(v) =>
+            handleSearchChange(v, setAttSearch, setPaginationModel)
+          }
+          setStartDate={(v) =>
+            handleSearchChange(v, setAttStartDate, setPaginationModel)
+          }
+          setEndDate={(v) =>
+            handleSearchChange(v, setAttEndDate, setPaginationModel)
+          }
+          loading={loading}
+        />
+        {/* issue */}
+        <HrBasicTable
+          columns={issueColumns}
+          rows={issueData}
+          title="Issues"
+          getRowId={(row) => row._id}
+          rowCountState={issueCountState}
+          paginationModel={issuePaginationModel}
+          setPaginationModel={setIssuePaginationModel}
+          handleSearchChange={(v) =>
+            handleSearchChange(v, setIssueData, setIssuePaginationModel)
+          }
+          setStartDate={(v) =>
+            handleSearchChange(v, setIssueStartDate, setIssuePaginationModel)
+          }
+          setEndDate={(v) =>
+            handleSearchChange(v, setIssueEndDate, setIssuePaginationModel)
+          }
+          loading={issueLoading}
+        />
+      </React.Fragment>
       {/* )} */}
     </Box>
   );
 };
 export default Attendence;
 const More = (params) => {
+
   return (
     <>
       <Link
-        to={`/HrManagement/individualAtt/${params?.row?.user}`}
+        to={`/HrManagement/${
+          params.type === "details" ? "attendenceDetails" : "individualAtt"
+        }/${params?.row?.user}`}
         style={{ textDecoration: "none", color: "#FFC857" }}
       >
         View

@@ -57,6 +57,7 @@ const AbsentUser = () => {
       onlyHeader={false}
       title="Employees On Absent Todays"
       hideFooterPagination
+      hideSearch
       getRowId={(row) => row._id}
       footer={() => moreFooter("/HrManagement/attendence")}
       paginationModel={{

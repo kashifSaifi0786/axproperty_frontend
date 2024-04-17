@@ -124,6 +124,8 @@ const AgentAttendence = () => {
   });
   const [rowCountState, setRowCountState] = useState(0);
   const [search, setSearch] = useState("");
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
 
   useEffect(() => {
     getAttendance();
@@ -136,7 +138,7 @@ const AgentAttendence = () => {
     return () => {
       clearTimeout(myTimeout);
     };
-  }, [search]);
+  }, [search, startDate, endDate]);
 
   const handleSearch = (v) => {
     setSearch(v);
@@ -151,6 +153,8 @@ const AgentAttendence = () => {
           page: paginationModel?.page + 1,
           userId: id,
           search,
+          startDate: startDate ?? "",
+          endDate: endDate ?? "",
         },
       });
       setRows(data?.data);
@@ -159,6 +163,11 @@ const AgentAttendence = () => {
       console.error("Error fetching data:", error);
     }
     setLoading(false);
+  };
+
+  const handleSearchChange = (v, setValue, setPaginationModel) => {
+    setValue(v);
+    setPaginationModel((state) => ({ ...state, page: 0 }));
   };
 
   return (
@@ -191,7 +200,16 @@ const AgentAttendence = () => {
         rowCountState={rowCountState}
         paginationModel={paginationModel}
         setPaginationModel={setPaginationModel}
-        handleSearchChange={handleSearch}
+        // handleSearchChange={handleSearch}
+        handleSearchChange={(v) =>
+          handleSearchChange(v, setSearch, setPaginationModel)
+        }
+        setStartDate={(v) =>
+          handleSearchChange(v, setStartDate, setPaginationModel)
+        }
+        setEndDate={(v) =>
+          handleSearchChange(v, setEndDate, setPaginationModel)
+        }
         loading={loading}
       />
     </>

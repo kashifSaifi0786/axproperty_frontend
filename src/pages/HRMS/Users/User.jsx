@@ -82,12 +82,6 @@ const User = () => {
     setOpenExpired((prevState) => !prevState);
   };
 
-  const handleSearchChange = (v) => {
-    setSearch(v);
-    setPaginationModel(state => ({...state, page: 0}))
-  }
-
-
   const columns = [
     {
       field: "name",
@@ -158,12 +152,10 @@ const User = () => {
         return (
           <>
             {params?.row?.status === "approved" ? (
-            
-             <Box sx={{display: "flex", marginLeft: "25px"}}>
-             <CheckCircleIcon
-                sx={{ color: "green", width: "25px", height: "25px" }}
+              <CheckCircleIcon
+                fontSize="20"
+                sx={{ color: "green", mx: "auto" }}
               />
-             </Box>
             ) : (
               <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
                 <Button
@@ -232,7 +224,11 @@ const User = () => {
     getUserData();
   }, []);
 
-  
+  const handleSearchChange = (v) => {
+    setSearch(v);
+    setPaginationModel(state => ({...state, page: 0}))
+  }
+
   return (
     <>
       <Box sx={{ width: "100%" }}>
