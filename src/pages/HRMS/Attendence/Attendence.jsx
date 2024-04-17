@@ -19,6 +19,7 @@ import { punchType } from "../../../utils/menuItems";
 import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
 import TotalEmp from "../../../components/HrManagements/TotalEmp";
+import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
 
 const columns = [
   {
@@ -94,7 +95,7 @@ const Attendence = () => {
   const [issueData, setIssueData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [issueLoading, setIssueLoading] = useState(false);
-  const [dashboardData, setDashboardData] = useState({});
+  //const [dashboardData, setDashboardData] = useState({});
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
@@ -184,18 +185,18 @@ const Attendence = () => {
     setPaginationModel((state) => ({ ...state, page: 0 }));
   };
 
-  const getDashboardData = async () => {
-    try {
-      const { data } = await API_AXIOS.get(`${Apis.hrmsDashboard}`);
-      setDashboardData(data?.data || {});
-    } catch (err) {
-      console.log(err);
-    }
-  };
+  // const getDashboardData = async () => {
+  //   try {
+  //     const { data } = await API_AXIOS.get(`${Apis.hrmsDashboard}`);
+  //     setDashboardData(data?.data || {});
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // };
 
-  useEffect(() => {
-    getDashboardData();
-  }, []);
+  // useEffect(() => {
+  //   getDashboardData();
+  // }, []);
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -273,7 +274,7 @@ const Attendence = () => {
               </Grid>
             </Grid>
           </Box> */}
-          <TotalEmp />
+          <AttDashboardGraph/>
           {/* attendance */}
           <HrBasicTable
             columns={columns}

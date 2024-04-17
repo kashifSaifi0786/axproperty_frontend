@@ -1,8 +1,22 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import CustomGraph from "./CustomGraph";
 import { Box } from "@mui/material";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
 
 const AttendanceGraph = () => {
+  const [userAttendanceData, setUserAttendanceData] = useState([]);
+  useEffect(() => {
+    const getAttData = async () => {
+      try {
+        const { data } = await API_AXIOS.get(`${Apis.hrmsDashboard}`);
+        setUserAttendanceData(data?.data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+    getAttData();
+  }, []);
   return (
     <>
       <Box
@@ -18,9 +32,15 @@ const AttendanceGraph = () => {
           graphTitle={"Attendance"}
           pieHeight={"100%"}
           legendPosition={"right"}
-          labels={["TOTAL", "PRESENT", "ON LEAVE", "HALF DAY", "ABSENT"]}
-          colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FFE500", "#FF0000"]}
-          series={[100, 30, 20, 40, 10]}
+          labels={["TOTAL", "PRESENT", "ABSENT", "ON LEAVE", "HALFDAY"]}
+          colors={["#CDE7FF", "#4ABC04", "#FF0000", "#0095FF", "#FFE500"]}
+          series={[
+            userAttendanceData?.total || 0,
+            userAttendanceData?.present || 0,
+            userAttendanceData?.absent || 0,
+            userAttendanceData?.leave | 0,
+            userAttendanceData?.halfDay || 0,
+          ]}
         />
       </Box>
     </>

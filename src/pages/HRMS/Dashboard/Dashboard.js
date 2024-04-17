@@ -188,10 +188,10 @@ const HrDashboard = () => {
 
           <Box sx={{ marginTop: "2rem" }}>
             <Grid container rowSpacing={2} columnSpacing={2}>
-              <Grid item xs={12} md={4}>
+              <Grid item xs={12} md={6}>
                 <AttendanceGraph />
               </Grid>
-              <Grid item xs={12} md={4}>
+              {/* <Grid item xs={12} md={4}>
                 <Box
                   sx={{
                     boxShadow: "3px 4px 10px 0px #00000012",
@@ -210,8 +210,8 @@ const HrDashboard = () => {
                     series={[60, 40]}
                   />
                 </Box>
-              </Grid>
-              <Grid item xs={12} md={4}>
+              </Grid> */}
+              <Grid item xs={12} md={6}>
                 <LeaveGraph title={"Leave"} />
               </Grid>
             </Grid>

@@ -19,6 +19,7 @@ import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
+import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 
 
 const columnsOnLeave = [
@@ -191,26 +192,26 @@ export const AgentDashboard = () => {
         </Box>
       </CommonHeader>
       <Grid container rowSpacing={2} columnSpacing={2} mt={2}>
-        <Grid item xs={6} sm={3} md={2.4}>
+        {/* <Grid item xs={6} sm={3} md={2.4}>
           <Card employeeNum={"300"} type={"Total Working Days"} />
         </Grid>
         <Grid item xs={6} sm={3} md={2.4}>
           <Card employeeNum={"03"} type={"Public Holidays"} />
-        </Grid>
-        <Grid item xs={6} sm={3} md={2.4}>
+        </Grid> */}
+        <Grid item xs={6} sm={4} md={4}>
           <Card employeeNum={"03"} type={"Total Leaves"} />
         </Grid>
-        <Grid item xs={6} sm={3} md={2.4}>
+        <Grid item xs={6} sm={4} md={4}>
           <Card employeeNum={"03"} type={"Used Leave"} />
         </Grid>
-        <Grid item xs={6} sm={3} md={2.4}>
+        <Grid item xs={6} sm={4} md={4}>
           <Card employeeNum={"09"} type={"Unused Leave"} />
         </Grid>
       </Grid>
 
       <Box sx={{ marginTop: "2rem" }}>
         <Grid container rowSpacing={2} columnSpacing={2}>
-          <Grid item xs={12} md={3.5}>
+          {/* <Grid item xs={12} md={3.5}>
             <CustomBox style={{ border: "1px solid #cfcecb" }}>
               <CustomGraph
                 graphTitle={"Working Days"}
@@ -221,20 +222,21 @@ export const AgentDashboard = () => {
                 series={[60, 40, 20]}
               />
             </CustomBox>
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <CustomBox style={{ border: "1px solid #cfcecb" }}>
+          </Grid> */}
+          <Grid item xs={12} md={6}>
+            {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
               <CustomGraph
-                legendPosition={"bottom"}
+                legendPosition={"right"}
                 pieHeight={"100%"}
                 graphTitle={"Total Leaves"}
                 labels={["ALL", "APPROVED", "REJECTED"]}
                 colors={["#CDE7FF", "#4ABC04", "#FF0000"]}
                 series={[100, 80, 40]}
               />
-            </CustomBox>
+            </CustomBox> */}
+            <LeaveGraph title={"Total Leaves"}/>
           </Grid>
-          <Grid item xs={12} md={4.5}>
+          <Grid item xs={12} md={6}>
             {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
               <CustomGraph
                 graphTitle={"Attendence"}

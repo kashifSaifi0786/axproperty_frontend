@@ -11,6 +11,7 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import AllLeaveList from "../../../components/HrManagements/AllLeaveList";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
+import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 
 // const columns = [
 //   {
@@ -183,12 +184,12 @@ export const AllAgentLeave = () => {
               <Card
                 employeeNum={"15"}
                 type={"Unused Leave"}
-                style={{ padding: "1spx" }}
+                style={{ padding: "0px" }}
               />
             </Box>
           </Grid>
           <Grid item xs={12} md={4.5}>
-            <CustomBox style={{ border: "1px solid #cfcecb" }}>
+            {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
               <CustomGraph
                 graphTitle={"Attendence"}
                 legendPosition={"right"}
@@ -197,7 +198,8 @@ export const AllAgentLeave = () => {
                 colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FFE500", "#FF0000"]}
                 series={[100, 30, 20, 40, 10]}
               />
-            </CustomBox>
+            </CustomBox> */}
+            <AttendanceGraph/>
           </Grid>
         </Grid>
       </Box>

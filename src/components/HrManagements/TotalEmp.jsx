@@ -20,6 +20,8 @@ const TotalEmp = () => {
         getUserData();
       }, []);
 
+    
+
   return (
     <Box sx={{ width: "100%", marginTop: "2rem" }}>
     <Grid container rowSpacing={2} columnSpacing={4}>
@@ -29,7 +31,8 @@ const TotalEmp = () => {
             graphTitle={"Total Employees"}
             legendPosition={"right"}
             pieHeight={"100%"}
-            labels={Object?.keys(userDashboardData || {})}
+            labels={["ALL", "APPROVED", "REJECTED", "PENDING"]}
+            // labels={Object?.keys(userDashboardData || {})}
             colors={[
               "#CDE7FF",
               "#4ABC04",
@@ -37,7 +40,14 @@ const TotalEmp = () => {
               "#0095FF",
               "#FFE500",
             ]}
-            series={Object?.values(userDashboardData || {})}
+            // series={Object?.values(userDashboardData || {})}
+            series={[
+              userDashboardData?.total || 0,
+              userDashboardData?.approved || 0,
+              userDashboardData?.rejected || 0,
+              userDashboardData?.pending | 0,
+      
+      ]}
           />
         </CustomBox>
       </Grid>
