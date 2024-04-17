@@ -71,7 +71,7 @@ export const PersonalInfo = ({ onNext, user }) => {
           }
         });
         const formData = new FormData();
-        formData.append("data", JSON.stringify(data));
+        formData.append("data", JSON.stringify(user?.isFilled ? data : values));
         formData.append("token", token);
         const addressProofArr = Object?.values(addressProof) || [];
         const bankStatementsArr = Object?.values(bankStatements) || [];
@@ -193,7 +193,7 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"First Name"}
             value={values.name}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("name")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("name")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -203,7 +203,7 @@ export const PersonalInfo = ({ onNext, user }) => {
             name="lastName"
             value={values.lastName}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("lastName")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("lastName")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -213,7 +213,7 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"Mobile Number"}
             value={values.mobile}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("mobile")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("mobile")}
           />
         </Grid>
         {/* <Grid item xs={12} sm={6} md={6}>
@@ -231,12 +231,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             label={"D.O.B"}
             value={values.DOB}
             onChange={(date) => {
-              setFieldValue((prevState) => ({
-                ...prevState,
-                DOB: date,
-              }));
+              setFieldValue("DOB", date);
             }}
-            disabled={!user?.isEditable?.includes("DOB")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("DOB")}
           />
         </Grid>
       </Grid>
@@ -259,7 +256,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"House.no./Flat.no/Bulding Name"}
             value={values.currentAddress.currentAdd}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("currentAdd")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("currentAdd")
+            }
           />
         </Grid>
         {/* <Grid item xs={12} sm={12} md={12}>
@@ -284,7 +283,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             // disabled={
             //   user?.isFilled && !user?.isEditable?.includes("currentCity")
             // }
-            disabled={!user.isEditable?.includes("currentCity")}
+            disabled={
+              user?.isFilled && !user.isEditable?.includes("currentCity")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -294,7 +295,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"Country"}
             value={values.currentAddress.currentCountry}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("currentCountry")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("currentCountry")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -304,7 +307,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"Postal Code"}
             value={values?.currentAddress?.currentPostCode}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("currentPostCode")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("currentPostCode")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -337,11 +342,12 @@ export const PersonalInfo = ({ onNext, user }) => {
               label="Same As Current Address"
               checked={copyCurrentToPermanent}
               disabled={
-                !user?.isEditable ||
-                !user.isEditable.includes("currentAdd") ||
-                !user.isEditable.includes("currentCity") ||
-                !user.isEditable.includes("permAdd") ||
-                !user.isEditable.includes("permCity") 
+                user?.isFilled &&
+                (!user?.isEditable ||
+                  !user.isEditable.includes("currentAdd") ||
+                  !user.isEditable.includes("currentCity") ||
+                  !user.isEditable.includes("permAdd") ||
+                  !user.isEditable.includes("permCity"))
               }
               onChange={handleCheckBoxChange}
             />
@@ -354,7 +360,7 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"Permanent Address"}
             value={values?.permAddress?.permAdd}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("permAdd")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("permAdd")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -364,7 +370,7 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"City"}
             value={values?.permAddress?.permCity}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("permCity")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("permCity")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -374,7 +380,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"Country"}
             value={values?.permAddress?.permCountry}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("permCountry")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("permCountry")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -384,7 +392,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"Postal Code"}
             value={values?.permAddress?.permPostCode}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("permPostCode")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("permPostCode")
+            }
           />
         </Grid>
         {/* <Grid item xs={12} sm={6} md={6}>
@@ -420,7 +430,7 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"Enter Bank Name"}
             value={values.bankDetails.bankName}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("bankName")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("bankName")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -430,7 +440,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             placeholder={"Enter Name on Bank Account"}
             value={values.bankDetails.nameOnBank}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("nameOnBank")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("nameOnBank")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -440,7 +452,9 @@ export const PersonalInfo = ({ onNext, user }) => {
             name="bankDetails.accountNumber"
             value={values.bankDetails.accountNumber}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("accountNumber")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("accountNumber")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -450,7 +464,7 @@ export const PersonalInfo = ({ onNext, user }) => {
             name="bankDetails.sortCode"
             value={values.bankDetails.sortCode}
             onChange={handleChange}
-            disabled={!user?.isEditable?.includes("sortCode")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("sortCode")}
           />
         </Grid>
         <Grid item xs={12} sm={12} md={12}>

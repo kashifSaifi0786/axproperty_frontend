@@ -15,8 +15,8 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { relationType, userTypes, visaType } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
-// import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
-import ConfirmDialog from "../../../components/ConfirmDialog";
+import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
+import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
 import { ArrowBack, DeleteOutline, Edit } from "@mui/icons-material";
 
@@ -533,14 +533,14 @@ const UserDetails = () => {
         </Grid>
       </CustomBox>
       {/* Delete popop */}
-      <ConfirmDialog
+      <ConfirmActionDialog
         open={openDelete}
         actionButtonLabel={"Delete"}
         title={"Are you sure you want to delete this user!"}
         handleConfirm={handleDelete}
         handleClose={handleDeleteToggle}
         loading={deleteLoading}
-      ></ConfirmDialog>
+      ></ConfirmActionDialog>
     </Box>
   );
 };

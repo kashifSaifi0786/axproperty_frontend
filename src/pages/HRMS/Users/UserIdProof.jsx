@@ -12,15 +12,20 @@ import { toast } from "react-toastify";
 import dayjs from "dayjs";
 import CustomFileInput from "../../../components/HrManagements/CustomFileInput";
 
+const visaOption = [
+  { value: "visit", label: "Visit" },
+  { value: "employment", label: "Employment" },
+  { value: "sponsor", label: "Sponsor" },
+];
+
 const UserIdProof = ({ onNext, onPrev, user }) => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const id = searchParams.get("id");
   const [loading, setLoading] = useState(false);
   const token = searchParams.get("token");
-  const [passportFile, setPassportFile] = useState([])
-  const [visaFile, setVisaFile] = useState([])
-
+  const [passportFile, setPassportFile] = useState([]);
+  const [visaFile, setVisaFile] = useState([]);
 
   const [values, setValues] = useState({
     passport: {
@@ -71,12 +76,6 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
     }));
   };
 
-  const visaOption = [
-    { value: "visit", label: "Visit" },
-    { value: "employment", label: "Employment" },
-    { value: "sponsor", label: "Sponsor" },
-  ];
-
   const handleSummit = async () => {
     try {
       const userIdData = {};
@@ -98,11 +97,14 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
         }
       });
       const formData = new FormData();
-      formData.append("data", JSON.stringify(userIdData));
+      formData.append(
+        "data",
+        JSON.stringify(user?.isFilled ? userIdData : values)
+      );
       formData.append("token", token);
+      formData.append("finalStage", true);
       const passportFileArr = Object?.values(passportFile) || [];
-      const visaFileArr =  Object?.values(visaFile) || [];
-
+      const visaFileArr = Object?.values(visaFile) || [];
 
       passportFileArr?.forEach((passport) => {
         formData.append("passportFile", passport);
@@ -146,9 +148,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             value={values.passport.passNumber}
             onChange={handleInputChange}
             placeholder={"Passport Number"}
-            disabled={
-               !user?.isEditable?.includes("passNumber")
-            }
+            disabled={user?.isFilled && !user?.isEditable?.includes("passNumber")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -164,9 +164,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={
-               !user?.isEditable?.includes("passDateOfIssue")
-            }
+            disabled={user?.isFilled && !user?.isEditable?.includes("passDateOfIssue")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -182,9 +180,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={
-               !user?.isEditable?.includes("passExpiry")
-            }
+            disabled={user?.isFilled && !user?.isEditable?.includes("passExpiry")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -193,7 +189,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             handleChange={handleSelcted}
             label="Visa Type"
             items={visaOption}
-            disabled={ !user?.isEditable?.includes("vType")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("vType")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -209,7 +205,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={ !user?.isEditable?.includes("vExpiry")}
+            disabled={user?.isFilled && !user?.isEditable?.includes("vExpiry")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>

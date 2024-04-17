@@ -201,7 +201,7 @@ const AgentAttendence = () => {
       <HrBasicTable
         columns={columns}
         rows={rows}
-        title={<TitleWithIcon />}
+        title={'Attendance'}
         exportHide={false}
         getRowId={(row) => row._id}
         rowCountState={rowCountState}
