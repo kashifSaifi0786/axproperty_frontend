@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
@@ -8,23 +8,33 @@ import { Grid } from "@mui/material";
 import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
 import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTitleName";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import fileImage from "../../../assets/fileImage.svg";
 import { useParams } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { relationType, userTypes, visaType } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
-import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
+// import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
+import ConfirmDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
+import { ArrowBack, DeleteOutline, Edit } from "@mui/icons-material";
+
+let displayFlex = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+};
 
 const UserDetails = () => {
+  const { id } = useParams();
   const navigate = useNavigate();
   const [userDetails, setUserDetails] = useState({});
   const [loading, setLoading] = useState(false);
-  const { id } = useParams();
+  const [deleteLoading, setDeleteLoading] = useState(false);
   const [openImage, setOpenImage] = useState(false);
   const [url, setUrl] = useState("");
+  const [openDelete, setOpenDelete] = useState(false);
 
   const handleGoBack = () => {
     window.history.back();
@@ -72,11 +82,57 @@ const UserDetails = () => {
     setOpenImage(true);
   }, []);
 
-  
+  const handleDeleteToggle = () => {
+    setOpenDelete((state) => !state);
+  };
+
+  const handleDelete = async () => {
+    setDeleteLoading(true);
+    try {
+      await API_AXIOS.delete(`${Apis.users}/${id}`);
+      handleDeleteToggle();
+      navigate("/HrManagement/users");
+    } catch (err) {
+      toast.error(err?.response?.data);
+    }
+    setDeleteLoading(false);
+  };
 
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
-      <BackBox onClick={handleGoBack} />
+      <Box
+        sx={{
+          ...displayFlex,
+          mb: 2,
+        }}
+      >
+        {/* back button */}
+        <Box
+          sx={{
+            ...displayFlex,
+            gap: 1,
+            borderBottom: 1,
+            pr: 1,
+            cursor: "pointer",
+          }}
+          onClick={handleGoBack}
+        >
+          <ArrowBack sx={{ color: "#463812" }} />
+          Back
+        </Box>
+        {/* actions */}
+        <Box>
+          <DeleteOutline
+            color="custom"
+            sx={{ cursor: "pointer" }}
+            onClick={handleDeleteToggle}
+          />
+          <Link to={`/HrManagement/addUser?id=${id}`}>
+            <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
+          </Link>
+        </Box>
+      </Box>
+
       <CustomBox
         style={{
           p: 3,
@@ -188,13 +244,17 @@ const UserDetails = () => {
             <DetailsSubTitle title={"City"} />
           </Grid>
           <Grid item xs={6} md={8}>
-            <DetailsSubTitleName name={userDetails?.currentAddress?.currentCity || "NA"} />
+            <DetailsSubTitleName
+              name={userDetails?.currentAddress?.currentCity || "NA"}
+            />
           </Grid>
           <Grid item xs={6} md={4}>
             <DetailsSubTitle title={"Country"} />
           </Grid>
           <Grid item xs={6} md={8}>
-            <DetailsSubTitleName name={userDetails?.currentAddress?.currentCountry || "NA"} />
+            <DetailsSubTitleName
+              name={userDetails?.currentAddress?.currentCountry || "NA"}
+            />
           </Grid>
           <Grid item xs={6} md={4}>
             <DetailsSubTitle title={"Post Code"} />
@@ -221,13 +281,17 @@ const UserDetails = () => {
             <DetailsSubTitle title={"City"} />
           </Grid>
           <Grid item xs={6} md={8}>
-            <DetailsSubTitleName name={userDetails?.permAddress?.permCity || "NA"} />
+            <DetailsSubTitleName
+              name={userDetails?.permAddress?.permCity || "NA"}
+            />
           </Grid>
           <Grid item xs={6} md={4}>
             <DetailsSubTitle title={"Country"} />
           </Grid>
           <Grid item xs={6} md={8}>
-            <DetailsSubTitleName name={userDetails?.permAddress?.permCountry || "NA"} />
+            <DetailsSubTitleName
+              name={userDetails?.permAddress?.permCountry || "NA"}
+            />
           </Grid>
           <Grid item xs={6} md={4}>
             <DetailsSubTitle title={"Post Code"} />
@@ -336,7 +400,9 @@ const UserDetails = () => {
             <DetailsSubTitle title={"Visa Type"} />
           </Grid>
           <Grid item xs={6} md={8}>
-            <DetailsSubTitleName name={visaType[userDetails?.visa?.vType] || "NA"} />
+            <DetailsSubTitleName
+              name={visaType[userDetails?.visa?.vType] || "NA"}
+            />
           </Grid>
           <Grid item xs={6} md={4}>
             <DetailsSubTitle title={"Visa Expiry Date"} />
@@ -399,7 +465,6 @@ const UserDetails = () => {
             <DetailsSubTitleName>
               <Box sx={{ display: "flex", gap: 2 }}>
                 {userDetails?.bankStatements?.map((data) => {
-                  console.log("data", data);
                   return (
                     <img
                       src={data || fileImage}
@@ -424,7 +489,6 @@ const UserDetails = () => {
             <DetailsSubTitleName>
               <Box sx={{ display: "flex", gap: 2 }}>
                 {userDetails?.passportFile?.map((data) => {
-                 
                   return (
                     <img
                       src={data || fileImage}
@@ -468,6 +532,15 @@ const UserDetails = () => {
           </Grid>
         </Grid>
       </CustomBox>
+      {/* Delete popop */}
+      <ConfirmDialog
+        open={openDelete}
+        actionButtonLabel={"Delete"}
+        title={"Are you sure you want to delete this user!"}
+        handleConfirm={handleDelete}
+        handleClose={handleDeleteToggle}
+        loading={deleteLoading}
+      ></ConfirmDialog>
     </Box>
   );
 };

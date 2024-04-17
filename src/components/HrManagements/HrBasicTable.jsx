@@ -24,6 +24,7 @@ const HrBasicTable = ({
   paginationModel,
   setPaginationModel,
   hideFooterPagination = false,
+  hideSearch = false,
   loading = false,
   footer = undefined,
   handleSearchChange,
@@ -70,6 +71,7 @@ const HrBasicTable = ({
             title,
             customButtons,
             showDateFilter,
+            hideSearch,
             searchFilter,
             exportHide,
             handleSearchChange,
@@ -90,6 +92,7 @@ const CustomToolbar = ({
   title,
   showDateFilter,
   searchFilter,
+  hideSearch,
   handleSearchChange,
   setStartDate,
   setEndDate,
@@ -165,11 +168,13 @@ const CustomToolbar = ({
           </>
         )}
         {showDateFilter && <GridToolbarExport />}
-        <TextField
-          size="small"
-          placeholder="Search"
-          onChange={(e) => handleSearchChange(e.target.value)}
-        />
+        {
+          !hideSearch && (<TextField
+            size="small"
+            placeholder="Search"
+            onChange={(e) => handleSearchChange(e.target.value)}
+          />)
+        }
         {/* {searchFilter && (
             <GridToolbarQuickFilter variant="outlined" size="small"/>
           )} */}
