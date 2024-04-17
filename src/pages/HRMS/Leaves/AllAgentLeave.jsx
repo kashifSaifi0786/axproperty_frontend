@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Box, Grid, Typography } from "@mui/material";
-// import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
-import CustomGraph from "../../../components/HrManagements/CustomGraph";
 import { Card } from "../../../components/HrManagements/Card";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
-import { Link, useNavigate } from "react-router-dom";
-// import { columns } from "./AllLeaveList";
-import { API_AXIOS } from "../../../http/interceptor";
-import Apis from "../../../utils/apis";
+import {  useNavigate } from "react-router-dom";
+// import { API_AXIOS } from "../../../http/interceptor";
+// import Apis from "../../../utils/apis";
 import AllLeaveList from "../../../components/HrManagements/AllLeaveList";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
@@ -103,35 +100,35 @@ import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 
 export const AllAgentLeave = () => {
   const navigate = useNavigate();
-  const [rows, setRows] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [paginationModel, setPaginationModel] = useState({
-    page: 0,
-    pageSize: 10,
-  });
-  const [rowCountState, setRowCountState] = useState(0);
+  // const [rows, setRows] = useState([]);
+  // const [loading, setLoading] = useState(false);
+  // const [paginationModel, setPaginationModel] = useState({
+  //   page: 0,
+  //   pageSize: 10,
+  // });
+  // const [rowCountState, setRowCountState] = useState(0);
 
   const handleLeaveApply = () => {
     navigate("/HrManagement/addLeave");
   };
 
-  useEffect(() => {
-    const getUsers = async () => {
-      setLoading(true);
-      try {
-        const { data } = await API_AXIOS.get(
-          `${Apis.hrmsLeave}?page=${paginationModel?.page + 1}`
-        );
-        setRows(data?.data);
-        setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-      setLoading(false);
-    };
+  // useEffect(() => {
+  //   const getUsers = async () => {
+  //     setLoading(true);
+  //     try {
+  //       const { data } = await API_AXIOS.get(
+  //         `${Apis.hrmsLeave}?page=${paginationModel?.page + 1}`
+  //       );
+  //       setRows(data?.data);
+  //       setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
+  //     } catch (error) {
+  //       console.error("Error fetching data:", error);
+  //     }
+  //     setLoading(false);
+  //   };
 
-    getUsers();
-  }, [paginationModel?.page]);
+  //   getUsers();
+  // }, [paginationModel?.page]);
 
   return (
     <Box>
@@ -157,16 +154,6 @@ export const AllAgentLeave = () => {
       <Box sx={{ marginTop: "2rem" }}>
         <Grid container rowSpacing={2} columnSpacing={3}>
           <Grid item xs={12} md={4.5}>
-            {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
-              <CustomGraph
-                graphTitle={"Total Leaves"}
-                legendPosition={"right"}
-                pieHeight={"100%"}
-                labels={["ALL", "APPROVED", "PENDING", "REJECTED"]}
-                colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FF0000"]}
-                series={[100, 20, 40, 40]}
-              />
-            </CustomBox> */}
             <LeaveGraph title={"Total Leave"}/>
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
@@ -192,16 +179,6 @@ export const AllAgentLeave = () => {
             </Box>
           </Grid>
           <Grid item xs={12} md={4.5}>
-            {/* <CustomBox style={{ border: "1px solid #cfcecb" }}>
-              <CustomGraph
-                graphTitle={"Attendence"}
-                legendPosition={"right"}
-                pieHeight={"100%"}
-                labels={["TOTAL", "PRESENT", "ON LEAVE", "HALF DAY", "ABSENT"]}
-                colors={["#CDE7FF", "#4ABC04", "#0095FF", "#FFE500", "#FF0000"]}
-                series={[100, 30, 20, 40, 10]}
-              />
-            </CustomBox> */}
             <AttendanceGraph/>
           </Grid>
         </Grid>
@@ -220,17 +197,6 @@ export const AllAgentLeave = () => {
       </CustomBox>
       <Grid container rowSpacing={2} columnSpacing={2} mt={1}>
         <Grid item xs={12} sm={12} md={12}>
-          {/* <HrBasicTable
-            columns={columns}
-            rows={rows}
-            showDateFilter={false}
-            title="Leave"
-            getRowId={(row) => row._id}
-            rowCountState={rowCountState}
-            paginationModel={paginationModel}
-            setPaginationModel={setPaginationModel}
-            loading={loading}
-          /> */}
           <AllLeaveList title={"Leave"}/>
         </Grid>
       </Grid>
@@ -238,15 +204,4 @@ export const AllAgentLeave = () => {
   );
 };
 
-// const More = (params) => {
-//   return (
-//     <>
-//       <Link
-//         to={`/HrManagement/leaveDetails/${params.row._id}`}
-//         style={{ textDecoration: "none", color: "#FFC857" }}
-//       >
-//         View
-//       </Link>
-//     </>
-//   );
-// };
+

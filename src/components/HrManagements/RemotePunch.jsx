@@ -93,7 +93,7 @@ const RemotePunch = ({ openCheck }) => {
     // }
   };
 
-  console.log("openCheck", openCheck);
+
 
   return (
     <React.Fragment>

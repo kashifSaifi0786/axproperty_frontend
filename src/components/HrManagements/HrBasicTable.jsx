@@ -105,33 +105,6 @@ const CustomToolbar = ({
         marginBottom: "1.5rem",
       }}
     >
-      {/* <Grid container rowSpacing={2} columnSpacing={4} mt={1}>
-        <Grid item xs={12} sm={6} md={4}>
-          <Box>
-            {title && (
-              <Box
-                sx={{
-                  fontWeight: 700,
-                  fontSize: { xs: "1rem", md: "1.5rem" },
-                }}
-              >
-                {title}
-              </Box>
-            )}
-          </Box>
-        </Grid>
-        <Grid item xs={12} sm={6} md={8}>
-          <Box sx={{ display: "flex", gap: 2, justifyContent: "end" }}>
-            {showDateFilter && <CustomDatePickerInput placeholder="From" />}
-            {showDateFilter && <CustomDatePickerInput placeholder="To" />}
-            {showDateFilter && <GridToolbarExport />}
-            {searchFilter && (
-              <GridToolbarQuickFilter variant="outlined" size="small" />
-            )}
-          </Box>
-        </Grid>
-      </Grid> */}
-
       <Box>
         {title && (
           <Box
@@ -145,7 +118,15 @@ const CustomToolbar = ({
         )}
       </Box>
       <Box
-        sx={{ display: "flex", gap: 2, justifyContent: "end", width: "80%" }}
+        sx={{
+          display: "flex",
+          gap: 2,
+          justifyContent: "end",
+          width: "80%",
+          "@media(max-width: 600px)": {
+            width: "100%",
+          },
+        }}
       >
         {showDateFilter && (
           <>
@@ -168,13 +149,13 @@ const CustomToolbar = ({
           </>
         )}
         {showDateFilter && <GridToolbarExport />}
-        {
-          !hideSearch && (<TextField
+        {!hideSearch && (
+          <TextField
             size="small"
             placeholder="Search"
             onChange={(e) => handleSearchChange(e.target.value)}
-          />)
-        }
+          />
+        )}
         {/* {searchFilter && (
             <GridToolbarQuickFilter variant="outlined" size="small"/>
           )} */}

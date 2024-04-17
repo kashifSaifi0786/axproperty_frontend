@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Button } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
@@ -13,12 +13,19 @@ import fileImage from "../../../assets/fileImage.svg";
 import { useParams } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { relationType, userTypes, visaType } from "../../../utils/menuItems";
+import {
+  HrmsStatusObj,
+  relationType,
+  statusColor,
+  userTypes,
+  visaType,
+} from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 // import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import ConfirmDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
-import { ArrowBack, DeleteOutline, Edit } from "@mui/icons-material";
+import { ArrowBack, DeleteOutline, Edit, FoundationSharp } from "@mui/icons-material";
+import { useSelector } from "react-redux";
 
 let displayFlex = {
   display: "flex",
@@ -29,6 +36,7 @@ let displayFlex = {
 const UserDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
   const [userDetails, setUserDetails] = useState({});
   const [loading, setLoading] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -98,6 +106,8 @@ const UserDetails = () => {
     setDeleteLoading(false);
   };
 
+  
+
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <Box
@@ -121,16 +131,18 @@ const UserDetails = () => {
           Back
         </Box>
         {/* actions */}
-        <Box>
-          <DeleteOutline
-            color="custom"
-            sx={{ cursor: "pointer" }}
-            onClick={handleDeleteToggle}
-          />
-          <Link to={`/HrManagement/addUser?id=${id}`}>
-            <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
-          </Link>
-        </Box>
+        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+          <Box>
+            <DeleteOutline
+              color="custom"
+              sx={{ cursor: "pointer" }}
+              onClick={handleDeleteToggle}
+            />
+            <Link to={`/HrManagement/addUser?id=${id}`}>
+              <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
+            </Link>
+          </Box>
+        )}
       </Box>
 
       <CustomBox
@@ -142,39 +154,65 @@ const UserDetails = () => {
           },
         }}
       >
-        <CommonHeader
-          title={"User Details"}
-          style={{
-            "@media(max-width: 600px)": {
-              fontSize: "11px",
-            },
-          }}
-        >
-          <Box sx={{ display: "flex", gap: 1 }}>
-            <CustomBottom
-              style={{
-                padding: "0px 15px",
-              }}
-              loading={loading}
-              onClick={() => handleApprovedAccept(id)}
-            >
-              Accept
-            </CustomBottom>
-            <CustomBottom
-              onClick={handleSendtoUpdate}
-              hoverColor={{ background: "none", color: "#FFC857" }}
-              style={{
-                border: "1.5px solid #FFC857",
-                boxShadow: "none",
-                padding: "0px 15px",
-                background: "none",
-                color: "#FFC857",
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box sx={{ display: "flex", gap: 3, alignItems: "center" }}>
+            <Typography
+              sx={{
+                color: "#222B45",
+                fontSize: "1.5rem",
+                fontWeight: "600",
+                borderBottom: "1px solid #FFC857",
+                width: "fit-content",
+                "@media(max-width: 600px)": {
+                  fontSize: "10px",
+                },
               }}
             >
-              Send For Update
-            </CustomBottom>
+              User Details
+            </Typography>
+            <Typography style={{ color: statusColor[userDetails?.status ], "@media(max-width:600px)":{
+               fontSize: "10px"
+            } }}>
+              ({HrmsStatusObj[userDetails?.status]})
+            </Typography>
           </Box>
-        </CommonHeader>
+
+          {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+            <Box sx={{ display: "flex", gap: 1 }}>
+              {userDetails?.status !== "approved" && (
+                <CustomBottom
+                  style={{
+                    padding: "0px 15px",
+                    "@media(max-width: 600px)":{
+                      fontSize: "10px"
+                  }
+                    
+                  }}
+                  loading={loading}
+                  onClick={() => handleApprovedAccept(id)}
+                >
+                  Accept
+                </CustomBottom>
+              )}
+              <CustomBottom
+                onClick={handleSendtoUpdate}
+                hoverColor={{ background: "none", color: "#FFC857" }}
+                style={{
+                  border: "1.5px solid #FFC857",
+                  boxShadow: "none",
+                  padding: "0px 15px",
+                  background: "none",
+                  color: "#FFC857",
+                  "@media(max-width: 600px)":{
+                      fontSize: "10px"
+                  }
+                }}
+              >
+                Send For Update
+              </CustomBottom>
+            </Box>
+          )}
+        </Box>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Personal Details"} />
@@ -211,14 +249,20 @@ const UserDetails = () => {
             <DetailsSubTitle title={"D.O.B"} />
           </Grid>
           <Grid item xs={6} md={8}>
-            <DetailsSubTitleName name={userDetails?.DOB ? formatDate(userDetails?.DOB) : "NA"} />
+            <DetailsSubTitleName
+              name={userDetails?.DOB ? formatDate(userDetails?.DOB) : "NA"}
+            />
           </Grid>
           <Grid item xs={6} md={4}>
             <DetailsSubTitle title={"Date of Joining"} />
           </Grid>
           <Grid item xs={6} md={8}>
             <DetailsSubTitleName
-              name={ userDetails?.dateOfJoining ? formatDate(userDetails?.dateOfJoining): "NA"}
+              name={
+                userDetails?.dateOfJoining
+                  ? formatDate(userDetails?.dateOfJoining)
+                  : "NA"
+              }
             />
           </Grid>
           <Grid item xs={6} md={4}>

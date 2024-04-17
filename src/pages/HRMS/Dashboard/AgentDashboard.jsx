@@ -1,79 +1,79 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, {  useState } from "react";
 import { Box, Grid} from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
-import CustomGraph from "../../../components/HrManagements/CustomGraph";
-import { CustomBox } from "../../../components/HrManagements/CustomBox";
+// import CustomGraph from "../../../components/HrManagements/CustomGraph";
+// import { CustomBox } from "../../../components/HrManagements/CustomBox";
 //import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
-import CustomSelect from "../../../components/HrManagements/CustomSelect";
+// import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import { Card } from "../../../components/HrManagements/Card";
-import CheckBox from "../../../components/HrManagements/CustomCheckBox";
-import { API_AXIOS } from "../../../http/interceptor";
-import Apis from "../../../utils/apis";
+// import CheckBox from "../../../components/HrManagements/CustomCheckBox";
+// import { API_AXIOS } from "../../../http/interceptor";
+// import Apis from "../../../utils/apis";
 import RemotePunch from "../../../components/HrManagements/RemotePunch";
-import { columns } from "../../HRMS/Leaves/AllLeaveList";
-import { formatDate } from "../../../utils/commonMethods";
+// import { columns } from "../../HRMS/Leaves/AllLeaveList";
+// import { formatDate } from "../../../utils/commonMethods";
 import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
-import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
-import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
+// import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
+// import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 
 
-const columnsOnLeave = [
-  {
-    field: "name",
-    headerName: "Employee Name",
-    minWidth: 150,
-    flex: 1,
-  },
+// const columnsOnLeave = [
+//   {
+//     field: "name",
+//     headerName: "Employee Name",
+//     minWidth: 150,
+//     flex: 1,
+//   },
 
-  {
-    field: "createdAt",
-    headerName: "Applied Date",
-    valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
-    minWidth: 150,
-    flex: 1,
-  },
-  // {
-  //   field: "remarks",
-  //   headerName: "Remarks",
-  //   minWidth: 250,
-  //   flex: 1,
-  // },
+//   {
+//     field: "createdAt",
+//     headerName: "Applied Date",
+//     valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
+//     minWidth: 150,
+//     flex: 1,
+//   },
+//   // {
+//   //   field: "remarks",
+//   //   headerName: "Remarks",
+//   //   minWidth: 250,
+//   //   flex: 1,
+//   // },
 
-  {
-    field: "days",
-    headerName: "Leave Days",
-    minWidth: 50,
-    flex: 1,
-  },
+//   {
+//     field: "days",
+//     headerName: "Leave Days",
+//     minWidth: 50,
+//     flex: 1,
+//   },
 
-  // {
-  //   field: "status",
-  //   headerName: "Status",
-  //   minWidth: 50,
-  //   renderCell: (params) => {
-  //     const status = [params.row.status] || "";
-  //     return (
-  //       <Typography color={statusColor[status]}>
-  //         {HrmsStatusObj[status]}
-  //       </Typography>
-  //     );
-  //   },
-  //   flex: 1,
-  // },
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 50,
-    flex: 1,
-  },
-];
+//   // {
+//   //   field: "status",
+//   //   headerName: "Status",
+//   //   minWidth: 50,
+//   //   renderCell: (params) => {
+//   //     const status = [params.row.status] || "";
+//   //     return (
+//   //       <Typography color={statusColor[status]}>
+//   //         {HrmsStatusObj[status]}
+//   //       </Typography>
+//   //     );
+//   //   },
+//   //   flex: 1,
+//   // },
+//   {
+//     field: "action",
+//     headerName: "Action",
+//     renderCell: (params) => <More {...params} />,
+//     sortable: false,
+//     minWidth: 50,
+//     flex: 1,
+//   },
+// ];
 
 
 
@@ -82,21 +82,21 @@ export const AgentDashboard = () => {
     openCheck_in: false,
     openCheck_out: false,
   });
-  const [selectedOption, setSelectedOption] = useState("Meeting");
-  const [developer, setDeveloper] = useState([]);
+  // const [selectedOption, setSelectedOption] = useState("Meeting");
+  // const [developer, setDeveloper] = useState([]);
   // const [leaves, setLeave] = useState([]);
-  const [todayMeeting, setTodayMeeting] = useState([]);
+  // const [todayMeeting, setTodayMeeting] = useState([]);
   // const [leaveData, setLeaveData] = useState([]);
   // const [rowCountState, setRowCountState] = useState(0);
 
-  const [formData, setFormData] = useState({
-    meeting: "",
-    developer: "",
-  });
+  // const [formData, setFormData] = useState({
+  //   meeting: "",
+  //   developer: "",
+  // });
 
-  const handleCheckboxChange = useCallback((option) => {
-    setSelectedOption(option);
-  }, []);
+  // const handleCheckboxChange = useCallback((option) => {
+  //   setSelectedOption(option);
+  // }, []);
 
   const handleCheck = (type) => {
     setOpenCheck((prevState) => ({
@@ -105,30 +105,30 @@ export const AgentDashboard = () => {
     }));
   };
 
-  useEffect(() => {
-    const getDeveloper = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.getDeveloperOptions}`);
-        setDeveloper(data?.options);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    const getTodayMeeting = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.todaysMeetings}`);
-        setTodayMeeting(data?.options);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    getDeveloper();
-    getTodayMeeting();
-  }, []);
+  // useEffect(() => {
+  //   const getDeveloper = async () => {
+  //     try {
+  //       const { data } = await API_AXIOS.get(`${Apis.getDeveloperOptions}`);
+  //       setDeveloper(data?.options);
+  //     } catch (error) {
+  //       console.error("Error fetching data:", error);
+  //     }
+  //   };
+  //   const getTodayMeeting = async () => {
+  //     try {
+  //       const { data } = await API_AXIOS.get(`${Apis.todaysMeetings}`);
+  //       setTodayMeeting(data?.options);
+  //     } catch (error) {
+  //       console.error("Error fetching data:", error);
+  //     }
+  //   };
+  //   getDeveloper();
+  //   getTodayMeeting();
+  // }, []);
 
-  const handleFormChange = (e) => {
-    setFormData((state) => ({ ...state, [e.target.name]: e.target.value }));
-  };
+  // const handleFormChange = (e) => {
+  //   setFormData((state) => ({ ...state, [e.target.name]: e.target.value }));
+  // };
 
   
   return (
@@ -252,15 +252,15 @@ export const AgentDashboard = () => {
   );
 };
 
-const More = (params) => {
-  return (
-    <Link
-      to={`/HrManagement/leaveDetails/${params.row._id}`}
-      style={{ textDecoration: "none", color: "#FFC857" }}
-    >
-      View
-    </Link>
-  );
-};
+// const More = (params) => {
+//   return (
+//     <Link
+//       to={`/HrManagement/leaveDetails/${params.row._id}`}
+//       style={{ textDecoration: "none", color: "#FFC857" }}
+//     >
+//       View
+//     </Link>
+//   );
+// };
 
 

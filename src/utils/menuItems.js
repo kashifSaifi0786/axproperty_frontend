@@ -234,8 +234,7 @@ export const HrmsStatusObj = {
   absent: "Absent",
   leave: "Leave",
   halfDay: "Half Day",
-  leave: "Leave",
-  halfDay: "Half Day",
+  
 };
 
 export const statusColor = {

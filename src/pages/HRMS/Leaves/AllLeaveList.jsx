@@ -1,11 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
-// import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { Grid } from "@mui/material";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
-
 import { Card } from "../../../components/HrManagements/Card";
-import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { Link } from "react-router-dom";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { useNavigate } from "react-router-dom";
@@ -14,8 +11,6 @@ import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
 import { useSelector } from "react-redux";
 import { AllAgentLeave } from "./AllAgentLeave";
-// import CustomGraph from "../../../components/HrManagements/CustomGraph";
-// import { userTypes } from "../../../utils/menuItems";
 import { HrmsStatusObj } from "../../../utils/menuItems";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
@@ -80,32 +75,7 @@ export const columns = [
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const [leaveData, setLeaveData] = useState([]);
- // const [rows, setRows] = useState([]);
-  // const [loading, setLoading] = useState(false);
-  // const [paginationModel, setPaginationModel] = useState({
-  //   page: 0,
-  //   pageSize: 10,
-  // });
-  //const [rowCountState, setRowCountState] = useState(0);
-
-  // useEffect(() => {
-  //   const getUsers = async () => {
-  //     setLoading(true);
-  //     try {
-  //       const { data } = await API_AXIOS.get(
-  //         `${Apis.hrmsLeave}?page=${paginationModel?.page + 1}`
-  //       );
-  //       setRows(data?.data);
-  //       setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-  //     } catch (error) {
-  //       console.error("Error fetching data:", error);
-  //     }
-  //     setLoading(false);
-  //   };
-
-  //   getUsers();
-  // }, [paginationModel?.page]);
-
+ 
   useEffect(() => {
     const getLeave = async () => {
       try {
@@ -145,16 +115,6 @@ export const columns = [
           <Box sx={{ width: "100%", marginTop: "2rem"}}>
             <Grid container rowSpacing={2} columnSpacing={4}>
               <Grid item xs={12} sm={6} md={6}>
-                {/* <CustomBox style={{ border: "none" }}>
-                  <CustomGraph
-                    graphTitle={"Total Leaves"}
-                    pieHeight={"100%"}
-                    legendPosition={"right"}
-                    labels={Object.keys(leaveData)}
-                    colors={["#CDE7FF", "#4ABC04", "#FF0000", "#0095FF", "red"]}
-                    series={Object.values(leaveData)}
-                  />
-                </CustomBox> */}
                 <LeaveGraph title={"Total Leave"}/>
               </Grid>
               <Grid item xs={6} sm={3.5} md={2}>
@@ -194,18 +154,6 @@ export const columns = [
               </CustomBottom>
             </Box>
           </CustomBox>
-          {/* <HrBasicTable
-            style={{ marginTop: "2rem !important" }}
-            columns={columns}
-            rows={rows}
-            showDateFilter={false}
-            title="Leave"
-            getRowId={(row) => row._id}
-            rowCountState={rowCountState}
-            paginationModel={paginationModel}
-            setPaginationModel={setPaginationModel}
-            loading={loading}
-          /> */}
            <AllLeaveList1 title={"Leave"}/>
         </React.Fragment>
       )}

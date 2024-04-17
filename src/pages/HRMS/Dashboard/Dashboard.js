@@ -3,7 +3,7 @@ import { Box, Grid, Typography } from "@mui/material";
 import { Card } from "../../../components/HrManagements/Card";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { Link } from "react-router-dom";
-import CustomGraph from "../../../components/HrManagements/CustomGraph";
+// import CustomGraph from "../../../components/HrManagements/CustomGraph";
 import { AgentDashboard } from "./AgentDashboard";
 import { useSelector } from "react-redux";
 import { formatDate } from "../../../utils/commonMethods";
@@ -244,21 +244,6 @@ const HrDashboard = () => {
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={2}>
             <Grid item xs={12} sm={12} md={12}>
-              {/* <HrBasicTable
-                  columns={columns}
-                  rows={leaveData}
-                  showDateFilter={false}
-                  onlyHeader={false}
-                  title="Leave List"
-                  getRowId={(row) => row._id}
-                  rowCountState={rowCountState}
-                  footer={() => moreFooter("/HrManagement/leaves")}
-                  paginationModel={{
-                    page: 0,
-                    pageSize: 10,
-                  }}
-                  loading={loading}
-                /> */}
               <DashbordLeaveList />
             </Grid>
           </Grid>

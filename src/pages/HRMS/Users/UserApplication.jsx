@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { Box, Grid, Typography } from "@mui/material";
-import CustomTextInput from "../../../components/HrManagements/CustomInput";
+import { Box} from "@mui/material";
+// import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
-import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
-import CustomSelect from "../../../components/HrManagements/CustomSelect";
-import CustomFileInput from "../../../components/HrManagements/CustomFileInput";
-import { Formik } from "formik";
+// import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
+// import CustomSelect from "../../../components/HrManagements/CustomSelect";
+// import CustomFileInput from "../../../components/HrManagements/CustomFileInput";
+// import { Formik } from "formik";
 import { useSearchParams } from "react-router-dom";
-import { API_AXIOS, API_AXIOS_MULTIPART } from "../../../http/interceptor";
+import { API_AXIOS} from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { toast } from "react-toastify";
+// import { toast } from "react-toastify";
 import { Stepper, Step, StepLabel } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import StepConnector, {
@@ -19,9 +19,8 @@ import StepConnector, {
 import DoneIcon from "@mui/icons-material/Done";
 import EmergencyContact from "./EmergencyContact";
 import UserIdProof from "./UserIdProof";
-import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 import { PersonalInfo } from "./PersonalInfo";
-import { Sync } from "@mui/icons-material";
+// import { Sync } from "@mui/icons-material";
 
 /*Stepper Start */
 const steps = ["PERSONAL INFORMATION", "EMERGENCY CONTACT", "ID PROOF"];
@@ -139,7 +138,6 @@ export const HorizontalStepper = ({ activeStep }) => {
 
 export const UserApplication = () => {
   const [searchParams] = useSearchParams();
-  // const [loading, setLoading] = useState(false);
    const id = searchParams.get("id");
    const token = searchParams.get("token");
    const [user, setUser] = useState({})
@@ -155,7 +153,7 @@ export const UserApplication = () => {
      setCurrentSteps(currentStep - 1);
   };
 
-  console.log("step",currentStep )
+  
 
 
   useEffect(() => {
@@ -177,7 +175,7 @@ export const UserApplication = () => {
   }, [id]);
 
 
-console.log("user", user)
+
 
 
   return (

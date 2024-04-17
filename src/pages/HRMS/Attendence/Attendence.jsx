@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
-import { Grid } from "@mui/material";
-import { CustomBox } from "../../../components/HrManagements/CustomBox";
-import { Card } from "../../../components/HrManagements/Card";
+// import { Grid } from "@mui/material";
+// import { CustomBox } from "../../../components/HrManagements/CustomBox";
+// import { Card } from "../../../components/HrManagements/Card";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 // import { MoreVert } from "@mui/icons-material";
 // import { Menu } from "@mui/material";
 import { Link } from "react-router-dom";
 // import { MenuItem } from "@mui/material";
-import CustomGraph from "../../../components/HrManagements/CustomGraph";
-import { AgentAttendence } from "./AgentAttendence";
+// import CustomGraph from "../../../components/HrManagements/CustomGraph";
+// import { AgentAttendence } from "./AgentAttendence";
 import { useSelector } from "react-redux";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
@@ -18,7 +18,7 @@ import { HrmsStatusObj } from "../../../utils/menuItems";
 import { punchType } from "../../../utils/menuItems";
 import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
-import TotalEmp from "../../../components/HrManagements/TotalEmp";
+//import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
 
 //columns
@@ -112,7 +112,6 @@ const Attendence = () => {
   const [issueData, setIssueData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [issueLoading, setIssueLoading] = useState(false);
-  //const [dashboardData, setDashboardData] = useState({});
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
@@ -202,18 +201,7 @@ const Attendence = () => {
     setPaginationModel((state) => ({ ...state, page: 0 }));
   };
 
-  // const getDashboardData = async () => {
-  //   try {
-  //     const { data } = await API_AXIOS.get(`${Apis.hrmsDashboard}`);
-  //     setDashboardData(data?.data || {});
-  //   } catch (err) {
-  //     console.log(err);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   getDashboardData();
-  // }, []);
+ 
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -240,63 +228,11 @@ const Attendence = () => {
             Welcome Jason Porter!
           </Typography>
         </Box>
-        {/* <Box sx={{ width: "100%", marginTop: "2rem" }}>
-            <Grid container rowSpacing={2} columnSpacing={4}>
-              <Grid item xs={12} sm={6} md={6}>
-                <CustomBox style={{ border: "none" }}>
-                  <Box>
-                    <CustomGraph
-                      graphTitle={"Total Employees"}
-                      pieHeight={140}
-                      legendPosition={"right"}
-                      labels={["ALL", "PRESENT", "ABSENT", "LEAVE", "HALFDAY"]}
-                      colors={[
-                        "#CDE7FF",
-                        "#4ABC04",
-                        "#FF0000",
-                        "#0095FF",
-                        "#FFE500",
-                      ]}
-                      series={[
-                        dashboardData?.total || 0,
-                        dashboardData?.present || 0,
-                        dashboardData?.absent || 0,
-                        dashboardData?.leave | 0,
-                        dashboardData?.halfDay || 0,
-                      ]}
-                    />
-                  </Box>
-                </CustomBox>
-              </Grid>
-              <Grid item xs={6} sm={3.5} md={2}>
-                <Card
-                  employeeNum={dashboardData?.total || "0"}
-                  type={"Total Employees"}
-                  style={{ padding: "61px 18px" }}
-                />
-              </Grid>
-              <Grid item xs={6} sm={3.5} md={2}>
-                <Card
-                  employeeNum={dashboardData?.leave || "0"}
-                  type={"Employees on Leave"}
-                  style={{ padding: "61px 18px" }}
-                />
-              </Grid>
-              <Grid item xs={6} sm={3.5} md={2}>
-                <Card
-                  employeeNum={dashboardData?.absent || "0"}
-                  type={"Employees Absent"}
-                  style={{ padding: "61px 18px" }}
-                />
-              </Grid>
-            </Grid>
-          </Box> */}
         <AttDashboardGraph />
-        {/* attendance */}
         <HrBasicTable
           columns={columns}
           rows={rows}
-          title="Attendence"
+          title="Attendance"
           getRowId={(row) => row._id}
           rowCountState={rowCountState}
           paginationModel={paginationModel}
