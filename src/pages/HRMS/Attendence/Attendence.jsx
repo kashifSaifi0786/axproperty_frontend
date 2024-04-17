@@ -199,9 +199,9 @@ const Attendence = () => {
 
   return (
     <Box sx={{ width: "100%" }}>
-      {auth?.role === "agent" ? (
+      {/* {auth?.role === "agent" ? (
         <AgentAttendence />
-      ) : (
+      ) : ( */}
         <React.Fragment>
           <Box
             sx={{
@@ -315,7 +315,7 @@ const Attendence = () => {
             loading={issueLoading}
           />
         </React.Fragment>
-      )}
+      {/* )} */}
     </Box>
   );
 };
@@ -324,7 +324,7 @@ const More = (params) => {
   return (
     <>
       <Link
-        to={`/HrManagement/attendenceDetails/${params?.row?._id}`}
+        to={`/HrManagement/individualAtt/${params?.row?.user}`}
         style={{ textDecoration: "none", color: "#FFC857" }}
       >
         View
