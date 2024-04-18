@@ -8,9 +8,11 @@ import bookingReducer from "./reducers/booking";
 import developerReducer from "./reducers/developer";
 import queryReducer from "./reducers/query";
 import queryDataReducer from "./reducers/queryData";
+import { notificationApi } from "./services/notification";
 
 export const store = configureStore({
   reducer: {
+    [notificationApi.reducerPath]: notificationApi.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -21,5 +23,5 @@ export const store = configureStore({
     query: queryReducer,
     advanceSearch: queryDataReducer,
   },
-  middleware: (getDefaultMiddleware) => [...getDefaultMiddleware()],
+  middleware: (getDefaultMiddleware) => [...getDefaultMiddleware()].concat(notificationApi.middleware),
 });
