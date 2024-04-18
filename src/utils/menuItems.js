@@ -39,6 +39,8 @@ export const navItems = [
   },
 ];
 
+export const isAdminSrmanager = ['sup_admin', 'sub_admin', 'sr_manager']
+
 export const userTypes = {
   sup_admin: "Super Admin",
   sub_admin: "Sub Admin",
