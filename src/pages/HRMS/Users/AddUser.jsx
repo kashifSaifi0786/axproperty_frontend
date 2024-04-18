@@ -7,11 +7,12 @@ import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { API_AXIOS } from "../../../http/interceptor";
+import { API_AXIOS, API_AXIOS_MULTIPART } from "../../../http/interceptor";
 import { Formik, useFormik } from "formik";
 import Apis from "../../../utils/apis";
 import { toast } from "react-toastify";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
+import dayjs from "dayjs";
 
 const HrAddUser = () => {
   const navigate = useNavigate();
@@ -36,16 +37,30 @@ const HrAddUser = () => {
         role: "",
         team: "",
       },
+
       onSubmit: async (values) => {
-        console.log("AddUser", values);
         try {
           setLoading(true);
-          const { data } = await API_AXIOS.post(`${Apis.hrmsUser}`, {
-            ...values,
-            
-          });
-          
-          toast.success(data?.message);
+          if (id) {
+            const { role, srManager, team, teamName, ...rest } = values;
+
+            const formDate = new FormData();
+            formDate.append("data", JSON.stringify(rest));
+            const { data } = await API_AXIOS_MULTIPART.post(
+              `${Apis.updateUser}/${id}`,
+              formDate
+            );
+
+            toast.success(data?.message);
+          } else {
+            const { data } = await API_AXIOS.post(`${Apis.hrmsUser}`, {
+              ...values,
+              addedFrom: "hrms",
+            });
+
+            toast.success(data?.message);
+          }
+
           navigate("/HrManagement/users");
         } catch (err) {
           toast.error(err.response.data);
@@ -55,8 +70,25 @@ const HrAddUser = () => {
       },
     });
 
-  
- 
+  const getUser = async () => {
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.getHrmsUserDetails}/${id}`);
+
+      setFieldValue("name", data?.name);
+      setFieldValue("lastName", data?.lastName);
+      setFieldValue("mobile", data?.mobile);
+      setFieldValue("empCode", data?.empCode);
+      setFieldValue("email", data?.email);
+      setFieldValue("salary", data?.salary);
+      setFieldValue("dateOfJoining", dayjs(data?.dateOfJoining));
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+    if (id) getUser();
+  }, [id]);
 
   useEffect(() => {
     const getSeniorManager = async () => {
@@ -70,8 +102,8 @@ const HrAddUser = () => {
       }
     };
 
-    getSeniorManager();
-  }, []);
+    if (!id) getSeniorManager();
+  }, [id]);
 
   useEffect(() => {
     const getTeams = async () => {
@@ -85,11 +117,11 @@ const HrAddUser = () => {
       }
     };
 
-    if (values?.srManager) {
+    if (values?.srManager && !id) {
       // setFormData((state) => ({ ...state, team: "" }));
       getTeams();
     }
-  }, [values?.srManager]);
+  }, [values?.srManager, id]);
 
   useEffect(() => {
     const getRole = async () => {
@@ -103,11 +135,11 @@ const HrAddUser = () => {
       }
     };
 
-    if (values?.team) {
+    if (values?.team && !id) {
       // setFormData((state) => ({ ...state, role: "" }));
       getRole();
     }
-  }, [values?.team]);
+  }, [values?.team, id]);
 
   const handleFormChange = (e) => {
     e.preventDefault();
@@ -118,15 +150,15 @@ const HrAddUser = () => {
   const handleBack = () => {
     window.history.back();
   };
- 
+
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       {/* {Back Botton} */}
       <BackBox onClick={handleBack} />
-    
+
       <Box>
         <CustomBox style={{ border: "1px solid #463812" }}>
-          <CommonHeader title={"Add User"} />
+          <CommonHeader title={id ? "Update User" : "Add User"} />
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} sm={6} md={6}>
               <CustomTextInput
@@ -192,44 +224,51 @@ const HrAddUser = () => {
               <SimpleDatePicker
                 label={"Date of Joining"}
                 value={values.dateOfJoining}
-                onChange={(newValue) => setFieldValue("dateOfJoining", newValue)}
+                onChange={(newValue) =>
+                  setFieldValue("dateOfJoining", newValue)
+                }
               />
             </Grid>
-            <Grid item xs={12} sm={6} md={6}>
-              <CustomSelect
-                value={values.srManager}
-                name="srManager"
-                handleChange={handleFormChange}
-                // handleChange={(v) =>
-                //   setFieldValue("srManager", v?.target?.value)
-                // }
-                handleBlur={handleBlur}
-                label="Select Sr.Manager"
-                items={srManagerOption}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={6}>
-              <CustomSelect
-                value={values?.team}
-                name="team"
-                handleChange={handleFormChange}
-                handleBlur={handleBlur}
-                label="Team"
-                items={teamOption}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={6}>
-              <CustomSelect
-                value={values?.role}
-                name="role"
-                handleChange={handleFormChange}
-                handleBlur={handleBlur}
-                label="Select Role"
-                items={roleOption}
-                //onBlur={handleBlur}
-                // error={errors.role}
-              />
-            </Grid>
+
+            {!id && (
+              <>
+                <Grid item xs={12} sm={6} md={6}>
+                  <CustomSelect
+                    value={values.srManager}
+                    name="srManager"
+                    handleChange={handleFormChange}
+                    // handleChange={(v) =>
+                    //   setFieldValue("srManager", v?.target?.value)
+                    // }
+                    handleBlur={handleBlur}
+                    label="Select Sr.Manager"
+                    items={srManagerOption}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={6}>
+                  <CustomSelect
+                    value={values?.team}
+                    name="team"
+                    handleChange={handleFormChange}
+                    handleBlur={handleBlur}
+                    label="Team"
+                    items={teamOption}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={6}>
+                  <CustomSelect
+                    value={values?.role}
+                    name="role"
+                    handleChange={handleFormChange}
+                    handleBlur={handleBlur}
+                    label="Select Role"
+                    items={roleOption}
+                    //onBlur={handleBlur}
+                    // error={errors.role}
+                  />
+                </Grid>
+              </>
+            )}
             {values?.team === "new" && (
               <Grid item xs={12} sm={6} md={6}>
                 <CustomTextInput
@@ -254,7 +293,7 @@ const HrAddUser = () => {
             loading={loading}
             onClick={handleSubmit}
           >
-            Send For Completion
+            {id ? "Update User" : "Send For Completion"}
           </CustomBottom>
         </CustomBox>
       </Box>
