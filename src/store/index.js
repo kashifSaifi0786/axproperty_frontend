@@ -9,10 +9,12 @@ import developerReducer from "./reducers/developer";
 import queryReducer from "./reducers/query";
 import queryDataReducer from "./reducers/queryData";
 import { notificationApi } from "./services/notification";
+import { hrmsNotificationApi } from "./services/hrmsNotifications";
 
 export const store = configureStore({
   reducer: {
     [notificationApi.reducerPath]: notificationApi.reducer,
+    [hrmsNotificationApi.reducerPath]: hrmsNotificationApi.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -23,5 +25,9 @@ export const store = configureStore({
     query: queryReducer,
     advanceSearch: queryDataReducer,
   },
-  middleware: (getDefaultMiddleware) => [...getDefaultMiddleware()].concat(notificationApi.middleware),
+  middleware: (getDefaultMiddleware) =>
+    [...getDefaultMiddleware()].concat(
+      notificationApi.middleware,
+      hrmsNotificationApi.middleware
+    ),
 });

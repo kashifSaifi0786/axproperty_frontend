@@ -10,6 +10,7 @@ export const notificationApi = createApi({
       query: (url) => url,
       providesTags: ["Notifications"],
       transformResponse: (res) => res.data,
+      keepUnusedDataFor: 3000
     }),
   }),
 });
