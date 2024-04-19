@@ -22,7 +22,7 @@ import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { useNavigate, useLocation } from "react-router-dom";
 import { logout } from "../store/reducers/auth";
-import { navItems } from "../utils/menuItems";
+import { isAdminSrmanager, navItems } from "../utils/menuItems";
 import { useSelector } from "react-redux";
 import Dialog from "@mui/material/Dialog";
 import AppBar from "@mui/material/AppBar";
@@ -204,16 +204,16 @@ const Header = () => {
                 </Box>
               </Link>
             )}
-             {/* HrManagement Section */}
-            <Link to={"HrManagement/dashboard"}>
-              <Box sx={{ display: "flex" }}>
-                <MenuItem>
-                  <DashboardIcon sx={{ color: "#FFC857" }} />
-                </MenuItem>
-                <MenuItem>HRMS</MenuItem>
-              </Box>
-            </Link>
-             {/* Logout Section */}
+            {(isAdminSrmanager.includes(auth?.role) || auth?.status === 'approved') && (
+              <Link to={"HrManagement/dashboard"}>
+                <Box sx={{ display: "flex" }}>
+                  <MenuItem>
+                    <DashboardIcon sx={{ color: "#FFC857" }} />
+                  </MenuItem>
+                  <MenuItem>HRMS</MenuItem>
+                </Box>
+              </Link>
+            )}
             <Box sx={{ display: "flex" }} onClick={handleLogout}>
               <MenuItem>
                 <LogoutIcon sx={{ color: "#FFC857" }} />

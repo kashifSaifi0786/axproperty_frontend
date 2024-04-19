@@ -1,28 +1,46 @@
-import React from "react";
-import { Box, Typography, Divider} from "@mui/material";
-
+import React, { useCallback, useState } from "react";
+import { Box, Typography, Divider } from "@mui/material";
+import { useGetHrmsNotificationsQuery } from "../../store/services/hrmsNotifications";
+import { formatTime } from "../../utils/commonMethods";
+import LoadButton from "../LoadButton";
 
 export const HrmsNotification = () => {
-  const notificationData = [
-    {
-      type: "D",
-      messagetype: "Leave Request",
-      massage: "Lorem Ipsum is simply dummy text of the printing",
-      time: "2:10AM",
-    },
-    {
-      type: "A",
-      messagetype: "Leave Request",
-      massage: "Lorem Ipsum is simply dummy text of the printing",
-      time: "3PM",
-    },
-    {
-      type: "D",    
-      messagetype: "Leave Request",
-      massage: "Lorem Ipsum is simply dummy text of the printing",
-      time: "2AM",
-    },
-  ];
+  const [page, setPage] = useState(1);
+
+  let url = `hrms/user/getNotifications?page=${page}`;
+
+  const { data, isFetching } = useGetHrmsNotificationsQuery(url);
+
+  // const notificationData = [
+  //   {
+  //     type: "D",
+  //     messagetype: "Leave Request",
+  //     massage: "Lorem Ipsum is simply dummy text of the printing",
+  //     time: "2:10AM",
+  //   },
+  //   {
+  //     type: "A",
+  //     messagetype: "Leave Request",
+  //     massage: "Lorem Ipsum is simply dummy text of the printing",
+  //     time: "3PM",
+  //   },
+  //   {
+  //     type: "D",
+  //     messagetype: "Leave Request",
+  //     massage: "Lorem Ipsum is simply dummy text of the printing",
+  //     time: "2AM",
+  //   },
+  // ];
+
+  const isNext = useCallback(() => {
+    setPage((page) => page + 1);
+  }, []);
+
+  const isPrev = useCallback(() => {
+    if (page > 1) {
+      setPage((page) => page - 1);
+    }
+  }, [page]);
 
   return (
     <Box
@@ -33,7 +51,7 @@ export const HrmsNotification = () => {
         justifyContent: "right",
         "@media(max-width: 600px)": {
           width: "fit-content",
-          padding: "0rem 0.5rem"
+          padding: "0rem 0.5rem",
         },
       }}
     >
@@ -43,10 +61,10 @@ export const HrmsNotification = () => {
         Notification
       </Typography>
       <Divider sx={{ marginTop: "1rem" }}>Today</Divider>
-      {notificationData.map((data, index) => {
+      {data?.map((data, index) => {
         return (
           <Box
-            key={index}
+            key={data._id}
             sx={{
               display: "flex",
               justifyContent: "space-between",
@@ -71,7 +89,7 @@ export const HrmsNotification = () => {
                 }}
               >
                 <Typography sx={{ color: "#fff", textAlign: "center" }}>
-                  {data?.type}
+                  {data?.type?.charAt(0)?.toUpperCase()}
                 </Typography>
               </Box>
               <Box
@@ -88,7 +106,7 @@ export const HrmsNotification = () => {
                     fontWeight: "700",
                   }}
                 >
-                  {data?.messagetype}
+                  {data?.title}
                 </Typography>
                 <Typography
                   sx={{
@@ -97,7 +115,7 @@ export const HrmsNotification = () => {
                     fontWeight: "400",
                   }}
                 >
-                  {data?.massage}
+                  {data?.message}
                 </Typography>
               </Box>
             </Box>
@@ -106,14 +124,34 @@ export const HrmsNotification = () => {
                 color: "#898989",
                 fontSize: "10px",
                 fontWeight: "400",
-                width: "fit-content"
+                width: "fit-content",
               }}
             >
-              {data?.time}
+              {formatTime(data?.time)}
             </Box>
           </Box>
         );
       })}
+      <Box sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <LoadButton
+          onClick={isPrev}
+          variant="contained"
+          size="small"
+          color="custom"
+          disabled={page === 1 ? true : false}
+        >
+          Prev
+        </LoadButton>
+        <LoadButton
+          onClick={isNext}
+          variant="contained"
+          size="small"
+          color="custom"
+          loading={isFetching}
+        >
+          Next
+        </LoadButton>
+      </Box>
     </Box>
   );
 };
