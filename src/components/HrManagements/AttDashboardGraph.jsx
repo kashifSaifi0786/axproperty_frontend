@@ -5,8 +5,9 @@ import CustomGraph from "./CustomGraph";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { Card } from "./Card";
+import { TimeToLeaveSharp } from "@mui/icons-material";
 
-const AttDashboardGraph = () => {
+const AttDashboardGraph = ({title}) => {
   const [userAttendanceData, setUserAttendanceData] = useState([]);
   useEffect(() => {
     const getAttData = async () => {
@@ -24,9 +25,9 @@ const AttDashboardGraph = () => {
     <Box sx={{ width: "100%", marginTop: "2rem" }}>
       <Grid container rowSpacing={2} columnSpacing={4}>
         <Grid item xs={12} sm={6} md={6}>
-          <CustomBox style={{ border: "none" }}>
+          <CustomBox style={{ border: "0.5px solid #EFF4FA", }}>
             <CustomGraph
-              graphTitle={"Total Employees"}
+              graphTitle={title ? title : "Total Employees"}
               legendPosition={"right"}
               pieHeight={"100%"}
               labels={["ALL", "PRESENT", "ABSENT", "LEAVE", "HALFDAY"]}
@@ -42,31 +43,31 @@ const AttDashboardGraph = () => {
             />
           </CustomBox>
         </Grid>
-        <Grid item xs={6} sm={3.5} md={2}>
+        <Grid item xs={4} sm={3.5} md={2}>
           <Card
             style={{
               padding: "68px 32px",
-              "@media(max-width: 600px)": { padding: "30px 32px" },
+              "@media(max-width: 600px)": { padding: "6px 0px" },
             }}
             employeeNum={userAttendanceData?.total || 0}
             type={"Total Employees"}
           />
         </Grid>
-        <Grid item xs={6} sm={3.5} md={2}>
+        <Grid item xs={4} sm={3.5} md={2}>
           <Card
             style={{
               padding: "68px 32px",
-              "@media(max-width: 600px)": { padding: "30px 32px" },
+              "@media(max-width: 600px)": { padding: "6px 0px" },
             }}
             employeeNum={userAttendanceData?.leave || 0}
             type={"Employees on Leave"}
           />
         </Grid>
-        <Grid item xs={6} sm={3.5} md={2}>
+        <Grid item xs={4} sm={3.5} md={2}>
           <Card
             style={{
               padding: "68px 32px",
-              "@media(max-width: 600px)": { padding: "30px 32px" },
+              "@media(max-width: 600px)": { padding: "6px 0px" },
             }}
             employeeNum={userAttendanceData?.absent || 0}
             type={"Employees Absent"}

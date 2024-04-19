@@ -59,7 +59,7 @@ const AbsentUser = () => {
       hideFooterPagination
       hideSearch
       getRowId={(row) => row._id}
-      footer={() => moreFooter("/HrManagement/attendence")}
+      footer={() => moreFooter("/HrManagement/attendance")}
       paginationModel={{
         page: 0,
         pageSize: 10,

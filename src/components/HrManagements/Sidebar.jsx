@@ -19,6 +19,7 @@ import ListItemText from "@mui/material/ListItemText";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import Backdrop from "@mui/material/Backdrop";
 
 import Logo from "../../assets/AuthLogo.svg";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -29,24 +30,24 @@ import { HrmsSideBarList } from "../../utils/HrmsSideBarList";
 
 const drawerWidth = 240;
 
-const Main = styled("main", { shouldForwardProp: (prop) => prop !== "open" })(
-  ({ theme, open }) => ({
-    flexGrow: 1,
-    padding: theme.spacing(3),
-    transition: theme.transitions.create("margin", {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.leavingScreen,
-    }),
-    marginLeft: `-${drawerWidth}px`,
-    ...(open && {
-      transition: theme.transitions.create("margin", {
-        easing: theme.transitions.easing.easeOut,
-        duration: theme.transitions.duration.enteringScreen,
-      }),
-      marginLeft: 0,
-    }),
-  })
-);
+// const Main = styled("main", { shouldForwardProp: (prop) => prop !== "open" })(
+//   ({ theme, open }) => ({
+//     flexGrow: 1,
+//     padding: theme.spacing(3),
+//     transition: theme.transitions.create("margin", {
+//       easing: theme.transitions.easing.sharp,
+//       duration: theme.transitions.duration.leavingScreen,
+//     }),
+//     marginLeft: `-${drawerWidth}px`,
+//     ...(open && {
+//       transition: theme.transitions.create("margin", {
+//         easing: theme.transitions.easing.easeOut,
+//         duration: theme.transitions.duration.enteringScreen,
+//       }),
+//       marginLeft: 0,
+//     }),
+//   })
+// );
 
 const AppBar = styled(MuiAppBar, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -82,6 +83,9 @@ export default function Sidebar() {
   const { auth } = useSelector((state) => state.auth);
   const [open, setOpen] = useState(window.innerWidth > 600);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
+  const [selectedItem, setSelectedItem] = useState(null);
+ 
+ 
   const location = useLocation();
 
   useEffect(() => {
@@ -102,6 +106,18 @@ export default function Sidebar() {
   const handleDrawerClose = () => {
     setOpen(false);
   };
+
+  const handleCloseMobileDrawer = () => {
+    if (isMobile && open) {
+      setOpen(false);
+    }
+  };
+
+  const handleListItemClick = (index) => {
+    setSelectedItem(index);
+  };
+
+  
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -134,6 +150,7 @@ export default function Sidebar() {
         variant="persistent"
         anchor="left"
         open={open}
+        onClick={handleCloseMobileDrawer}
       >
         <DrawerHeader sx={{ justifyContent: "center" }}>
           <IconButton>
@@ -149,7 +166,7 @@ export default function Sidebar() {
           {isMobile && (
             <IconButton onClick={handleDrawerClose}>
               {theme.direction === "ltr" ? (
-                <ChevronLeftIcon />
+                <ArrowBackIcon sx={{ color: "#fff" }} />
               ) : (
                 <ChevronRightIcon />
               )}
@@ -179,11 +196,15 @@ export default function Sidebar() {
                   paddingBottom: "0px",
                   display: "block",
                   borderRadius: "10px",
-                  "&:hover": {
-                    backgroundColor:
-                      location.pathname === list.link ? "#fff" : "#eacf98",
-                  },
+                  
+                  "&:hover":
+                    selectedItem === index
+                      ? "#eacf98"
+                      : location.pathname === list.link
+                      ? "#fff"
+                      : "transparent",
                 }}
+                onClick={() => handleListItemClick(index, list)}
               >
                 <ListItemButton
                   sx={{
@@ -201,7 +222,9 @@ export default function Sidebar() {
                     <list.icons
                       sx={{
                         color:
-                          location.pathname === list.link
+                          selectedItem === index
+                            ? "#FFC857"
+                            : location.pathname === list.link
                             ? "#FFC857"
                             : "#463812",
                       }}
@@ -215,7 +238,9 @@ export default function Sidebar() {
                         fontFamily: "",
                         fontSize: "15px",
                         color:
-                          location.pathname === list.link
+                          selectedItem === index
+                            ? "#FFC857"
+                            : location.pathname === list.link
                             ? "#FFC857"
                             : "#463812",
                       },
@@ -251,6 +276,14 @@ export default function Sidebar() {
           </Link>
         </Box>
       </Drawer>
+      {/* Backdrop to close the drawer when clicked outside */}
+      {/* {open && (
+        <Backdrop
+          onClick={handleDrawerClose}
+          open={open}
+          sx={{ backgroundColor: open ? "#fff" : "rgba(0, 0, 0, 0.5)" }}
+        />
+      )} */}
     </Box>
   );
 }

@@ -21,7 +21,7 @@ export const HrmsSideBarList= [
     {
         text: "Attendance",
         icons: TaskAltIcon,
-        link: "/HrManagement/attendence",
+        link: "/HrManagement/attendance",
         customLink: '/HrManagement/individualAtt'
     },
     {

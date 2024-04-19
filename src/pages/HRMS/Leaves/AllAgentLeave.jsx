@@ -3,7 +3,7 @@ import { Box, Grid, Typography } from "@mui/material";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { Card } from "../../../components/HrManagements/Card";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
-import {  useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 // import { API_AXIOS } from "../../../http/interceptor";
 // import Apis from "../../../utils/apis";
 import AllLeaveList from "../../../components/HrManagements/AllLeaveList";
@@ -154,32 +154,57 @@ export const AllAgentLeave = () => {
       <Box sx={{ marginTop: "2rem" }}>
         <Grid container rowSpacing={2} columnSpacing={3}>
           <Grid item xs={12} md={4.5}>
-            <LeaveGraph title={"Total Leave"}/>
+            <LeaveGraph title={"Total Leave"} />
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "4px",
+                "@media(max-width: 600px)": {
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                },
+              }}
+            >
               <Card
-                style={{ padding: "1px" }}
-                numstyle={{fontSize: "2rem"}}
+                style={{
+                  padding: "1px",
+                  "@media(max-width: 600px)": {
+                    padding: "10px 15px",
+                  },
+                }}
+                numstyle={{ fontSize: "2rem" }}
                 employeeNum={"18"}
                 type={"Total Leaves"}
               />
               <Card
                 employeeNum={"03"}
-                numstyle={{fontSize: "2rem"}}
+                numstyle={{ fontSize: "2rem" }}
                 type={"Used Leave"}
-                style={{ padding: "1px" }}
+                style={{
+                  padding: "1px",
+                  "@media(max-width: 600px)": {
+                    padding: "10px 15px",
+                  },
+                }}
               />
               <Card
-              numstyle={{fontSize: "2rem"}}
+                numstyle={{ fontSize: "2rem" }}
                 employeeNum={"15"}
                 type={"Unused Leave"}
-                style={{ padding: "0px" }}
+                style={{
+                  padding: "0px",
+                  "@media(max-width: 600px)": {
+                    padding: "10px 15px",
+                  },
+                }}
               />
             </Box>
           </Grid>
           <Grid item xs={12} md={4.5}>
-            <AttendanceGraph/>
+            <AttendanceGraph />
           </Grid>
         </Grid>
       </Box>
@@ -197,11 +222,9 @@ export const AllAgentLeave = () => {
       </CustomBox>
       <Grid container rowSpacing={2} columnSpacing={2} mt={1}>
         <Grid item xs={12} sm={12} md={12}>
-          <AllLeaveList title={"Leave"}/>
+          <AllLeaveList title={"Leave"} />
         </Grid>
       </Grid>
     </Box>
   );
 };
-
-

@@ -29,8 +29,8 @@ const HrDashboard = Loadable(
   lazy(() => import("./pages/HRMS/Dashboard/Dashboard"))
 );
 const HrAddUser = Loadable(lazy(() => import("./pages/HRMS/Users/AddUser")));
-const Attendence = Loadable(
-  lazy(() => import("./pages/HRMS/Attendence/Attendence"))
+const Attendance = Loadable(
+  lazy(() => import("./pages/HRMS/Attendence/Attendance"))
 );
 const AgentAttendence = Loadable(
   lazy(() => import("./pages/HRMS/Attendence/AgentAttendence"))
@@ -122,8 +122,8 @@ function App() {
           element: <UserUpdate />,
         },
         {
-          path: "attendence",
-          element: <Attendence />,
+          path: "attendance",
+          element: <Attendance />,
         },
         {
           path: "individualAtt/:id",

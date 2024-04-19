@@ -154,6 +154,9 @@ const CustomToolbar = ({
             size="small"
             placeholder="Search"
             onChange={(e) => handleSearchChange(e.target.value)}
+            sx={{"@media(max-width: 600px)":{
+              width: "70%"
+            }}}
           />
         )}
         {/* {searchFilter && (

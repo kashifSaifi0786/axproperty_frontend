@@ -34,7 +34,7 @@ const AttUpdateStatus = () => {
       setLoading(true)
       const { data } = await API_AXIOS.post(`${Apis.attUpdateStatus}/${id}`, {status, remarks});
       toast.success(data?.message)
-      navigate("/HrManagement/attendence")
+      navigate("/HrManagement/attendance")
     } catch (err) {
       toast.error(err?.response?.data)
       console.log("error", err);

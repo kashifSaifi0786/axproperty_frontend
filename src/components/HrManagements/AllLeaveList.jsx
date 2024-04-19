@@ -6,13 +6,8 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { formatDate } from "../../utils/commonMethods";
 import { HrmsStatusObj } from "../../utils/menuItems";
+import { statusColor } from "../../utils/menuItems";
 
-const statusColor = {
-  approved: "#4ABC04",
-  pending: "#0095FF",
-  rejected: "#FF0000",
-  forwarded: "#000080",
-};
 
 export const columns = [
   {

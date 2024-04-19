@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
-import CustomSelect from "../../../components/HrManagements/CustomSelect";
+//import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { toast } from "react-toastify";
 import { API_AXIOS_MULTIPART } from "../../../http/interceptor";
@@ -31,16 +31,16 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
     }));
   }, [user]);
 
-  const handleSelectChange = (event) => {
-    const selectedRelation = event.target.value;
-    setValues((prevValues) => ({
-      ...prevValues,
-      emergency: {
-        ...prevValues.emergency,
-        egcRelation: selectedRelation,
-      },
-    }));
-  };
+  // const handleSelectChange = (event) => {
+  //   const selectedRelation = event.target.value;
+  //   setValues((prevValues) => ({
+  //     ...prevValues,
+  //     emergency: {
+  //       ...prevValues.emergency,
+  //       egcRelation: selectedRelation,
+  //     },
+  //   }));
+  // };
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -54,28 +54,28 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
     }));
   };
 
-  const relationOption = [
-    {
-      value: "father",
-      label: "Father",
-    },
-    {
-      value: "mother",
-      label: "Mother",
-    },
-    {
-      value: "brother",
-      label: "Brother",
-    },
-    {
-      value: "sister",
-      label: "Sister",
-    },
-    {
-      value: "other",
-      label: "Other",
-    },
-  ];
+  // const relationOption = [
+  //   {
+  //     value: "father",
+  //     label: "Father",
+  //   },
+  //   {
+  //     value: "mother",
+  //     label: "Mother",
+  //   },
+  //   {
+  //     value: "brother",
+  //     label: "Brother",
+  //   },
+  //   {
+  //     value: "sister",
+  //     label: "Sister",
+  //   },
+  //   {
+  //     value: "other",
+  //     label: "Other",
+  //   },
+  // ];
 
   const handleSummit = async () => {
     try {

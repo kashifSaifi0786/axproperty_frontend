@@ -26,6 +26,7 @@ const LeaveDetails = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
+
   const [leaveDetails, setLeaveDetails] = useState({});
   const [loading, setLoading] = useState(false);
   const [remarks, setRemarks] = useState("");
@@ -96,6 +97,19 @@ const LeaveDetails = () => {
     window.history.back();
   };
 
+  const handleStausCancel = async () => {
+    try {
+      setLoading(true);
+      const { data } = await API_AXIOS.post(`${Apis.hrmsLeaveCancel}/${id}`);
+      toast.success(data?.message);
+      navigate("/HrManagement/leaves");
+    } catch (err) {
+      console.log(err);
+      toast.error(err.data?.response);
+    }
+    setLoading(false);
+  };
+
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -121,37 +135,87 @@ const LeaveDetails = () => {
                 ({HrmsStatusObj[leaveDetails?.status]})
               </Typography>
             </Box>
-            {auth?.role === "agent" ? null : leaveDetails?.status !==
+            {/* {auth?.role === "agent" ? null : leaveDetails?.status !==
               "approved" ? (
               <Box sx={{ display: "flex", gap: 1 }}>
-                <CustomBottom
-                  onClick={() => handleToggle("openApproved")}
-                  style={{ padding: "0px 15px" }}
-                >
-                  Approve
-                </CustomBottom>
-                <CustomBottom
-                  onClick={() => handleToggle("openRejected")}
-                  hoverColor={{ background: "none", color: "#FFC857" }}
-                  style={{
-                    border: "1.5px solid #FFC857",
-                    boxShadow: "none",
-                    padding: "0px 15px",
-                    background: "none",
-                    color: "#FFC857",
-                  }}
-                >
-                  Reject
-                </CustomBottom>
-                :
+                {leaveDetails?.status !== "cancel" && (
+                  <>
+                    <CustomBottom
+                      onClick={() => handleToggle("openApproved")}
+                      style={{ padding: "0px 15px" }}
+                    >
+                      Approve
+                    </CustomBottom>
+                    <CustomBottom
+                      onClick={() => handleToggle("openRejected")}
+                      hoverColor={{ background: "none", color: "#FFC857" }}
+                      style={{
+                        border: "1.5px solid #FFC857",
+                        boxShadow: "none",
+                        padding: "0px 15px",
+                        background: "none",
+                        color: "#FFC857",
+                      }}
+                    >
+                      Reject
+                    </CustomBottom>
+                  </>
+                )}
               </Box>
             ) : (
-              <CustomBottom
-                hoverColor={"#C10404"}
-                style={{ padding: "0px 15px", backgroundColor: "#C10404" }}
-              >
-                Cancel
-              </CustomBottom>
+              leaveDetails?.status !== "cancel" && (
+                <CustomBottom
+                  hoverColor={"#C10404"}
+                  style={{ padding: "0px 15px", backgroundColor: "#C10404" }}
+                  loading={loading}
+                  onClick={handleStausCancel}
+                >
+                  Cancel
+                </CustomBottom>
+              )
+            )} */}
+            {auth?.role === "agent" ? null : (
+              <>
+                {leaveDetails?.status !== "cancel" && (
+                  <>
+                    {leaveDetails?.status !== "approved" ? (
+                      <Box sx={{ display: "flex", gap: 1 }}>
+                        <CustomBottom
+                          onClick={() => handleToggle("openApproved")}
+                          style={{ padding: "0px 15px" }}
+                        >
+                          Approve
+                        </CustomBottom>
+                        <CustomBottom
+                          onClick={() => handleToggle("openRejected")}
+                          hoverColor={{ background: "none", color: "#FFC857" }}
+                          style={{
+                            border: "1.5px solid #FFC857",
+                            boxShadow: "none",
+                            padding: "0px 15px",
+                            background: "none",
+                            color: "#FFC857",
+                          }}
+                        >
+                          Reject
+                        </CustomBottom>
+                      </Box>
+                    ) : (
+                      <CustomBottom
+                        hoverColor={"#C10404"}
+                        style={{
+                          padding: "0px 15px",
+                          backgroundColor: "#C10404",
+                        }}
+                        loading={loading}
+                        onClick={handleStausCancel}
+                      >
+                        Cancel
+                      </CustomBottom>
+                    )}
+                  </>
+                )}
+              </>
             )}
           </Box>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>

@@ -65,6 +65,10 @@ const UserDetails = () => {
     };
 
     getData();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   }, [id]);
 
   const handleApprovedAccept = async (id) => {

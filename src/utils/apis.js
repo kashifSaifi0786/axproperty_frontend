@@ -60,6 +60,7 @@ const Apis = {
   attUpdateStatus: baseUrl + "hrms/att/updateStatusById",
   // Attendance Dashboard api
   hrmsDashboard: baseUrl + "hrms/dashboard",
+  hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",
 };
 
 export default Apis;

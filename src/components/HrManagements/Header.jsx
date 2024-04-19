@@ -17,9 +17,9 @@ export const Header = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  let path = location.pathname.split("/");
-  let header = path.at(-1);
-  const CapitalHeader = header.charAt(0).toUpperCase() + header.slice(1);
+   let path = location.pathname.split("/");
+   let header = path.at(-1);
+   const CapitalHeader = header?.charAt(0).toUpperCase() + header.slice(1);
 
   const handleLogout = useCallback(() => {
     localStorage.clear();
@@ -46,6 +46,9 @@ export const Header = () => {
     };
   }, []);
 
+ 
+  
+  
   return (
     <Box
       sx={{
@@ -72,7 +75,7 @@ export const Header = () => {
             },
           }}
         >
-          {CapitalHeader}
+           {CapitalHeader} 
         </Typography>
       )}
       <Box

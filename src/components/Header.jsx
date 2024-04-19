@@ -33,6 +33,7 @@ import Slide from "@mui/material/Slide";
 import SearchIcon from "@mui/icons-material/Search";
 import AdvanceSearch from "./AdvanceSearch";
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import DashboardCustomizeIcon from '@mui/icons-material/DashboardCustomize';
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return (
@@ -203,6 +204,7 @@ const Header = () => {
                 </Box>
               </Link>
             )}
+             {/* HrManagement Section */}
             <Link to={"HrManagement/dashboard"}>
               <Box sx={{ display: "flex" }}>
                 <MenuItem>
@@ -211,6 +213,7 @@ const Header = () => {
                 <MenuItem>HRMS</MenuItem>
               </Box>
             </Link>
+             {/* Logout Section */}
             <Box sx={{ display: "flex" }} onClick={handleLogout}>
               <MenuItem>
                 <LogoutIcon sx={{ color: "#FFC857" }} />
@@ -483,6 +486,39 @@ const Header = () => {
                 }}
               >
                 Developers
+              </Typography>
+            </Box>
+          </Link>
+
+          {/*************************HRMS Link****************** */}
+          <Link to={"/HrManagement/dashboard"}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: 1,
+                color: "black",
+                cursor: "pointer",
+                padding: "4px 22px",
+                marginTop: "9px",
+                fontSize: "14px",
+              }}
+            >
+              <Typography>
+                <DashboardCustomizeIcon />
+              </Typography>
+              <Typography
+                sx={{
+                  fontWeight: "700",
+                  marginTop: "4px",
+                  "@media(max-width: 900px)": {
+                    fontSize: "14px !important",
+                    "@media(max-width: 600px)": {
+                      fontSize: "14px !important",
+                    },
+                  },
+                }}
+              >
+                HRMS
               </Typography>
             </Box>
           </Link>

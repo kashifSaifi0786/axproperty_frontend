@@ -26,7 +26,7 @@ const TotalEmp = () => {
     <Box sx={{ width: "100%", marginTop: "2rem" }}>
     <Grid container rowSpacing={2} columnSpacing={4}>
       <Grid item xs={12} sm={6} md={6}>
-        <CustomBox style={{ border: "none" }}>
+        <CustomBox style={{border: "0.5px solid #EFF4FA"}}>
           <CustomGraph
             graphTitle={"Total Employees"}
             legendPosition={"right"}
@@ -55,21 +55,21 @@ const TotalEmp = () => {
       </Grid>
       <Grid item xs={6} sm={3.5} md={2}>
         <Card
-          style={{ padding: "68px 32px", "@media(max-width: 600px)": {padding: "30px 32px"} }}
+          style={{ padding: "68px 32px", "@media(max-width: 600px)": {padding: "12px 2px"} }}
           employeeNum={userDashboardData?.total || 0}
           type={"Total Employees"}
         />
       </Grid>
       <Grid item xs={6} sm={3.5} md={2}>
         <Card
-          style={{ padding: "68px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
+          style={{ padding: "68px 32px","@media(max-width: 600px)": {padding:  "12px 2px"} }}
           employeeNum={userDashboardData?.leave || 0}
           type={"Employees on Leave"}
         />
       </Grid>
       <Grid item xs={6} sm={3.5} md={2}>
         <Card
-          style={{ padding: "68px 32px","@media(max-width: 600px)": {padding: "30px 32px"} }}
+          style={{ padding: "68px 32px","@media(max-width: 600px)": {padding:  "12px 2px"} }}
           employeeNum={userDashboardData?.absent || 0}
           type={"Employees Absent"}
         />

@@ -71,10 +71,10 @@ const CustomGraph = ({
       horizontalAlign: "center",
       verticalAlign: "center",
       onItemClick: {
-        toggleDataSeries: false,
+        toggleDataSeries: true,
       },
       onItemHover: {
-        highlightDataSeries: false,
+        highlightDataSeries: true,
       },
     },
     yaxis:{

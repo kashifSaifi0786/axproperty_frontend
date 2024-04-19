@@ -234,6 +234,7 @@ export const HrmsStatusObj = {
   absent: "Absent",
   leave: "Leave",
   halfDay: "Half Day",
+  cancel: "Cancel"
   
 };
 
@@ -247,6 +248,7 @@ export const statusColor = {
   rejected: "#FF0000",
   forwarded: "#000080",
   halfDay: "#FFE500",
+  cancel: "#C10404",
 };
 
 export const punchType = {

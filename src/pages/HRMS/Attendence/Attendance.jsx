@@ -106,7 +106,7 @@ const issueColumns = [
   },
 ];
 
-const Attendence = () => {
+const Attendance = () => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
   const [issueData, setIssueData] = useState([]);
@@ -228,7 +228,7 @@ const Attendence = () => {
             Welcome Jason Porter!
           </Typography>
         </Box>
-        <AttDashboardGraph />
+        <AttDashboardGraph title={"Today Attdendance"} />
         <HrBasicTable
           columns={columns}
           rows={rows}
@@ -273,7 +273,7 @@ const Attendence = () => {
     </Box>
   );
 };
-export default Attendence;
+export default Attendance;
 const More = (params) => {
 
   return (

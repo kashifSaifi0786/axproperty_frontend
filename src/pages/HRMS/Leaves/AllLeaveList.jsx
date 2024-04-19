@@ -18,6 +18,7 @@ import { statusColor } from "../../../utils/menuItems";
 
 
 
+
 export const columns = [
   {
     field: "name",
@@ -71,11 +72,11 @@ export const columns = [
   },
 ];
 
- const AllLeaveList = () => {
+const AllLeaveList = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const [leaveData, setLeaveData] = useState([]);
- 
+
   useEffect(() => {
     const getLeave = async () => {
       try {
@@ -98,9 +99,14 @@ export const columns = [
         <AllAgentLeave />
       ) : (
         <React.Fragment>
-          <Box sx={{ display: "flex", "@media(max-width: 600px)":{
-            justifyContent: "center"
-          }}}>
+          <Box
+            sx={{
+              display: "flex",
+              "@media(max-width: 600px)": {
+                justifyContent: "center",
+              },
+            }}
+          >
             <Typography
               sx={{
                 color: "#222B45",
@@ -112,28 +118,43 @@ export const columns = [
               Welcome Jason Porter!
             </Typography>
           </Box>
-          <Box sx={{ width: "100%", marginTop: "2rem"}}>
+          <Box sx={{ width: "100%", marginTop: "2rem" }}>
             <Grid container rowSpacing={2} columnSpacing={4}>
               <Grid item xs={12} sm={6} md={6}>
-                <LeaveGraph title={"Total Leave"}/>
+                <LeaveGraph title={"Total Leave"} />
               </Grid>
-              <Grid item xs={6} sm={3.5} md={2}>
+              <Grid item xs={4} sm={3.5} md={2}>
                 <Card
-                  style={{ padding: "62px 18px" }}
+                  style={{
+                    padding: "62px 18px",
+                    "@media(max-width: 600px)": {
+                      padding: "10px 2px",
+                    },
+                  }}
                   employeeNum={leaveData?.total || 0}
                   type={"Total Employees"}
                 />
               </Grid>
-              <Grid item xs={6} sm={3.5} md={2}>
+              <Grid item xs={4} sm={3.5} md={2}>
                 <Card
-                  style={{ padding: "62px 18px" }}
+                  style={{
+                    padding: "62px 18px",
+                    "@media(max-width: 600px)": {
+                      padding: "10px 2px",
+                    },
+                  }}
                   employeeNum={leaveData?.leave || 0}
                   type={"Employees on Leave"}
                 />
               </Grid>
-              <Grid item xs={6} sm={3.5} md={2}>
+              <Grid item xs={4} sm={3.5} md={2}>
                 <Card
-                  style={{ padding: "62px 18px" }}
+                  style={{
+                    padding: "62px 18px",
+                    "@media(max-width: 600px)": {
+                      padding: "10px 2px",
+                    },
+                  }}
                   employeeNum={leaveData?.absent || 0}
                   type={"Employees Absent"}
                 />
@@ -154,14 +175,13 @@ export const columns = [
               </CustomBottom>
             </Box>
           </CustomBox>
-           <AllLeaveList1 title={"Leave"}/>
+          <AllLeaveList1 title={"Leave"} />
         </React.Fragment>
       )}
-      
     </Box>
   );
 };
-export default AllLeaveList
+export default AllLeaveList;
 
 const More = (params) => {
   return (

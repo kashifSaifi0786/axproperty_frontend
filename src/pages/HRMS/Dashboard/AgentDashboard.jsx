@@ -1,5 +1,5 @@
-import React, {  useState } from "react";
-import { Box, Grid} from "@mui/material";
+import React, { useState } from "react";
+import { Box, Grid } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
@@ -20,7 +20,6 @@ import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 // import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
-
 
 // const columnsOnLeave = [
 //   {
@@ -75,8 +74,6 @@ import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 //   },
 // ];
 
-
-
 export const AgentDashboard = () => {
   const [openCheck, setOpenCheck] = useState({
     openCheck_in: false,
@@ -130,16 +127,17 @@ export const AgentDashboard = () => {
   //   setFormData((state) => ({ ...state, [e.target.name]: e.target.value }));
   // };
 
-  
   return (
     <Box>
       <CommonHeader
         title={"Welcome Jason Porter!"}
         style={{
           borderBottom: "none",
+          
           "@media(max-width: 600px)": {
             fontSize: "12px",
             justifyContent: "center",
+            alignItems: "center",
             gap: 1,
           },
         }}
@@ -184,14 +182,34 @@ export const AgentDashboard = () => {
         <Grid item xs={6} sm={3} md={2.4}>
           <Card employeeNum={"03"} type={"Public Holidays"} />
         </Grid> */}
-        <Grid item xs={6} sm={4} md={4}>
-          <Card employeeNum={"03"} type={"Total Leaves"} />
+        <Grid item xs={4} sm={4} md={4}>
+          <Card
+            employeeNum={"03"}
+            type={"Total Leaves"}
+            style={{
+              "@media(max-width: 6000px)": {
+                padding: "9px",
+              },
+            }}
+          />
         </Grid>
-        <Grid item xs={6} sm={4} md={4}>
-          <Card employeeNum={"03"} type={"Used Leave"} />
+        <Grid item xs={4} sm={4} md={4}>
+          <Card employeeNum={"03"} type={"Used Leave"}
+             style={{
+              "@media(max-width: 6000px)": {
+                padding: "9px",
+              },
+            }}
+           />
         </Grid>
-        <Grid item xs={6} sm={4} md={4}>
-          <Card employeeNum={"09"} type={"Unused Leave"} />
+        <Grid item xs={4} sm={4} md={4}>
+          <Card employeeNum={"09"} type={"Unused Leave"} 
+              style={{
+              "@media(max-width: 6000px)": {
+                padding: "9px",
+              },
+            }}
+          />
         </Grid>
       </Grid>
 
@@ -210,16 +228,16 @@ export const AgentDashboard = () => {
             </CustomBox>
           </Grid> */}
           <Grid item xs={12} md={6}>
-            <LeaveGraph title={"Total Leaves"}/>
+            <LeaveGraph title={"Total Leaves"} />
           </Grid>
           <Grid item xs={12} md={6}>
-            <AttendanceGraph/>
+            <AttendanceGraph />
           </Grid>
         </Grid>
       </Box>
       <Grid container rowSpacing={2} columnSpacing={2}>
         <Grid item xs={12} sm={12} md={12}>
-          <DashbordLeaveList/>
+          <DashbordLeaveList />
         </Grid>
       </Grid>
       {/*Check in */}
@@ -262,5 +280,3 @@ export const AgentDashboard = () => {
 //     </Link>
 //   );
 // };
-
-
