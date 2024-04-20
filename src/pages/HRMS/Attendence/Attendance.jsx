@@ -20,9 +20,11 @@ import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
 //import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
+import { formatDate } from "../../../utils/commonMethods";
+import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 
 //columns
-const commonColumns = [
+export const attColumns = [
   {
     field: "name",
     headerName: "Employee Name",
@@ -30,9 +32,10 @@ const commonColumns = [
     flex: 1,
   },
   {
-    field: "customId",
-    headerName: "Id",
+    field: "createdAt",
+    headerName: "Date",
     minWidth: 50,
+    valueGetter: (params) => formatDate(params.row.createdAt),
     flex: 1,
   },
   {
@@ -83,23 +86,11 @@ const commonColumns = [
 ];
 
 const columns = [
-  ...commonColumns,
+  ...attColumns,
   {
     field: "action",
     headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 100,
-    flex: 1,
-  },
-];
-
-const issueColumns = [
-  ...commonColumns,
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} type={"details"} />,
+    renderCell: (params) => <AttAction {...params} />,
     sortable: false,
     minWidth: 50,
     flex: 1,
@@ -107,27 +98,16 @@ const issueColumns = [
 ];
 
 const Attendance = () => {
-  const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
-  const [issueData, setIssueData] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [issueLoading, setIssueLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
   });
-  const [issuePaginationModel, setIssuePaginationModel] = useState({
-    page: 0,
-    pageSize: 10,
-  });
   const [rowCountState, setRowCountState] = useState(0);
-  const [issueCountState, setIssueCountState] = useState(0);
   const [attSearch, setAttSearch] = useState("");
-  const [issueSearch, setIssueSearch] = useState("");
   const [attStartDate, setAttStartDate] = useState(null);
   const [attEndDate, setAttEndDate] = useState(null);
-  const [issueStartDate, setIssueStartDate] = useState(null);
-  const [issueEndDate, setIssueEndDate] = useState(null);
 
   const getAttendance = async () => {
     setLoading(true);
@@ -160,54 +140,13 @@ const Attendance = () => {
     };
   }, [attSearch, attStartDate, attEndDate]);
 
-  const getIssueData = async () => {
-    setIssueLoading(true);
-    try {
-      const { data } = await API_AXIOS.get(
-        `${Apis.getAttendance}`,
-
-        {
-          params: {
-            page: issuePaginationModel?.page + 1,
-            issue: true,
-            search: issueSearch,
-            startDate: issueStartDate ?? "",
-            endDate: issueEndDate ?? "",
-          },
-        }
-      );
-      setIssueData(data?.data);
-      setIssueCountState((prev) => data?.pagination?.totalItem ?? prev);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-    setIssueLoading(false);
-  };
-
-  useEffect(() => {
-    getIssueData();
-  }, [issuePaginationModel?.page]);
-
-  useEffect(() => {
-    const myTimeout = setTimeout(getIssueData, 1000);
-
-    return () => {
-      clearTimeout(myTimeout);
-    };
-  }, [issueSearch, issueStartDate, issueEndDate]);
-
   const handleSearchChange = (v, setValue, setPaginationModel) => {
     setValue(v);
     setPaginationModel((state) => ({ ...state, page: 0 }));
   };
 
- 
-
   return (
     <Box sx={{ width: "100%" }}>
-      {/* {auth?.role === "agent" ? (
-        <AgentAttendence />
-      ) : ( */}
       <React.Fragment>
         <Box
           sx={{
@@ -249,39 +188,23 @@ const Attendance = () => {
           loading={loading}
         />
         {/* issue */}
-        <HrBasicTable
-          columns={issueColumns}
-          rows={issueData}
-          title="Issues"
-          getRowId={(row) => row._id}
-          rowCountState={issueCountState}
-          paginationModel={issuePaginationModel}
-          setPaginationModel={setIssuePaginationModel}
-          handleSearchChange={(v) =>
-            handleSearchChange(v, setIssueData, setIssuePaginationModel)
-          }
-          setStartDate={(v) =>
-            handleSearchChange(v, setIssueStartDate, setIssuePaginationModel)
-          }
-          setEndDate={(v) =>
-            handleSearchChange(v, setIssueEndDate, setIssuePaginationModel)
-          }
-          loading={issueLoading}
-        />
+        <IssueList />
       </React.Fragment>
-      {/* )} */}
     </Box>
   );
 };
 export default Attendance;
-const More = (params) => {
+export const AttAction = (params) => {
+  const { user, _id } = params.row;
+  const id = params.type === "details" ? _id : user;
+  const endpoint =
+    params.type === "details" ? "attendenceDetails" : "individualAtt";
 
+  console.log("row", params.row);
   return (
     <>
       <Link
-        to={`/HrManagement/${
-          params.type === "details" ? "attendenceDetails" : "individualAtt"
-        }/${params?.row?.user}`}
+        to={`/HrManagement/${endpoint}/${id}`}
         style={{ textDecoration: "none", color: "#FFC857" }}
       >
         View

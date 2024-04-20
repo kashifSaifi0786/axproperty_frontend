@@ -10,25 +10,26 @@ const SimpleDatePicker = ({
   label,
   labelStyle,
   placeholder = "Date",
+  minDate,
   ...props
 }) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Box>
-      <Typography
-        sx={{
-          color: "#000000",
-          fontWeight: "600",
-          fontSize: "15px",
-          marginBottom: "2px",
-          "@media(max-width:600px)": {
-            fontSize: "13px",
-          },
-          ...labelStyle,
-        }}
-      >
-        {label}
-      </Typography>
+        <Typography
+          sx={{
+            color: "#000000",
+            fontWeight: "600",
+            fontSize: "15px",
+            marginBottom: "2px",
+            "@media(max-width:600px)": {
+              fontSize: "13px",
+            },
+            ...labelStyle,
+          }}
+        >
+          {label}
+        </Typography>
         <DatePicker
           sx={{
             width: "100%",
@@ -48,6 +49,7 @@ const SimpleDatePicker = ({
           }}
           InputProps={{ ...InputProps, placeholder: placeholder }}
           defaultHighlight="From"
+          minDate={minDate}
           {...props}
         />
       </Box>

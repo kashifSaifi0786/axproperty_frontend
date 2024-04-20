@@ -18,6 +18,15 @@ import { userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import dayjs from "dayjs";
 
+const getMinDate = () => {
+  // const currentDate = new Date();
+  // const previousMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 26);
+  // return previousMonth;
+  const currentDate = dayjs();
+  const previousMonth = currentDate.subtract(1, 'month').set('date', 28)
+  return previousMonth;
+};
+
 const AddLeave = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
@@ -123,6 +132,7 @@ const AddLeave = () => {
                   <SimpleDatePicker
                     label={"Start Date"}
                     value={values.startDate}
+                    minDate={getMinDate()}
                     onChange={(newValue) =>
                       setFieldValue("startDate", newValue)
                     }
@@ -132,6 +142,7 @@ const AddLeave = () => {
                   <SimpleDatePicker
                     label={"End Date"}
                     value={values.endDate}
+                    minDate={getMinDate()}
                     onChange={(newValue) => setFieldValue("endDate", newValue)}
                   />
                 </Grid>

@@ -8,7 +8,7 @@ import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 // import CustomFileInput from "../../../components/HrManagements/CustomFileInput";
 // import { Formik } from "formik";
 import { useSearchParams } from "react-router-dom";
-import { API_AXIOS} from "../../../http/interceptor";
+import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 // import { toast } from "react-toastify";
 import { Stepper, Step, StepLabel } from "@mui/material";
@@ -20,6 +20,8 @@ import DoneIcon from "@mui/icons-material/Done";
 import EmergencyContact from "./EmergencyContact";
 import UserIdProof from "./UserIdProof";
 import { PersonalInfo } from "./PersonalInfo";
+import { useSelector } from "react-redux";
+import { isAdmin } from "../../../utils/menuItems";
 // import { Sync } from "@mui/icons-material";
 
 /*Stepper Start */
@@ -138,25 +140,19 @@ export const HorizontalStepper = ({ activeStep }) => {
 
 export const UserApplication = () => {
   const [searchParams] = useSearchParams();
-   const id = searchParams.get("id");
-   const token = searchParams.get("token");
-   const [user, setUser] = useState({})
+  const id = searchParams.get("id");
+  const [user, setUser] = useState({});
   const [currentStep, setCurrentSteps] = useState(0);
-  // const name = searchParams.get("name");
-  // const lastName = searchParams.get("lastName");
- 
+  const { auth } = useSelector((state) => state.auth);
+  const checkAdmin = isAdmin.includes(auth?.role);
+
   const handleNextStep = () => {
-     setCurrentSteps(currentStep + 1);
+    setCurrentSteps(currentStep + 1);
   };
 
-  const handlePrevStep =  () => {
-     setCurrentSteps(currentStep - 1);
+  const handlePrevStep = () => {
+    setCurrentSteps(currentStep - 1);
   };
-
-  
-
-  
-
 
   useEffect(() => {
     const getData = async () => {
@@ -165,7 +161,6 @@ export const UserApplication = () => {
           `${Apis.getHrmsUserDetails}/${id}`
         );
         setUser(data);
-       
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -175,10 +170,6 @@ export const UserApplication = () => {
       getData();
     }
   }, [id]);
-
-
-
-
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -192,14 +183,29 @@ export const UserApplication = () => {
           }}
         />
         <HorizontalStepper activeStep={currentStep} />
-        {currentStep === 0 &&  (
-          <PersonalInfo onNext={handleNextStep} onPrev={handlePrevStep}  user={user}/>
+        {currentStep === 0 && (
+          <PersonalInfo
+            onNext={handleNextStep}
+            onPrev={handlePrevStep}
+            isAdmin={checkAdmin}
+            user={user}
+          />
         )}
         {currentStep === 1 && (
-          <EmergencyContact onNext={handleNextStep} onPrev={handlePrevStep} user={user} />
+          <EmergencyContact
+            onNext={handleNextStep}
+            onPrev={handlePrevStep}
+            isAdmin={checkAdmin}
+            user={user}
+          />
         )}
         {currentStep === 2 && (
-          <UserIdProof onNext={handleNextStep} onPrev={handlePrevStep} user={user} />
+          <UserIdProof
+            onNext={handleNextStep}
+            onPrev={handlePrevStep}
+            isAdmin={checkAdmin}
+            user={user}
+          />
         )}
       </CustomBox>
     </Box>

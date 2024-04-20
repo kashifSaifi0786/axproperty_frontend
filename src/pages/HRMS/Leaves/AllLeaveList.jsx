@@ -15,6 +15,7 @@ import { HrmsStatusObj } from "../../../utils/menuItems";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
 import { statusColor } from "../../../utils/menuItems";
+import dayjs from "dayjs";
 
 export const columns = [
   {
@@ -73,6 +74,8 @@ const AllLeaveList = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const [leaveData, setLeaveData] = useState([]);
+  const today = dayjs().get("date");
+  console.log(today)
 
   useEffect(() => {
     const getLeave = async () => {
@@ -167,9 +170,14 @@ const AllLeaveList = () => {
               >
                 Apply For Leave
               </Typography>
-              <CustomBottom style={{ width: "18%" }} onClick={handleLeaveApply}>
-                Apply Leave
-              </CustomBottom>
+              {today < 25 && (
+                <CustomBottom
+                  style={{ width: "18%" }}
+                  onClick={handleLeaveApply}
+                >
+                  Apply Leave
+                </CustomBottom>
+              )}
             </Box>
           </CustomBox>
           <AllLeaveList1 title={"Leave"} />

@@ -12,7 +12,7 @@ import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 import * as Yup from "yup";
 
-const EmergencyContact = ({ onNext, onPrev, user }) => {
+const EmergencyContact = ({ onNext, onPrev, user, isAdmin }) => {
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
   const [loading, setLoading] = useState(false);
@@ -80,12 +80,9 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
           });
         }
       });
-      console.log("emergencyData", emergencyData);
+      let updatingData = !user?.isFilled || isAdmin ? values : data;
       const formData = new FormData();
-      formData.append(
-        "data",
-        JSON.stringify(user?.isFilled ? emergencyData : values)
-      );
+      formData.append("data", JSON.stringify(updatingData));
       formData.append("token", token);
       setLoading(true);
       const { data } = await API_AXIOS_MULTIPART.post(
@@ -101,8 +98,10 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
     setLoading(false);
   };
 
- 
- 
+  const checkDisable = (key) => {
+    if (isAdmin) return false;
+    return user?.isFilled && !user?.isEditable?.includes(key);
+  };
 
   return (
     <Box>
@@ -125,7 +124,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
             value={values.emergency.egcName}
             placeholder={"Name"}
             onChange={handleInputChange}
-            disabled={user?.isFilled && !user?.isEditable?.includes("egcName")}
+            disabled={checkDisable("egcName")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -167,9 +166,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
                   target: { name: "emergency.egcMobile", value: phone },
                 })
               }
-              disabled={
-                user?.isFilled && !user?.isEditable?.includes("egcMobile")
-              }
+              disabled={checkDisable("egcMobile")}
             />
             {/* {phoneError && (
               <Typography
@@ -187,9 +184,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
             value={values.emergency.egcRelation}
             placeholder={"Relation"}
             onChange={handleInputChange}
-            disabled={
-              user?.isFilled && !user?.isEditable?.includes("egcRelation")
-            }
+            disabled={checkDisable("egcRelation")}
           />
         </Grid> */}
         <Grid item xs={12} sm={6} md={6}>
@@ -198,9 +193,7 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
             handleChange={handleSelectChange}
             label="Relation"
             items={relationOption}
-            disabled={
-              user?.isFilled && !user?.isEditable?.includes("egcRelation")
-            }
+            disabled={checkDisable("egcRelation")}
           />
         </Grid>
       </Grid>

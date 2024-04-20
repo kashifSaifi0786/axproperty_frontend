@@ -18,7 +18,7 @@ const visaOption = [
   { value: "sponsor", label: "Sponsor" },
 ];
 
-const UserIdProof = ({ onNext, onPrev, user }) => {
+const UserIdProof = ({ onNext, onPrev, user, isAdmin }) => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const id = searchParams.get("id");
@@ -103,15 +103,24 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
           });
         }
       });
+
+      let updatingData = !user?.isFilled || isAdmin ? values : data;
       const formData = new FormData();
       formData.append(
         "data",
-        JSON.stringify(user?.isFilled ? userIdData : values)
+        JSON.stringify(updatingData)
       );
       formData.append("token", token);
       formData.append("finalStage", true);
       const passportFileArr = Object?.values(passportFile) || [];
       const visaFileArr = Object?.values(visaFile) || [];
+      const resumeFileArr = Object?.values(resume) || [];
+      const emiratesIdFileArr = Object?.values(emiratesId) || [];
+      const pancardFileArr = Object?.values(pancard) || [];
+      const aadharCardFileArr = Object?.values(aadharCard) || [];
+      const sscDucFileArr = Object?.values(sscDuc) || [];
+      const hscDucFileArr = Object?.values(hscDuc) || [];
+      const degreeCertificateFileArr = Object?.values(degreeCertificate) || [];
 
       passportFileArr?.forEach((passport) => {
         formData.append("passportFile", passport);
@@ -119,6 +128,28 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
       visaFileArr?.forEach((visa) => {
         formData.append("visaFile", visa);
       });
+      resumeFileArr?.forEach((resume) => {
+        formData.append("resume", resume);
+      });
+      emiratesIdFileArr?.forEach((emiratesId) => {
+        formData.append("emiratesId", emiratesId);
+      });
+      pancardFileArr?.forEach((pancard) => {
+        formData.append("pancard", pancard);
+      });
+      aadharCardFileArr?.forEach((aadharCard) => {
+        formData.append("aadharCard", aadharCard);
+      });
+      sscDucFileArr?.forEach((sscDuc) => {
+        formData.append("sscDuc", sscDuc);
+      });
+      hscDucFileArr?.forEach((hscDuc) => {
+        formData.append("hscDuc", hscDuc);
+      });
+      degreeCertificateFileArr?.forEach((degreeCertificate) => {
+        formData.append("degreeCertificate", degreeCertificate);
+      });
+
 
       setLoading(true);
       const { data } = await API_AXIOS_MULTIPART.post(
@@ -132,6 +163,11 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
       toast.error(err.response.data);
     }
     setLoading(false);
+  };
+
+  const checkDisable = (key) => {
+    if (isAdmin) return false;
+    return user?.isFilled && !user?.isEditable?.includes(key);
   };
 
   return (
@@ -155,9 +191,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             value={values.passport.passNumber}
             onChange={handleInputChange}
             placeholder={"Passport Number"}
-            disabled={
-              user?.isFilled && !user?.isEditable?.includes("passNumber")
-            }
+            disabled={checkDisable("passNumber")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -173,9 +207,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={
-              user?.isFilled && !user?.isEditable?.includes("passDateOfIssue")
-            }
+            disabled={checkDisable("passDateOfIssue")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -191,9 +223,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={
-              user?.isFilled && !user?.isEditable?.includes("passExpiry")
-            }
+            disabled={checkDisable("passExpiry")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -202,7 +232,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             handleChange={handleSelcted}
             label="Visa Type"
             items={visaOption}
-            disabled={user?.isFilled && !user?.isEditable?.includes("vType")}
+            disabled={checkDisable("vType")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -218,7 +248,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("vExpiry")}
+            disabled={checkDisable("vExpiry")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -228,6 +258,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             onChange={(e) => {
               setPassportFile(e.target.files);
             }}
+            
             // disabled={
             //   user?.isFilled &&
             //   !user?.isEditable?.includes("bankStatements")
