@@ -14,6 +14,8 @@ import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import { toast } from "react-toastify";
 import { HrmsStatusObj } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
+import IssueList from "../../../components/HrManagements/Attendance/IssueList";
+import { useSelector } from "react-redux";
 
 const columns = [
   {
@@ -122,6 +124,7 @@ const columns = [
 ];
 
 const AgentAttendence = () => {
+  const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -131,8 +134,8 @@ const AgentAttendence = () => {
   });
   const [rowCountState, setRowCountState] = useState(0);
   const [search, setSearch] = useState("");
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
   useEffect(() => {
     getAttendance();
@@ -178,30 +181,11 @@ const AgentAttendence = () => {
   };
 
   return (
-    <>
-      {/* <Box
-        sx={{
-          display: "flex",
-          "@media(max-width: 600px)": {
-            justifyContent: "center",
-          },
-        }}
-      >
-        <Typography
-          sx={{
-            color: "#222B45",
-            fontSize: "1.5rem",
-            fontWeight: "600",
-            width: "fit-content",
-          }}
-        >
-          Welcome Jason Porter!
-        </Typography>
-      </Box> */}
+    <Box>
       <HrBasicTable
         columns={columns}
         rows={rows}
-        title={'Attendance'}
+        title={"Attendance"}
         exportHide={false}
         getRowId={(row) => row._id}
         rowCountState={rowCountState}
@@ -219,7 +203,8 @@ const AgentAttendence = () => {
         }
         loading={loading}
       />
-    </>
+      {auth?.role === 'agent' && (<IssueList />)}
+    </Box>
   );
 };
 
