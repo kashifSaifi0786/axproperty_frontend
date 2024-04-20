@@ -18,7 +18,7 @@ const visaOption = [
   { value: "sponsor", label: "Sponsor" },
 ];
 
-const UserIdProof = ({ onNext, onPrev, user }) => {
+const UserIdProof = ({ onNext, onPrev, user, isAdmin }) => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const id = searchParams.get("id");
@@ -96,10 +96,12 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
           });
         }
       });
+
+      let updatingData = !user?.isFilled || isAdmin ? values : data;
       const formData = new FormData();
       formData.append(
         "data",
-        JSON.stringify(user?.isFilled ? userIdData : values)
+        JSON.stringify(updatingData)
       );
       formData.append("token", token);
       formData.append("finalStage", true);
@@ -127,6 +129,11 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
     setLoading(false);
   };
 
+  const checkDisable = (key) => {
+    if (isAdmin) return false;
+    return user?.isFilled && !user?.isEditable?.includes(key);
+  };
+
   return (
     <>
       <Grid container rowSpacing={4} columnSpacing={4} mt={4}>
@@ -148,7 +155,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             value={values.passport.passNumber}
             onChange={handleInputChange}
             placeholder={"Passport Number"}
-            disabled={user?.isFilled && !user?.isEditable?.includes("passNumber")}
+            disabled={checkDisable("passNumber")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -164,7 +171,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("passDateOfIssue")}
+            disabled={checkDisable("passDateOfIssue")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -180,7 +187,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("passExpiry")}
+            disabled={checkDisable("passExpiry")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -189,7 +196,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             handleChange={handleSelcted}
             label="Visa Type"
             items={visaOption}
-            disabled={user?.isFilled && !user?.isEditable?.includes("vType")}
+            disabled={checkDisable("vType")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -205,7 +212,7 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("vExpiry")}
+            disabled={checkDisable("vExpiry")}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>

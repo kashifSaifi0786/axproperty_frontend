@@ -39,7 +39,8 @@ export const navItems = [
   },
 ];
 
-export const isAdminSrmanager = ['sup_admin', 'sub_admin', 'sr_manager']
+export const isAdminSrmanager = ["sup_admin", "sub_admin", "sr_manager"];
+export const isAdmin = ["sup_admin", "sub_admin"];
 
 export const userTypes = {
   sup_admin: "Super Admin",
@@ -236,8 +237,7 @@ export const HrmsStatusObj = {
   absent: "Absent",
   leave: "Leave",
   halfDay: "Half Day",
-  cancel: "Cancel"
-  
+  cancel: "Cancel",
 };
 
 export const statusColor = {
@@ -262,14 +262,12 @@ export const punchType = {
 export const visaType = {
   visit: "Visit",
   employment: "Employment",
-  sponsor: "Sponsor" ,
-}
+  sponsor: "Sponsor",
+};
 
 export const relationType = {
   mother: "Mother",
   father: "Father",
-  sister: "Sister" ,
-  brother: "Brother"
-}
-
-
+  sister: "Sister",
+  brother: "Brother",
+};

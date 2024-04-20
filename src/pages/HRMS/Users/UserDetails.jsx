@@ -24,7 +24,12 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
-import { ArrowBack, DeleteOutline, Edit, FoundationSharp } from "@mui/icons-material";
+import {
+  ArrowBack,
+  DeleteOutline,
+  Edit,
+  FoundationSharp,
+} from "@mui/icons-material";
 import { useSelector } from "react-redux";
 
 let displayFlex = {
@@ -67,7 +72,7 @@ const UserDetails = () => {
     getData();
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: "smooth",
     });
   }, [id]);
 
@@ -110,8 +115,6 @@ const UserDetails = () => {
     setDeleteLoading(false);
   };
 
-  
-
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <Box
@@ -142,7 +145,7 @@ const UserDetails = () => {
               sx={{ cursor: "pointer" }}
               onClick={handleDeleteToggle}
             />
-            <Link to={`/HrManagement/addUser?id=${id}`}>
+            <Link to={`/UserApplication?id=${id}`}>
               <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
             </Link>
           </Box>
@@ -174,9 +177,14 @@ const UserDetails = () => {
             >
               User Details
             </Typography>
-            <Typography style={{ color: statusColor[userDetails?.status ], "@media(max-width:600px)":{
-               fontSize: "10px"
-            } }}>
+            <Typography
+              style={{
+                color: statusColor[userDetails?.status],
+                "@media(max-width:600px)": {
+                  fontSize: "10px",
+                },
+              }}
+            >
               ({HrmsStatusObj[userDetails?.status]})
             </Typography>
           </Box>
@@ -187,10 +195,9 @@ const UserDetails = () => {
                 <CustomBottom
                   style={{
                     padding: "0px 15px",
-                    "@media(max-width: 600px)":{
-                      fontSize: "10px"
-                  }
-                    
+                    "@media(max-width: 600px)": {
+                      fontSize: "10px",
+                    },
                   }}
                   loading={loading}
                   onClick={() => handleApprovedAccept(id)}
@@ -207,9 +214,9 @@ const UserDetails = () => {
                   padding: "0px 15px",
                   background: "none",
                   color: "#FFC857",
-                  "@media(max-width: 600px)":{
-                      fontSize: "10px"
-                  }
+                  "@media(max-width: 600px)": {
+                    fontSize: "10px",
+                  },
                 }}
               >
                 Send For Update
@@ -218,8 +225,18 @@ const UserDetails = () => {
           )}
         </Box>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-          <Grid item xs={12} md={12}>
-            <DetailsHeader heading={"Personal Details"} />
+          <Grid
+            item
+            xs={12}
+            md={12}
+            sx={{ display: "flex", alignItems: "center", gap: 1 }}
+          >
+            <>
+              <DetailsHeader heading={"Personal Details"} />
+              <Link to={`/HrManagement/addUser?id=${id}`}>
+                <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
+              </Link>
+            </>
           </Grid>
           <Grid item xs={6} md={4}>
             <DetailsSubTitle title={"Name"} />
