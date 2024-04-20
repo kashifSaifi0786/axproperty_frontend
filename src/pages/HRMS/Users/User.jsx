@@ -176,7 +176,7 @@ const User = () => {
       headerName: "Action",
       renderCell: (params) => <More {...params} />,
       sortable: false,
-      minWidth: 50,
+      minWidth: 100,
       flex: 1,
     },
   ];

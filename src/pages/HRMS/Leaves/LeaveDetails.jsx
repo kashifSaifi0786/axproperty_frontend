@@ -9,6 +9,7 @@ import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
 import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTitleName";
 import fileImage from "../../../assets/fileImage.svg";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
+import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import { useParams, useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
@@ -22,10 +23,13 @@ import {
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
 
+
 const LeaveDetails = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
+  const [openDelete, setOpenDelete] = useState(false);
+  const [deleteLoading, setDeleteLoading] = useState(false);
 
   const [leaveDetails, setLeaveDetails] = useState({});
   const [loading, setLoading] = useState(false);
@@ -97,17 +101,23 @@ const LeaveDetails = () => {
     window.history.back();
   };
 
+  const handleDeleteToggle = () => {
+    setOpenDelete((state) => !state);
+  };
+
+  /**********Status Cancel ****************************** */
   const handleStausCancel = async () => {
     try {
-      setLoading(true);
+      setDeleteLoading(true);
       const { data } = await API_AXIOS.post(`${Apis.hrmsLeaveCancel}/${id}`);
       toast.success(data?.message);
+      setOpenDelete(false)
       navigate("/HrManagement/leaves");
     } catch (err) {
       console.log(err);
       toast.error(err.data?.response);
     }
-    setLoading(false);
+    setDeleteLoading(false);
   };
 
   return (
@@ -208,7 +218,7 @@ const LeaveDetails = () => {
                           backgroundColor: "#C10404",
                         }}
                         loading={loading}
-                        onClick={handleStausCancel}
+                        onClick={handleDeleteToggle}
                       >
                         Cancel
                       </CustomBottom>
@@ -222,30 +232,30 @@ const LeaveDetails = () => {
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Personal Details"} />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Name"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.name || "NA"} />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Role"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName
                 name={userTypes[leaveDetails?.user?.role] || "NA"}
               />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Mobile Number"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.user?.mobile || "NA"} />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Email Address"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.user?.email || "NA"} />
             </Grid>
           </Grid>
@@ -253,38 +263,38 @@ const LeaveDetails = () => {
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Leave Details"} />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Reason"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.reason || "NA"} />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Total Days"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.days || "NA"} />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Start Date"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName
                 name={formatDate(leaveDetails?.startDate) || "NA"}
               />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"End Date"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName
                 name={formatDate(leaveDetails?.endDate) || "NA"}
               />
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Remarks"} />
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.remarks || "NA"} />
             </Grid>
           </Grid>
@@ -344,22 +354,22 @@ const LeaveDetails = () => {
             {leaveDetails?.respondentDetails?.map((data, index) => {
               return (
                 <React.Fragment key={data._id}>
-                  <Grid item xs={6} md={4} mt={2}>
+                  <Grid item xs={5} md={4} mt={2}>
                     <DetailsSubTitle title={"Name"} />
                   </Grid>
-                  <Grid item xs={6} md={8} mt={2}>
+                  <Grid item xs={7} md={8} mt={2}>
                     <DetailsSubTitleName name={data?.name || "NA"} />
                   </Grid>
-                  <Grid item xs={6} md={4}>
+                  <Grid item xs={5} md={4}>
                     <DetailsSubTitle title={"Role"} />
                   </Grid>
-                  <Grid item xs={6} md={8}>
+                  <Grid item xs={7} md={8}>
                     <DetailsSubTitleName name={userTypes[data?.role] || "NA"} />
                   </Grid>
-                  <Grid item xs={6} md={4}>
+                  <Grid item xs={5} md={4}>
                     <DetailsSubTitle title={"Remarks"} />
                   </Grid>
-                  <Grid item xs={6} md={8}>
+                  <Grid item xs={7} md={8}>
                     <DetailsSubTitleName name={data.remarks || "NA"} />
                   </Grid>
                   {index !== leaveDetails?.respondentDetails?.length - 1 && (
@@ -442,6 +452,16 @@ const LeaveDetails = () => {
           </CustomBottom>
         </Box>
       </ConfirmDialog>
+      <ConfirmActionDialog
+        open={openDelete}
+        actionButtonLabel={"Delete"}
+        title={"Are you sure you want to delete Leave Status"}
+        handleConfirm={handleStausCancel}
+        handleClose={handleDeleteToggle}
+        loading={deleteLoading}
+      ></ConfirmActionDialog>
+      
+
     </>
   );
 };

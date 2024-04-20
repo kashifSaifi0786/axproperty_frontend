@@ -26,6 +26,13 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
   const token = searchParams.get("token");
   const [passportFile, setPassportFile] = useState([]);
   const [visaFile, setVisaFile] = useState([]);
+  const [resume, setResume] = useState([]);
+  const [emiratesId, setEmiratesId] = useState([]);
+  const [pancard, setPancard] = useState([]);
+  const [aadharCard, setAadharCard] = useState([]);
+  const [sscDuc, setSscDuc] = useState([]);
+  const [hscDuc, setHscDuc] = useState([]);
+  const [degreeCertificate, SetDegreeCertificate] = useState([]);
 
   const [values, setValues] = useState({
     passport: {
@@ -148,7 +155,9 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             value={values.passport.passNumber}
             onChange={handleInputChange}
             placeholder={"Passport Number"}
-            disabled={user?.isFilled && !user?.isEditable?.includes("passNumber")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("passNumber")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -164,7 +173,9 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("passDateOfIssue")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("passDateOfIssue")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -180,7 +191,9 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
                 },
               }))
             }
-            disabled={user?.isFilled && !user?.isEditable?.includes("passExpiry")}
+            disabled={
+              user?.isFilled && !user?.isEditable?.includes("passExpiry")
+            }
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
@@ -234,8 +247,122 @@ const UserIdProof = ({ onNext, onPrev, user }) => {
             // }
           />
         </Grid>
+
+        <Grid item xs={12} sm={6} md={6}>
+          <CustomFileInput
+            label={"Resume"}
+            file="resume"
+            onChange={(e) => {
+              setResume(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
+          />
+        </Grid>
+        <Grid item xs={12} sm={6} md={6}>
+          <CustomFileInput
+            label={"Emirates ID"}
+            file="emiratesId"
+            onChange={(e) => {
+              setEmiratesId(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
+          />
+        </Grid>
+        <Grid item xs={12} sm={6} md={6}>
+          <CustomFileInput
+            label={"Pancard"}
+            file="pancard"
+            onChange={(e) => {
+              setPancard(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
+          />
+        </Grid>
+        <Grid item xs={12} sm={6} md={6}>
+          <CustomFileInput
+            label={"Aabhar Card"}
+            file="setAadharCard"
+            onChange={(e) => {
+              setAadharCard(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
+          />
+        </Grid>
       </Grid>
-      <Box sx={{ display: "flex", justifyContent: "space-between", mt: 2 }}>
+      <Grid container rowSpacing={4} columnSpacing={4} mt={2}>
+        <Grid item xs={12} sm={12} md={12}>
+          <Typography
+            sx={{
+              color: "#202020",
+              fontSize: "20px",
+              fontWeight: "600",
+            }}
+          >
+            Qualification Certificate
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={4} md={4}>
+          <CustomFileInput
+            label={"SSC Certificate"}
+            file="setSscDuc"
+            onChange={(e) => {
+              setSscDuc(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
+          />
+        </Grid>
+        <Grid item xs={12} sm={4} md={4}>
+          <CustomFileInput
+            label={"HSC Certificate"}
+            file="setHscDuc"
+            onChange={(e) => {
+              setHscDuc(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
+          />
+        </Grid>
+        <Grid item xs={12} sm={4} md={4}>
+          <CustomFileInput
+            label={"Degree Certificate"}
+            file="SetDegreeCertificate"
+            onChange={(e) => {
+              SetDegreeCertificate(e.target.files);
+            }}
+            // disabled={
+            //   user?.isFilled &&
+            //   !user?.isEditable?.includes("bankStatements")
+            // }
+          />
+        </Grid>
+      </Grid>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          mt: 2,
+          "@media(max-width:  600px)": {
+            gap: 2,
+          },
+        }}
+      >
         <CustomBottom
           onClick={onPrev}
           hoverColor={{ backgroundColor: "#8F9BB3" }}

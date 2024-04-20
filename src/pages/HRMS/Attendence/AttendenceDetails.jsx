@@ -61,7 +61,9 @@ const AttendenceDetails = () => {
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <BackBox onClick={handleBack} />
-      <CustomBox style={{ padding: 5, borderColor: "#463812" }}>
+      <CustomBox style={{ padding: 5, borderColor: "#463812", "@media(max-width: 600px)":{
+           padding: "16px"
+      } }}>
         <CommonHeader title={"Attendance Details"}>
           {auth?.role !== "agent" && (
             <CustomBottom onClick={handleOpen} style={{ width: "18%" }}>
@@ -70,10 +72,10 @@ const AttendenceDetails = () => {
           )}
         </CommonHeader>
         <Grid container rowSpacing={2} columnSpacing={4} mt={1}>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Status"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             {/* <DetailsSubTitleName name={"Present"} /> */}
             <Box
               sx={{
@@ -106,7 +108,7 @@ const AttendenceDetails = () => {
                     
                     color: "#000000",
                     "@media(max-width: 600px)": {
-                      fontSize: "10px",
+                      fontSize: "13px",
                     },
                   }}
                 >
@@ -115,65 +117,65 @@ const AttendenceDetails = () => {
               </Box>
             </Box>
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Date"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={formatDate(attendaceDetails?.createdAt || "")} />
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Name"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={(attendaceDetails?.name) || "NA"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Role"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={userTypes[attendaceDetails?.role] || "NA"} />
           </Grid>
 
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-In"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={formatTime(attendaceDetails?.punchedIn) || "NA"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-in Type"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={punchType[attendaceDetails?.punchedInType] || "NA"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-Out"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={formatTime(attendaceDetails?.punchedOut) || "NA"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-Out Type"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={punchType[attendaceDetails?.punchedOutType] || "NA"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Remarks"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={attendaceDetails?.remarks || "NA"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Meeting Location"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={"It is a long  establishd fa..."} />
           </Grid>
-          <Grid item xs={6} sm={6} md={4}>
+          <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Meetign Time"} />
           </Grid>
-          <Grid item xs={6} sm={6} md={8}>
+          <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={"9:30 AM"} />
           </Grid>
         </Grid>

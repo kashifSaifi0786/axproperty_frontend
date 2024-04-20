@@ -152,7 +152,7 @@ export const AllAgentLeave = () => {
         </Typography>
       </Box>
       <Box sx={{ marginTop: "2rem" }}>
-        <Grid container rowSpacing={2} columnSpacing={3}>
+        <Grid container rowSpacing={2} columnSpacing={2}>
           <Grid item xs={12} md={4.5}>
             <LeaveGraph title={"Total Leave"} />
           </Grid>
@@ -163,6 +163,7 @@ export const AllAgentLeave = () => {
                 flexDirection: "column",
                 gap: "4px",
                 "@media(max-width: 600px)": {
+                  gap: 1,
                   flexDirection: "row",
                   justifyContent: "space-between",
                 },

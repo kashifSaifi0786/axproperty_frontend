@@ -16,9 +16,6 @@ import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
 import { statusColor } from "../../../utils/menuItems";
 
-
-
-
 export const columns = [
   {
     field: "name",
@@ -44,14 +41,14 @@ export const columns = [
   {
     field: "days",
     headerName: "Leave Days",
-    minWidth: 50,
+    minWidth: 100,
     flex: 1,
   },
 
   {
     field: "status",
     headerName: "Status",
-    minWidth: 50,
+    minWidth: 100,
     renderCell: (params) => {
       const status = [params.row.status] || "";
       return (
@@ -67,7 +64,7 @@ export const columns = [
     headerName: "Action",
     renderCell: (params) => <More {...params} />,
     sortable: false,
-    minWidth: 50,
+    minWidth: 100,
     flex: 1,
   },
 ];
@@ -119,40 +116,40 @@ const AllLeaveList = () => {
             </Typography>
           </Box>
           <Box sx={{ width: "100%", marginTop: "2rem" }}>
-            <Grid container rowSpacing={2} columnSpacing={4}>
+            <Grid container rowSpacing={2} columnSpacing={2}>
               <Grid item xs={12} sm={6} md={6}>
                 <LeaveGraph title={"Total Leave"} />
               </Grid>
-              <Grid item xs={4} sm={3.5} md={2}>
+              <Grid item xs={4} sm={2} md={2}>
                 <Card
                   style={{
-                    padding: "62px 18px",
+                    padding: "62px 24px",
                     "@media(max-width: 600px)": {
-                      padding: "10px 2px",
+                      padding: "10px 4px",
                     },
                   }}
                   employeeNum={leaveData?.total || 0}
                   type={"Total Employees"}
                 />
               </Grid>
-              <Grid item xs={4} sm={3.5} md={2}>
+              <Grid item xs={4} sm={2} md={2}>
                 <Card
                   style={{
-                    padding: "62px 18px",
+                    padding: "62px 24px",
                     "@media(max-width: 600px)": {
-                      padding: "10px 2px",
+                      padding: "10px 4px",
                     },
                   }}
                   employeeNum={leaveData?.leave || 0}
                   type={"Employees on Leave"}
                 />
               </Grid>
-              <Grid item xs={4} sm={3.5} md={2}>
+              <Grid item xs={4} sm={2} md={2}>
                 <Card
                   style={{
-                    padding: "62px 18px",
+                    padding: "62px 24px",
                     "@media(max-width: 600px)": {
-                      padding: "10px 2px",
+                      padding: "10px 4px",
                     },
                   }}
                   employeeNum={leaveData?.absent || 0}

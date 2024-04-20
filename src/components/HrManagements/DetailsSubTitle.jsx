@@ -12,7 +12,7 @@ const DetailsSubTitle = ({ title }) => {
         fontWeight: "400",
         font: "inter",
         "@media(max-width:600px)":{
-          fontSize: "12px",
+          fontSize: "15px",
         }
       }}
     >

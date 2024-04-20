@@ -19,7 +19,7 @@ const DetailsSubTitleName = ({
           fontFamily: "inherit",
           lineHeight: "16px",
           "@media(max-width: 600px)":{
-            fontSize: "10px"
+            fontSize: "13px"
           }  
         }}
       >

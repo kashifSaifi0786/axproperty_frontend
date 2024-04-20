@@ -1,18 +1,23 @@
 import React, { useEffect, useState } from "react";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Grid, MenuItem, Select, Typography } from "@mui/material";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
-//import CustomSelect from "../../../components/HrManagements/CustomSelect";
+import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { toast } from "react-toastify";
 import { API_AXIOS_MULTIPART } from "../../../http/interceptor";
 import { useSearchParams } from "react-router-dom";
 import Apis from "../../../utils/apis";
+import { relationOption } from "../../../utils/menuItems";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
+import * as Yup from "yup";
 
 const EmergencyContact = ({ onNext, onPrev, user }) => {
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
   const [loading, setLoading] = useState(false);
   const token = searchParams.get("token");
+  const [phoneError, setPhoneError] = useState("");
   const [values, setValues] = useState({
     emergency: {
       egcMobile: "",
@@ -31,16 +36,16 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
     }));
   }, [user]);
 
-  // const handleSelectChange = (event) => {
-  //   const selectedRelation = event.target.value;
-  //   setValues((prevValues) => ({
-  //     ...prevValues,
-  //     emergency: {
-  //       ...prevValues.emergency,
-  //       egcRelation: selectedRelation,
-  //     },
-  //   }));
-  // };
+  const handleSelectChange = (event) => {
+    const selectedRelation = event.target.value;
+    setValues((prevValues) => ({
+      ...prevValues,
+      emergency: {
+        ...prevValues.emergency,
+        egcRelation: selectedRelation,
+      },
+    }));
+  };
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -54,30 +59,8 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
     }));
   };
 
-  // const relationOption = [
-  //   {
-  //     value: "father",
-  //     label: "Father",
-  //   },
-  //   {
-  //     value: "mother",
-  //     label: "Mother",
-  //   },
-  //   {
-  //     value: "brother",
-  //     label: "Brother",
-  //   },
-  //   {
-  //     value: "sister",
-  //     label: "Sister",
-  //   },
-  //   {
-  //     value: "other",
-  //     label: "Other",
-  //   },
-  // ];
-
   const handleSummit = async () => {
+    //console.log("values", values);
     try {
       const emergencyData = {};
       user?.isEditable?.forEach((el) => {
@@ -99,7 +82,10 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
       });
       console.log("emergencyData", emergencyData);
       const formData = new FormData();
-      formData.append("data", JSON.stringify(user?.isFilled ? emergencyData : values));
+      formData.append(
+        "data",
+        JSON.stringify(user?.isFilled ? emergencyData : values)
+      );
       formData.append("token", token);
       setLoading(true);
       const { data } = await API_AXIOS_MULTIPART.post(
@@ -114,6 +100,9 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
     }
     setLoading(false);
   };
+
+ 
+ 
 
   return (
     <Box>
@@ -140,18 +129,58 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
           />
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
-          <CustomTextInput
-            label={"Mobile Number"}
-            name="emergency.egcMobile"
-            value={values.emergency.egcMobile}
-            placeholder={"Mobile Number"}
-            onChange={handleInputChange}
-            disabled={
-              user?.isFilled && !user?.isEditable?.includes("egcMobile")
-            }
-          />
+          {/* <CustomTextInput
+             style={{width: "100%"}}
+              label="Mobile Number"
+              name="emergency.egcMobile"
+              value={values.emergency.egcMobile}
+              placeholder="Mobile Number"
+              onChange={handleInputChange}
+              disabled={
+                user?.isFilled && !user?.isEditable?.includes("egcMobile")
+              }
+            /> */}
+
+          <>
+            <Typography
+              sx={{
+                color: "#000000",
+                fontWeight: "600",
+                fontSize: "15px",
+                marginBottom: "2px",
+                "@media(max-width:600px)": {
+                  fontSize: "13px",
+                },
+              }}
+            >
+              Mobile Number
+            </Typography>
+            <PhoneInput
+              inputStyle={{
+                width: "100%",
+              }}
+              defaultCountry="in"
+              placeholder="Mobile Number"
+              value={values.emergency.egcMobile}
+              onChange={(phone) =>
+                handleInputChange({
+                  target: { name: "emergency.egcMobile", value: phone },
+                })
+              }
+              disabled={
+                user?.isFilled && !user?.isEditable?.includes("egcMobile")
+              }
+            />
+            {/* {phoneError && (
+              <Typography
+                sx={{ color: "red", fontSize: "12px", marginTop: "4px" }}
+              >
+                {phoneError}
+              </Typography>
+            )} */}
+          </>
         </Grid>
-        <Grid item xs={12} sm={6} md={6}>
+        {/* <Grid item xs={12} sm={6} md={6}>
           <CustomTextInput
             label={"Relation"}
             name="emergency.egcRelation"
@@ -162,8 +191,8 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
               user?.isFilled && !user?.isEditable?.includes("egcRelation")
             }
           />
-        </Grid>
-        {/* <Grid item xs={12} sm={6} md={6}>
+        </Grid> */}
+        <Grid item xs={12} sm={6} md={6}>
           <CustomSelect
             value={values.emergency.egcRelation}
             handleChange={handleSelectChange}
@@ -173,9 +202,18 @@ const EmergencyContact = ({ onNext, onPrev, user }) => {
               user?.isFilled && !user?.isEditable?.includes("egcRelation")
             }
           />
-        </Grid> */}
+        </Grid>
       </Grid>
-      <Box sx={{ display: "flex", justifyContent: "space-between", mt: 2 }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          mt: 2,
+          "@media(max-width:  600px)": {
+            gap: 2,
+          },
+        }}
+      >
         <CustomBottom
           onClick={onPrev}
           hoverColor={{ backgroundColor: "#8F9BB3" }}

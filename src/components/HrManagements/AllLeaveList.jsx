@@ -34,14 +34,14 @@ export const columns = [
   {
     field: "days",
     headerName: "Leave Days",
-    minWidth: 50,
+    minWidth: 100,
     flex: 1,
   },
 
   {
     field: "status",
     headerName: "Status",
-    minWidth: 50,
+    minWidth: 100,
     renderCell: (params) => {
       const status = [params?.row?.status] || "";
       return (
@@ -57,7 +57,7 @@ export const columns = [
     headerName: "Action",
     renderCell: (params) => <More {...params} />,
     sortable: false,
-    minWidth: 50,
+    minWidth: 100,
     flex: 1,
   },
 ];

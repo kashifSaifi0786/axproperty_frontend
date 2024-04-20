@@ -182,7 +182,7 @@ export const AgentDashboard = () => {
         <Grid item xs={6} sm={3} md={2.4}>
           <Card employeeNum={"03"} type={"Public Holidays"} />
         </Grid> */}
-        <Grid item xs={4} sm={4} md={4}>
+        <Grid item xs={6} sm={4} md={4}>
           <Card
             employeeNum={"03"}
             type={"Total Leaves"}
@@ -193,7 +193,7 @@ export const AgentDashboard = () => {
             }}
           />
         </Grid>
-        <Grid item xs={4} sm={4} md={4}>
+        <Grid item xs={6} sm={4} md={4}>
           <Card employeeNum={"03"} type={"Used Leave"}
              style={{
               "@media(max-width: 6000px)": {
@@ -202,7 +202,7 @@ export const AgentDashboard = () => {
             }}
            />
         </Grid>
-        <Grid item xs={4} sm={4} md={4}>
+        <Grid item xs={6} sm={4} md={4}>
           <Card employeeNum={"09"} type={"Unused Leave"} 
               style={{
               "@media(max-width: 6000px)": {

@@ -23,7 +23,7 @@ const AttDashboardGraph = ({title}) => {
 
   return (
     <Box sx={{ width: "100%", marginTop: "2rem" }}>
-      <Grid container rowSpacing={2} columnSpacing={4}>
+      <Grid container rowSpacing={2} columnSpacing={2}>
         <Grid item xs={12} sm={6} md={6}>
           <CustomBox style={{ border: "0.5px solid #EFF4FA", }}>
             <CustomGraph
@@ -47,7 +47,7 @@ const AttDashboardGraph = ({title}) => {
           <Card
             style={{
               padding: "68px 32px",
-              "@media(max-width: 600px)": { padding: "6px 0px" },
+              "@media(max-width: 600px)": { padding: "13px" },
             }}
             employeeNum={userAttendanceData?.total || 0}
             type={"Total Employees"}
@@ -57,7 +57,7 @@ const AttDashboardGraph = ({title}) => {
           <Card
             style={{
               padding: "68px 32px",
-              "@media(max-width: 600px)": { padding: "6px 0px" },
+              "@media(max-width: 600px)": { padding: "13px" },
             }}
             employeeNum={userAttendanceData?.leave || 0}
             type={"Employees on Leave"}
@@ -67,7 +67,7 @@ const AttDashboardGraph = ({title}) => {
           <Card
             style={{
               padding: "68px 32px",
-              "@media(max-width: 600px)": { padding: "6px 0px" },
+              "@media(max-width: 600px)": { padding: "13px" },
             }}
             employeeNum={userAttendanceData?.absent || 0}
             type={"Employees Absent"}

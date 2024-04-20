@@ -77,7 +77,7 @@ const commonColumns = [
         </Typography>
       );
     },
-    minWidth: 50,
+    minWidth: 100,
     flex: 1,
   },
 ];
@@ -89,7 +89,7 @@ const columns = [
     headerName: "Action",
     renderCell: (params) => <More {...params} />,
     sortable: false,
-    minWidth: 50,
+    minWidth: 100,
     flex: 1,
   },
 ];

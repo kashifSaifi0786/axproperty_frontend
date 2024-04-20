@@ -459,7 +459,7 @@ export const PersonalInfo = ({ onNext, user }) => {
         </Grid>
         <Grid item xs={12} sm={6} md={6}>
           <CustomTextInput
-            label={"Sort Code"}
+            label={"IBAN"}
             placeholder={"Sort Code"}
             name="bankDetails.sortCode"
             value={values.bankDetails.sortCode}
@@ -469,7 +469,7 @@ export const PersonalInfo = ({ onNext, user }) => {
         </Grid>
         <Grid item xs={12} sm={12} md={12}>
           <CustomFileInput
-            label={"Bank Statement"}
+            label={"Salary Slip or Bank Statement(Previous Organisation)"}
             file="bankStatements"
             onChange={(e) => {
               setBankStatements(e.target.files);

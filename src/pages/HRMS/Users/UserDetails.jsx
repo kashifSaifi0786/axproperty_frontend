@@ -221,46 +221,46 @@ const UserDetails = () => {
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Personal Details"} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Name"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={`${userDetails?.name || "NA"}  ${
                 userDetails?.lastName || ""
               }`}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Role"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName name={userTypes[userDetails?.role] || "NA"} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Mobile Number"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName name={userDetails?.mobile || "NA"} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={4.5} md={4}>
             <DetailsSubTitle title={"Email Address"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7.5} md={8}>
             <DetailsSubTitleName name={userDetails?.email} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"D.O.B"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.DOB ? formatDate(userDetails?.DOB) : "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Date of Joining"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={
                 userDetails?.dateOfJoining
@@ -269,10 +269,10 @@ const UserDetails = () => {
               }
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Salary"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName name={userDetails?.salary || "NA"} />
           </Grid>
         </Grid>
@@ -280,34 +280,34 @@ const UserDetails = () => {
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Current Address"} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Address"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.currentAddress?.currentAdd || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"City"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.currentAddress?.currentCity || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Country"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.currentAddress?.currentCountry || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Post Code"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.currentAddress?.currentPostCode || "NA"}
             />
@@ -317,34 +317,34 @@ const UserDetails = () => {
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Permanent Address"} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Address"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.permAddress?.permAdd || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"City"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.permAddress?.permCity || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Country"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.permAddress?.permCountry || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Post Code"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.permAddress?.permPostCode || "NA"}
             />
@@ -354,34 +354,34 @@ const UserDetails = () => {
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Bank Details"} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Bank Name"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.bankDetails?.bankName || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Name on Bank A/C"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.bankDetails?.nameOnBank || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Sort Code"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.bankDetails?.sortCode || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Account Number"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.bankDetails?.accountNumber || "NA"}
             />
@@ -391,26 +391,26 @@ const UserDetails = () => {
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Emergency Contact"} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Name"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.emergency?.egcName || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Mobile Number"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.emergency?.egcMobile || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Relation"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.emergency?.egcRelation || "NA"}
             />
@@ -420,42 +420,42 @@ const UserDetails = () => {
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"ID Proof"} />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Passport Number"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={userDetails?.passport?.passNumber || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Issue Date"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={formatDate(userDetails?.passport?.passDateOfIssue) || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Expiry Date"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={formatDate(userDetails?.passport?.passExpiry) || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Visa Type"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={visaType[userDetails?.visa?.vType] || "NA"}
             />
           </Grid>
-          <Grid item xs={6} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Visa Expiry Date"} />
           </Grid>
-          <Grid item xs={6} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName
               name={formatDate(userDetails?.visa?.vExpiry) || "NA"}
             />
@@ -465,10 +465,10 @@ const UserDetails = () => {
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Attachments"} />
           </Grid>
-          <Grid item xs={4} md={4}>
+          <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Address Proof"} />
           </Grid>
-          <Grid item xs={8} md={8}>
+          <Grid item xs={7} md={8}>
             <DetailsSubTitleName>
               <Box sx={{ display: "flex", gap: 2 }}>
                 {userDetails?.addressProof?.length > 0
@@ -506,10 +506,10 @@ const UserDetails = () => {
             />
           </ConfirmDialog>
           {/* Image view Popup end*/}
-          <Grid item xs={4} md={4} mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Bank Statement"} />
           </Grid>
-          <Grid item xs={8} md={8} mt={2}>
+          <Grid item xs={7} md={8} mt={2}>
             <DetailsSubTitleName>
               <Box sx={{ display: "flex", gap: 2 }}>
                 {userDetails?.bankStatements?.map((data) => {

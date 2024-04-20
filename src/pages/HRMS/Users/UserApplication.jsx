@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Box} from "@mui/material";
 // import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
@@ -152,6 +152,8 @@ export const UserApplication = () => {
   const handlePrevStep =  () => {
      setCurrentSteps(currentStep - 1);
   };
+
+  
 
   
 
