@@ -34,6 +34,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import AdvanceSearch from "./AdvanceSearch";
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import DashboardCustomizeIcon from '@mui/icons-material/DashboardCustomize';
+import HrmsButton from "./Dashboard/HrmsButton";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return (
@@ -69,7 +70,7 @@ const Header = () => {
   const openNotification = Boolean(notificationopen);
   const [opendilog, setOpendilog] = React.useState(false);
   const [openAdvanceSearch, setOpenAdvanceSearch] = useState(false);
-
+  
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -204,16 +205,8 @@ const Header = () => {
                 </Box>
               </Link>
             )}
-            {(isAdminSrmanager.includes(auth?.role) || auth?.status === 'approved') && (
-              <Link to={"HrManagement/dashboard"}>
-                <Box sx={{ display: "flex" }}>
-                  <MenuItem>
-                    <DashboardIcon sx={{ color: "#FFC857" }} />
-                  </MenuItem>
-                  <MenuItem>HRMS</MenuItem>
-                </Box>
-              </Link>
-            )}
+            
+            <HrmsButton />
             <Box sx={{ display: "flex" }} onClick={handleLogout}>
               <MenuItem>
                 <LogoutIcon sx={{ color: "#FFC857" }} />
