@@ -45,7 +45,7 @@ const TotalEmp = () => {
         <Grid item xs={6} sm={3.5} md={2}>
           <Card
             style={{
-              padding: "68px 32px",
+              padding: "64px 32px",
               "@media(max-width: 600px)": { padding: "12px 2px" },
             }}
             employeeNum={userDashboardData?.total || 0}
@@ -55,7 +55,7 @@ const TotalEmp = () => {
         <Grid item xs={6} sm={3.5} md={2}>
           <Card
             style={{
-              padding: "68px 32px",
+              padding: "64px 32px",
               "@media(max-width: 600px)": { padding: "12px 2px" },
             }}
             employeeNum={userDashboardData?.leave || 0}
@@ -65,7 +65,7 @@ const TotalEmp = () => {
         <Grid item xs={6} sm={3.5} md={2}>
           <Card
             style={{
-              padding: "68px 32px",
+              padding: "64px 32px",
               "@media(max-width: 600px)": { padding: "12px 2px" },
             }}
             employeeNum={userDashboardData?.absent || 0}

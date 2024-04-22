@@ -94,7 +94,7 @@ const AttendenceDetails = () => {
                     fontSize: "15px",
                     color:statusColor[attendaceDetails?.status],
                     "@media(max-width: 600px)": {
-                      fontSize: "10px",
+                      fontSize: "13px",
                     },
                   }}
                 >

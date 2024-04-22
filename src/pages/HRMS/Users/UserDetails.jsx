@@ -158,7 +158,18 @@ const UserDetails = () => {
           },
         }}
       >
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            "@media(max-width: 600px)": {
+              flexDirection: "column",
+              gap: 2,
+              justifyContent: "center",
+              display: "flex",
+            },
+          }}
+        >
           <Box sx={{ display: "flex", gap: 3, alignItems: "center" }}>
             <Typography
               sx={{
@@ -167,8 +178,11 @@ const UserDetails = () => {
                 fontWeight: "600",
                 borderBottom: "1px solid #FFC857",
                 width: "fit-content",
-                "@media(max-width: 600px)": {
-                  fontSize: "10px",
+                "@media(max-width: 900px)": {
+                  fontSize: "20px",
+                  "@media(max-width: 600px)": {
+                    fontSize: "20px",
+                  },
                 },
               }}
             >
@@ -178,7 +192,7 @@ const UserDetails = () => {
               style={{
                 color: statusColor[userDetails?.status],
                 "@media(max-width:600px)": {
-                  fontSize: "10px",
+                  fontSize: "13px",
                 },
               }}
             >
@@ -187,14 +201,23 @@ const UserDetails = () => {
           </Box>
 
           {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-            <Box sx={{ display: "flex", gap: 1 }}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: 1,
+                textAlign: "center",
+                "@media(max-width: 600px)": {
+                  justifyContent: "space-between",
+                },
+              }}
+            >
               {userDetails?.status !== "approved" && (
                 <CustomBottom
                   style={{
                     padding: "0px 15px",
-                    "@media(max-width: 600px)": {
-                      fontSize: "10px",
-                    },
+                    // "@media(max-width: 600px)": {
+                    //   fontSize: "10px",
+                    // },
                   }}
                   loading={loading}
                   onClick={() => handleApprovedAccept(id)}
@@ -211,9 +234,9 @@ const UserDetails = () => {
                   padding: "0px 15px",
                   background: "none",
                   color: "#FFC857",
-                  "@media(max-width: 600px)": {
-                    fontSize: "10px",
-                  },
+                  // "@media(max-width: 600px)": {
+                  //   fontSize: "10px",
+                  // },
                 }}
               >
                 Send For Update

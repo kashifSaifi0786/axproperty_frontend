@@ -3,7 +3,7 @@ import { Box, Typography } from "@mui/material";
 
 export const CommonHeader = ({ title, children, style }) => {
   return (
-    <Box sx={{ display: "flex", justifyContent: "space-between", ...style }}>
+    <Box sx={{ display: "flex", justifyContent: "space-between",  alignItems: "center", ...style }}>
       <Typography
         sx={{
           color: "#222B45",
