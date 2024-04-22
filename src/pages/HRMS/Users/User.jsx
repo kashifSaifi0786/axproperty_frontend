@@ -12,7 +12,7 @@ import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import { useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { userTypes } from "../../../utils/menuItems";
+import { isAdmin, userTypes } from "../../../utils/menuItems";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
@@ -231,12 +231,14 @@ const User = () => {
     <>
       <Box sx={{ width: "100%" }}>
         <CommonHeader
-          title={`Welcome ${auth?.name} ${auth?.lastName || ''}`}
+          title={`Welcome ${auth?.name} ${auth?.lastName || ""}`}
           style={{ borderBottom: "none !important" }}
         >
-          <CustomBottom onClick={handleAddUser} style={{ width: "12%" }}>
-            Add User
-          </CustomBottom>
+          {isAdmin?.includes(auth?.role) && (
+            <CustomBottom onClick={handleAddUser} style={{ width: "12%" }}>
+              Add User
+            </CustomBottom>
+          )}
         </CommonHeader>
         <TotalEmp />
         <HrBasicTable

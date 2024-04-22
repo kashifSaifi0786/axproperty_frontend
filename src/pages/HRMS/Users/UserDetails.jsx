@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
-import { BackBox } from "../../../components/HrManagements/BackBox";
+import { Box, Typography } from "@mui/material";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
-import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import DetailsHeader from "../../../components/HrManagements/DetailsHeader";
 import { Grid } from "@mui/material";
 import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
@@ -15,7 +13,7 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import {
   HrmsStatusObj,
-  relationType,
+  isAdmin,
   statusColor,
   userTypes,
   visaType,
@@ -28,7 +26,6 @@ import {
   ArrowBack,
   DeleteOutline,
   Edit,
-  FoundationSharp,
 } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 
@@ -256,9 +253,11 @@ const UserDetails = () => {
           >
             <>
               <DetailsHeader heading={"Personal Details"} />
-              <Link to={`/HrManagement/addUser?id=${id}`}>
-                <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
-              </Link>
+              {isAdmin.includes(auth?.role) && (
+                <Link to={`/HrManagement/addUser?id=${id}`}>
+                  <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
+                </Link>
+              )}
             </>
           </Grid>
           <Grid item xs={5} md={4}>

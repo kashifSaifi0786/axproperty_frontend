@@ -17,9 +17,20 @@ export const Header = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
-   let path = location.pathname.split("/");
-   let header = path.at(-1);
-   const CapitalHeader = header?.charAt(0).toUpperCase() + header.slice(1);
+  let path = location.pathname.split("/");
+  let header = path.at(-1);
+  const CapitalHeader = header?.charAt(0).toUpperCase() + header.slice(1);
+  //model
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
   const handleLogout = useCallback(() => {
     localStorage.clear();
@@ -27,12 +38,11 @@ export const Header = () => {
     navigate("/");
   }, [dispatch, navigate]);
 
-
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop =  document.documentElement.scrollTop;
+      const scrollTop = document.documentElement.scrollTop;
       if (scrollTop > 0) {
         setIsScrolled(true);
       } else {
@@ -40,15 +50,12 @@ export const Header = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
- 
-  
-  
   return (
     <Box
       sx={{
@@ -56,10 +63,10 @@ export const Header = () => {
         justifyContent: "space-between",
         alignItems: "center",
         flexGrow: 1,
-        position: 'sticky',
+        position: "sticky",
         top: 0,
         padding: 2,
-        borderBottom:  isScrolled ? " 1px solid #e4e2e0" : 'none'
+        borderBottom: isScrolled ? " 1px solid #e4e2e0" : "none",
       }}
     >
       {id ? (
@@ -75,7 +82,7 @@ export const Header = () => {
             },
           }}
         >
-           {CapitalHeader} 
+          {CapitalHeader}
         </Typography>
       )}
       <Box
@@ -84,10 +91,9 @@ export const Header = () => {
           gap: "2rem",
           alignItems: "center",
           justifyContent: "center",
-          
         }}
       >
-        <Box>
+        {/* <Box>
           <TextField
             placeholder="Search..."
             InputProps={{
@@ -117,9 +123,13 @@ export const Header = () => {
               },
             }}
           />
-        </Box>
+        </Box> */}
 
         <CustomMenu
+          open={open}
+          handleClick={handleClick}
+          handleClose={handleClose}
+          anchorEl={anchorEl}
           style={{ marginTop: "8px" }}
           buttonLabel={
             <Box sx={{ position: "relative", padding: "0px" }}>
@@ -138,9 +148,13 @@ export const Header = () => {
             </Box>
           }
         >
-          <HrmsNotification />
+          <HrmsNotification handleClose={handleClose} />
         </CustomMenu>
-        <CustomMenu buttonLabel={<PersonIcon sx={{ color: "#231F20", marginTop: "5px" }} />}>
+        <CustomMenu
+          buttonLabel={
+            <PersonIcon sx={{ color: "#231F20", marginTop: "5px" }} />
+          }
+        >
           <Box
             sx={{
               padding: "0.2rem 1rem",

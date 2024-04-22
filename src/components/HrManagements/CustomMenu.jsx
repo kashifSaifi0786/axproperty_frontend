@@ -3,22 +3,30 @@ import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import { Box, Typography } from "@mui/material";
 
-export default function CustomMenu({ buttonLabel, children, style }) {
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const open = Boolean(anchorEl);
+export default function CustomMenu({
+  buttonLabel,
+  children,
+  style,
+  open,
+  anchorEl,
+  handleClick,
+  handleClose,
+}) {
+  // const [anchorEl, setAnchorEl] = React.useState(null);
+  // const open = Boolean(anchorEl);
 
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
+  // const handleClick = (event) => {
+  //   setAnchorEl(event.currentTarget);
+  // };
 
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
+  // const handleClose = () => {
+  //   setAnchorEl(null);
+  // };
 
   return (
     <Box sx={{ ...style }}>
       <Typography
-        sx={{cursor: "pointer"}}
+        sx={{ cursor: "pointer" }}
         id="basic-button"
         aria-controls={open ? "basic-menu" : undefined}
         aria-haspopup="true"
@@ -39,7 +47,7 @@ export default function CustomMenu({ buttonLabel, children, style }) {
         }}
         PaperProps={{
           style: {
-            padding: "0px"
+            padding: "0px",
           },
         }}
       >
