@@ -181,7 +181,7 @@ const AgentAttendence = () => {
   };
 
   return (
-    <Box>
+    <Box sx={{width: "100%"}}>
       <HrBasicTable
         columns={columns}
         rows={rows}
@@ -262,7 +262,7 @@ const RiaseIssues = (params) => {
   };
 
   return (
-    <>
+    <Box sx={{width: "100%"}}>
       <Link
         onClick={() => handleOpenDialog(params?.row?._id)}
         style={{ color: "#FFC857", cursor: "pointer" }}
@@ -304,6 +304,6 @@ const RiaseIssues = (params) => {
           </CustomBottom>
         </Box>
       </ConfirmDialog>
-    </>
+    </Box>
   );
 };

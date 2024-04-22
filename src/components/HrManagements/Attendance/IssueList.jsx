@@ -33,7 +33,7 @@ const IssueList = () => {
           </Box>
         );
       },
-      minWidth: 50,
+      minWidth: 100,
       flex: 1,
     },
     {
@@ -41,7 +41,7 @@ const IssueList = () => {
       headerName: "Action",
       renderCell: (params) => <AttAction {...params} type={"details"} />,
       sortable: false,
-      minWidth: 50,
+      minWidth: 100,
       flex: 1,
     },
   ];

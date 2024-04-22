@@ -6,10 +6,13 @@ export const CustomBox = ({style, children}) => {
     <Box
       sx={{
         boxShadow: "3px 4px 10px 0px #00000012",
-        border: "0.5px solid #EFF4FA",
+        border: "0.9px solid #EFF4FA",
         borderRadius: "10px",
         backgroundColor: "#FFFFFF",
         p: 2,
+        "@media(max-width: 600px)":{
+           padding: "10px"
+        },
         ...style
       }}
     >

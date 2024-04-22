@@ -292,6 +292,12 @@ const UserDetails = () => {
           <Grid item xs={7} md={8}>
             <DetailsSubTitleName name={userDetails?.salary || "NA"} />
           </Grid>
+          <Grid item xs={5} md={4}>
+            <DetailsSubTitle title={"Employee Code"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName name={userDetails?.empCode || "NA"} />
+          </Grid>
         </Grid>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
           <Grid item xs={12} md={12}>

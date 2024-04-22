@@ -155,11 +155,10 @@ const HrAddUser = () => {
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       {/* {Back Botton} */}
       <BackBox onClick={handleBack} />
-
       <Box>
         <CustomBox style={{ border: "1px solid #463812" }}>
           <CommonHeader title={id ? "Update User" : "Add User"} />
-          <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid container rowSpacing={3} columnSpacing={4} mt={1}>
             <Grid item xs={12} sm={6} md={6}>
               <CustomTextInput
                 label="First Name(As per Passport)"

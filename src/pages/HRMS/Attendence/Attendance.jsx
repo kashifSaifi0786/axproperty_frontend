@@ -34,7 +34,7 @@ export const attColumns = [
   {
     field: "createdAt",
     headerName: "Date",
-    minWidth: 50,
+    minWidth: 100,
     valueGetter: (params) => formatDate(params.row.createdAt),
     flex: 1,
   },
@@ -92,7 +92,7 @@ const columns = [
     headerName: "Action",
     renderCell: (params) => <AttAction {...params} />,
     sortable: false,
-    minWidth: 50,
+    minWidth: 100,
     flex: 1,
   },
 ];
@@ -147,7 +147,6 @@ const Attendance = () => {
 
   return (
     <Box sx={{ width: "100%" }}>
-      <React.Fragment>
         <Box
           sx={{
             display: "flex",
@@ -189,7 +188,7 @@ const Attendance = () => {
         />
         {/* issue */}
         <IssueList />
-      </React.Fragment>
+      
     </Box>
   );
 };

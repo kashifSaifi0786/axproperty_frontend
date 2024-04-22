@@ -156,49 +156,65 @@ export const AllAgentLeave = () => {
           <Grid item xs={12} md={4.5}>
             <LeaveGraph title={"Total Leave"} />
           </Grid>
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid item xs={12} sm={12} md={3}>
             <Box
               sx={{
                 display: "flex",
                 flexDirection: "column",
                 gap: "4px",
-                "@media(max-width: 600px)": {
-                  gap: 1,
+                height: "100%",
+                "@media(max-width: 900px)": {
                   flexDirection: "row",
+                  gap: 1,
+                  display: "felx",
                   justifyContent: "space-between",
+                  "@media(max-width: 600px)": {
+                    gap: 1,
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                  },
                 },
               }}
             >
               <Card
                 style={{
                   padding: "1px",
-                  "@media(max-width: 600px)": {
+                  "@media(max-width: 900px)": {
+                    padding: "10px 85px",
+                    "@media(max-width: 600px)": {
                     padding: "10px 15px",
                   },
+                  },
                 }}
-                numstyle={{ fontSize: "2rem" }}
+                numstyle={{ fontSize: "1.7rem" }}
                 employeeNum={"18"}
                 type={"Total Leaves"}
               />
               <Card
                 employeeNum={"03"}
-                numstyle={{ fontSize: "2rem" }}
+                numstyle={{ fontSize: "1.7rem" }}
                 type={"Used Leave"}
                 style={{
                   padding: "1px",
-                  "@media(max-width: 600px)": {
+                  "@media(max-width: 900px)": {
+                    padding: "10px 85px",
+                    "@media(max-width: 600px)": {
                     padding: "10px 15px",
+                  },
                   },
                 }}
               />
               <Card
-                numstyle={{ fontSize: "2rem" }}
+                numstyle={{ fontSize: "1.7rem" }}
                 employeeNum={"15"}
                 type={"Unused Leave"}
                 style={{
-                  padding: "0px",
-                  "@media(max-width: 600px)": {
+                  padding: "1px",
+                  "@media(max-width: 900px)": {
+                    padding: "10px 85px",
+                    "@media(max-width: 600px)": {
                     padding: "10px 15px",
+                  },
                   },
                 }}
               />
@@ -210,7 +226,13 @@ export const AllAgentLeave = () => {
         </Grid>
       </Box>
       <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <Typography
             sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
           >

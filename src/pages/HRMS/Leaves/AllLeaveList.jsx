@@ -126,7 +126,7 @@ const AllLeaveList = () => {
               <Grid item xs={4} sm={2} md={2}>
                 <Card
                   style={{
-                    padding: "62px 24px",
+                    padding: "55px 24px",
                     "@media(max-width: 600px)": {
                       padding: "10px 4px",
                     },
@@ -138,7 +138,7 @@ const AllLeaveList = () => {
               <Grid item xs={4} sm={2} md={2}>
                 <Card
                   style={{
-                    padding: "62px 24px",
+                    padding: "55px 24px",
                     "@media(max-width: 600px)": {
                       padding: "10px 4px",
                     },
@@ -150,7 +150,7 @@ const AllLeaveList = () => {
               <Grid item xs={4} sm={2} md={2}>
                 <Card
                   style={{
-                    padding: "62px 24px",
+                    padding: "55px 24px",
                     "@media(max-width: 600px)": {
                       padding: "10px 4px",
                     },
@@ -164,7 +164,7 @@ const AllLeaveList = () => {
           <CustomBox
             style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}
           >
-            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <Typography
                 sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
               >
