@@ -25,7 +25,7 @@ export const hrmsNotificationApi = createApi({
       query: (url) => url,
       providesTags: ["HrmsNotifications"],
       transformResponse: (res) => res.data,
-      keepUnusedDataFor: 3000
+      keepUnusedDataFor: 300
     }),
   }),
 });

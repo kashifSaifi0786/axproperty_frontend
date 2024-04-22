@@ -32,10 +32,9 @@ const AttendanceGraph = () => {
           graphTitle={"Attendance"}
           pieHeight={"100%"}
           legendPosition={"right"}
-          labels={["TOTAL", "PRESENT", "ABSENT", "ON LEAVE", "HALFDAY"]}
-          colors={["#CDE7FF", "#4ABC04", "#FF0000", "#0095FF", "#FFE500"]}
+          labels={["PRESENT", "ABSENT", "ON LEAVE", "HALFDAY"]}
+          colors={[ "#4ABC04", "#FF0000", "#0095FF", "#FFE500"]}
           series={[
-            userAttendanceData?.total || 0,
             userAttendanceData?.present || 0,
             userAttendanceData?.absent || 0,
             userAttendanceData?.leave | 0,

@@ -15,6 +15,7 @@ import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 // import { columns } from "../../../components/HrManagements/AllLeaveList";
 import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
 import AbsentUser from "../../../components/HrManagements/Dashboard/AbsentUser";
+import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 
 const columnsOnLeave = [
   {
@@ -147,7 +148,7 @@ const HrDashboard = () => {
                 width: "fit-content",
               }}
             >
-              Welcome Jason Porter!
+              <UserLable />
             </Typography>
           </Box>
 

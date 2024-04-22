@@ -22,6 +22,7 @@ import { statusColor } from "../../../utils/menuItems";
 import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
 import { formatDate } from "../../../utils/commonMethods";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
+import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 
 //columns
 export const attColumns = [
@@ -163,7 +164,7 @@ const Attendance = () => {
               width: "fit-content",
             }}
           >
-            Welcome Jason Porter!
+            <UserLable />
           </Typography>
         </Box>
         <AttDashboardGraph title={"Today Attdendance"} />

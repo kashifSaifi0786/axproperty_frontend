@@ -9,6 +9,9 @@ import { useNavigate } from "react-router-dom";
 import AllLeaveList from "../../../components/HrManagements/AllLeaveList";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
+import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
+import { useGetCreditLeavesQuery } from "../../../store/services/creditLeavesData";
+import dayjs from "dayjs";
 
 // const columns = [
 //   {
@@ -107,6 +110,8 @@ export const AllAgentLeave = () => {
   //   pageSize: 10,
   // });
   // const [rowCountState, setRowCountState] = useState(0);
+  const { data } = useGetCreditLeavesQuery();
+  const today = dayjs().get("date");
 
   const handleLeaveApply = () => {
     navigate("/HrManagement/addLeave");
@@ -148,7 +153,7 @@ export const AllAgentLeave = () => {
             width: "fit-content",
           }}
         >
-          Welcome Jason Porter!
+          <UserLable />
         </Typography>
       </Box>
       <Box sx={{ marginTop: "2rem" }}>
@@ -187,11 +192,11 @@ export const AllAgentLeave = () => {
                   },
                 }}
                 numstyle={{ fontSize: "1.7rem" }}
-                employeeNum={"18"}
+                employeeNum={data?.totalLeaves || "0"}
                 type={"Total Leaves"}
               />
               <Card
-                employeeNum={"03"}
+                employeeNum={data?.usedLeaves || "0"}
                 numstyle={{ fontSize: "1.7rem" }}
                 type={"Used Leave"}
                 style={{
@@ -206,7 +211,7 @@ export const AllAgentLeave = () => {
               />
               <Card
                 numstyle={{ fontSize: "1.7rem" }}
-                employeeNum={"15"}
+                employeeNum={data?.unusedLeaves || "0"}
                 type={"Unused Leave"}
                 style={{
                   padding: "1px",
@@ -238,9 +243,11 @@ export const AllAgentLeave = () => {
           >
             Apply For Leave
           </Typography>
-          <CustomBottom style={{ width: "18%" }} onClick={handleLeaveApply}>
-            Apply Leave
-          </CustomBottom>
+          {today < 25 && (
+            <CustomBottom style={{ width: "18%" }} onClick={handleLeaveApply}>
+              Apply Leave
+            </CustomBottom>
+          )}
         </Box>
       </CustomBox>
       <Grid container rowSpacing={2} columnSpacing={2} mt={1}>

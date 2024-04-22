@@ -139,7 +139,9 @@ const Login = () => {
                 const { type } = await dispatch(userLogin(values));
                 setLoading(false);
                 if (type === "user/login/fulfilled") {
-                  navigate("/dashboard");
+                  const url = sessionStorage.getItem("requestUrl");
+                  navigate(url ? url : "/dashboard");
+                  sessionStorage.removeItem('requestUrl')
                 }
               }}
             >

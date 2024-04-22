@@ -20,6 +20,8 @@ import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
 // import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
 import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
+import { useSelector } from "react-redux";
+import { useGetCreditLeavesQuery } from "../../../store/services/creditLeavesData";
 
 // const columnsOnLeave = [
 //   {
@@ -75,10 +77,13 @@ import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 // ];
 
 export const AgentDashboard = () => {
+  const { auth } = useSelector((state) => state.auth);
   const [openCheck, setOpenCheck] = useState({
     openCheck_in: false,
     openCheck_out: false,
   });
+
+  const { data } = useGetCreditLeavesQuery();
   // const [selectedOption, setSelectedOption] = useState("Meeting");
   // const [developer, setDeveloper] = useState([]);
   // const [leaves, setLeave] = useState([]);
@@ -130,10 +135,10 @@ export const AgentDashboard = () => {
   return (
     <Box>
       <CommonHeader
-        title={"Welcome Jason Porter!"}
+        title={`Welcome ${auth?.name} ${auth?.lastName || ""}`}
         style={{
           borderBottom: "none",
-          
+
           "@media(max-width: 600px)": {
             fontSize: "12px",
             justifyContent: "center",
@@ -184,7 +189,7 @@ export const AgentDashboard = () => {
         </Grid> */}
         <Grid item xs={6} sm={4} md={4}>
           <Card
-            employeeNum={"03"}
+            employeeNum={data?.totalLeaves || "0"}
             type={"Total Leaves"}
             style={{
               "@media(max-width: 6000px)": {
@@ -194,17 +199,21 @@ export const AgentDashboard = () => {
           />
         </Grid>
         <Grid item xs={6} sm={4} md={4}>
-          <Card employeeNum={"03"} type={"Used Leave"}
-             style={{
+          <Card
+            employeeNum={data?.usedLeaves || "0"}
+            type={"Used Leave"}
+            style={{
               "@media(max-width: 6000px)": {
                 padding: "9px",
               },
             }}
-           />
+          />
         </Grid>
         <Grid item xs={6} sm={4} md={4}>
-          <Card employeeNum={"09"} type={"Unused Leave"} 
-              style={{
+          <Card
+            employeeNum={data?.unusedLeaves || "0"}
+            type={"Unused Leave"}
+            style={{
               "@media(max-width: 6000px)": {
                 padding: "9px",
               },

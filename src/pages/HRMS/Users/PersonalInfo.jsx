@@ -447,7 +447,7 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
         <Grid item xs={12} sm={6} md={6}>
           <CustomTextInput
             label={"IBAN"}
-            placeholder={"Sort Code"}
+            placeholder={"IBAN"}
             name="bankDetails.sortCode"
             value={values.bankDetails.sortCode}
             onChange={handleChange}
