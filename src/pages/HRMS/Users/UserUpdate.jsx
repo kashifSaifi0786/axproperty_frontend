@@ -168,7 +168,7 @@ const UserUpdate = () => {
               onChange={() => handleCheckboxChange("accountNumber")}
             />
              <CheckBox
-              label={"Sort Code"}
+              label={"IBAN"}
               checked={isEditable.includes("sortCode")}
               onChange={() => handleCheckboxChange("sortCode")}
             />

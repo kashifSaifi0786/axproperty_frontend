@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button,Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 // import { Card } from "../../../components/HrManagements/Card";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
@@ -22,11 +22,13 @@ import { HrmsStatusObj } from "../../../utils/menuItems";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { statusColor } from "../../../utils/menuItems";
 import TotalEmp from "../../../components/HrManagements/TotalEmp";
+import { useSelector } from "react-redux";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
 const User = () => {
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
   const [openExpired, setOpenExpired] = useState(false);
   const [expiredId, setExpiredId] = useState("");
   //const [userDashboardData, setUserDashboardData] = useState({});
@@ -48,15 +50,12 @@ const User = () => {
   const getUsers = async () => {
     setLoading(true);
     try {
-      const { data } = await API_AXIOS.get(
-        `${Apis.hrmsUser}`,
-        {
-          params: {
-            page: paginationModel?.page + 1,
-            search,
-          },
-        }
-      );
+      const { data } = await API_AXIOS.get(`${Apis.hrmsUser}`, {
+        params: {
+          page: paginationModel?.page + 1,
+          search,
+        },
+      });
       setRows(data?.data);
       setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
     } catch (error) {
@@ -147,7 +146,13 @@ const User = () => {
           <>
             {params?.row?.status === "approved" ? (
               <CheckCircleIcon
-                sx={{ color: "green", mx: "auto", width: "25px", height: "25px", marginLeft: "26px" }}
+                sx={{
+                  color: "green",
+                  mx: "auto",
+                  width: "25px",
+                  height: "25px",
+                  marginLeft: "26px",
+                }}
               />
             ) : (
               <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
@@ -219,14 +224,14 @@ const User = () => {
 
   const handleSearchChange = (v) => {
     setSearch(v);
-    setPaginationModel(state => ({...state, page: 0}))
-  }
+    setPaginationModel((state) => ({ ...state, page: 0 }));
+  };
 
   return (
     <>
       <Box sx={{ width: "100%" }}>
         <CommonHeader
-          title={"Welcome Jason Porter!"}
+          title={`Welcome ${auth?.name} ${auth?.lastName || ''}`}
           style={{ borderBottom: "none !important" }}
         >
           <CustomBottom onClick={handleAddUser} style={{ width: "12%" }}>

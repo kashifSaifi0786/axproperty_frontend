@@ -388,7 +388,7 @@ const UserDetails = () => {
             />
           </Grid>
           <Grid item xs={5} md={4}>
-            <DetailsSubTitle title={"Sort Code"} />
+            <DetailsSubTitle title={"IBAN"} />
           </Grid>
           <Grid item xs={7} md={8}>
             <DetailsSubTitleName

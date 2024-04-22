@@ -3,6 +3,13 @@ import { Box, Typography, Divider } from "@mui/material";
 import { useGetHrmsNotificationsQuery } from "../../store/services/hrmsNotifications";
 import { formatTime } from "../../utils/commonMethods";
 import LoadButton from "../LoadButton";
+import { Link, useLocation } from "react-router-dom";
+
+let links = {
+  leave: "/HrManagement/leaveDetails/",
+  attendance: "/HrManagement/attendenceDetails/",
+  user: "/HrManagement/userDetails/",
+};
 
 export const HrmsNotification = () => {
   const [page, setPage] = useState(1);
@@ -75,50 +82,53 @@ export const HrmsNotification = () => {
               marginBottom: "1.5rem",
             }}
           >
-            <Box sx={{ display: "flex", gap: 2 }}>
-              <Box
-                sx={{
-                  backgroundColor: "#F9837C",
-                  padding: "20px 20px",
-                  width: 10,
-                  height: 10,
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Typography sx={{ color: "#fff", textAlign: "center" }}>
-                  {data?.type?.charAt(0)?.toUpperCase()}
-                </Typography>
-              </Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  textAlign: "left",
-                }}
-              >
-                <Typography
+            <Link to={`${links[data.type]}${data.dataId}`}>
+              <Box sx={{ display: "flex", gap: 2, cursor: "pointer" }}>
+                <Box
                   sx={{
-                    color: "#463812",
-                    fontSize: "14px",
-                    fontWeight: "700",
+                    backgroundColor: "#F9837C",
+                    padding: "20px 20px",
+                    width: 10,
+                    height: 10,
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  {data?.title}
-                </Typography>
-                <Typography
+                  <Typography sx={{ color: "#fff", textAlign: "center" }}>
+                    {data?.type?.charAt(0)?.toUpperCase()}
+                  </Typography>
+                </Box>
+                <Box
                   sx={{
-                    color: "#898989",
-                    fontSize: "13px",
-                    fontWeight: "400",
+                    display: "flex",
+                    flexDirection: "column",
+                    textAlign: "left",
                   }}
                 >
-                  {data?.message}
-                </Typography>
+                  <Typography
+                    sx={{
+                      color: "#463812",
+                      fontSize: "14px",
+                      fontWeight: "700",
+                    }}
+                  >
+                    {data?.title}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#898989",
+                      fontSize: "13px",
+                      fontWeight: "400",
+                    }}
+                  >
+                    {data?.message}
+                  </Typography>
+                </Box>
               </Box>
-            </Box>
+            </Link>
+
             <Box
               sx={{
                 color: "#898989",
@@ -132,7 +142,13 @@ export const HrmsNotification = () => {
           </Box>
         );
       })}
-      <Box sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
         <LoadButton
           onClick={isPrev}
           variant="contained"

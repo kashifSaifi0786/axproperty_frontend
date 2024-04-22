@@ -23,7 +23,6 @@ import {
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
 
-
 const LeaveDetails = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
@@ -111,7 +110,7 @@ const LeaveDetails = () => {
       setDeleteLoading(true);
       const { data } = await API_AXIOS.post(`${Apis.hrmsLeaveCancel}/${id}`);
       toast.success(data?.message);
-      setOpenDelete(false)
+      setOpenDelete(false);
       navigate("/HrManagement/leaves");
     } catch (err) {
       console.log(err);
@@ -454,14 +453,12 @@ const LeaveDetails = () => {
       </ConfirmDialog>
       <ConfirmActionDialog
         open={openDelete}
-        actionButtonLabel={"Delete"}
-        title={"Are you sure you want to delete Leave Status"}
+        actionButtonLabel={"Cancel"}
+        title={"Are you sure you want to cancel Leave"}
         handleConfirm={handleStausCancel}
         handleClose={handleDeleteToggle}
         loading={deleteLoading}
       ></ConfirmActionDialog>
-      
-
     </>
   );
 };

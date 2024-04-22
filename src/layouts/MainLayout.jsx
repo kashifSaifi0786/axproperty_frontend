@@ -186,6 +186,7 @@ const MainLayout = () => {
 
   useEffect(() => {
     if (!auth) {
+      sessionStorage.setItem("requestUrl", pathname);
       navigate("/auth/login");
       return;
     } else if (pathname === "/") {
