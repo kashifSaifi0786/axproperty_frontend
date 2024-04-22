@@ -8,7 +8,7 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 
 const RemotePunch = ({ openCheck }) => {
-  const [selected, setSelected] = useState("Meeting");
+  const [selected, setSelected] = useState("meeting");
   const [loading, setLoading] = useState(false);
   const [developer, setDeveloper] = useState([]);
   const [todayMeeting, setTodayMeeting] = useState([]);
@@ -100,17 +100,17 @@ const RemotePunch = ({ openCheck }) => {
       <Box sx={{ display: "flex", gap: 10, marginTop: "1rem" }}>
         <CheckBox
           label="Meeting"
-          checked={selected === "Meeting"}
-          onChange={() => handleCheckboxChange("Meeting")}
+          checked={selected === "meeting"}
+          onChange={() => handleCheckboxChange("meeting")}
         />
         <CheckBox
           label="Developer"
-          checked={selected === "Developer"}
-          onChange={() => handleCheckboxChange("Developer")}
+          checked={selected === "developer"}
+          onChange={() => handleCheckboxChange("developer")}
         />
       </Box>
 
-      {selected === "Meeting" && (
+      {selected === "meeting" && (
         <CustomSelect
           value={formData.meetingId}
           labelStyle={{ marginTop: "1rem" }}
@@ -120,7 +120,7 @@ const RemotePunch = ({ openCheck }) => {
           items={todayMeeting}
         />
       )}
-      {selected === "Developer" && (
+      {selected === "developer" && (
         <CustomSelect
           value={formData.developerId}
           labelStyle={{ marginTop: "1rem" }}
