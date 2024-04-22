@@ -17,6 +17,7 @@ import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
 import {
   HrmsStatusObj,
+  isAdminSrmanager,
   statusColor,
   userTypes,
 } from "../../../utils/menuItems";
@@ -183,7 +184,7 @@ const LeaveDetails = () => {
                 </CustomBottom>
               )
             )} */}
-            {auth?.role === "agent" ? null : (
+            {![...isAdminSrmanager, 'manager'].includes(auth?.role) ? null : (
               <>
                 {leaveDetails?.status !== "cancel" && (
                   <>

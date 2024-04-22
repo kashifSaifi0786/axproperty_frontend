@@ -11,7 +11,7 @@ import { useSelector } from "react-redux";
 import { API_AXIOS } from "../../../http/interceptor";
 import { useParams } from "react-router-dom";
 import Apis from "../../../utils/apis";
-import { HrmsStatusObj, userTypes } from "../../../utils/menuItems";
+import { HrmsStatusObj, isAdmin, userTypes } from "../../../utils/menuItems";
 import { formatDate } from "../../../utils/commonMethods";
 import { formatTime } from "../../../utils/commonMethods";
 import AttUpdateStatus from "../../../components/HrManagements/AttUpdateStatus";
@@ -55,7 +55,6 @@ const AttendenceDetails = () => {
 
     getAttDetails();
   }, [id]);
-
   
 
   return (
@@ -65,7 +64,7 @@ const AttendenceDetails = () => {
            padding: "16px"
       } }}>
         <CommonHeader title={"Attendance Details"}>
-          {auth?.role !== "agent" && (
+          {isAdmin.includes(auth?.role) && (
             <CustomBottom onClick={handleOpen} style={{ width: "18%" }}>
               Update Status
             </CustomBottom>
@@ -112,7 +111,7 @@ const AttendenceDetails = () => {
                     },
                   }}
                 >
-                  (In-office)
+                  {/* (In-office) */}
                 </Typography>
               </Box>
             </Box>

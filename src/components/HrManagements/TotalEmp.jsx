@@ -29,12 +29,11 @@ const TotalEmp = () => {
               graphTitle={"Total Employees"}
               legendPosition={"right"}
               pieHeight={"100%"}
-              labels={["ALL", "APPROVED", "REJECTED", "PENDING", "NEW"]}
+              labels={["APPROVED", "REJECTED", "PENDING", "NEW"]}
               // labels={Object?.keys(userDashboardData || {})}
-              colors={["#CDE7FF", "#4ABC04", "#FF0000", "#0095FF", "#FFE500"]}
+              colors={["#4ABC04", "#FF0000", "#0095FF", "#FFE500"]}
               // series={Object?.values(userDashboardData || {})}
               series={[
-                userDashboardData?.total || 0,
                 userDashboardData?.approved || 0,
                 userDashboardData?.rejected || 0,
                 userDashboardData?.pending || 0,

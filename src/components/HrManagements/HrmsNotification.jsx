@@ -3,7 +3,7 @@ import { Box, Typography, Divider } from "@mui/material";
 import { useGetHrmsNotificationsQuery } from "../../store/services/hrmsNotifications";
 import { formatTime } from "../../utils/commonMethods";
 import LoadButton from "../LoadButton";
-import { Link, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 let links = {
   leave: "/HrManagement/leaveDetails/",
@@ -11,33 +11,13 @@ let links = {
   user: "/HrManagement/userDetails/",
 };
 
-export const HrmsNotification = () => {
+export const HrmsNotification = ({ handleClose }) => {
   const [page, setPage] = useState(1);
+  const navigate = useNavigate();
 
   let url = `hrms/user/getNotifications?page=${page}`;
 
   const { data, isFetching } = useGetHrmsNotificationsQuery(url);
-
-  // const notificationData = [
-  //   {
-  //     type: "D",
-  //     messagetype: "Leave Request",
-  //     massage: "Lorem Ipsum is simply dummy text of the printing",
-  //     time: "2:10AM",
-  //   },
-  //   {
-  //     type: "A",
-  //     messagetype: "Leave Request",
-  //     massage: "Lorem Ipsum is simply dummy text of the printing",
-  //     time: "3PM",
-  //   },
-  //   {
-  //     type: "D",
-  //     messagetype: "Leave Request",
-  //     massage: "Lorem Ipsum is simply dummy text of the printing",
-  //     time: "2AM",
-  //   },
-  // ];
 
   const isNext = useCallback(() => {
     setPage((page) => page + 1);
@@ -48,6 +28,11 @@ export const HrmsNotification = () => {
       setPage((page) => page - 1);
     }
   }, [page]);
+
+  const handleNavigation = (url) => {
+    navigate(url);
+    handleClose();
+  };
 
   return (
     <Box
@@ -67,7 +52,7 @@ export const HrmsNotification = () => {
       >
         Notification
       </Typography>
-      <Divider sx={{ marginTop: "1rem" }}>Today</Divider>
+      {/* <Divider sx={{ marginTop: "1rem" }}>Today</Divider> */}
       {data?.map((data, index) => {
         return (
           <Box
@@ -82,52 +67,57 @@ export const HrmsNotification = () => {
               marginBottom: "1.5rem",
             }}
           >
-            <Link to={`${links[data.type]}${data.dataId}`}>
-              <Box sx={{ display: "flex", gap: 2, cursor: "pointer" }}>
-                <Box
-                  sx={{
-                    backgroundColor: "#F9837C",
-                    padding: "20px 20px",
-                    width: 10,
-                    height: 10,
-                    borderRadius: "50%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Typography sx={{ color: "#fff", textAlign: "center" }}>
-                    {data?.type?.charAt(0)?.toUpperCase()}
-                  </Typography>
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    textAlign: "left",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      color: "#463812",
-                      fontSize: "14px",
-                      fontWeight: "700",
-                    }}
-                  >
-                    {data?.title}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: "#898989",
-                      fontSize: "13px",
-                      fontWeight: "400",
-                    }}
-                  >
-                    {data?.message}
-                  </Typography>
-                </Box>
+            {/* <Link to={`${links[data.type]}${data.dataId}`}> */}
+            <Box
+              onClick={() =>
+                handleNavigation(`${links[data.type]}${data.dataId}`)
+              }
+              sx={{ display: "flex", gap: 2, cursor: "pointer" }}
+            >
+              <Box
+                sx={{
+                  backgroundColor: "#F9837C",
+                  padding: "20px 20px",
+                  width: 10,
+                  height: 10,
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Typography sx={{ color: "#fff", textAlign: "center" }}>
+                  {data?.type?.charAt(0)?.toUpperCase()}
+                </Typography>
               </Box>
-            </Link>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  textAlign: "left",
+                }}
+              >
+                <Typography
+                  sx={{
+                    color: "#463812",
+                    fontSize: "14px",
+                    fontWeight: "700",
+                  }}
+                >
+                  {data?.title}
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "#898989",
+                    fontSize: "13px",
+                    fontWeight: "400",
+                  }}
+                >
+                  {data?.message}
+                </Typography>
+              </Box>
+            </Box>
+            {/* </Link> */}
 
             <Box
               sx={{
