@@ -22,7 +22,9 @@ export const Header = () => {
   const CapitalHeader = header?.charAt(0).toUpperCase() + header.slice(1);
   //model
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [anchorE2, setAnchorE2] = React.useState(null);
   const open = Boolean(anchorEl);
+  const open2 = Boolean(anchorE2)
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -30,6 +32,14 @@ export const Header = () => {
 
   const handleClose = () => {
     setAnchorEl(null);
+  };
+
+  const handleClickProfile = (event) => {
+    setAnchorE2(event.currentTarget);
+  };
+
+  const handleCloseProfile = () => {
+    setAnchorE2(null);
   };
 
   const handleLogout = useCallback(() => {
@@ -67,6 +77,9 @@ export const Header = () => {
         top: 0,
         padding: 2,
         borderBottom: isScrolled ? " 1px solid #e4e2e0" : "none",
+        "@media(max-width: 600px)":{
+             justifyContent: "flex-end"
+          }
       }}
     >
       {id ? (
@@ -91,6 +104,9 @@ export const Header = () => {
           gap: "2rem",
           alignItems: "center",
           justifyContent: "center",
+          // "@media(max-width: 600px)":{
+          //    justifyContent: "end"
+          // }
         }}
       >
         {/* <Box>
@@ -151,6 +167,10 @@ export const Header = () => {
           <HrmsNotification handleClose={handleClose} />
         </CustomMenu>
         <CustomMenu
+          open={open2}
+          handleClick={handleClickProfile}
+          handleClose={handleCloseProfile}
+          anchorEl={anchorE2}
           buttonLabel={
             <PersonIcon sx={{ color: "#231F20", marginTop: "5px" }} />
           }
