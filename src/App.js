@@ -24,6 +24,7 @@ import HrmsMainLayout from "./layouts/HrmsMainLayout";
 //import { AddLeave } from "./pages/HRMS/Leaves/AddLeave";
 //import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
 import { UserApplication } from "./pages/HRMS/Users/UserApplication";
+import Protected from "./components/Protected";
 
 const HrDashboard = Loadable(
   lazy(() => import("./pages/HRMS/Dashboard/Dashboard"))
@@ -94,56 +95,68 @@ function App() {
     },
     {
       path: "userApplication",
-      element: <UserApplication />,
+      element: <Protected />,
+      children: [
+        {
+          path: "",
+          element: <UserApplication />,
+        },
+      ],
     },
 
     {
       path: "/HrManagement",
-      element: <HrmsMainLayout />,
+      element: <Protected />,
       children: [
         {
-          path: "dashboard",
-          element: <HrDashboard />,
-        },
-        {
-          path: "users",
-          element: <User />,
-        },
-        {
-          path: "addUser",
-          element: <HrAddUser />,
-        },
-        {
-          path: "userDetails/:id",
-          element: <UserDetails />,
-        },
-        {
-          path: "userUpdate",
-          element: <UserUpdate />,
-        },
-        {
-          path: "attendance",
-          element: <Attendance />,
-        },
-        {
-          path: "individualAtt/:id",
-          element: <AgentAttendence />,
-        },
-        {
-          path: "attendenceDetails/:id",
-          element: <AttendenceDetails />,
-        },
-        {
-          path: "leaves",
-          element: <AllLeaveList />,
-        },
-        {
-          path: "addLeave",
-          element: <AddLeave />,
-        },
-        {
-          path: "leaveDetails/:id",
-          element: <LeaveDetails />,
+          path: "",
+          element: <HrmsMainLayout />,
+          children: [
+            {
+              path: "dashboard",
+              element: <HrDashboard />,
+            },
+            {
+              path: "users",
+              element: <User />,
+            },
+            {
+              path: "addUser",
+              element: <HrAddUser />,
+            },
+            {
+              path: "userDetails/:id",
+              element: <UserDetails />,
+            },
+            {
+              path: "userUpdate",
+              element: <UserUpdate />,
+            },
+            {
+              path: "attendance",
+              element: <Attendance />,
+            },
+            {
+              path: "individualAtt/:id",
+              element: <AgentAttendence />,
+            },
+            {
+              path: "attendenceDetails/:id",
+              element: <AttendenceDetails />,
+            },
+            {
+              path: "leaves",
+              element: <AllLeaveList />,
+            },
+            {
+              path: "addLeave",
+              element: <AddLeave />,
+            },
+            {
+              path: "leaveDetails/:id",
+              element: <LeaveDetails />,
+            },
+          ],
         },
       ],
     },
