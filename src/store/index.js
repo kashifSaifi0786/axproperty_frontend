@@ -33,6 +33,7 @@ export const store = configureStore({
     [...getDefaultMiddleware()].concat(
       notificationApi.middleware,
       hrmsNotificationApi.middleware,
+      creditLeavesApi.middleware,
       latestAuthApi.middleware
     ),
 });
