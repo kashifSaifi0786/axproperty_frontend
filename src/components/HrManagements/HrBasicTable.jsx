@@ -125,6 +125,9 @@ const CustomToolbar = ({
           width: "80%",
           "@media(max-width: 600px)": {
             width: "100%",
+            justifyContent: "space-between",
+            textAlign: "center"
+            
           },
         }}
       >
@@ -155,7 +158,7 @@ const CustomToolbar = ({
             placeholder="Search"
             onChange={(e) => handleSearchChange(e.target.value)}
             sx={{"@media(max-width: 600px)":{
-              width: "70%"
+              width: "100%"
             }}}
           />
         )}
