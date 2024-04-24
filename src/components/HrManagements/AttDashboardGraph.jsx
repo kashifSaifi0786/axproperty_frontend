@@ -30,11 +30,10 @@ const AttDashboardGraph = ({title}) => {
               graphTitle={title ? title : "Total Employees"}
               legendPosition={"right"}
               pieHeight={"100%"}
-              labels={["ALL", "PRESENT", "ABSENT", "LEAVE", "HALFDAY"]}
+              labels={[ "PRESENT", "ABSENT", "LEAVE", "HALFDAY"]}
               // labels={Object?.keys(userAttendanceData || {})}
-              colors={["#CDE7FF", "#4ABC04", "#FF0000", "#0095FF", "#FFE500"]}
+              colors={[ "#4ABC04", "#FF0000", "#0095FF", "#FFE500"]}
               series={[
-                userAttendanceData?.total || 0,
                 userAttendanceData?.present || 0,
                 userAttendanceData?.absent || 0,
                 userAttendanceData?.leave | 0,

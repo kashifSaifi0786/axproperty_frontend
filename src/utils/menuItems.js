@@ -42,6 +42,13 @@ export const navItems = [
 export const isAdminSrmanager = ["sup_admin", "sub_admin", "sr_manager"];
 export const isAdmin = ["sup_admin", "sub_admin"];
 
+export const LeaveType = [
+  { value: "paid", label: "Paid" },
+  { value: "unpaid", label: "Un Paid" },
+];
+
+export const LeaveTypeObj = { paid: 'Paid', unpaid: 'Un Paid' };
+
 export const userTypes = {
   sup_admin: "Super Admin",
   sub_admin: "Sub Admin",
@@ -272,16 +279,13 @@ export const relationType = {
   brother: "Brother",
   cousin: "Cousin",
   spouse: "Spouse",
-  other: "Other"
-
-
-
+  other: "Other",
 };
 export const relationOption = [
   { value: "father", label: "Father" },
   { value: "mother", label: "Mother" },
-  {value: "brother",label: "Brother" },
-  { value: "sister", label: "Sister"},
+  { value: "brother", label: "Brother" },
+  { value: "sister", label: "Sister" },
   { value: "cousin", label: "Cousin" },
   { value: "spouse", label: "Spouse" },
   { value: "other", label: "Other" },

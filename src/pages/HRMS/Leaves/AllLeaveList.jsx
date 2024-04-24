@@ -11,7 +11,7 @@ import Apis from "../../../utils/apis";
 import { formatDate } from "../../../utils/commonMethods";
 import { useSelector } from "react-redux";
 import { AllAgentLeave } from "./AllAgentLeave";
-import { HrmsStatusObj } from "../../../utils/menuItems";
+import { HrmsStatusObj, LeaveTypeObj } from "../../../utils/menuItems";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
 import { statusColor } from "../../../utils/menuItems";
@@ -40,6 +40,13 @@ export const columns = [
     flex: 1,
   },
 
+  {
+    field: "payType",
+    headerName: "Pay Type",
+    valueGetter: (params) => LeaveTypeObj[params.row.payType],
+    minWidth: 100,
+    flex: 1,
+  },
   {
     field: "days",
     headerName: "Leave Days",

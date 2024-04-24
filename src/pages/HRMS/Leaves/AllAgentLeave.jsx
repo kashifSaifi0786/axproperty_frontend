@@ -4,8 +4,6 @@ import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { Card } from "../../../components/HrManagements/Card";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { useNavigate } from "react-router-dom";
-// import { API_AXIOS } from "../../../http/interceptor";
-// import Apis from "../../../utils/apis";
 import AllLeaveList from "../../../components/HrManagements/AllLeaveList";
 import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import AttendanceGraph from "../../../components/HrManagements/AttendanceGraph";
@@ -187,8 +185,8 @@ export const AllAgentLeave = () => {
                   "@media(max-width: 900px)": {
                     padding: "10px 85px",
                     "@media(max-width: 600px)": {
-                    padding: "10px 15px",
-                  },
+                      padding: "10px 15px",
+                    },
                   },
                 }}
                 numstyle={{ fontSize: "1.7rem" }}
@@ -204,8 +202,8 @@ export const AllAgentLeave = () => {
                   "@media(max-width: 900px)": {
                     padding: "10px 85px",
                     "@media(max-width: 600px)": {
-                    padding: "10px 15px",
-                  },
+                      padding: "10px 15px",
+                    },
                   },
                 }}
               />
@@ -218,8 +216,8 @@ export const AllAgentLeave = () => {
                   "@media(max-width: 900px)": {
                     padding: "10px 85px",
                     "@media(max-width: 600px)": {
-                    padding: "10px 15px",
-                  },
+                      padding: "10px 15px",
+                    },
                   },
                 }}
               />

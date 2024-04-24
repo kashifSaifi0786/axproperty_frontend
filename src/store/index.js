@@ -12,6 +12,7 @@ import { notificationApi } from "./services/notification";
 import { hrmsNotificationApi } from "./services/hrmsNotifications";
 import { creditLeavesApi } from "./services/creditLeavesData";
 import { latestAuthApi } from "./services/authService";
+import { attendaceApi } from "./services/attendance";
 
 export const store = configureStore({
   reducer: {
@@ -19,6 +20,7 @@ export const store = configureStore({
     [hrmsNotificationApi.reducerPath]: hrmsNotificationApi.reducer,
     [creditLeavesApi.reducerPath]: creditLeavesApi.reducer,
     [latestAuthApi.reducerPath]: latestAuthApi.reducer,
+    [attendaceApi.reducerPath]: attendaceApi.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -34,6 +36,7 @@ export const store = configureStore({
       notificationApi.middleware,
       hrmsNotificationApi.middleware,
       creditLeavesApi.middleware,
-      latestAuthApi.middleware
+      latestAuthApi.middleware,
+      attendaceApi.middleware
     ),
 });

@@ -23,6 +23,7 @@ import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGra
 import { formatDate } from "../../../utils/commonMethods";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
+import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 
 //columns
 export const attColumns = [
@@ -60,16 +61,16 @@ export const attColumns = [
     minWidth: 100,
     flex: 1,
   },
-  {
-    field: "punchedInType",
-    headerName: "Punch Type",
-    renderCell: (params) => {
-      const punchedInType = [params.row.punchedInType] || "";
-      return <Typography>{punchType[punchedInType]}</Typography>;
-    },
-    minWidth: 150,
-    flex: 1,
-  },
+  // {
+  //   field: "punchedInType",
+  //   headerName: "Punch Type",
+  //   renderCell: (params) => {
+  //     const punchedInType = [params.row.punchedInType] || "";
+  //     return <Typography>{punchType[punchedInType]}</Typography>;
+  //   },
+  //   minWidth: 150,
+  //   flex: 1,
+  // },
   {
     field: "status",
     headerName: "Status",
@@ -99,97 +100,79 @@ const columns = [
 ];
 
 const Attendance = () => {
-  const [rows, setRows] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
   });
-  const [rowCountState, setRowCountState] = useState(0);
+  const [search, setSearch] = useState("");
   const [attSearch, setAttSearch] = useState("");
-  const [attStartDate, setAttStartDate] = useState(null);
-  const [attEndDate, setAttEndDate] = useState(null);
-
-  const getAttendance = async () => {
-    setLoading(true);
-    try {
-      const { data } = await API_AXIOS.get(`${Apis.getAttendance}`, {
-        params: {
-          page: paginationModel?.page + 1,
-          search: attSearch,
-          startDate: attStartDate ?? "",
-          endDate: attEndDate ?? "",
-        },
-      });
-      setRows(data?.data);
-      setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-    setLoading(false);
-  };
+  const [attStartDate, setAttStartDate] = useState("");
+  const [attEndDate, setAttEndDate] = useState("");
+  const { data, isFetching } = useGetAttendaceDataQuery({
+    page: paginationModel.page + 1,
+    search: attSearch,
+    startDate: attStartDate,
+    endDate: attEndDate,
+  });
 
   useEffect(() => {
-    getAttendance();
-  }, [paginationModel?.page]);
-
-  useEffect(() => {
-    const myTimeout = setTimeout(getAttendance, 1000);
+    const myTimeout = setTimeout(() => {
+      setAttSearch(search);
+    }, 1000);
 
     return () => {
       clearTimeout(myTimeout);
     };
-  }, [attSearch, attStartDate, attEndDate]);
+  }, [search]);
 
   const handleSearchChange = (v, setValue, setPaginationModel) => {
     setValue(v);
     setPaginationModel((state) => ({ ...state, page: 0 }));
   };
-
+  console.log(data);
   return (
     <Box sx={{ width: "100%" }}>
-        <Box
+      <Box
+        sx={{
+          display: "flex",
+          "@media(max-width: 600px)": {
+            justifyContent: "center",
+          },
+        }}
+      >
+        <Typography
           sx={{
-            display: "flex",
-            "@media(max-width: 600px)": {
-              justifyContent: "center",
-            },
+            color: "#222B45",
+            fontSize: "1.5rem",
+            fontWeight: "600",
+            width: "fit-content",
           }}
         >
-          <Typography
-            sx={{
-              color: "#222B45",
-              fontSize: "1.5rem",
-              fontWeight: "600",
-              width: "fit-content",
-            }}
-          >
-            <UserLable />
-          </Typography>
-        </Box>
-        <AttDashboardGraph title={"Today Attdendance"} />
-        <HrBasicTable
-          columns={columns}
-          rows={rows}
-          title="Attendance"
-          getRowId={(row) => row._id}
-          rowCountState={rowCountState}
-          paginationModel={paginationModel}
-          setPaginationModel={setPaginationModel}
-          handleSearchChange={(v) =>
-            handleSearchChange(v, setAttSearch, setPaginationModel)
-          }
-          setStartDate={(v) =>
-            handleSearchChange(v, setAttStartDate, setPaginationModel)
-          }
-          setEndDate={(v) =>
-            handleSearchChange(v, setAttEndDate, setPaginationModel)
-          }
-          loading={loading}
-        />
-        {/* issue */}
-        <IssueList />
-      
+          <UserLable />
+        </Typography>
+      </Box>
+      <AttDashboardGraph title={"Today Attdendance"} />
+      <HrBasicTable
+        columns={columns}
+        rows={data?.data}
+        title="Attendance"
+        getRowId={(row) => row._id}
+        rowCountState={data?.pagination?.totalItem}
+        paginationModel={paginationModel}
+        setPaginationModel={setPaginationModel}
+        handleSearchChange={(v) =>
+          handleSearchChange(v, setSearch, setPaginationModel)
+        }
+        setStartDate={(v) =>
+          handleSearchChange(v, setAttStartDate, setPaginationModel)
+        }
+        setEndDate={(v) =>
+          handleSearchChange(v, setAttEndDate, setPaginationModel)
+        }
+        loading={isFetching}
+      />
+      {/* issue */}
+      <IssueList />
     </Box>
   );
 };
@@ -200,7 +183,6 @@ export const AttAction = (params) => {
   const endpoint =
     params.type === "details" ? "attendenceDetails" : "individualAtt";
 
-  console.log("row", params.row);
   return (
     <>
       <Link

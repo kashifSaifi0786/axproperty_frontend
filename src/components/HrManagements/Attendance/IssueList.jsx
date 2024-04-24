@@ -4,20 +4,25 @@ import {
   attColumns,
 } from "../../../pages/HRMS/Attendence/Attendance";
 import { useEffect, useState } from "react";
-import { API_AXIOS } from "../../../http/interceptor";
-import Apis from "../../../utils/apis";
 import HrBasicTable from "../HrBasicTable";
+import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 
 const IssueList = () => {
-  const [issueData, setIssueData] = useState([]);
   const [issueSearch, setIssueSearch] = useState("");
-  const [issueCountState, setIssueCountState] = useState(0);
-  const [issueLoading, setIssueLoading] = useState(false);
-  const [issueStartDate, setIssueStartDate] = useState(null);
-  const [issueEndDate, setIssueEndDate] = useState(null);
+  const [issueStartDate, setIssueStartDate] = useState("");
+  const [issueEndDate, setIssueEndDate] = useState("");
+  const [search, setSearch] = useState("");
   const [issuePaginationModel, setIssuePaginationModel] = useState({
     page: 0,
     pageSize: 10,
+  });
+
+  const { data, isFetching } = useGetAttendaceDataQuery({
+    page: issuePaginationModel.page + 1,
+    search,
+    startDate: issueStartDate,
+    endDate: issueEndDate,
+    issue: true,
   });
 
   const issueColumns = [
@@ -46,41 +51,15 @@ const IssueList = () => {
     },
   ];
 
-  const getIssueData = async () => {
-    setIssueLoading(true);
-    try {
-      const { data } = await API_AXIOS.get(
-        `${Apis.getAttendance}`,
-
-        {
-          params: {
-            page: issuePaginationModel?.page + 1,
-            issue: true,
-            search: issueSearch,
-            startDate: issueStartDate ?? "",
-            endDate: issueEndDate ?? "",
-          },
-        }
-      );
-      setIssueData(data?.data);
-      setIssueCountState((prev) => data?.pagination?.totalItem ?? prev);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-    setIssueLoading(false);
-  };
-
   useEffect(() => {
-    getIssueData();
-  }, [issuePaginationModel?.page]);
-
-  useEffect(() => {
-    const myTimeout = setTimeout(getIssueData, 1000);
+    const myTimeout = setTimeout(() => {
+      setSearch(issueSearch);
+    }, 1000);
 
     return () => {
       clearTimeout(myTimeout);
     };
-  }, [issueSearch, issueStartDate, issueEndDate]);
+  }, [issueSearch]);
 
   const handleSearchChange = (v, setValue, setPaginationModel) => {
     setValue(v);
@@ -90,10 +69,10 @@ const IssueList = () => {
   return (
     <HrBasicTable
       columns={issueColumns}
-      rows={issueData}
+      rows={data?.data || []}
       title="Issues"
       getRowId={(row) => row._id}
-      rowCountState={issueCountState}
+      rowCountState={data?.pagination?.totalItem}
       paginationModel={issuePaginationModel}
       setPaginationModel={setIssuePaginationModel}
       handleSearchChange={(v) =>
@@ -105,7 +84,7 @@ const IssueList = () => {
       setEndDate={(v) =>
         handleSearchChange(v, setIssueEndDate, setIssuePaginationModel)
       }
-      loading={issueLoading}
+      loading={isFetching}
     />
   );
 };

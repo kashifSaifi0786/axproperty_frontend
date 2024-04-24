@@ -6,31 +6,30 @@ import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { useNavigate } from "react-router-dom";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
-import CustomSelect from "../../../components/HrManagements/CustomSelect";
-import CustomDatePickerInput from "../../../components/HrManagements/CustomDatePickerInput";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 import CustomFileInput from "../../../components/HrManagements/CustomFileInput";
 import { Formik } from "formik";
-import { API_AXIOS, API_AXIOS_MULTIPART } from "../../../http/interceptor";
+import { API_AXIOS_MULTIPART } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { useSelector } from "react-redux";
-import { userTypes } from "../../../utils/menuItems";
+import { LeaveType, userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import dayjs from "dayjs";
+import CustomRadio from "../../../components/CustomRadio";
 
 const getMinDate = () => {
   // const currentDate = new Date();
   // const previousMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 26);
   // return previousMonth;
   const currentDate = dayjs();
-  const previousMonth = currentDate.subtract(1, 'month').set('date', 28)
+  const previousMonth = currentDate.subtract(1, "month").set("date", 28);
   return previousMonth;
 };
 
 const AddLeave = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
- const [attachment, setAttachment] = useState([]);
+  const [attachment, setAttachment] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const [values, setValues] = useState({
@@ -41,12 +40,10 @@ const AddLeave = () => {
     reason: "",
     startDate: dayjs(Date.now()) || "",
     endDate: dayjs(Date.now()) || "",
+    payType: "paid",
     // attachments: ""
     remarks: "",
   });
-
-  
-  
 
   const handleBack = () => {
     window.history.back();
@@ -146,7 +143,17 @@ const AddLeave = () => {
                     onChange={(newValue) => setFieldValue("endDate", newValue)}
                   />
                 </Grid>
-                <Grid item xs={12} sm={12} md={12}>
+                <Grid item xs={12}>
+                  <CustomRadio
+                    items={LeaveType}
+                    label={"Pay Type"}
+                    row
+                    value={values.payType}
+                    name={"payType"}
+                    handleChange={handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12}>
                   <CustomFileInput
                     label={"Attach Supported Document"}
                     file="attachment"
@@ -188,4 +195,4 @@ const AddLeave = () => {
   );
 };
 
-export default AddLeave
+export default AddLeave;

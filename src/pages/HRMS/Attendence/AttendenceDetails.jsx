@@ -18,18 +18,11 @@ import AttUpdateStatus from "../../../components/HrManagements/AttUpdateStatus";
 import { statusColor } from "../../../utils/menuItems";
 import { punchType } from "../../../utils/menuItems";
 
-
-
 const AttendenceDetails = () => {
   const [open, setOpen] = useState(false);
   const { id } = useParams();
   const { auth } = useSelector((state) => state.auth);
   const [attendaceDetails, setAttendanceDetails] = useState();
-  
-
- 
-
-  
 
   const handleOpen = () => {
     setOpen(true);
@@ -55,14 +48,19 @@ const AttendenceDetails = () => {
 
     getAttDetails();
   }, [id]);
-  
 
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <BackBox onClick={handleBack} />
-      <CustomBox style={{ padding: 5, borderColor: "#463812", "@media(max-width: 600px)":{
-           padding: "16px"
-      } }}>
+      <CustomBox
+        style={{
+          padding: 5,
+          borderColor: "#463812",
+          "@media(max-width: 600px)": {
+            padding: "16px",
+          },
+        }}
+      >
         <CommonHeader title={"Attendance Details"}>
           {isAdmin.includes(auth?.role) && (
             <CustomBottom onClick={handleOpen} style={{ width: "18%" }}>
@@ -92,7 +90,7 @@ const AttendenceDetails = () => {
                   sx={{
                     fontWeight: "700",
                     fontSize: "15px",
-                    color:statusColor[attendaceDetails?.status],
+                    color: statusColor[attendaceDetails?.status],
                     "@media(max-width: 600px)": {
                       fontSize: "13px",
                     },
@@ -104,7 +102,7 @@ const AttendenceDetails = () => {
                   sx={{
                     fontWeight: "700",
                     fontSize: "15px",
-                    
+
                     color: "#000000",
                     "@media(max-width: 600px)": {
                       fontSize: "13px",
@@ -120,44 +118,64 @@ const AttendenceDetails = () => {
             <DetailsSubTitle title={"Date"} />
           </Grid>
           <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={formatDate(attendaceDetails?.createdAt || "")} />
+            <DetailsSubTitleName
+              name={formatDate(attendaceDetails?.createdAt || "")}
+            />
           </Grid>
           <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Name"} />
           </Grid>
           <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={(attendaceDetails?.name) || "NA"} />
+            <DetailsSubTitleName name={attendaceDetails?.name || "NA"} />
           </Grid>
           <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Role"} />
           </Grid>
           <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={userTypes[attendaceDetails?.role] || "NA"} />
+            <DetailsSubTitleName
+              name={userTypes[attendaceDetails?.role] || "NA"}
+            />
           </Grid>
 
           <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-In"} />
           </Grid>
           <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={formatTime(attendaceDetails?.punchedIn) || "NA"} />
+            <DetailsSubTitleName
+              name={
+                attendaceDetails?.punchedIn
+                  ? formatTime(attendaceDetails?.punchedIn)
+                  : "NA"
+              }
+            />
           </Grid>
           <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-in Type"} />
           </Grid>
           <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={punchType[attendaceDetails?.punchedInType] || "NA"} />
+            <DetailsSubTitleName
+              name={punchType[attendaceDetails?.punchedInType] || "NA"}
+            />
           </Grid>
           <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-Out"} />
           </Grid>
           <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={formatTime(attendaceDetails?.punchedOut) || "NA"} />
+            <DetailsSubTitleName
+              name={
+                attendaceDetails?.punchedOut
+                  ? formatTime(attendaceDetails?.punchedOut)
+                  : "NA"
+              }
+            />
           </Grid>
           <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Punch-Out Type"} />
           </Grid>
           <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={punchType[attendaceDetails?.punchedOutType] || "NA"} />
+            <DetailsSubTitleName
+              name={punchType[attendaceDetails?.punchedOutType] || "NA"}
+            />
           </Grid>
           <Grid item xs={5} sm={6} md={4}>
             <DetailsSubTitle title={"Remarks"} />
@@ -165,18 +183,58 @@ const AttendenceDetails = () => {
           <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={attendaceDetails?.remarks || "NA"} />
           </Grid>
-          <Grid item xs={5} sm={6} md={4}>
-            <DetailsSubTitle title={"Meeting Location"} />
-          </Grid>
-          <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={"It is a long  establishd fa..."} />
-          </Grid>
-          <Grid item xs={5} sm={6} md={4}>
-            <DetailsSubTitle title={"Meetign Time"} />
-          </Grid>
-          <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={"9:30 AM"} />
-          </Grid>
+          {attendaceDetails?.punchInMeetingLocation && (
+            <>
+              <Grid item xs={5} sm={6} md={4}>
+                <DetailsSubTitle title={"Punch In Meeting Location"} />
+              </Grid>
+              <Grid item xs={7} sm={6} md={8}>
+                <DetailsSubTitleName
+                  name={attendaceDetails?.punchInMeetingLocation}
+                />
+              </Grid>
+            </>
+          )}
+          {attendaceDetails?.punchInMeetingTime && (
+            <>
+              <Grid item xs={5} sm={6} md={4}>
+                <DetailsSubTitle title={"Punch In Meetign Time"} />
+              </Grid>
+              <Grid item xs={7} sm={6} md={8}>
+                <DetailsSubTitleName
+                  name={`${formatTime(
+                    attendaceDetails?.punchInMeetingTime
+                  )}, ${formatDate(attendaceDetails?.punchInMeetingTime)}`}
+                />
+              </Grid>
+            </>
+          )}
+          {attendaceDetails?.punchOutMeetingLocation && (
+            <>
+              <Grid item xs={5} sm={6} md={4}>
+                <DetailsSubTitle title={"Punch Out Meeting Location"} />
+              </Grid>
+              <Grid item xs={7} sm={6} md={8}>
+                <DetailsSubTitleName
+                  name={attendaceDetails?.punchOutMeetingLocation}
+                />
+              </Grid>
+            </>
+          )}
+          {attendaceDetails?.punchOutMeetingTime && (
+            <>
+              <Grid item xs={5} sm={6} md={4}>
+                <DetailsSubTitle title={"Punch Out Meetign Time"} />
+              </Grid>
+              <Grid item xs={7} sm={6} md={8}>
+                <DetailsSubTitleName
+                  name={`${formatTime(
+                    attendaceDetails?.punchOutMeetingTime
+                  )}, ${formatDate(attendaceDetails?.punchOutMeetingTime)}`}
+                />
+              </Grid>
+            </>
+          )}
         </Grid>
       </CustomBox>
       <ConfirmDialog open={open} sx={{ width: "100%" }}>
@@ -189,7 +247,7 @@ const AttendenceDetails = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <AttUpdateStatus/>
+        <AttUpdateStatus />
       </ConfirmDialog>
     </Box>
   );

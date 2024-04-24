@@ -16,6 +16,14 @@ import { HrmsStatusObj } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 import { useSelector } from "react-redux";
+import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
+
+const colors = {
+  leave: "#0095FF",
+  absent: "red",
+  present: "green",
+  halfDay: "yellow",
+};
 
 const columns = [
   {
@@ -41,18 +49,18 @@ const columns = [
         return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
       } else if (status === "absent") {
         return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
-      } else if (status === "present") {
+      } else {
         return (
-          <Typography sx={{ color: "#4ABC04" }}>
-            {formatTime(params.row.punchedIn)}
+          <Typography sx={{ color: colors[status] }}>
+            {params.row.punchedIn ? formatTime(params.row.punchedIn) : "--"}
           </Typography>
         );
-      } else if (status === "halfDay") {
-        return (
-          <Typography sx={{ color: "#4ABC04" }}>
-            {formatTime(params.row.punchedIn)}
-          </Typography>
-        );
+        // } else if (status === "halfDay") {
+        //   return (
+        //     <Typography sx={{ color: "#4ABC04" }}>
+        //       {formatTime(params.row.punchedIn)}
+        //     </Typography>
+        //   );
       }
     },
     minWidth: 100,
@@ -67,18 +75,19 @@ const columns = [
         return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
       } else if (status === "absent") {
         return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
-      } else if (status === "present") {
+        // } else if (status === "present") {
+      } else {
         return (
-          <Typography sx={{ color: "#4ABC04" }}>
-            {formatTime(params.row.punchedOut)}
+          <Typography sx={{ color: colors[status] }}>
+            {params.row.punchedOut ? formatTime(params.row.punchedOut) : "--"}
           </Typography>
         );
-      } else if (status === "halfDay") {
-        return (
-          <Typography sx={{ color: "#FF0000" }}>
-            {formatTime(params.row.punchedOut)}
-          </Typography>
-        );
+        // } else if (status === "halfDay") {
+        //   return (
+        //     <Typography sx={{ color: "#FF0000" }}>
+        //       {params.row.punchedOut ? formatTime(params.row.punchedOut) : "--"}
+        //     </Typography>
+        //   );
       }
     },
     minWidth: 100,
@@ -126,54 +135,31 @@ const columns = [
 const AgentAttendence = () => {
   const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
-  const [rows, setRows] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
   });
-  const [rowCountState, setRowCountState] = useState(0);
+  const [tableSearch, setTableSearch] = useState("");
   const [search, setSearch] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
-  useEffect(() => {
-    getAttendance();
-  }, [paginationModel?.page]);
+  const { data, isFetching } = useGetAttendaceDataQuery({
+    page: paginationModel.page + 1,
+    search,
+    startDate,
+    endDate,
+    userId: id,
+  });
 
   useEffect(() => {
-    const myTimeout = setTimeout(async () => {
-      await getAttendance();
+    const myTimeout = setTimeout(() => {
+      setSearch(tableSearch);
     }, 1000);
     return () => {
       clearTimeout(myTimeout);
     };
-  }, [search, startDate, endDate]);
-
-  const handleSearch = (v) => {
-    setSearch(v);
-    setPaginationModel((state) => ({ ...state, page: 0 }));
-  };
-
-  const getAttendance = async () => {
-    setLoading(true);
-    try {
-      const { data } = await API_AXIOS.get(`${Apis.getAttendance}`, {
-        params: {
-          page: paginationModel?.page + 1,
-          userId: id,
-          search,
-          startDate: startDate ?? "",
-          endDate: endDate ?? "",
-        },
-      });
-      setRows(data?.data);
-      setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-    setLoading(false);
-  };
+  }, [tableSearch]);
 
   const handleSearchChange = (v, setValue, setPaginationModel) => {
     setValue(v);
@@ -181,19 +167,19 @@ const AgentAttendence = () => {
   };
 
   return (
-    <Box sx={{width: "100%"}}>
+    <Box sx={{ width: "100%" }}>
       <HrBasicTable
         columns={columns}
-        rows={rows}
+        rows={data?.data || []}
         title={"Attendance"}
         exportHide={false}
         getRowId={(row) => row._id}
-        rowCountState={rowCountState}
+        rowCountState={data?.pagination?.totalItem}
         paginationModel={paginationModel}
         setPaginationModel={setPaginationModel}
         // handleSearchChange={handleSearch}
         handleSearchChange={(v) =>
-          handleSearchChange(v, setSearch, setPaginationModel)
+          handleSearchChange(v, setTableSearch, setPaginationModel)
         }
         setStartDate={(v) =>
           handleSearchChange(v, setStartDate, setPaginationModel)
@@ -201,25 +187,25 @@ const AgentAttendence = () => {
         setEndDate={(v) =>
           handleSearchChange(v, setEndDate, setPaginationModel)
         }
-        loading={loading}
+        loading={isFetching}
       />
-      {auth?.role === 'agent' && (<IssueList />)}
+      {auth?.role === "agent" && <IssueList />}
     </Box>
   );
 };
 
 export default AgentAttendence;
 
-const TitleWithIcon = () => {
-  return (
-    <Box sx={{ display: "flex", alignItems: "center" }}>
-      <Typography variant="h6" component="div">
-        March,24
-      </Typography>
-      <CalendarMonthIcon sx={{ color: "black" }} />
-    </Box>
-  );
-};
+// const TitleWithIcon = () => {
+//   return (
+//     <Box sx={{ display: "flex", alignItems: "center" }}>
+//       <Typography variant="h6" component="div">
+//         March,24
+//       </Typography>
+//       <CalendarMonthIcon sx={{ color: "black" }} />
+//     </Box>
+//   );
+// };
 
 const More = (params) => {
   return (
@@ -262,7 +248,7 @@ const RiaseIssues = (params) => {
   };
 
   return (
-    <Box sx={{width: "100%"}}>
+    <Box sx={{ width: "100%" }}>
       <Link
         onClick={() => handleOpenDialog(params?.row?._id)}
         style={{ color: "#FFC857", cursor: "pointer" }}
