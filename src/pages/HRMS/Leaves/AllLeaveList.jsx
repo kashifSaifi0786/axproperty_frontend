@@ -22,7 +22,7 @@ export const columns = [
   {
     field: "name",
     headerName: "Employee Name",
-    minWidth: 200,
+    minWidth: 150,
     flex: 1,
   },
 
@@ -30,13 +30,13 @@ export const columns = [
     field: "createdAt",
     headerName: "Applied Date",
     valueGetter: (params) => `${formatDate(params.row.createdAt)}`,
-    minWidth: 150,
+    minWidth: 100,
     flex: 1,
   },
   {
     field: "remarks",
     headerName: "Remarks",
-    minWidth: 250,
+    minWidth: 150,
     flex: 1,
   },
 
@@ -73,7 +73,7 @@ export const columns = [
     headerName: "Action",
     renderCell: (params) => <More {...params} />,
     sortable: false,
-    minWidth: 100,
+    minWidth: 50,
     flex: 1,
   },
 ];
