@@ -269,7 +269,7 @@ const RiaseIssues = (params) => {
       >
         Raise Issues
       </Link>
-      <ConfirmDialog open={openDialog} onClose={handleCloseDialog}>
+      <ConfirmDialog open={openDialog} handleClose={handleCloseDialog}>
         <Box>
           <CommonHeader title={"Raise An Issue"}>
             <CustomBottom

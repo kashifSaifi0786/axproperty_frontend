@@ -383,7 +383,7 @@ const LeaveDetails = () => {
           </Grid>
         </CustomBox>
       </Box>
-      <ConfirmDialog open={open.openApproved}>
+      <ConfirmDialog open={open.openApproved} handleClose={() => handleToggle("openApproved")}>
         <CommonHeader title={"Leave Application Approved"}>
           <CustomBottom
             hoverColor={"#C10404"}
@@ -416,7 +416,7 @@ const LeaveDetails = () => {
           Submit
         </CustomBottom>
       </ConfirmDialog>
-      <ConfirmDialog open={open.openRejected}>
+      <ConfirmDialog open={open.openRejected} handleClose={() => handleToggle("openRejected")}>
         <Box>
           <CommonHeader title={"Leave Application Rejected"}>
             <CustomBottom

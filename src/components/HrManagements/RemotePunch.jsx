@@ -93,8 +93,6 @@ const RemotePunch = ({ openCheck }) => {
     // }
   };
 
-
-
   return (
     <React.Fragment>
       <Box sx={{ display: "flex", gap: 10, marginTop: "1rem" }}>
@@ -131,7 +129,13 @@ const RemotePunch = ({ openCheck }) => {
         />
       )}
       <CustomBottom
-        style={{ marginTop: "2rem", width: "40%" }}
+        style={{
+          marginTop: "2rem",
+          width: "40%",
+          "@media(max-width: 600px)": {
+            width: "100%",
+          },
+        }}
         onClick={handleSubmit}
       >
         Submit

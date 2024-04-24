@@ -13,6 +13,7 @@ import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import CheckBox from "../../../components/HrManagements/CustomCheckBox";
+import { PhoneInput } from "react-international-phone";
 
 export const PersonalInfo = ({ onNext, user, isAdmin }) => {
   const [searchParams] = useSearchParams();
@@ -178,6 +179,12 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
     return user?.isFilled && !user?.isEditable?.includes(key);
   };
 
+  const handlePhoneInputChange = (phone) => {
+    setFieldValue("mobile", phone);
+  };
+
+  
+
   return (
     <Box sx={{ width: "100%" }}>
       <Grid container rowSpacing={2} columnSpacing={4} mt={2}>
@@ -212,7 +219,7 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
             disabled={checkDisable("lastName")}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={6}>
+        {/* <Grid item xs={12} sm={6} md={6}>
           <CustomTextInput
             label={"Mobile Number"}
             name="mobile"
@@ -221,6 +228,42 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
             onChange={handleChange}
             disabled={checkDisable("mobile")}
           />
+        </Grid> */}
+        <Grid item xs={12} sm={6} md={6}>
+          
+
+          <>
+            <Typography
+              sx={{
+                color: "#000000",
+                fontWeight: "600",
+                fontSize: "15px",
+                marginBottom: "2px",
+                "@media(max-width:600px)": {
+                  fontSize: "13px",
+                },
+              }}
+            >
+              Mobile Number
+            </Typography>
+            <PhoneInput
+              inputStyle={{
+                width: "100%",
+              }}
+              defaultCountry="in"
+              placeholder="Mobile Number"
+              value={values.mobile}
+              onChange={handlePhoneInputChange}
+              disabled={checkDisable("mobile")}
+            />
+            {/* {phoneError && (
+              <Typography
+                sx={{ color: "red", fontSize: "12px", marginTop: "4px" }}
+              >
+                {phoneError}
+              </Typography>
+            )} */}
+          </>
         </Grid>
         {/* <Grid item xs={12} sm={6} md={6}>
                   <CustomSelect
@@ -323,12 +366,16 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
       </Grid>
       <Grid container rowSpacing={2} columnSpacing={4} mt={4}>
         <Grid item xs={12} sm={12} md={12}>
-          <Box sx={{ display: "flex", gap: 10 }}>
+          <Box sx={{ display: "flex", gap: 10, "@media(max-width: 600px)":{
+              flexDirection: "column",
+              gap: "2px"
+          } }}>
             <Typography
               sx={{
                 color: "#202020",
                 fontSize: "20px",
                 fontWeight: "600",
+                
               }}
             >
               PERMAMENT ADDRESS

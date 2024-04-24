@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Box, Typography, TextField, Badge, MenuItem } from "@mui/material";
 import { InputAdornment } from "@mui/material";
 import { IconButton } from "@mui/material";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import SearchIcon from "@mui/icons-material/Search";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import PersonIcon from "@mui/icons-material/Person";
@@ -12,13 +12,16 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import CustomMenu from "./CustomMenu";
 import { HrmsNotification } from "./HrmsNotification";
 
+
 export const Header = () => {
   const location = useLocation();
   const { id } = useParams();
+  const { auth } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   let path = location.pathname.split("/");
   let header = path.at(-1);
+  const [isScrolled, setIsScrolled] = useState(false);
   const CapitalHeader = header?.charAt(0).toUpperCase() + header.slice(1);
   //model
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -48,7 +51,13 @@ export const Header = () => {
     navigate("/");
   }, [dispatch, navigate]);
 
-  const [isScrolled, setIsScrolled] = useState(false);
+  
+const handleProfile = ()=>{
+  handleCloseProfile()
+   navigate(`userDetails/${auth?._id}`)
+}
+
+  
 
   useEffect(() => {
     const handleScroll = () => {
@@ -183,7 +192,7 @@ export const Header = () => {
               gap: 1,
             }}
           >
-            {/* <Box
+            <Box
               sx={{
                 display: "flex",
                 gap: 2,
@@ -194,10 +203,11 @@ export const Header = () => {
               <PersonIcon sx={{ color: "#8F9BB3" }} />
               <Typography
                 sx={{ color: "#463812", fontSize: "14px", fontWeight: "400" }}
+                onClick={handleProfile}
               >
                 View Profile
               </Typography>
-            </Box> */}
+            </Box>
             <Box
               sx={{
                 display: "flex",

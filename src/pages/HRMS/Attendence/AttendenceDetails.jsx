@@ -179,7 +179,7 @@ const AttendenceDetails = () => {
           </Grid>
         </Grid>
       </CustomBox>
-      <ConfirmDialog open={open} sx={{ width: "100%" }}>
+      <ConfirmDialog open={open} handleClose={handleClose} sx={{ width: "100%" }}>
         <CommonHeader title={"Update Status"}>
           <CustomBottom
             hoverColor={"#C10404"}

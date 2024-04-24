@@ -2,7 +2,8 @@ import React from "react";
 import CustomDialog from "./CustomDialog";
 import { Box } from "@mui/material";
 
-const ConfirmDialog = ({ open, handleClose, id, children }) => {
+const ConfirmDialog = ({ open, handleClose,  id, children }) => {
+   
   return (
     <CustomDialog
       open={open}

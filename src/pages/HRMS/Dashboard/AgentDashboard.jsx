@@ -250,7 +250,7 @@ export const AgentDashboard = () => {
         </Grid>
       </Grid>
       {/*Check in */}
-      <ConfirmDialog open={openCheck.openCheck_in}>
+      <ConfirmDialog open={openCheck.openCheck_in} handleClose={() => handleCheck("openCheck_in")}>
         <CommonHeader title={"Check-In"}>
           <CustomBottom
             hoverColor={"#C10404"}
@@ -263,7 +263,7 @@ export const AgentDashboard = () => {
         <RemotePunch openCheck={openCheck} />
       </ConfirmDialog>
       {/*Check Out */}
-      <ConfirmDialog open={openCheck.openCheck_out}>
+      <ConfirmDialog open={openCheck.openCheck_out} handleClose={() => handleCheck("openCheck_out")}>
         <CommonHeader title={"Check-Out"}>
           <CustomBottom
             hoverColor={"#C10404"}

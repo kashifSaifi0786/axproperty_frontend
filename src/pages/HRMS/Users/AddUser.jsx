@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Grid } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
@@ -13,6 +13,7 @@ import Apis from "../../../utils/apis";
 import { toast } from "react-toastify";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 import dayjs from "dayjs";
+import { PhoneInput } from "react-international-phone";
 
 const HrAddUser = () => {
   const navigate = useNavigate();
@@ -151,6 +152,14 @@ const HrAddUser = () => {
     window.history.back();
   };
 
+  
+    const handlePhoneInputChange = (phone) => {
+      setFieldValue("mobile", phone);
+    };
+
+    
+  
+  
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       {/* {Back Botton} */}
@@ -179,13 +188,45 @@ const HrAddUser = () => {
               />
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
-              <CustomTextInput
+              {/* <CustomTextInput
                 label={"Mobile Number"}
                 name="mobile"
                 placeholder="Mobile Number"
                 value={values.mobile}
                 onChange={handleChange}
-              />
+              /> */}
+              <>
+            <Typography
+              sx={{
+                color: "#000000",
+                fontWeight: "600",
+                fontSize: "15px",
+                marginBottom: "2px",
+                "@media(max-width:600px)": {
+                  fontSize: "13px",
+                },
+              }}
+            >
+              Mobile Number
+            </Typography>
+            <PhoneInput
+              inputStyle={{
+                width: "100%",
+              }}
+              defaultCountry="in"
+              placeholder="Mobile Number"
+              value={values.mobile}
+              onChange={handlePhoneInputChange}
+            
+            />
+            {/* {phoneError && (
+              <Typography
+                sx={{ color: "red", fontSize: "12px", marginTop: "4px" }}
+              >
+                {phoneError}
+              </Typography>
+            )} */}
+          </>
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
               <CustomTextInput

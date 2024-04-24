@@ -14,15 +14,16 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { isAdmin, userTypes } from "../../../utils/menuItems";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
-import CustomTextInput from "../../../components/HrManagements/CustomInput";
+//import CustomTextInput from "../../../components/HrManagements/CustomInput";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
-import { toast } from "react-toastify";
+//import { toast } from "react-toastify";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import { HrmsStatusObj } from "../../../utils/menuItems";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { statusColor } from "../../../utils/menuItems";
 import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import { useSelector } from "react-redux";
+import UserInvite from "../../../components/HrManagements/User/UserInvite";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
@@ -32,7 +33,6 @@ const User = () => {
   const [openExpired, setOpenExpired] = useState(false);
   const [expiredId, setExpiredId] = useState("");
   //const [userDashboardData, setUserDashboardData] = useState({});
-
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -40,7 +40,6 @@ const User = () => {
     pageSize: 10,
   });
   const [rowCountState, setRowCountState] = useState(0);
-  const [remark, setRemark] = useState("");
   const [search, setSearch] = useState("");
 
   const handleAddUser = () => {
@@ -79,6 +78,10 @@ const User = () => {
   const handleExpired = (id) => {
     setExpiredId(id);
     setOpenExpired((prevState) => !prevState);
+  };
+
+  const closeUserInvitePopup = () => {
+    setOpenExpired(false);
   };
 
   const columns = [
@@ -142,6 +145,7 @@ const User = () => {
       renderCell: (params) => {
         const isInvited = params.row.isInvited;
         let expire = params?.row?.isExpire || "";
+        console.log("isInvite", isInvited);
         return (
           <>
             {params?.row?.status === "approved" ? (
@@ -159,9 +163,7 @@ const User = () => {
                 <Button
                   variant="outlined"
                   size="small"
-                  onClick={() =>
-                    isInvited ? handleExpired(params.row._id) : undefined
-                  }
+                  onClick={() => handleExpired(params.row._id)}
                 >
                   {isInvited ? "Re-Invite" : "Invite"}
                 </Button>
@@ -186,29 +188,25 @@ const User = () => {
     },
   ];
 
-  const handleChange = (e) => {
-    setRemark(e.target.value);
-  };
-
-  const handleSubmit = async () => {
-    try {
-      setLoading(true);
-      const { data } = await API_AXIOS.post(
-        `${Apis.sendInvitation}/${expiredId}`,
-        { remark }
-      );
-      toast.success(data?.message);
-      setOpenExpired(false);
-      setPaginationModel({
-        page: 0,
-        pageSize: 10,
-      });
-    } catch (err) {
-      toast.error(err?.response?.date);
-      console.log(err);
-    }
-    setLoading(false);
-  };
+  // const handleSubmit = async () => {
+  //   try {
+  //     setLoading(true);
+  //     const { data } = await API_AXIOS.post(
+  //       `${Apis.sendInvitation}/${expiredId}`,
+  //       { remark }
+  //     );
+  //     toast.success(data?.message);
+  //     setOpenExpired(false);
+  //     setPaginationModel({
+  //       page: 0,
+  //       pageSize: 10,
+  //     });
+  //   } catch (err) {
+  //     toast.error(err?.response?.date);
+  //     console.log(err);
+  //   }
+  //   setLoading(false);
+  // };
 
   // useEffect(() => {
   //   const getUserData = async () => {
@@ -254,7 +252,7 @@ const User = () => {
           loading={loading}
         />
       </Box>
-      <ConfirmDialog open={openExpired}>
+      {/* <ConfirmDialog open={openExpired}>
         <CommonHeader title={"Link Expired"}>
           <CustomBottom
             hoverColor={"#C10404"}
@@ -280,6 +278,22 @@ const User = () => {
         >
           Resend Form
         </CustomBottom>
+      </ConfirmDialog> */}
+      <ConfirmDialog open={openExpired} handleClose={closeUserInvitePopup}>
+        <CommonHeader title={"Link Expired"}>
+          <CustomBottom
+            hoverColor={"#C10404"}
+            style={{ backgroundColor: "#C10404", gap: 10 }}
+            onClick={handleExpired}
+          >
+            Cancel
+          </CustomBottom>
+        </CommonHeader>
+        <UserInvite
+          id={expiredId}
+          closeExpired={closeUserInvitePopup}
+          setPaginationModel={setPaginationModel}
+        />
       </ConfirmDialog>
     </>
   );
