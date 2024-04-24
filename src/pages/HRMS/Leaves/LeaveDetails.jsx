@@ -18,6 +18,7 @@ import { formatDate } from "../../../utils/commonMethods";
 import {
   HrmsStatusObj,
   isAdminSrmanager,
+  LeaveTypeObj,
   statusColor,
   userTypes,
 } from "../../../utils/menuItems";
@@ -184,7 +185,7 @@ const LeaveDetails = () => {
                 </CustomBottom>
               )
             )} */}
-            {![...isAdminSrmanager, 'manager'].includes(auth?.role) ? null : (
+            {![...isAdminSrmanager, "manager"].includes(auth?.role) ? null : (
               <>
                 {leaveDetails?.status !== "cancel" && (
                   <>
@@ -264,11 +265,18 @@ const LeaveDetails = () => {
               <DetailsHeader heading={"Leave Details"} />
             </Grid>
             <Grid item xs={5} md={4}>
+              <DetailsSubTitle title={"Pay Type"} />
+            </Grid>
+            <Grid item xs={7} md={8}>
+              <DetailsSubTitleName name={LeaveTypeObj[leaveDetails?.payType]} />
+            </Grid>
+            <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Reason"} />
             </Grid>
             <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.reason || "NA"} />
             </Grid>
+
             <Grid item xs={5} md={4}>
               <DetailsSubTitle title={"Total Days"} />
             </Grid>

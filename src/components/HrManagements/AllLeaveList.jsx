@@ -1,66 +1,67 @@
 import React, { useState, useEffect } from "react";
-import { Typography } from "@mui/material";
+// import { Typography } from "@mui/material";
 import HrBasicTable from "./HrBasicTable";
 import { Link } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
-import { formatDate } from "../../utils/commonMethods";
-import { HrmsStatusObj } from "../../utils/menuItems";
-import { statusColor } from "../../utils/menuItems";
+// import { formatDate } from "../../utils/commonMethods";
+// import { HrmsStatusObj } from "../../utils/menuItems";
+// import { statusColor } from "../../utils/menuItems";
+import { columns } from "../../pages/HRMS/Leaves/AllLeaveList";
 
 
-export const columns = [
-  {
-    field: "name",
-    headerName: "Employee Name",
-    minWidth: 200,
-    flex: 1,
-  },
+// export const columns = [
+//   {
+//     field: "name",
+//     headerName: "Employee Name",
+//     minWidth: 200,
+//     flex: 1,
+//   },
 
-  {
-    field: "createdAt",
-    headerName: "Applied Date",
-    valueGetter: (params) => `${formatDate(params?.row?.createdAt)}`,
-    minWidth: 150,
-    flex: 1,
-  },
-  {
-    field: "remarks",
-    headerName: "Remarks",
-    minWidth: 250,
-    flex: 1,
-  },
+//   {
+//     field: "createdAt",
+//     headerName: "Applied Date",
+//     valueGetter: (params) => `${formatDate(params?.row?.createdAt)}`,
+//     minWidth: 150,
+//     flex: 1,
+//   },
+//   {
+//     field: "remarks",
+//     headerName: "Remarks",
+//     minWidth: 250,
+//     flex: 1,
+//   },
 
-  {
-    field: "days",
-    headerName: "Leave Days",
-    minWidth: 100,
-    flex: 1,
-  },
+//   {
+//     field: "days",
+//     headerName: "Leave Days",
+//     minWidth: 100,
+//     flex: 1,
+//   },
 
-  {
-    field: "status",
-    headerName: "Status",
-    minWidth: 100,
-    renderCell: (params) => {
-      const status = [params?.row?.status] || "";
-      return (
-        <Typography color={statusColor[status]}>
-          {HrmsStatusObj[status]}
-        </Typography>
-      );
-    },
-    flex: 1,
-  },
-  {
-    field: "action",
-    headerName: "Action",
-    renderCell: (params) => <More {...params} />,
-    sortable: false,
-    minWidth: 100,
-    flex: 1,
-  },
-];
+//   {
+//     field: "status",
+//     headerName: "Status",
+//     minWidth: 100,
+//     renderCell: (params) => {
+//       const status = [params?.row?.status] || "";
+//       return (
+//         <Typography color={statusColor[status]}>
+//           {HrmsStatusObj[status]}
+//         </Typography>
+//       );
+//     },
+//     flex: 1,
+//   },
+//   {
+//     field: "action",
+//     headerName: "Action",
+//     renderCell: (params) => <More {...params} />,
+//     sortable: false,
+//     minWidth: 100,
+//     flex: 1,
+//   },
+// ];
 
 const AllLeaveList = ({ title }) => {
   const [rows, setRows] = useState([]);

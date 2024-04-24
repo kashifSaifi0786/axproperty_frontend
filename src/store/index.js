@@ -11,12 +11,16 @@ import queryDataReducer from "./reducers/queryData";
 import { notificationApi } from "./services/notification";
 import { hrmsNotificationApi } from "./services/hrmsNotifications";
 import { creditLeavesApi } from "./services/creditLeavesData";
+import { latestAuthApi } from "./services/authService";
+import { attendaceApi } from "./services/attendance";
 
 export const store = configureStore({
   reducer: {
     [notificationApi.reducerPath]: notificationApi.reducer,
     [hrmsNotificationApi.reducerPath]: hrmsNotificationApi.reducer,
     [creditLeavesApi.reducerPath]: creditLeavesApi.reducer,
+    [latestAuthApi.reducerPath]: latestAuthApi.reducer,
+    [attendaceApi.reducerPath]: attendaceApi.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -31,6 +35,8 @@ export const store = configureStore({
     [...getDefaultMiddleware()].concat(
       notificationApi.middleware,
       hrmsNotificationApi.middleware,
-      creditLeavesApi.middleware
+      creditLeavesApi.middleware,
+      latestAuthApi.middleware,
+      attendaceApi.middleware
     ),
 });
