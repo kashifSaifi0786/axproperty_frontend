@@ -23,6 +23,7 @@ export const columns = [
     field: "name",
     headerName: "Employee Name",
     minWidth: 150,
+   
     flex: 1,
   },
 
@@ -128,10 +129,10 @@ const AllLeaveList = () => {
           </Box>
           <Box sx={{ width: "100%", marginTop: "2rem" }}>
             <Grid container rowSpacing={2} columnSpacing={2}>
-              <Grid item xs={12} sm={6} md={6}>
+              <Grid item xs={12} sm={12} md={6}>
                 <LeaveGraph title={"Total Leave"} />
               </Grid>
-              <Grid item xs={4} sm={2} md={2}>
+              <Grid item xs={4} sm={4} md={2}>
                 <Card
                   style={{
                     padding: "55px 24px",
@@ -143,7 +144,7 @@ const AllLeaveList = () => {
                   type={"Total Employees"}
                 />
               </Grid>
-              <Grid item xs={4} sm={2} md={2}>
+              <Grid item xs={4} sm={4} md={2}>
                 <Card
                   style={{
                     padding: "55px 24px",
@@ -155,7 +156,7 @@ const AllLeaveList = () => {
                   type={"Employees on Leave"}
                 />
               </Grid>
-              <Grid item xs={4} sm={2} md={2}>
+              <Grid item xs={4} sm={4} md={2}>
                 <Card
                   style={{
                     padding: "55px 24px",
@@ -189,6 +190,7 @@ const AllLeaveList = () => {
             </Box>
           </CustomBox>
           <AllLeaveList1 title={"Leave"} />
+        
         </React.Fragment>
       )}
     </Box>

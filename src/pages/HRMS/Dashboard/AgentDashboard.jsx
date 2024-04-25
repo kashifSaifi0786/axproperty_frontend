@@ -236,7 +236,7 @@ export const AgentDashboard = () => {
               />
             </CustomBox>
           </Grid> */}
-          <Grid item xs={12} md={6}>
+          <Grid item xs={12}  md={6}>
             <LeaveGraph title={"Total Leaves"} />
           </Grid>
           <Grid item xs={12} md={6}>

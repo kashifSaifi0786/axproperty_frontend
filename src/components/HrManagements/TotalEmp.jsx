@@ -23,7 +23,7 @@ const TotalEmp = () => {
   return (
     <Box sx={{ marginTop: "2rem" }}>
       <Grid container rowSpacing={2} columnSpacing={2}>
-        <Grid item xs={12} sm={6} md={6}>
+        <Grid item xs={12} sm={12} md={6}>
           <CustomBox style={{ border: "0.5px solid #EFF4FA" }}>
             <CustomGraph
               graphTitle={"Total Employees"}
@@ -42,7 +42,7 @@ const TotalEmp = () => {
             />
           </CustomBox>
         </Grid>
-        <Grid item xs={6} sm={3.5} md={2}>
+        <Grid item xs={6} sm={4} md={2}>
           <Card
             style={{
               padding: "64px 32px",
@@ -52,7 +52,7 @@ const TotalEmp = () => {
             type={"Total Employees"}
           />
         </Grid>
-        <Grid item xs={6} sm={3.5} md={2}>
+        <Grid item xs={6} sm={4} md={2}>
           <Card
             style={{
               padding: "64px 32px",
@@ -62,7 +62,7 @@ const TotalEmp = () => {
             type={"Employees on Leave"}
           />
         </Grid>
-        <Grid item xs={6} sm={3.5} md={2}>
+        <Grid item xs={6} sm={4} md={2}>
           <Card
             style={{
               padding: "64px 32px",

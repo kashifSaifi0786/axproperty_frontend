@@ -131,7 +131,7 @@ const HrDashboard = () => {
       {auth?.role === "agent" ? (
         <AgentDashboard />
       ) : (
-        <React.Fragment>
+        <Box>
           <Box
             sx={{
               display: "flex",
@@ -154,31 +154,31 @@ const HrDashboard = () => {
 
           <Box sx={{ marginTop: "2rem" }}>
             <Grid container rowSpacing={2} columnSpacing={2}>
-              <Grid item xs={6} sm={3} md={2.4}>
+              <Grid item xs={6} sm={4} md={2.4}>
                 <Card
                   employeeNum={data?.present || "0"}
                   type={"Present Employee"}
                 />
               </Grid>
-              <Grid item xs={6} sm={3} md={2.4}>
+              <Grid item xs={6} sm={4} md={2.4}>
                 <Card
                   employeeNum={data?.leave || "0"}
                   type={"Employees on Leave"}
                 />
               </Grid>
-              <Grid item xs={6} sm={3} md={2.4}>
+              <Grid item xs={6} sm={4} md={2.4}>
                 <Card
                   employeeNum={data?.absent || "0"}
                   type={"Employees Absent"}
                 />
               </Grid>
-              <Grid item xs={6} sm={3} md={2.4}>
+              <Grid item xs={6} sm={4} md={2.4}>
                 <Card
                   employeeNum={data?.remoteCheckIn || "0"}
                   type={"Remote Checked-in"}
                 />
               </Grid>
-              <Grid item xs={6} sm={3} md={2.4}>
+              <Grid item xs={6} sm={4} md={2.4}>
                 <Card
                   employeeNum={data?.leaveApplications || "0"}
                   type={"Leave Application"}
@@ -244,11 +244,11 @@ const HrDashboard = () => {
             </Grid>
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={2}>
-            <Grid item xs={12} sm={12} md={12}>
+            <Grid item  xs={12} lg={12} md={12}>
               <DashbordLeaveList />
             </Grid>
           </Grid>
-        </React.Fragment>
+        </Box>
       )}
     </Box>
   );

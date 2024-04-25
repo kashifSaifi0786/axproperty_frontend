@@ -100,7 +100,7 @@ const User = () => {
     {
       field: "email",
       headerName: "Email Address",
-      minWidth: 200,
+      minWidth: 150,
       flex: 1,
     },
 
@@ -295,6 +295,7 @@ const User = () => {
           setPaginationModel={setPaginationModel}
         />
       </ConfirmDialog>
+      
     </>
   );
 };
