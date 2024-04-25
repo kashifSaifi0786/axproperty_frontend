@@ -15,6 +15,7 @@ import {
   activeStatusObj,
   HrmsStatusObj,
   isAdmin,
+  relationType,
   statusColor,
   userTypes,
   visaType,
@@ -462,7 +463,7 @@ const UserDetails = () => {
           </Grid>
           <Grid item xs={7} md={8}>
             <DetailsSubTitleName
-              name={userDetails?.emergency?.egcRelation || "NA"}
+              name={relationType[userDetails?.emergency?.egcRelation] || "NA"}
             />
           </Grid>
         </Grid>
