@@ -250,7 +250,7 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
               inputStyle={{
                 width: "100%",
               }}
-              defaultCountry="in"
+              defaultCountry="ae"
               placeholder="Mobile Number"
               value={values.mobile}
               onChange={handlePhoneInputChange}

@@ -205,7 +205,12 @@ const MainLayout = () => {
     return null;
   }
 
-  
+  // if(user && user.activeStatus !== "onboard") {
+  if (user && ["resign", "terminated"].includes(user.activeStatus)) {
+    localStorage.clear();
+    dispatch(logout());
+    navigate("/");
+  }
 
   return (
     <Box>
