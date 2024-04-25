@@ -12,8 +12,9 @@ import { getBookigs } from "../store/reducers/booking";
 import { io } from "socket.io-client";
 import { API_AXIOS } from "../http/interceptor";
 import Apis from "../utils/apis";
-import { setNotifications } from "../store/reducers/auth";
+import { logout, setNotifications } from "../store/reducers/auth";
 import { getDeveloper } from "../store/reducers/developer";
+import { useGetLatestAuthQuery } from "../store/services/authService";
 // import { socket } from "../socket";
 
 const MainLayout = () => {
@@ -27,6 +28,7 @@ const MainLayout = () => {
   const { meetings } = useSelector((state) => state.meetings);
   const { bookings } = useSelector((state) => state.bookings);
   const { developers } = useSelector((state) => state.developers);
+  const { data: user } = useGetLatestAuthQuery(auth?._id);
 
   const getData = useCallback(() => {
     if (leads.length === 0) {
@@ -192,6 +194,7 @@ const MainLayout = () => {
     } else if (pathname === "/") {
       navigate("/dashboard");
     }
+
     getData();
 
     //remove pathname from dependencies due to extra api calls
@@ -201,6 +204,8 @@ const MainLayout = () => {
     navigate("/auth/login");
     return null;
   }
+
+  
 
   return (
     <Box>
