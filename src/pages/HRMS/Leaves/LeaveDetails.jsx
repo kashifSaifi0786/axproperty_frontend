@@ -126,7 +126,16 @@ const LeaveDetails = () => {
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
         <BackBox onClick={handleBack} />
         <CustomBox style={{ border: "1px solid #463812" }}>
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              "@media(max-width: 600px)": {
+                flexDirection: "column",
+                gap: 2,
+              },
+            }}
+          >
             <Box sx={{ display: "flex", gap: 4, alignItems: "center" }}>
               <Typography
                 sx={{
@@ -391,7 +400,10 @@ const LeaveDetails = () => {
           </Grid>
         </CustomBox>
       </Box>
-      <ConfirmDialog open={open.openApproved} handleClose={() => handleToggle("openApproved")}>
+      <ConfirmDialog
+        open={open.openApproved}
+        handleClose={() => handleToggle("openApproved")}
+      >
         <CommonHeader title={"Leave Application Approved"}>
           <CustomBottom
             hoverColor={"#C10404"}
@@ -424,7 +436,10 @@ const LeaveDetails = () => {
           Submit
         </CustomBottom>
       </ConfirmDialog>
-      <ConfirmDialog open={open.openRejected} handleClose={() => handleToggle("openRejected")}>
+      <ConfirmDialog
+        open={open.openRejected}
+        handleClose={() => handleToggle("openRejected")}
+      >
         <Box>
           <CommonHeader title={"Leave Application Rejected"}>
             <CustomBottom
