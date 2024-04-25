@@ -1,4 +1,4 @@
-import React, {  useEffect, useState } from "react";
+import React, {   useState } from "react";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
