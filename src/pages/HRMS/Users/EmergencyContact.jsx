@@ -158,7 +158,7 @@ const EmergencyContact = ({ onNext, onPrev, user, isAdmin }) => {
               inputStyle={{
                 width: "100%",
               }}
-              defaultCountry="in"
+              defaultCountry="ae"
               placeholder="Mobile Number"
               value={values.emergency.egcMobile}
               onChange={(phone) =>

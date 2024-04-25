@@ -49,6 +49,7 @@ export const LeaveType = [
 
 export const LeaveTypeObj = { paid: 'Paid', unpaid: 'Un Paid' };
 
+
 export const userTypes = {
   sup_admin: "Super Admin",
   sub_admin: "Sub Admin",
@@ -290,3 +291,15 @@ export const relationOption = [
   { value: "spouse", label: "Spouse" },
   { value: "other", label: "Other" },
 ];
+
+export const activeStatus = [
+  { value: "onboard", label: "On Board"},
+  { value: "resign", label: "Resigned"},
+  { value: "terminated", label: "Terminated"},
+]
+
+export const activeStatusObj = {
+  onboard: "On Board",
+  resign: "Resigned",
+  terminated: "Terminated",
+}

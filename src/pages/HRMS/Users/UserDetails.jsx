@@ -12,6 +12,7 @@ import { useParams } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import {
+  activeStatusObj,
   HrmsStatusObj,
   isAdmin,
   statusColor,
@@ -22,11 +23,7 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
-import {
-  ArrowBack,
-  DeleteOutline,
-  Edit,
-} from "@mui/icons-material";
+import { ArrowBack, DeleteOutline, Edit } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 
 let displayFlex = {
@@ -319,6 +316,14 @@ const UserDetails = () => {
           </Grid>
           <Grid item xs={7} md={8}>
             <DetailsSubTitleName name={userDetails?.empCode || "NA"} />
+          </Grid>
+          <Grid item xs={5} md={4}>
+            <DetailsSubTitle title={"Active Status"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName
+              name={activeStatusObj[userDetails?.activeStatus] || "NA"}
+            />
           </Grid>
         </Grid>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
