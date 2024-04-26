@@ -45,23 +45,25 @@ const columns = [
     headerName: "Punch-In",
     renderCell: (params) => {
       const status = params.row.status;
-      if (status === "leave") {
-        return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
-      } else if (status === "absent") {
-        return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
-      } else {
-        return (
-          <Typography sx={{ color: colors[status] }}>
-            {params.row.punchedIn ? formatTime(params.row.punchedIn) : "--"}
-          </Typography>
-        );
-        // } else if (status === "halfDay") {
-        //   return (
-        //     <Typography sx={{ color: "#4ABC04" }}>
-        //       {formatTime(params.row.punchedIn)}
-        //     </Typography>
-        //   );
-      }
+      // if (status === "leave") {
+      //   return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
+      // } else if (status === "absent") {
+      //   return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
+      // } else {
+      return (
+        <Typography sx={{ color: colors[status] }}>
+          {params.row.punchedIn
+            ? formatTime(params.row.punchedIn)
+            : HrmsStatusObj[status]}
+        </Typography>
+      );
+      // } else if (status === "halfDay") {
+      //   return (
+      //     <Typography sx={{ color: "#4ABC04" }}>
+      //       {formatTime(params.row.punchedIn)}
+      //     </Typography>
+      //   );
+      // }
     },
     minWidth: 100,
     flex: 1,
@@ -71,24 +73,26 @@ const columns = [
     headerName: "Punch-Out",
     renderCell: (params) => {
       const status = params.row.status;
-      if (status === "leave") {
-        return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
-      } else if (status === "absent") {
-        return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
-        // } else if (status === "present") {
-      } else {
-        return (
-          <Typography sx={{ color: colors[status] }}>
-            {params.row.punchedOut ? formatTime(params.row.punchedOut) : "--"}
-          </Typography>
-        );
-        // } else if (status === "halfDay") {
-        //   return (
-        //     <Typography sx={{ color: "#FF0000" }}>
-        //       {params.row.punchedOut ? formatTime(params.row.punchedOut) : "--"}
-        //     </Typography>
-        //   );
-      }
+      // if (status === "leave") {
+      //   return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
+      // } else if (status === "absent") {
+      //   return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
+      // } else if (status === "present") {
+      // } else {
+      return (
+        <Typography sx={{ color: colors[status] }}>
+          {params.row.punchedOut
+            ? formatTime(params.row.punchedOut)
+            : HrmsStatusObj[status]}
+        </Typography>
+      );
+      // } else if (status === "halfDay") {
+      //   return (
+      //     <Typography sx={{ color: "#FF0000" }}>
+      //       {params.row.punchedOut ? formatTime(params.row.punchedOut) : "--"}
+      //     </Typography>
+      //   );
+      // }
     },
     minWidth: 100,
     flex: 1,
