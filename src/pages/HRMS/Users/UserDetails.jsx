@@ -512,7 +512,7 @@ const UserDetails = () => {
             />
           </Grid>
         </Grid>
-        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+        <Grid container rowSpacing={5} columnSpacing={4} mt={3}>
           <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Attachments"} />
           </Grid>
@@ -581,10 +581,10 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-          <Grid item xs={4} md={4} mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Passport File"} />
           </Grid>
-          <Grid item xs={8} md={8} mt={2}>
+          <Grid item xs={7} md={8} mt={2}>
             <DetailsSubTitleName>
               <Box sx={{ display: "flex", gap: 2 }}>
                 {userDetails?.passportFile?.map((data) => {
@@ -605,10 +605,10 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-          <Grid item xs={4} md={4} mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Visa File"} />
           </Grid>
-          <Grid item xs={8} md={8} mt={2}>
+          <Grid item xs={7} md={8} mt={2}>
             <DetailsSubTitleName>
               <Box sx={{ display: "flex", gap: 2 }}>
                 {userDetails?.visaFile?.map((data) => {
@@ -629,6 +629,192 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
+
+
+          <Grid item xs={5} md={4} mt={2}>
+            <DetailsSubTitle title={"Resume"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.resume?.length > 0
+                  ? userDetails?.resume?.map((data) => {
+                      return (
+                        <img
+                          src={data || fileImage}
+                          alt=""
+                          style={{
+                            width: 35,
+                            height: 35,
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                          }}
+                          onClick={() => handleReviewOpen(data)}
+                        ></img>
+                      );
+                    })
+                  : null}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          <Grid item xs={5} md={4}  mt={2}>
+            <DetailsSubTitle title={"Emirates Id"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.emiratesId?.length > 0
+                  ? userDetails?.emiratesId?.map((data) => {
+                      return (
+                        <img
+                          src={data || fileImage}
+                          alt=""
+                          style={{
+                            width: 35,
+                            height: 35,
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                          }}
+                          onClick={() => handleReviewOpen(data)}
+                        ></img>
+                      );
+                    })
+                  : null}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          <Grid item xs={5} md={4}  mt={2}>
+            <DetailsSubTitle title={"Pan Card"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.pancard?.length > 0
+                  ? userDetails?.pancard?.map((data) => {
+                      return (
+                        <img
+                          src={data || fileImage}
+                          alt=""
+                          style={{
+                            width: 35,
+                            height: 35,
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                          }}
+                          onClick={() => handleReviewOpen(data)}
+                        ></img>
+                      );
+                    })
+                  : null}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          <Grid item xs={5} md={4}  mt={2}>
+            <DetailsSubTitle title={"Aadhar Card"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.aadharCard?.length > 0
+                  ? userDetails?.aadharCard?.map((data) => {
+                      return (
+                        <img
+                          src={data || fileImage}
+                          alt=""
+                          style={{
+                            width: 35,
+                            height: 35,
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                          }}
+                          onClick={() => handleReviewOpen(data)}
+                        ></img>
+                      );
+                    })
+                  : null}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          <Grid item xs={5} md={4}  mt={2}>
+            <DetailsSubTitle title={"Ssc Document"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.sscDuc?.length > 0
+                  ? userDetails?.sscDuc?.map((data) => {
+                      return (
+                        <img
+                          src={data || fileImage}
+                          alt=""
+                          style={{
+                            width: 35,
+                            height: 35,
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                          }}
+                          onClick={() => handleReviewOpen(data)}
+                        ></img>
+                      );
+                    })
+                  : null}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          <Grid item xs={5} md={4}  mt={2}>
+            <DetailsSubTitle title={"Hsc Document"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.hscDuc?.length > 0
+                  ? userDetails?.hscDuc?.map((data) => {
+                      return (
+                        <img
+                          src={data || fileImage}
+                          alt=""
+                          style={{
+                            width: 35,
+                            height: 35,
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                          }}
+                          onClick={() => handleReviewOpen(data)}
+                        ></img>
+                      );
+                    })
+                  : null}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+          <Grid item xs={5} md={4}  mt={2}>
+            <DetailsSubTitle title={"Degree Certificate"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName>
+              <Box sx={{ display: "flex", gap: 2 }}>
+                {userDetails?.degreeCertificate?.length > 0
+                  ? userDetails?.degreeCertificate?.map((data) => {
+                      return (
+                        <img
+                          src={data || fileImage}
+                          alt=""
+                          style={{
+                            width: 35,
+                            height: 35,
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                          }}
+                          onClick={() => handleReviewOpen(data)}
+                        ></img>
+                      );
+                    })
+                  : null}
+              </Box>
+            </DetailsSubTitleName>
+          </Grid>
+
+
         </Grid>
       </CustomBox>
       {/* Delete popop */}

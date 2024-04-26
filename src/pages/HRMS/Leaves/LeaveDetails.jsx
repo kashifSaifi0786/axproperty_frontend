@@ -262,12 +262,13 @@ const LeaveDetails = () => {
             <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.user?.mobile || "NA"} />
             </Grid>
-            <Grid item xs={5} md={4}>
+            <Grid item xs={3} md={4}>
               <DetailsSubTitle title={"Email Address"} />
             </Grid>
-            <Grid item xs={7} md={8}>
+            <Grid item xs={9} md={8}>
               <DetailsSubTitleName name={leaveDetails?.user?.email || "NA"} />
             </Grid>
+            
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
@@ -314,6 +315,7 @@ const LeaveDetails = () => {
             <Grid item xs={7} md={8}>
               <DetailsSubTitleName name={leaveDetails?.remarks || "NA"} />
             </Grid>
+           
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
