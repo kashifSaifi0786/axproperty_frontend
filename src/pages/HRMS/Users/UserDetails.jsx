@@ -329,6 +329,28 @@ const UserDetails = () => {
         </Grid>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
           <Grid item xs={12} md={12}>
+            <DetailsHeader heading={"Leaves Information"} />
+          </Grid>
+          <Grid item xs={5} md={4}>
+            <DetailsSubTitle title={"Total Leaves"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.totalLeaves || "0"}
+            />
+          </Grid>
+          <Grid item xs={5} md={4}>
+            <DetailsSubTitle title={"Used Leaves"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName
+              name={userDetails?.usedLeaves || "0"}
+            />
+          </Grid>
+          
+        </Grid>
+        <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <Grid item xs={12} md={12}>
             <DetailsHeader heading={"Current Address"} />
           </Grid>
           <Grid item xs={5} md={4}>
