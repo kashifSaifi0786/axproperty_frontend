@@ -46,12 +46,12 @@ const columns = [
     renderCell: (params) => {
       const status = params.row.status;
       if (status === "leave") {
-        return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
+        return <Typography sx={{ color: "#4ABC04" }}>---</Typography>;
       } else if (status === "absent") {
-        return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
+        return <Typography sx={{ color: "#4ABC04" }}>---</Typography>;
       } else {
         return (
-          <Typography sx={{ color: colors[status] }}>
+          <Typography sx={{ color: "#4ABC04" }}>
             {params.row.punchedIn ? formatTime(params.row.punchedIn) : "--"}
           </Typography>
         );
@@ -72,13 +72,13 @@ const columns = [
     renderCell: (params) => {
       const status = params.row.status;
       if (status === "leave") {
-        return <Typography sx={{ color: "#0095FF" }}>Leave</Typography>;
+        return <Typography sx={{ color: "#FF0000" }}>---</Typography>;
       } else if (status === "absent") {
-        return <Typography sx={{ color: "#FF0000" }}>Absent</Typography>;
+        return <Typography sx={{ color: "#FF0000" }}>---</Typography>;
         // } else if (status === "present") {
       } else {
         return (
-          <Typography sx={{ color: colors[status] }}>
+          <Typography sx={{ color: "#FF0000" }}>
             {params.row.punchedOut ? formatTime(params.row.punchedOut) : "--"}
           </Typography>
         );

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import { Card } from "../../../components/HrManagements/Card";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
@@ -126,9 +126,15 @@ const HrDashboard = () => {
     getDashboardData();
   }, []);
 
+  const isAllowedRole = useMemo(() => {
+  const allowedRoles = ["agent", "manager", "assistant_manager", "team_lead"];
+    return allowedRoles.includes(auth?.role);
+  }, [auth?.role]);
+
+
   return (
     <Box sx={{ width: "100%" }}>
-      {auth?.role === "agent" ? (
+      {isAllowedRole ? (
         <AgentDashboard />
       ) : (
         <Box>
@@ -250,7 +256,9 @@ const HrDashboard = () => {
           </Grid>
         </Box>
       )}
+     
     </Box>
+    
   );
 };
 
