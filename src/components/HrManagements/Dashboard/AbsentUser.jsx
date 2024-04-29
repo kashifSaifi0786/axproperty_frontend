@@ -4,6 +4,7 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { moreFooter } from "../../../pages/HRMS/Dashboard/Dashboard";
 import { Link } from "react-router-dom";
+import { userTypes } from "../../../utils/menuItems";
 
 const columns1 = [
   {
@@ -13,8 +14,9 @@ const columns1 = [
     flex: 1,
   },
   {
-    field: "manager_name",
-    headerName: "Manager Name",
+    field: "role",
+    headerName: "Role",
+    valueGetter: (params) => userTypes[params?.row?.role],
     minWidth: 100,
     flex: 1,
   },
