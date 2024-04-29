@@ -19,6 +19,8 @@ const LeaveGraph = ({ title }) => {
     getLeave();
   }, []);
 
+
+
   return (
     <Box
       sx={{
@@ -33,11 +35,12 @@ const LeaveGraph = ({ title }) => {
         graphTitle={title}
         pieHeight={"100%"}
         legendPosition={"right"}
-        labels={["Approved", "Rejected", "Pending", "Cancel"]}
-        colors={["#4ABC04", "#FF0000", "#FFE500", '#FA7070']}
+        labels={["Approved", "Rejected","Forwarded", "Pending", "Cancel"]}
+        colors={["#4ABC04", "#FF0000","#000080", "#FFE500", '#FA7070']}
         series={[
           leaveData?.approved || 0,
           leaveData?.rejected || 0,
+          leaveData?.forwarded || 0,
           leaveData?.pending | 0,
           leaveData?.cancel || 0,
         ]}
