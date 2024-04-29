@@ -37,13 +37,10 @@ export const AgentDashboard = () => {
         title={`Welcome ${auth?.name} ${auth?.lastName || ""}`}
         style={{
           borderBottom: "none",
-
-          "@media(max-width: 600px)": {
-            fontSize: "12px",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: 1,
-          },
+          "@media(max-width: 600px)":{
+           flexDirection: "column",
+           gap:1
+        },
         }}
       >
         {isAllowedRole && (
@@ -59,9 +56,9 @@ export const AgentDashboard = () => {
             <CustomBottom
               onClick={() => handleCheck("openCheck_in")}
               style={{
-                p: "1px 15px",
+                p: "5px 10px",
                 "@media(max-width: 600px)": {
-                  p: "1px 10px",
+                  p: "3px 10px",
                 },
               }}
             >
@@ -70,9 +67,9 @@ export const AgentDashboard = () => {
             <CustomBottom
               onClick={() => handleCheck("openCheck_out")}
               style={{
-                p: "1px 15px",
+                p: "5px 15px",
                 "@media(max-width: 600px)": {
-                  p: "1px 10px",
+                  p: "3px 10px",
                 },
               }}
             >
