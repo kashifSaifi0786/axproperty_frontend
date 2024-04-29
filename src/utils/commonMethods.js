@@ -2,6 +2,7 @@ import dayjs from "dayjs";
 import { clearQuery } from "../store/reducers/query";
 import { clearAdvanceSearch } from "../store/reducers/queryData";
 import { saveAs } from "file-saver";
+import * as XLSX from "xlsx";
 
 export const formatDate = (date) => {
   return dayjs(date).format("DD/MM/YYYY");
@@ -117,4 +118,24 @@ export const getAddressFromCoordinates = async (coordinates, key) => {
   } catch (error) {
     console.error("errLocation", error);
   }
+};
+
+export const customCsvDownload  = (data) => {
+  const ws = XLSX.utils.json_to_sheet(data);
+  const csvData = XLSX.utils.sheet_to_csv(ws);
+  const blob = new Blob([csvData], { type: "text/csv" });
+
+  // Create download link
+  const downloadLink = document.createElement("a");
+  downloadLink.href = URL.createObjectURL(blob);
+  downloadLink.download = `download.csv`;
+
+  // Append the link to the body
+  document.body.appendChild(downloadLink);
+
+  // Trigger the download
+  downloadLink.click();
+
+  // Remove the link from the DOM
+  document.body.removeChild(downloadLink);
 };

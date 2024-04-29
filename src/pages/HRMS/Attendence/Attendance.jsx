@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 // import { Grid } from "@mui/material";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import { Card } from "../../../components/HrManagements/Card";
@@ -20,10 +20,16 @@ import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
 //import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
-import { formatDate } from "../../../utils/commonMethods";
+import {
+  checkInTeam,
+  customCsvDownload,
+  formatDate,
+} from "../../../utils/commonMethods";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
+import { FileDownload } from "@mui/icons-material";
+import { useMemo } from "react";
 
 //columns
 export const attColumns = [
@@ -108,6 +114,7 @@ const Attendance = () => {
   const [attSearch, setAttSearch] = useState("");
   const [attStartDate, setAttStartDate] = useState("");
   const [attEndDate, setAttEndDate] = useState("");
+  const { teams } = useSelector((state) => state.teams);
   const { data, isFetching } = useGetAttendaceDataQuery({
     page: paginationModel.page + 1,
     search: attSearch,
@@ -129,7 +136,29 @@ const Attendance = () => {
     setValue(v);
     setPaginationModel((state) => ({ ...state, page: 0 }));
   };
-  console.log(data);
+
+  // const exportData = useMemo(() => {
+
+  // }, []);
+
+  const modifiedExportData = useMemo(() => {
+    let result = data?.data?.map((item) => {
+      const userId = item.user;
+      const team = checkInTeam(teams, { _id: userId });
+
+      return {
+        "Employee Name": `${item.name} ${item.lastName}`,
+        Date: formatDate(item.createdAt),
+        Role: userTypes[item.role],
+        "Email Address": item.email,
+        "Mobile No.": item.mobile.replace('+', ""),
+        Status: HrmsStatusObj[item.status],
+        Team: team?.name,
+      };
+    });
+    return result;
+  }, [data?.data]);
+
   return (
     <Box sx={{ width: "100%" }}>
       <Box
@@ -159,6 +188,16 @@ const Attendance = () => {
         getRowId={(row) => row._id}
         rowCountState={data?.pagination?.totalItem}
         paginationModel={paginationModel}
+        exportHide
+        customButtons={
+          <Button
+            size="small"
+            onClick={() => customCsvDownload(modifiedExportData)}
+            startIcon={<FileDownload />}
+          >
+            Export
+          </Button>
+        }
         setPaginationModel={setPaginationModel}
         handleSearchChange={(v) =>
           handleSearchChange(v, setSearch, setPaginationModel)

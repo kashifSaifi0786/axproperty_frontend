@@ -8,6 +8,8 @@ import {
 import React from "react";
 import { CustomBox } from "./CustomBox";
 import CustomDatePickerInput from "./CustomDatePickerInput";
+import { useSelector } from "react-redux";
+import { isAdmin } from "../../utils/menuItems";
 
 const HrBasicTable = ({
   columns = [],
@@ -16,7 +18,7 @@ const HrBasicTable = ({
   style,
   sx,
   title,
-  exportHide = true,
+  exportHide = false,
   showDateFilter = true,
   searchFilter = true,
   customButtons,
@@ -92,11 +94,15 @@ const CustomToolbar = ({
   title,
   showDateFilter,
   searchFilter,
+  customButtons,
+  exportHide,
   hideSearch,
   handleSearchChange,
   setStartDate,
   setEndDate,
 }) => {
+  const { auth } = useSelector((state) => state.auth);
+
   return (
     <GridToolbarContainer
       sx={{
@@ -121,13 +127,13 @@ const CustomToolbar = ({
         sx={{
           display: "flex",
           gap: 2,
+          alignItems: "center",
           justifyContent: "end",
           width: "80%",
           "@media(max-width: 600px)": {
             width: "100%",
             justifyContent: "space-between",
-            textAlign: "center"
-            
+            textAlign: "center",
           },
         }}
       >
@@ -151,15 +157,18 @@ const CustomToolbar = ({
             />
           </>
         )}
-        {showDateFilter && <GridToolbarExport />}
+        {customButtons && customButtons}
+        {isAdmin.includes(auth?.role) && !exportHide && <GridToolbarExport />}
         {!hideSearch && (
           <TextField
             size="small"
             placeholder="Search"
             onChange={(e) => handleSearchChange(e.target.value)}
-            sx={{"@media(max-width: 600px)":{
-              width: "100%"
-            }}}
+            sx={{
+              "@media(max-width: 600px)": {
+                width: "100%",
+              },
+            }}
           />
         )}
         {/* {searchFilter && (
