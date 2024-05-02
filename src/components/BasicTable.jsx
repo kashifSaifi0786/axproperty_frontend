@@ -50,7 +50,7 @@ const BasicTable = ({
             },
           },
         }}
-        pageSizeOptions={[pageSize || 20]}
+        pageSizeOptions={[pageSize || 5,10, 20]}
         slotProps={{
           baseButton: {
             sx: {},
