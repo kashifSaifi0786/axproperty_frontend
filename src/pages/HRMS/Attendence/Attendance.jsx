@@ -137,10 +137,6 @@ const Attendance = () => {
     setPaginationModel((state) => ({ ...state, page: 0 }));
   };
 
-  // const exportData = useMemo(() => {
-
-  // }, []);
-
   const modifiedExportData = useMemo(() => {
     let result = data?.data?.map((item) => {
       const userId = item.user;
@@ -151,7 +147,7 @@ const Attendance = () => {
         Date: formatDate(item.createdAt),
         Role: userTypes[item.role],
         "Email Address": item.email,
-        "Mobile No.": item.mobile.replace('+', ""),
+        "Mobile No.": item.mobile?.replace("+", ""),
         Status: HrmsStatusObj[item.status],
         Team: team?.name,
       };
