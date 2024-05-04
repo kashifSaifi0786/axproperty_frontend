@@ -25,12 +25,13 @@ const BasicTable = ({
         bgcolor: "#FCFAFA",
         boxShadow: 2,
         borderRadius: 2,
+        height: 800
       }}
     >
       <DataGrid
         checkboxSelection
         {...props}
-        autoHeight
+        // autoHeight
         rows={rows}
         columns={columns}
         sx={{
