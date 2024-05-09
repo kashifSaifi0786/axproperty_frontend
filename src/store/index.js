@@ -42,6 +42,7 @@ export const store = configureStore({
       creditLeavesApi.middleware,
       latestAuthApi.middleware,
       attendaceApi.middleware,
+      leaveApi.middleware,
       userApi.middleware
     ),
 });
