@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Button, Menu, Typography } from "@mui/material";
 // import { Grid } from "@mui/material";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import { Card } from "../../../components/HrManagements/Card";
@@ -30,6 +30,7 @@ import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 import { FileDownload } from "@mui/icons-material";
 import { useMemo } from "react";
+import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
 
 //columns
 export const attColumns = [
@@ -186,13 +187,18 @@ const Attendance = () => {
         paginationModel={paginationModel}
         exportHide
         customButtons={
-          <Button
-            size="small"
-            onClick={() => customCsvDownload(modifiedExportData)}
-            startIcon={<FileDownload />}
-          >
-            Export
-          </Button>
+          // <Button
+          //   size="small"
+          //   onClick={() => customCsvDownload(modifiedExportData)}
+          //   startIcon={<FileDownload />}
+          // >
+          //   Export
+          // </Button>
+          <Export
+            search={search}
+            startDate={attStartDate}
+            endDate={attEndDate}
+          />
         }
         setPaginationModel={setPaginationModel}
         handleSearchChange={(v) =>
@@ -212,6 +218,41 @@ const Attendance = () => {
   );
 };
 export default Attendance;
+
+const Export = ({ search, startDate, endDate }) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <>
+      <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
+        Export
+      </Button>
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        <ExportAtt
+          search={search}
+          startDate={startDate}
+          endDate={endDate}
+          handleClose={handleClose}
+        />
+      </Menu>
+    </>
+  );
+};
 export const AttAction = (params) => {
   const { user, _id } = params.row;
   const id = params.type === "details" ? _id : user;

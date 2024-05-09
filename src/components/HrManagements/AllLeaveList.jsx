@@ -8,60 +8,9 @@ import Apis from "../../utils/apis";
 // import { HrmsStatusObj } from "../../utils/menuItems";
 // import { statusColor } from "../../utils/menuItems";
 import { columns } from "../../pages/HRMS/Leaves/AllLeaveList";
-
-
-// export const columns = [
-//   {
-//     field: "name",
-//     headerName: "Employee Name",
-//     minWidth: 200,
-//     flex: 1,
-//   },
-
-//   {
-//     field: "createdAt",
-//     headerName: "Applied Date",
-//     valueGetter: (params) => `${formatDate(params?.row?.createdAt)}`,
-//     minWidth: 150,
-//     flex: 1,
-//   },
-//   {
-//     field: "remarks",
-//     headerName: "Remarks",
-//     minWidth: 250,
-//     flex: 1,
-//   },
-
-//   {
-//     field: "days",
-//     headerName: "Leave Days",
-//     minWidth: 100,
-//     flex: 1,
-//   },
-
-//   {
-//     field: "status",
-//     headerName: "Status",
-//     minWidth: 100,
-//     renderCell: (params) => {
-//       const status = [params?.row?.status] || "";
-//       return (
-//         <Typography color={statusColor[status]}>
-//           {HrmsStatusObj[status]}
-//         </Typography>
-//       );
-//     },
-//     flex: 1,
-//   },
-//   {
-//     field: "action",
-//     headerName: "Action",
-//     renderCell: (params) => <More {...params} />,
-//     sortable: false,
-//     minWidth: 100,
-//     flex: 1,
-//   },
-// ];
+import { Button, Menu } from "@mui/material";
+import { FileDownload } from "@mui/icons-material";
+import ExportLeaves from "./Leaves/ExportLeaves";
 
 const AllLeaveList = ({ title }) => {
   const [rows, setRows] = useState([]);
@@ -95,12 +44,12 @@ const AllLeaveList = ({ title }) => {
   }, [paginationModel?.page]);
 
   useEffect(() => {
-      const myTimeout = setTimeout(async () => {
-        await getLeave();
-      }, 1000);
-      return () => {
-        clearTimeout(myTimeout);
-      };
+    const myTimeout = setTimeout(async () => {
+      await getLeave();
+    }, 1000);
+    return () => {
+      clearTimeout(myTimeout);
+    };
   }, [search]);
 
   const handleSearch = (v) => {
@@ -121,10 +70,42 @@ const AllLeaveList = ({ title }) => {
       setPaginationModel={setPaginationModel}
       handleSearchChange={(v) => handleSearch(v)}
       loading={loading}
+      exportHide
+      customButtons={<Export search={search} />}
     />
   );
 };
 export default AllLeaveList;
+
+const Export = ({ search }) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <>
+      <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
+        Export
+      </Button>
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        <ExportLeaves search={search} handleClose={handleClose} />
+      </Menu>
+    </>
+  );
+};
 const More = (params) => {
   return (
     <>
