@@ -335,6 +335,7 @@ const HrDashboard = () => {
               getRowId={(row) => row._id}
               rowCountState={rowCountState}
               hideFooterPagination
+              exportHide
               hideSearch
               footer={() => moreFooter("/HrManagement/leaves")}
               handleSearchChange={setSearch}
