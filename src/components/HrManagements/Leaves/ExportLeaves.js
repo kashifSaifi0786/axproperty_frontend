@@ -10,7 +10,7 @@ const ExportLeaves = ({ search, handleClose }) => {
   const modifiedExportData = useMemo(() => {
     return data?.data?.map((item) => {
       return {
-        "Employee Name": `${item.name} ${item.lastName}`,
+        "Employee Name": `${item.name} ${item.lastName || ''}`,
         "Applied Date": formatDate(item.createdAt),
         Remarks: item.remarks,
         "Pay Type": LeaveTypeObj[item.payType],
@@ -23,7 +23,7 @@ const ExportLeaves = ({ search, handleClose }) => {
 
   const handleExport = () => {
     customCsvDownload(modifiedExportData)
-    handleClose();
+    handleClose()
   };
   return (
     <MenuItem onClick={handleExport} disabled={isFetching}>
