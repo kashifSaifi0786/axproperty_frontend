@@ -1,18 +1,20 @@
 import { CustomBottom } from "./CustomBottom";
 import CheckBox from "./CustomCheckBox";
 import React, { useCallback, useEffect, useState } from "react";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import CustomSelect from "./CustomSelect";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 
-const RemotePunch = ({ openCheck }) => {
+const RemotePunch = ({ openCheck,handleClose}) => {
   const [selected, setSelected] = useState("meeting");
   const [loading, setLoading] = useState(false);
   const [developer, setDeveloper] = useState([]);
   const [todayMeeting, setTodayMeeting] = useState([]);
   const [currentLocation, setCurrentLocation] = useState({});
+  
+
   const [formData, setFormData] = useState({
     meetingId: "",
     developerId: "",
@@ -60,10 +62,16 @@ const RemotePunch = ({ openCheck }) => {
     }
   }, []);
 
+  
+
+ 
+
+
   const handleSubmit = async () => {
     const punchIn = openCheck.openCheck_in === true;
     const punchOut = openCheck.openCheck_out === true;
     try {
+      setLoading(true)
       let type;
       if (punchIn) {
         type = "punchIn";
@@ -76,12 +84,18 @@ const RemotePunch = ({ openCheck }) => {
         coor: currentLocation,
         type,
       });
-      console.log("data", data);
       toast.success(data?.message);
+      if (punchIn) {
+        handleClose("openCheck_in");
+      } else if (punchOut) {
+        handleClose("openCheck_out");
+      }
     } catch (err) {
       toast.error(err?.response?.data);
       console.log("error", err);
+
     }
+    setLoading(false)
     // try {
     //   const { data } = await API_AXIOS.post(`${Apis.remotePunch}`, {...formData, selected, coor: currentLocation, type: "punchOut"});
     //   console.log("data", data);
@@ -92,6 +106,11 @@ const RemotePunch = ({ openCheck }) => {
     //   console.log("error", err);
     // }
   };
+
+  const disabled =
+    (!currentLocation?.lat && !currentLocation?.lng) ||
+    (selected === "meeting" && !formData.meetingId) ||
+    (selected === "developer" && !formData.developerId);
 
   return (
     <React.Fragment>
@@ -115,7 +134,11 @@ const RemotePunch = ({ openCheck }) => {
           name="meetingId"
           handleChange={handleFormChange}
           label="Select Meeting"
-          items={todayMeeting}
+          items={
+            todayMeeting.length > 0
+              ? todayMeeting
+              : [{ label: "No Data Found", value: null }]
+          }
         />
       )}
       {selected === "developer" && (
@@ -125,18 +148,37 @@ const RemotePunch = ({ openCheck }) => {
           name="developerId"
           handleChange={handleFormChange}
           label="Select Developer"
-          items={developer}
+          items={
+            developer.length > 0
+              ? developer
+              : [{ label: "No Data Found", value: null }]
+          }
         />
+      )}
+      {(currentLocation?.lat && currentLocation?.lng)? (
+        <Typography sx={{ color: "green", marginTop: "10px", fontSize: "12px" }}>
+          Note: Your live location is detected.
+        </Typography>
+      ) : (
+        <Typography sx={{ color: "red", marginTop: "10px",fontSize: "12px" }}>
+          Note: Your live location is not detected
+        </Typography>
       )}
       <CustomBottom
         style={{
           marginTop: "2rem",
           width: "40%",
+          backgroundColor: disabled ? "#CCCCCC" : "#FFC857",
+          "&:hover": {
+            backgroundColor: disabled ? "#CCCCCC" : "#FFC857",
+          },
           "@media(max-width: 600px)": {
             width: "100%",
           },
         }}
         onClick={handleSubmit}
+        loading={loading}
+        disabled={disabled}
       >
         Submit
       </CustomBottom>

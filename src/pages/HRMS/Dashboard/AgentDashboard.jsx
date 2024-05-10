@@ -160,7 +160,7 @@ export const AgentDashboard = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <RemotePunch openCheck={openCheck} />
+        <RemotePunch openCheck={openCheck}  handleClose={handleCheck}/>
       </ConfirmDialog>
       {/*Check Out */}
       <ConfirmDialog
@@ -176,7 +176,7 @@ export const AgentDashboard = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <RemotePunch openCheck={openCheck} />
+        <RemotePunch openCheck={openCheck}  handleClose={handleCheck}/>
       </ConfirmDialog>
     </Box>
   );
