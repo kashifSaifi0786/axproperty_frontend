@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Menu, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 // import { Grid } from "@mui/material";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import { Card } from "../../../components/HrManagements/Card";
@@ -10,27 +10,19 @@ import { Link } from "react-router-dom";
 // import { MenuItem } from "@mui/material";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
 // import { AgentAttendence } from "./AgentAttendence";
-import { useSelector } from "react-redux";
-import { API_AXIOS } from "../../../http/interceptor";
-import Apis from "../../../utils/apis";
+// import { useSelector } from "react-redux";
 import { HrmsStatusObj } from "../../../utils/menuItems";
 // import { formatDate } from "../../../utils/commonMethods";
-import { punchType } from "../../../utils/menuItems";
 import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
 //import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
-import {
-  checkInTeam,
-  customCsvDownload,
-  formatDate,
-} from "../../../utils/commonMethods";
+import { formatDate } from "../../../utils/commonMethods";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 import { FileDownload } from "@mui/icons-material";
-import { useMemo } from "react";
-// import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
+import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
 import BasicDialog from "../../../components/BasicDialog";
 
 //columns
@@ -116,7 +108,7 @@ const Attendance = () => {
   const [attSearch, setAttSearch] = useState("");
   const [attStartDate, setAttStartDate] = useState("");
   const [attEndDate, setAttEndDate] = useState("");
-  const { teams } = useSelector((state) => state.teams);
+  // const { teams } = useSelector((state) => state.teams);
   const { data, isFetching } = useGetAttendaceDataQuery({
     page: paginationModel.page + 1,
     search: attSearch,
@@ -139,23 +131,23 @@ const Attendance = () => {
     setPaginationModel((state) => ({ ...state, page: 0 }));
   };
 
-  const modifiedExportData = useMemo(() => {
-    let result = data?.data?.map((item) => {
-      const userId = item.user;
-      const team = checkInTeam(teams, { _id: userId });
+  // const modifiedExportData = useMemo(() => {
+  //   let result = data?.data?.map((item) => {
+  //     const userId = item.user;
+  //     const team = checkInTeam(teams, { _id: userId });
 
-      return {
-        "Employee Name": `${item.name} ${item.lastName}`,
-        Date: formatDate(item.createdAt),
-        Role: userTypes[item.role],
-        "Email Address": item.email,
-        "Mobile No.": item.mobile?.replace("+", ""),
-        Status: HrmsStatusObj[item.status],
-        Team: team?.name,
-      };
-    });
-    return result;
-  }, [data?.data]);
+  //     return {
+  //       "Employee Name": `${item.name} ${item.lastName}`,
+  //       Date: formatDate(item.createdAt),
+  //       Role: userTypes[item.role],
+  //       "Email Address": item.email,
+  //       "Mobile No.": item.mobile?.replace("+", ""),
+  //       Status: HrmsStatusObj[item.status],
+  //       Team: team?.name,
+  //     };
+  //   });
+  //   return result;
+  // }, [data?.data]);
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -187,20 +179,13 @@ const Attendance = () => {
         rowCountState={data?.pagination?.totalItem}
         paginationModel={paginationModel}
         exportHide
-        // customButtons={
-        //   // <Button
-        //   //   size="small"
-        //   //   onClick={() => customCsvDownload(modifiedExportData)}
-        //   //   startIcon={<FileDownload />}
-        //   // >
-        //   //   Export
-        //   // </Button>
-        //   <Export
-        //     search={search}
-        //     startDate={attStartDate}
-        //     endDate={attEndDate}
-        //   />
-        // }
+        customButtons={
+          <Export
+            search={search}
+            startDate={attStartDate}
+            endDate={attEndDate}
+          />
+        }
         setPaginationModel={setPaginationModel}
         handleSearchChange={(v) =>
           handleSearchChange(v, setSearch, setPaginationModel)
@@ -220,48 +205,27 @@ const Attendance = () => {
 };
 export default Attendance;
 
-// const Export = ({ search, startDate, endDate }) => {
-//   const [anchorEl, setAnchorEl] = React.useState(null);
-//   const open = Boolean(anchorEl);
-//   const handleClick = (event) => {
-//     setAnchorEl(event.currentTarget);
-//   };
-//   const handleClose = () => {
-//     setAnchorEl(null);
-//   };
+const Export = ({ search, startDate, endDate }) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
-//   return (
-//     <>
-//       <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
-//         Export
-//       </Button>
-//       <BasicDialog open={open} handleClose={handleClose}>
-//         <ExportAtt
-//           search={search}
-//           // startDate={startDate}
-//           // endDate={endDate}
-//           handleClose={handleClose}
-//         />
-//       </BasicDialog>
-//       {/* <Menu
-//         id="basic-menu"
-//         anchorEl={anchorEl}
-//         open={open}
-//         onClose={handleClose}
-//         MenuListProps={{
-//           "aria-labelledby": "basic-button",
-//         }}
-//       >
-//         <ExportAtt
-//           search={search}
-//           startDate={startDate}
-//           endDate={endDate}
-//           handleClose={handleClose}
-//         />
-//       </Menu> */}
-//     </>
-//   );
-// };
+  return (
+    <>
+      <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
+        Export
+      </Button>
+      <BasicDialog open={open} handleClose={handleClose}>
+        <ExportAtt search={search} handleClose={handleClose} />
+      </BasicDialog>
+    </>
+  );
+};
 export const AttAction = (params) => {
   const { user, _id } = params.row;
   const id = params.type === "details" ? _id : user;

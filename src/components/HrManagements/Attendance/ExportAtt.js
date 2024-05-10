@@ -25,14 +25,13 @@ const ExportAtt = ({ search, handleClose }) => {
     endDate: endDate.toDate(),
   });
 
-  console.log(startDate);
   const modifiedExportData = useMemo(() => {
     let result = data?.data?.map((item) => {
       const userId = item.user;
       const team = checkInTeam(teams, { _id: userId });
 
       return {
-        "Employee Name": `${item.name} ${item.lastName}`,
+        "Employee Name": `${item.name} ${item.lastName || ""}`,
         Date: formatDate(item.createdAt),
         Role: userTypes[item.role],
         "Email Address": item.email,
@@ -50,7 +49,7 @@ const ExportAtt = ({ search, handleClose }) => {
   };
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-        From
+      From
       <CustomDatePickerInput
         placeholder="From"
         value={startDate}
@@ -62,21 +61,15 @@ const ExportAtt = ({ search, handleClose }) => {
         value={endDate}
         onChange={(newValue) => setEndDate(newValue)}
       />
-
       <LoadButton
         onClick={handleExport}
         size="small"
         color={"custom"}
-        // disabled={isFetching}
         loading={isFetching}
         variant="contained"
       >
         Export as csv
       </LoadButton>
-      {/* <Button>Export as csv</Button>
-      <MenuItem onClick={handleExport} disabled={isFetching}>
-        Export as csv
-      </MenuItem> */}
     </Box>
   );
 };

@@ -11,8 +11,11 @@ import { columns } from "../../pages/HRMS/Leaves/AllLeaveList";
 import { Button, Menu } from "@mui/material";
 import { FileDownload } from "@mui/icons-material";
 import ExportLeaves from "./Leaves/ExportLeaves";
+import { isAdminSrmanager } from "../../utils/menuItems";
+import { useSelector } from "react-redux";
 
 const AllLeaveList = ({ title }) => {
+  const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -71,7 +74,9 @@ const AllLeaveList = ({ title }) => {
       handleSearchChange={(v) => handleSearch(v)}
       loading={loading}
       exportHide
-      customButtons={<Export search={search} />}
+      customButtons={
+        isAdminSrmanager.includes(auth?.role) && <Export search={search} />
+      }
     />
   );
 };
