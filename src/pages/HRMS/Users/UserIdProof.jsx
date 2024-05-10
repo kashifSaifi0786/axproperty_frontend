@@ -104,7 +104,7 @@ const UserIdProof = ({ onNext, onPrev, user, isAdmin }) => {
         }
       });
 
-      let updatingData = !user?.isFilled || isAdmin ? values : data;
+      let updatingData = !user?.isFilled || isAdmin ? values : userIdData;
       const formData = new FormData();
       formData.append(
         "data",
