@@ -30,7 +30,7 @@ import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 import { FileDownload } from "@mui/icons-material";
 import { useMemo } from "react";
-import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
+// import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
 import BasicDialog from "../../../components/BasicDialog";
 
 //columns
@@ -187,20 +187,20 @@ const Attendance = () => {
         rowCountState={data?.pagination?.totalItem}
         paginationModel={paginationModel}
         exportHide
-        customButtons={
-          // <Button
-          //   size="small"
-          //   onClick={() => customCsvDownload(modifiedExportData)}
-          //   startIcon={<FileDownload />}
-          // >
-          //   Export
-          // </Button>
-          <Export
-            search={search}
-            startDate={attStartDate}
-            endDate={attEndDate}
-          />
-        }
+        // customButtons={
+        //   // <Button
+        //   //   size="small"
+        //   //   onClick={() => customCsvDownload(modifiedExportData)}
+        //   //   startIcon={<FileDownload />}
+        //   // >
+        //   //   Export
+        //   // </Button>
+        //   <Export
+        //     search={search}
+        //     startDate={attStartDate}
+        //     endDate={attEndDate}
+        //   />
+        // }
         setPaginationModel={setPaginationModel}
         handleSearchChange={(v) =>
           handleSearchChange(v, setSearch, setPaginationModel)
@@ -220,62 +220,62 @@ const Attendance = () => {
 };
 export default Attendance;
 
-const Export = ({ search, startDate, endDate }) => {
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const open = Boolean(anchorEl);
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
+// const Export = ({ search, startDate, endDate }) => {
+//   const [anchorEl, setAnchorEl] = React.useState(null);
+//   const open = Boolean(anchorEl);
+//   const handleClick = (event) => {
+//     setAnchorEl(event.currentTarget);
+//   };
+//   const handleClose = () => {
+//     setAnchorEl(null);
+//   };
 
-  return (
-    <>
-      <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
-        Export
-      </Button>
-      <BasicDialog open={open} handleClose={handleClose}>
-        <ExportAtt
-          search={search}
-          // startDate={startDate}
-          // endDate={endDate}
-          handleClose={handleClose}
-        />
-      </BasicDialog>
-      {/* <Menu
-        id="basic-menu"
-        anchorEl={anchorEl}
-        open={open}
-        onClose={handleClose}
-        MenuListProps={{
-          "aria-labelledby": "basic-button",
-        }}
-      >
-        <ExportAtt
-          search={search}
-          startDate={startDate}
-          endDate={endDate}
-          handleClose={handleClose}
-        />
-      </Menu> */}
-    </>
-  );
-};
-export const AttAction = (params) => {
-  const { user, _id } = params.row;
-  const id = params.type === "details" ? _id : user;
-  const endpoint =
-    params.type === "details" ? "attendenceDetails" : "individualAtt";
+//   return (
+//     <>
+//       <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
+//         Export
+//       </Button>
+//       <BasicDialog open={open} handleClose={handleClose}>
+//         <ExportAtt
+//           search={search}
+//           // startDate={startDate}
+//           // endDate={endDate}
+//           handleClose={handleClose}
+//         />
+//       </BasicDialog>
+//       {/* <Menu
+//         id="basic-menu"
+//         anchorEl={anchorEl}
+//         open={open}
+//         onClose={handleClose}
+//         MenuListProps={{
+//           "aria-labelledby": "basic-button",
+//         }}
+//       >
+//         <ExportAtt
+//           search={search}
+//           startDate={startDate}
+//           endDate={endDate}
+//           handleClose={handleClose}
+//         />
+//       </Menu> */}
+//     </>
+//   );
+// };
+// export const AttAction = (params) => {
+//   const { user, _id } = params.row;
+//   const id = params.type === "details" ? _id : user;
+//   const endpoint =
+//     params.type === "details" ? "attendenceDetails" : "individualAtt";
 
-  return (
-    <>
-      <Link
-        to={`/HrManagement/${endpoint}/${id}`}
-        style={{ textDecoration: "none", color: "#FFC857" }}
-      >
-        View
-      </Link>
-    </>
-  );
-};
+//   return (
+//     <>
+//       <Link
+//         to={`/HrManagement/${endpoint}/${id}`}
+//         style={{ textDecoration: "none", color: "#FFC857" }}
+//       >
+//         View
+//       </Link>
+//     </>
+//   );
+// };
