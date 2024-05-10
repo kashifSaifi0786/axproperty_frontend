@@ -262,20 +262,20 @@ export default Attendance;
 //     </>
 //   );
 // };
-// export const AttAction = (params) => {
-//   const { user, _id } = params.row;
-//   const id = params.type === "details" ? _id : user;
-//   const endpoint =
-//     params.type === "details" ? "attendenceDetails" : "individualAtt";
+export const AttAction = (params) => {
+  const { user, _id } = params.row;
+  const id = params.type === "details" ? _id : user;
+  const endpoint =
+    params.type === "details" ? "attendenceDetails" : "individualAtt";
 
-//   return (
-//     <>
-//       <Link
-//         to={`/HrManagement/${endpoint}/${id}`}
-//         style={{ textDecoration: "none", color: "#FFC857" }}
-//       >
-//         View
-//       </Link>
-//     </>
-//   );
-// };
+  return (
+    <>
+      <Link
+        to={`/HrManagement/${endpoint}/${id}`}
+        style={{ textDecoration: "none", color: "#FFC857" }}
+      >
+        View
+      </Link>
+    </>
+  );
+};
