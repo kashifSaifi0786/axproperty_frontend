@@ -13,7 +13,7 @@ const ExportUser = ({ search, handleClose }) => {
   const modifiedExportData = useMemo(() => {
     let result = data?.data?.map((item) => {
       return {
-        "Employee Name": `${item.name} ${item.lastName}`,
+        "Employee Name": `${item.name} ${item.lastName || ""}`,
         ID: item.customId,
         "Emp Code": item.empCode,
         "Email Address": item.email,
