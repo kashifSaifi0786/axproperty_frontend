@@ -31,6 +31,7 @@ import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 import { FileDownload } from "@mui/icons-material";
 import { useMemo } from "react";
 import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
+import BasicDialog from "../../../components/BasicDialog";
 
 //columns
 export const attColumns = [
@@ -234,7 +235,15 @@ const Export = ({ search, startDate, endDate }) => {
       <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
         Export
       </Button>
-      <Menu
+      <BasicDialog open={open} handleClose={handleClose}>
+        <ExportAtt
+          search={search}
+          // startDate={startDate}
+          // endDate={endDate}
+          handleClose={handleClose}
+        />
+      </BasicDialog>
+      {/* <Menu
         id="basic-menu"
         anchorEl={anchorEl}
         open={open}
@@ -249,7 +258,7 @@ const Export = ({ search, startDate, endDate }) => {
           endDate={endDate}
           handleClose={handleClose}
         />
-      </Menu>
+      </Menu> */}
     </>
   );
 };

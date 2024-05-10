@@ -1,5 +1,5 @@
-import { MenuItem } from "@mui/material";
-import React, { useMemo } from "react";
+import { Box, Button, MenuItem } from "@mui/material";
+import React, { useMemo, useState } from "react";
 import {
   checkInTeam,
   customCsvDownload,
@@ -8,16 +8,24 @@ import {
 import { HrmsStatusObj, userTypes } from "../../../utils/menuItems";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 import { useSelector } from "react-redux";
+import CustomDatePickerInput from "../CustomDatePickerInput";
+import dayjs from "dayjs";
+import LoadButton from "../../LoadButton";
 
-const ExportAtt = ({ search, handleClose, startDate, endDate }) => {
+const ExportAtt = ({ search, handleClose }) => {
+  const [startDate, setStartDate] = useState(
+    dayjs().subtract(1, "month").startOf("day")
+  );
+  const [endDate, setEndDate] = useState(dayjs().endOf("day"));
   const { teams } = useSelector((state) => state.teams);
   const { data, isFetching } = useGetAttendaceDataQuery({
     page: "all",
     search: search,
-    startDate: startDate,
-    endDate: endDate,
+    startDate: startDate.toDate(),
+    endDate: endDate.toDate(),
   });
 
+  console.log(startDate);
   const modifiedExportData = useMemo(() => {
     let result = data?.data?.map((item) => {
       const userId = item.user;
@@ -38,12 +46,38 @@ const ExportAtt = ({ search, handleClose, startDate, endDate }) => {
 
   const handleExport = () => {
     customCsvDownload(modifiedExportData);
-    handleClose()
+    handleClose();
   };
   return (
-    <MenuItem onClick={handleExport} disabled={isFetching}>
-      Export as csv
-    </MenuItem>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        From
+      <CustomDatePickerInput
+        placeholder="From"
+        value={startDate}
+        onChange={(newValue) => setStartDate(newValue)}
+      />
+      To
+      <CustomDatePickerInput
+        placeholder="To"
+        value={endDate}
+        onChange={(newValue) => setEndDate(newValue)}
+      />
+
+      <LoadButton
+        onClick={handleExport}
+        size="small"
+        color={"custom"}
+        // disabled={isFetching}
+        loading={isFetching}
+        variant="contained"
+      >
+        Export as csv
+      </LoadButton>
+      {/* <Button>Export as csv</Button>
+      <MenuItem onClick={handleExport} disabled={isFetching}>
+        Export as csv
+      </MenuItem> */}
+    </Box>
   );
 };
 
