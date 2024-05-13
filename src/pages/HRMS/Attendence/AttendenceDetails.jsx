@@ -64,7 +64,7 @@ const AttendenceDetails = () => {
         <CommonHeader title={"Attendance Details"}>
           {isAdmin.includes(auth?.role) && (
             <CustomBottom onClick={handleOpen} style={{ width: "18%" }}>
-              Update Status
+              Update Attendance
             </CustomBottom>
           )}
         </CommonHeader>
@@ -247,7 +247,9 @@ const AttendenceDetails = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <AttUpdateStatus />
+        <AttUpdateStatus attStatus={attendaceDetails?.status}
+          createdAt={attendaceDetails?.createdAt}
+          punchInState={attendaceDetails?.punchedIn} punchOutState={attendaceDetails?.punchedOut} />
       </ConfirmDialog>
     </Box>
   );
