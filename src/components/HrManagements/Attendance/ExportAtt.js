@@ -4,6 +4,7 @@ import {
   checkInTeam,
   customCsvDownload,
   formatDate,
+  formatTime,
 } from "../../../utils/commonMethods";
 import { HrmsStatusObj, userTypes } from "../../../utils/menuItems";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
@@ -36,6 +37,8 @@ const ExportAtt = ({ search, handleClose }) => {
         Role: userTypes[item.role],
         "Email Address": item.email,
         "Mobile No.": item.mobile?.replace("+", ""),
+        "Punch In": item?.punchedIn ? formatTime(item.punchedIn) : "",
+        "Punch Out": item?.punchedOut ? formatTime(item.punchedOut) : "",
         Status: HrmsStatusObj[item.status],
         Team: team?.name,
       };
