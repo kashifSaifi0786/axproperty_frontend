@@ -237,7 +237,11 @@ const AttendenceDetails = () => {
           )}
         </Grid>
       </CustomBox>
-      <ConfirmDialog open={open} handleClose={handleClose} sx={{ width: "100%" }}>
+      <ConfirmDialog
+        open={open}
+        handleClose={handleClose}
+        sx={{ width: "100%" }}
+      >
         <CommonHeader title={"Update Status"}>
           <CustomBottom
             hoverColor={"#C10404"}
@@ -247,9 +251,12 @@ const AttendenceDetails = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <AttUpdateStatus attStatus={attendaceDetails?.status}
+        <AttUpdateStatus
+          attStatus={attendaceDetails?.status}
           createdAt={attendaceDetails?.createdAt}
-          punchInState={attendaceDetails?.punchedIn} punchOutState={attendaceDetails?.punchedOut} />
+          punchInState={attendaceDetails?.punchedIn}
+          punchOutState={attendaceDetails?.punchedOut}
+        />
       </ConfirmDialog>
     </Box>
   );
