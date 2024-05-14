@@ -9,7 +9,7 @@ import { jsonSort, teamUsers } from "../../utils/commonMethods";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setQuery } from "../../store/reducers/query";
-import { leadType, status } from "../../utils/menuItems";
+import { isAdminSrmanager, leadType, status } from "../../utils/menuItems";
 import Apis from "../../utils/apis";
 import dayjs from "dayjs";
 
@@ -169,7 +169,7 @@ const LeadAdForm = ({ handleClose }) => {
               />
             </Grid>
 
-            {!SrmManagerAMTeamLeadAgent && (
+            {isAdminSrmanager.includes(auth?.role) && (
               <Grid item xs={12} sm={6} md={4}>
                 <Typography
                   sx={{

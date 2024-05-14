@@ -80,7 +80,7 @@ const EmergencyContact = ({ onNext, onPrev, user, isAdmin }) => {
           });
         }
       });
-      let updatingData = !user?.isFilled || isAdmin ? values : data;
+      let updatingData = !user?.isFilled || isAdmin ? values : emergencyData;
       const formData = new FormData();
       formData.append("data", JSON.stringify(updatingData));
       formData.append("token", token);

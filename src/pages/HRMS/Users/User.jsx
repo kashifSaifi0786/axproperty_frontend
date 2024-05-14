@@ -5,7 +5,7 @@ import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { Menu } from "@mui/material";
-import { MoreVert } from "@mui/icons-material";
+import { FileDownload, MoreVert } from "@mui/icons-material";
 import { MenuItem } from "@mui/material";
 import { Link } from "react-router-dom";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
@@ -24,6 +24,7 @@ import { statusColor } from "../../../utils/menuItems";
 import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import { useSelector } from "react-redux";
 import UserInvite from "../../../components/HrManagements/User/UserInvite";
+import ExportUser from "../../../components/HrManagements/User/ExportUser";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
@@ -250,6 +251,8 @@ const User = () => {
           setPaginationModel={setPaginationModel}
           handleSearchChange={handleSearchChange}
           loading={loading}
+          exportHide
+          customButtons={<Export search={search} />}
         />
       </Box>
       {/* <ConfirmDialog open={openExpired}>
@@ -327,6 +330,41 @@ const More = (params) => {
         <Link to={`/HrManagement/userDetails/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
+      </Menu>
+    </>
+  );
+};
+
+const Export = ({ search, startDate, endDate }) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <>
+      <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
+        Export
+      </Button>
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        <ExportUser
+          search={search}
+          // startDate={startDate}
+          // endDate={endDate}
+          handleClose={handleClose}
+        />
       </Menu>
     </>
   );

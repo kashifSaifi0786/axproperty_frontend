@@ -45,6 +45,7 @@ const DashbordLeaveList = () => {
       title="Leave List"
       getRowId={(row) => row._id}
       rowCountState={rowCountState}
+      exportHide
       footer={() => moreFooter("/HrManagement/leaves")}
       handleSearchChange={setSearch}
       paginationModel={{

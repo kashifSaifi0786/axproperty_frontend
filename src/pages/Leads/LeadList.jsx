@@ -7,6 +7,7 @@ import {
   Menu,
   MenuItem,
   TextField,
+  Tooltip,
 } from "@mui/material";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import BasicTable from "../../components/BasicTable";
@@ -23,8 +24,8 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { WhatsApp } from "@mui/icons-material";
 import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
-import { io } from "socket.io-client";
 import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
+import { getAdvanceSearch } from "../../store/reducers/queryData";
 
 // const socket = io("http://localhost:5000/");
 
@@ -34,7 +35,7 @@ const LeadList = () => {
   const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
-  const { type, exist } = useSelector((state) => state.query);
+  const { type, exist, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -71,6 +72,11 @@ const LeadList = () => {
         rowSelectionModel
       );
       setRowSelectionModel([]);
+      if (exist && type === "lead") {
+        dispatch(
+          getAdvanceSearch({ apiEndpoint: Apis.filterLeads, values: query })
+        );
+      }
       dispatch(getLeads());
       toast.success(data);
       setOpenDelete(false);
@@ -91,9 +97,11 @@ const LeadList = () => {
       field: "clientName",
       headerName: "Client Name",
       renderCell: (params) => (
-        <Link to={`/leads/${params.row._id}`}>{params.row.clientName}</Link>
+        <Tooltip title={params.row.clientName}>
+          <Link to={`/leads/${params.row._id}`}>{params.row.clientName}</Link>
+        </Tooltip>
       ),
-      minWidth: 120,
+      minWidth: 200,
       flex: 1,
     },
     {
@@ -349,6 +357,7 @@ const More = (params) => {
 
 const AssignForm = ({ leads, handleClose }) => {
   const dispatch = useDispatch();
+  const { exist, type, query } = useSelector((state) => state.query);
   const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
@@ -471,6 +480,12 @@ const AssignForm = ({ leads, handleClose }) => {
         assign: value.id || srManager,
         leads,
       });
+
+      if (exist && type === "lead") {
+        dispatch(
+          getAdvanceSearch({ apiEndpoint: Apis.filterLeads, values: query })
+        );
+      }
 
       dispatch(getLeads());
       toast.success("Leads Assigned successfully");
