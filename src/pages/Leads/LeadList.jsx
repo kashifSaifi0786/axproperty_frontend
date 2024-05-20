@@ -42,6 +42,7 @@ const LeadList = () => {
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
   const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
+  const adminToManager = isAdminSrManager || auth?.role === "manager";
 
   const handleClickOpen = (lead) => {
     if (rowSelectionModel.length === 0) {
@@ -268,7 +269,7 @@ const LeadList = () => {
                 <Delete />
               </IconButton>
             )}
-            {isAdminSrManager && (
+            {adminToManager && (
               <IconButton
                 sx={{ ml: { xs: "0px", md: 1 } }}
                 color="custom"
@@ -393,7 +394,8 @@ const AssignForm = ({ leads, handleClose }) => {
             label: user?.name,
             role: user?.role,
           }));
-      } else if (auth?.role === "sr_manager") {
+      } else {
+        // } else if (auth?.role === "sr_manager") {
         let allUsers_Team = [];
         teams?.forEach((team) => {
           team.agents?.forEach((agent) => {
@@ -412,6 +414,14 @@ const AssignForm = ({ leads, handleClose }) => {
             });
           }
 
+          if (team?.assistantManager) {
+            allUsers_Team.push({
+              _id: team.assistantManager._id,
+              name: team.assistantManager.name,
+              role: team.assistantManager.role,
+            });
+          }
+
           if (team?.teamLead) {
             allUsers_Team.push({
               _id: team.teamLead._id,
@@ -420,7 +430,7 @@ const AssignForm = ({ leads, handleClose }) => {
             });
           }
 
-          if (team?.manager) {
+          if (team?.manager && auth?._id !== team?.manager?._id) {
             allUsers_Team.push({
               _id: team.manager._id,
               name: team.manager.name,
@@ -525,7 +535,7 @@ const AssignForm = ({ leads, handleClose }) => {
           setInputValue(newInputValue);
         }}
         id="controllable-states-demo"
-        options={filterUsersAuto("sr_manager")}
+        options={filterUsersAuto("sr_manager") || []}
         renderOption={(props, option) => (
           <Box
             component="li"
