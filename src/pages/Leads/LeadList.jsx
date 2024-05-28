@@ -26,12 +26,26 @@ import { WhatsApp } from "@mui/icons-material";
 import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
 import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
+import { useGetLeadsDataQuery } from "../../store/services/leads";
+import ServerTable from "../../components/ServerTable";
 
 // const socket = io("http://localhost:5000/");
 
 const LeadList = () => {
   const dispatch = useDispatch();
   const { leads } = useSelector((state) => state.leads);
+
+{/* RTK Query */}
+  const [paginationModel, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });
+  const [rowCountState, setRowCountState] = useState(0);
+  const { data, isLoading, refetch } = useGetLeadsDataQuery({
+    paginationModel: { page: paginationModel?.page },
+  });
+
+
   const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
@@ -236,6 +250,20 @@ const LeadList = () => {
     }
   }, [advanceSearch, leads, exist, type]);
 
+  //console.log("rtqLeadListData", data);
+  
+
+  useEffect(() => {
+   refetch();
+    if (data && data.pagination && data.pagination.totalItem) {
+      setRowCountState(data.pagination.totalItem);
+    }
+  }, [data?.pagination]);
+
+ 
+ 
+  
+
   return (
     <Box>
       <Header />
@@ -257,11 +285,16 @@ const LeadList = () => {
         </IconButton> */}
       </Box>
 
-      <BasicTable
+      <ServerTable
         title={"All Leads"}
         columns={isAdminSrManager ? exportColumns : columns}
-        rows={advanceSearchLeads}
+        //rows={advanceSearchLeads}
+        rows={data?.data}
         getRowId={(row) => row._id}
+        rowCountState={rowCountState}
+        paginationModel={paginationModel}
+        setPaginationModel={setPaginationModel}
+        loading={isLoading}
         customButtons={
           <>
             {isAdmin && (

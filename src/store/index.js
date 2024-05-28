@@ -14,6 +14,7 @@ import { creditLeavesApi } from "./services/creditLeavesData";
 import { latestAuthApi } from "./services/authService";
 import { attendaceApi } from "./services/attendance";
 import { leaveApi } from "./services/leaves";
+import  {leadApi} from "./services/leads"
 import { userApi } from "./services/user";
 
 export const store = configureStore({
@@ -25,6 +26,7 @@ export const store = configureStore({
     [attendaceApi.reducerPath]: attendaceApi.reducer,
     [leaveApi.reducerPath]: leaveApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
+    [leadApi.reducerPath]: leadApi.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -43,6 +45,7 @@ export const store = configureStore({
       latestAuthApi.middleware,
       attendaceApi.middleware,
       leaveApi.middleware,
+      leadApi.middleware,
       userApi.middleware
     ),
 });
