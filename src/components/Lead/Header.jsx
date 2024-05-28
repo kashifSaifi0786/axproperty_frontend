@@ -1,10 +1,23 @@
-import { Box, Button } from "@mui/material";
-import React from "react";
+import { Box, Button, Typography } from "@mui/material";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
+import BasicSelect from "../BasicSelect";
 
 const Header = () => {
+  const [type, setType] = useState("");
+
+  const leadSelect = [
+    { value: "callingData", label: "Calling Data" },
+    { value: "lead", label: "Lead" },
+  ];
+
+  const handleChange = (e) => {
+    setType(e.target.value);
+  };
+
+
   return (
     <>
       <Box
@@ -20,6 +33,14 @@ const Header = () => {
           <Breadcrumbs />
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <BasicSelect
+            style={{ minWidth: 150 }}
+            size="small"
+            label={"Select Type"}
+            value={type}
+            items={leadSelect}
+            handleChange={handleChange}
+          />
           <CloseAdvance />
           <Link to={"/leads/addLead"}>
             <Button

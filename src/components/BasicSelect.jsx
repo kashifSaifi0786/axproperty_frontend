@@ -11,11 +11,12 @@ export default function BasicSelect({
   handleChange,
   handleBlur,
   items,
+  style,
   name,
   ...props
 }) {
   return (
-    <Box sx={{ minWidth: 120 }}>
+    <Box sx={{ minWidth: 120, ...style }}>
       <FormControl fullWidth {...props}>
         <InputLabel id="demo-simple-select-label">{label}</InputLabel>
         <Select
