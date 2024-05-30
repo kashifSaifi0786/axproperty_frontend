@@ -24,7 +24,7 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { WhatsApp } from "@mui/icons-material";
 import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
-import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
+import { checkInTeam, filterArr, formatDate, formatTime } from "../../utils/commonMethods";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
 
 // const socket = io("http://localhost:5000/");
@@ -38,6 +38,7 @@ const LeadList = () => {
   const { type, exist, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
+  const [leadType, setLeadType] = useState('lead')
   const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
@@ -230,15 +231,15 @@ const LeadList = () => {
 
   const advanceSearchLeads = useMemo(() => {
     if (exist === true && type === "lead") {
-      return advanceSearch;
+      return filterArr(advanceSearch, 'type', leadType);
     } else {
-      return leads;
+      return filterArr(leads, 'type', leadType);
     }
-  }, [advanceSearch, leads, exist, type]);
+  }, [advanceSearch, leads, exist, type, leadType]);
 
   return (
     <Box>
-      <Header />
+      <Header leadType={leadType} setLeadType={setLeadType} />
       <Box
         sx={{
           display: "flex",

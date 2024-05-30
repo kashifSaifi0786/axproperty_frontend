@@ -104,6 +104,13 @@ export const jsonSort = (array = [], key, ascending = false) => {
   return [];
 };
 
+export const filterArr = (arr = [], key, value) => {
+  console.log(key, value)
+  return arr.filter((item) => {
+    return item[key] === value;
+  });
+};
+
 export const getAddressFromCoordinates = async (coordinates, key) => {
   const { lat, lng } = coordinates;
   try {
@@ -120,7 +127,7 @@ export const getAddressFromCoordinates = async (coordinates, key) => {
   }
 };
 
-export const customCsvDownload  = (data) => {
+export const customCsvDownload = (data) => {
   const ws = XLSX.utils.json_to_sheet(data);
   const csvData = XLSX.utils.sheet_to_csv(ws);
   const blob = new Blob([csvData], { type: "text/csv" });

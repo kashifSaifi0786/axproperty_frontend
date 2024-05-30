@@ -3,8 +3,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
+import LeadDrop from "./LeadDrop";
 
-const Header = () => {
+const Header = ({ leadType, setLeadType }) => {
   return (
     <>
       <Box
@@ -20,6 +21,7 @@ const Header = () => {
           <Breadcrumbs />
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <LeadDrop value={leadType} setValue={setLeadType} />
           <CloseAdvance />
           <Link to={"/leads/addLead"}>
             <Button
