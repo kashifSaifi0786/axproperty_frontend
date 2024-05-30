@@ -5,7 +5,7 @@ export const baseQueryWithAuth = fetchBaseQuery({
   baseUrl,
   prepareHeaders: (headers, { getState }) => {
     // Retrieve the token from wherever you have stored it in your Redux store
-    const token = getState().auth.auth.token;
+    const token = getState().auth?.auth?.token;
 
     // If a token exists, add it to the headers
     if (token) {

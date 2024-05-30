@@ -14,7 +14,7 @@ import BasicTable from "../../components/BasicTable";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../components/Lead/Header";
 import { Assignment, Delete, MoreVert } from "@mui/icons-material";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import BasicSelect from "../../components/BasicSelect";
 import BasicDialog from "../../components/BasicDialog";
 import { API_AXIOS } from "../../http/interceptor";
@@ -26,12 +26,17 @@ import { WhatsApp } from "@mui/icons-material";
 import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
 import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
+import { useGetLeadDataQuery } from "../../store/services/newLeads";
 
 // const socket = io("http://localhost:5000/");
 
 const LeadList = () => {
   const dispatch = useDispatch();
-  const { leads } = useSelector((state) => state.leads);
+  const [searchParams] = useSearchParams();
+  // const { leads } = useSelector((state) => state.leads);
+  const { data: ld, refetch } = useGetLeadDataQuery({
+    type: searchParams.get("type"),
+  });
   const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
@@ -78,7 +83,8 @@ const LeadList = () => {
           getAdvanceSearch({ apiEndpoint: Apis.filterLeads, values: query })
         );
       }
-      dispatch(getLeads());
+      // dispatch(getLeads());
+      refetch();
       toast.success(data);
       setOpenDelete(false);
     } catch (err) {
@@ -232,9 +238,9 @@ const LeadList = () => {
     if (exist === true && type === "lead") {
       return advanceSearch;
     } else {
-      return leads;
+      return ld;
     }
-  }, [advanceSearch, leads, exist, type]);
+  }, [advanceSearch, ld, exist, type]);
 
   return (
     <Box>
@@ -246,21 +252,12 @@ const LeadList = () => {
           justifyContent: "end",
           px: 2,
         }}
-      >
-        {/* {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-          <IconButton color="custom" onClick={() => setOpenDelete(true)}>
-            <Delete />
-          </IconButton>
-        )}
-        <IconButton sx={{ ml: 1 }} color="custom" onClick={handleClickOpen}>
-          <Assignment />
-        </IconButton> */}
-      </Box>
+      ></Box>
 
       <BasicTable
         title={"All Leads"}
         columns={isAdminSrManager ? exportColumns : columns}
-        rows={advanceSearchLeads}
+        rows={advanceSearchLeads || []}
         getRowId={(row) => row._id}
         customButtons={
           <>

@@ -14,7 +14,7 @@ export const navItems = [
   },
   {
     title: "Leads",
-    url: "/leads",
+    url: "/leads?type=lead",
     icon: <Person />,
   },
   {

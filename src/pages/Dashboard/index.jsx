@@ -9,6 +9,7 @@ import { meetingStatus, statusObj } from "../../utils/menuItems";
 import BookingsProgress from "../DashboardGraph/BookingsProgress";
 import MeetingsProgress from "../DashboardGraph/MeetingsProgress";
 import CommissionGraph from "../DashboardGraph/CommissionGraph";
+import { useGetLeadDataQuery } from "../../store/services/newLeads";
 
 const leadColumns = [
   {
@@ -76,10 +77,10 @@ const MeetingColumns = [
 ];
 
 const Dashboard = () => {
-  const { leads } = useSelector((state) => state.leads);
+  // const { leads } = useSelector((state) => state.leads);
   const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
-  // const { teams } = useSelector((state) => state.teams);
+  const { data = [] } = useGetLeadDataQuery({ type: "lead" });
   const { bookings } = useSelector((state) => state.bookings);
 
   return (
@@ -96,7 +97,7 @@ const Dashboard = () => {
       </Grid>
       <Grid item xs={6} md={3}>
         <Link to="/leads">
-          <Card title={"Leads"} count={leads?.length || 0} />
+          <Card title={"Leads"} count={data?.length || 0} />
         </Link>
       </Grid>
       <Grid item xs={6} md={3}>
@@ -133,7 +134,7 @@ const Dashboard = () => {
         <BasicTable
           title={"Leads"}
           columns={leadColumns}
-          rows={leads}
+          rows={data}
           exportHide={true}
           checkboxSelection={false}
           getRowId={(row) => row._id}

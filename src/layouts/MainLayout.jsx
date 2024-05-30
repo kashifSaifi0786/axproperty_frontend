@@ -32,7 +32,7 @@ const MainLayout = () => {
 
   const getData = useCallback(() => {
     if (leads.length === 0) {
-      dispatch(getLeads());
+      // dispatch(getLeads());
     }
     if (users.length === 0) {
       dispatch(getUsers());
