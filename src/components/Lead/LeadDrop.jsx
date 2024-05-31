@@ -4,6 +4,7 @@ import BasicSelect from "../BasicSelect";
 const LeadDrop = ({ value, setValue }) => {
   const handleChange = (e) => {
     setValue(e.target.value);
+    localStorage.setItem("leadType", e.target.value);
   };
   return (
     <BasicSelect
