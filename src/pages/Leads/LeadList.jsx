@@ -198,6 +198,7 @@ const LeadList = () => {
       minWidth: 80,
       flex: 1,
     },
+    
   ];
 
   const exportColumns = [
@@ -234,6 +235,13 @@ const LeadList = () => {
       },
       flex: 1,
     },
+    {
+      field: "comments",
+      headerName: "Comments",
+      valueGetter: (params) => params?.row?.comments,
+      minWidth: 170,
+      flex: 1,
+    },
   ];
 
   const advanceSearchLeads = useMemo(() => {
@@ -243,6 +251,7 @@ const LeadList = () => {
       return filterArr(leads, "type", leadType);
     }
   }, [advanceSearch, leads, exist, type, leadType]);
+
 
   return (
     <Box>
