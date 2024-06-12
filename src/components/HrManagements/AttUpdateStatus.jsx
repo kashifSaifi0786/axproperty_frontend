@@ -9,7 +9,11 @@ import { toast } from "react-toastify";
 import { Grid, Typography } from "@mui/material";
 import SimpleTimePicker from "./SimpleTimePicker";
 import dayjs from "dayjs";
-import { useGetAttendaceDataQuery } from "../../store/services/attendance";
+import {
+  attendaceApi,
+  useGetAttendaceDataQuery,
+} from "../../store/services/attendance";
+import { useDispatch } from "react-redux";
 
 const AttUpdateStatus = ({
   attStatus,
@@ -17,6 +21,7 @@ const AttUpdateStatus = ({
   punchOutState,
   createdAt,
 }) => {
+  const dispatch = useDispatch();
   const [status, setSelectedValue] = useState(attStatus ?? "");
   const [loading, setLoading] = useState(false);
   const [punchedIn, setPunchedIn] = useState(
@@ -51,9 +56,9 @@ const AttUpdateStatus = ({
         ...(punchedIn && { punchedIn }),
         ...(punchedOut && { punchedOut }),
       });
-      refetch()
+      dispatch(attendaceApi.util.invalidateTags(["Attendance"]));
       toast.success(data?.message);
-      navigate("/HrManagement/attendance");
+      navigate(-1);
     } catch (err) {
       toast.error(err?.response?.data);
       console.log("error", err);
