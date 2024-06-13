@@ -29,7 +29,7 @@ const LeadAdForm = ({ handleClose }) => {
     ManagerAMTeamLeadAgent || auth?.role === "sr_manager";
 
   const [values, setValues] = useState({
-    type: query?.type ? query?.type : "",
+    type: query?.type ? query?.type : "lead",
     status: query?.status ? query?.status : "",
     startDate: query?.startDate
       ? dayjs(query?.startDate).startOf("day")
