@@ -105,7 +105,7 @@ export const jsonSort = (array = [], key, ascending = false) => {
 };
 
 export const filterArr = (arr = [], key, value) => {
-  console.log(key, value)
+  console.log(key, value);
   return arr.filter((item) => {
     return item[key] === value;
   });
@@ -145,4 +145,18 @@ export const customCsvDownload = (data) => {
 
   // Remove the link from the DOM
   document.body.removeChild(downloadLink);
+};
+
+export const updateSearchParams = (setSearchParams, updates) => {
+  setSearchParams((prevParams) => {
+    const params = new URLSearchParams(prevParams);
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value) {
+        params.set(key, value);
+      } else {
+        params.delete(key);
+      }
+    });
+    return params;
+  });
 };

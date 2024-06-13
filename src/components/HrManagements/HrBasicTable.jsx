@@ -32,6 +32,8 @@ const HrBasicTable = ({
   handleSearchChange,
   setStartDate,
   setEndDate,
+  startDate,
+  endDate,
   ...props
 }) => {
   return (
@@ -77,6 +79,8 @@ const HrBasicTable = ({
             searchFilter,
             exportHide,
             handleSearchChange,
+            startDate,
+            endDate,
             setStartDate,
             setEndDate,
           },
@@ -98,6 +102,8 @@ const CustomToolbar = ({
   exportHide,
   hideSearch,
   handleSearchChange,
+  startDate = "",
+  endDate = "",
   setStartDate,
   setEndDate,
 }) => {
@@ -141,6 +147,7 @@ const CustomToolbar = ({
           <>
             <CustomDatePickerInput
               placeholder="From"
+              value={startDate}
               onChange={(v) => {
                 if (setStartDate) {
                   setStartDate(v);
@@ -149,6 +156,7 @@ const CustomToolbar = ({
             />
             <CustomDatePickerInput
               placeholder="To"
+              value={endDate}
               onChange={(v) => {
                 if (setEndDate) {
                   setEndDate(v);
