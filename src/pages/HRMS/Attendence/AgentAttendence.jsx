@@ -114,7 +114,7 @@ const columns = [
   },
 
   {
-    field: "remarks",
+    field: "resolveRemarks",
     headerName: "Remark",
     minWidth: 200,
     flex: 1,

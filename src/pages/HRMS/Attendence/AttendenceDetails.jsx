@@ -181,7 +181,9 @@ const AttendenceDetails = () => {
             <DetailsSubTitle title={"Remarks"} />
           </Grid>
           <Grid item xs={7} sm={6} md={8}>
-            <DetailsSubTitleName name={attendaceDetails?.remarks || "NA"} />
+            <DetailsSubTitleName
+              name={attendaceDetails?.resolveRemarks || "NA"}
+            />
           </Grid>
           {attendaceDetails?.punchInMeetingLocation && (
             <>
