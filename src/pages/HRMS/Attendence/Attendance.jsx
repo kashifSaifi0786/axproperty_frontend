@@ -24,6 +24,7 @@ import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 import { FileDownload } from "@mui/icons-material";
 import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
 import BasicDialog from "../../../components/BasicDialog";
+import ExportModule from "../../../components/HrManagements/Attendance/ExportModul";
 
 //columns
 export const attColumns = [
@@ -179,13 +180,7 @@ const Attendance = () => {
         rowCountState={data?.pagination?.totalItem}
         paginationModel={paginationModel}
         exportHide
-        customButtons={
-          <Export
-            search={search}
-            startDate={attStartDate}
-            endDate={attEndDate}
-          />
-        }
+        customButtons={<ExportModule search={search} />}
         setPaginationModel={setPaginationModel}
         handleSearchChange={(v) =>
           handleSearchChange(v, setSearch, setPaginationModel)
@@ -205,27 +200,6 @@ const Attendance = () => {
 };
 export default Attendance;
 
-const Export = ({ search, startDate, endDate }) => {
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const open = Boolean(anchorEl);
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  return (
-    <>
-      <Button size="small" onClick={handleClick} startIcon={<FileDownload />}>
-        Export
-      </Button>
-      <BasicDialog open={open} handleClose={handleClose}>
-        <ExportAtt search={search} handleClose={handleClose} />
-      </BasicDialog>
-    </>
-  );
-};
 export const AttAction = (params) => {
   const { user, _id } = params.row;
   const id = params.type === "details" ? _id : user;

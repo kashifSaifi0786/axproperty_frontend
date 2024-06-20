@@ -6,6 +6,7 @@ import {
 import { useEffect, useState } from "react";
 import HrBasicTable from "../HrBasicTable";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
+import ExportModule from "./ExportModul";
 
 const IssueList = () => {
   const [issueSearch, setIssueSearch] = useState("");
@@ -75,6 +76,8 @@ const IssueList = () => {
       rowCountState={data?.pagination?.totalItem}
       paginationModel={issuePaginationModel}
       setPaginationModel={setIssuePaginationModel}
+      exportHide
+      customButtons={<ExportModule search={search} issue={true} />}
       handleSearchChange={(v) =>
         handleSearchChange(v, setIssueSearch, setIssuePaginationModel)
       }

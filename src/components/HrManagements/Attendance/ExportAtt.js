@@ -6,14 +6,19 @@ import {
   formatDate,
   formatTime,
 } from "../../../utils/commonMethods";
-import { HrmsStatusObj, userTypes } from "../../../utils/menuItems";
+import {
+  AttResolveObj,
+  HrmsStatusObj,
+  punchType,
+  userTypes,
+} from "../../../utils/menuItems";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 import { useSelector } from "react-redux";
 import CustomDatePickerInput from "../CustomDatePickerInput";
 import dayjs from "dayjs";
 import LoadButton from "../../LoadButton";
 
-const ExportAtt = ({ search, handleClose }) => {
+const ExportAtt = ({ search, handleClose, issue = false }) => {
   const [startDate, setStartDate] = useState(
     dayjs().subtract(1, "month").startOf("day")
   );
@@ -24,6 +29,7 @@ const ExportAtt = ({ search, handleClose }) => {
     search: search,
     startDate: startDate.toDate(),
     endDate: endDate.toDate(),
+    issue,
   });
 
   const modifiedExportData = useMemo(() => {
@@ -38,13 +44,16 @@ const ExportAtt = ({ search, handleClose }) => {
         "Email Address": item.email,
         "Mobile No.": item.mobile?.replace("+", ""),
         "Punch In": item?.punchedIn ? formatTime(item.punchedIn) : "",
+        "Punch In Type": punchType[item?.punchedInType],
         "Punch Out": item?.punchedOut ? formatTime(item.punchedOut) : "",
+        "Punch Out Type": punchType[item?.punchedOutType],
         Status: HrmsStatusObj[item.status],
+        ...(issue && { Resove: AttResolveObj[item.resolve] }),
         Team: team?.name,
       };
     });
     return result;
-  }, [data?.data, teams]);
+  }, [data?.data, teams, issue]);
 
   const handleExport = () => {
     customCsvDownload(modifiedExportData);
