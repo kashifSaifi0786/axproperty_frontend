@@ -160,3 +160,15 @@ export const updateSearchParams = (setSearchParams, updates) => {
     return params;
   });
 };
+
+export function createParams(prevParams, updates) {
+  const params = new URLSearchParams(prevParams);
+  Object.entries(updates).forEach(([key, value]) => {
+    if (value) {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+  });
+  return params.toString();
+}

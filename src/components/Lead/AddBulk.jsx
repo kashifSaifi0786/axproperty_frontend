@@ -4,12 +4,13 @@ import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import { useDispatch, useSelector } from "react-redux";
 import { API_AXIOS } from "../../http/interceptor";
-import lead, { getLeads } from "../../store/reducers/lead";
+import lead from "../../store/reducers/lead";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import * as XLSX from "xlsx";
 import { leadType, status } from "../../utils/menuItems";
+import { leadsApi } from "../../store/services/leads";
 
 const AddBulk = () => {
   const dispatch = useDispatch();
@@ -65,7 +66,7 @@ const AddBulk = () => {
         assign: srManager,
       });
 
-      dispatch(getLeads());
+      dispatch(leadsApi.util.invalidateTags(["Leads"]));
       toast.success("Leads addedd successfully");
       navigate("/leads");
     } catch (err) {

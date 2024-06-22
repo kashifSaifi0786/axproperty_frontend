@@ -4,7 +4,6 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Header from "../components/Header";
 import { useDispatch, useSelector } from "react-redux";
-import { getLeads } from "../store/reducers/lead";
 import { getUsers } from "../store/reducers/user";
 import { getTeams } from "../store/reducers/team";
 import { getMeetings } from "../store/reducers/meeting";
@@ -22,7 +21,6 @@ const MainLayout = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
-  const { leads } = useSelector((state) => state.leads);
   const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { meetings } = useSelector((state) => state.meetings);
@@ -31,9 +29,6 @@ const MainLayout = () => {
   const { data: user } = useGetLatestAuthQuery(auth?._id);
 
   const getData = useCallback(() => {
-    if (leads.length === 0) {
-      dispatch(getLeads());
-    }
     if (users.length === 0) {
       dispatch(getUsers());
     }
@@ -83,7 +78,7 @@ const MainLayout = () => {
       if (data?.actionBy === auth?._id) return;
 
       if (isGetting(data)) {
-        dispatch(getLeads());
+        // dispatch(getLeads());
         getNotifications();
         return;
       }
@@ -93,7 +88,7 @@ const MainLayout = () => {
       if (data?.actionBy === auth?._id) return;
 
       if (isGetting(data)) {
-        dispatch(getLeads());
+        // dispatch(getLeads());
         getNotifications();
       }
     });
@@ -102,13 +97,13 @@ const MainLayout = () => {
       if (data?.actionBy === auth?._id) return;
 
       if (isGetting(data)) {
-        dispatch(getLeads());
+        // dispatch(getLeads());
         getNotifications();
       }
     });
     socket.on("Delete Lead", (data) => {
       if (data?.actionBy === auth?._id) return;
-      dispatch(getLeads());
+      // dispatch(getLeads());
       console.log("Delete Lead");
     });
     socket.on("Add Meeting", (data) => {

@@ -13,7 +13,6 @@ import { Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { API_AXIOS } from "../../http/interceptor";
 import { LeadSchema, LeadSchemaAdmin } from "../../utils/validation";
-import { getLeads } from "../../store/reducers/lead";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -21,6 +20,7 @@ import AddBulk from "../../components/Lead/AddBulk";
 import { leadType } from "../../utils/menuItems";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import CustomAutoCom from "../../components/CustomAutoCom";
+import { leadsApi } from "../../store/services/leads";
 
 const AddLead = () => {
   const [searchParams] = useSearchParams();
@@ -165,7 +165,8 @@ const AddLead = () => {
 
                 toast.success("Lead saved successfully");
               }
-              dispatch(getLeads());
+              // dispatch(getLeads());
+              dispatch(leadsApi.util.invalidateTags(["Leads"]));
               navigate("/leads");
             } catch (err) {
               toast.error(err?.response?.data || err);
