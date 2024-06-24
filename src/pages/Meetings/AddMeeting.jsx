@@ -10,6 +10,11 @@ import {
   TextField,
   Typography,
   Autocomplete,
+  Popper,
+  Paper,
+  List,
+  ListItem,
+  ListItemText,
 } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
@@ -23,10 +28,13 @@ import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { DateTimePicker } from "@mui/x-date-pickers";
-import { getMeetings } from "../../store/reducers/meeting";
+
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import MapAuto from "../../components/MapAuto";
 import Map from "../../components/Map";
+import { meetingsApi } from "../../store/services/meetings";
+import CustomAutocomplete from "../../components/CustomAutoCom";
+import { useGetLeadsDataQuery } from "../../store/services/leads";
 
 const status = [
   { value: "schedule", label: "Meeting Schedule" },
@@ -48,6 +56,7 @@ const AddMeeting = () => {
   const [leadVal, setLeadVal] = useState(null);
   const [inputValue, setInputValue] = React.useState("");
   // const [coordinates, setCoordinates] = useState({ lat: null, lng: null });
+  const { data } = useGetLeadsDataQuery({ skipType: true, search: inputValue });
 
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
@@ -74,11 +83,12 @@ const AddMeeting = () => {
   }, [auth, leads]);
 
   const modifiedLeads = useMemo(() => {
-    return selectedLeads.map((lead) => ({
+    return data?.data?.map((lead) => ({
       id: lead._id,
       label: lead.clientName,
     }));
-  }, [selectedLeads]);
+  }, [data]);
+  console.log("80", modifiedLeads);
 
   useEffect(() => {
     if (type === "lead" && id) {
@@ -123,6 +133,7 @@ const AddMeeting = () => {
     return users?.map((user) => ({ value: user._id, label: user.name }));
   };
 
+  console.log(lead);
   return (
     <>
       <Typography
@@ -167,7 +178,8 @@ const AddMeeting = () => {
                 });
                 toast.success(data);
               }
-              dispatch(getMeetings());
+              dispatch(meetingsApi.util.invalidateTags(["Meetings"]));
+
               navigate("/meetings");
             } catch (err) {
               toast.error(err.response.data || "Something went wrong");
@@ -190,39 +202,20 @@ const AddMeeting = () => {
                   Meeting Details
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  {/* <BasicSelect
-                    name="lead"
-                    label={"Lead"}
-                    size="small"
-                    value={values.lead}
-                    handleChange={(e) => {
-                      handleChange(e);
-                      const lead =
-                        leads.find((lead) => lead._id === e.target.value) || {};
-                      setLead(lead);
-                      if (lead?.assign?.role === "agent") {
-                        setFieldValue("agents", [lead.assign._id]);
-                      } else {
-                        setFieldValue("agents", []);
-                      }
-                      setFieldValue("self", lead?.self ? true : false);
-                    }}
-                    items={modifiedLeads}
-                  /> */}
                   <Autocomplete
                     value={leadVal}
                     onChange={(event, newValue) => {
                       setLeadVal(newValue);
-                      setFieldValue("lead", newValue?.id || "");
-                      const lead =
-                        leads.find((lead) => lead._id === newValue?.id) || {};
-                      setLead(lead);
-                      if (lead?.assign?.role === "agent") {
-                        setFieldValue("agents", [lead.assign._id]);
-                      } else {
-                        setFieldValue("agents", []);
-                      }
-                      setFieldValue("self", lead?.self ? true : false);
+                      // setFieldValue("lead", newValue?.id || "");
+                      // const lead =
+                      //   leads.find((lead) => lead._id === newValue?.id) || {};
+                      // setLead(lead);
+                      // if (lead?.assign?.role === "agent") {
+                      //   setFieldValue("agents", [lead.assign._id]);
+                      // } else {
+                      //   setFieldValue("agents", []);
+                      // }
+                      // setFieldValue("self", lead?.self ? true : false);
                     }}
                     inputValue={inputValue}
                     onInputChange={(event, newInputValue) => {
@@ -238,6 +231,73 @@ const AddMeeting = () => {
                       <TextField {...params} label="Lead" />
                     )}
                   />
+                  {/* <div style={{ position: "relative", width: "300px" }}>
+                    <TextField
+                      fullWidth
+                      // value={query}
+                      // onChange={handleInputChange}
+                      // label={label}
+                      variant="outlined"
+                      // InputProps={{
+                      //   endAdornment: loading ? (
+                      //     // <CircularProgress color="inherit" size={20} />
+                      //   ) : null,
+                      // }}
+                    />
+                    {data?.data && data?.data?.length > 0 && (
+                      <Paper
+                        style={{
+                          position: "absolute",
+                          width: "100%",
+                          zIndex: 1,
+                        }}
+                      >
+                        <List>
+                          {data?.data?.map((option, index) => (
+                            <ListItem
+                              button
+                              key={index}
+                              // onClick={() => handleOptionClick(option)}
+                            >
+                              {/* <ListItemText primary={getOptionLabel(option)} /> */}
+                  {/* </ListItem>
+                          ))}
+                        </List>
+                      </Paper>
+                    )}
+                  </div> */}{" "}
+                  <CustomAutocomplete
+                    options={data?.data || []}
+                    label={"name"}
+                    title={"hii"}
+                  />
+                  {/* <Autocomplete
+                    value={leadVal}
+                    onChange={(event, newValue) => {
+                      setLeadVal(newValue);
+                      const lead =
+                        data?.data?.find((lead) => lead._id === newValue?.id) ||
+                        {};
+                      setLead(lead);
+                      if (lead?.assign?.role === "agent") {
+                        setFieldValue("agents", [lead.assign._id]);
+                      } else {
+                        setFieldValue("agents", []);
+                      }
+                      setFieldValue("self", lead?.self ? true : false);
+                    }}
+                    inputValue={inputValue}
+                    onInputChange={(event, newInputValue) => {
+                      setInputValue(newInputValue);
+                    }}
+                    options={modifiedLeads || []}
+                    getOptionLabel={(option) => option.label}
+                    placeholder="hi"
+                    size="small"
+                    renderInput={(params) => (
+                      <TextField {...params} label="Select an option" />
+                    )}
+                  /> */}
                   {errors.lead && touched.lead ? (
                     <Box sx={{ color: "red" }}>{errors.lead}</Box>
                   ) : null}

@@ -18,6 +18,8 @@ import { userApi } from "./services/user";
 import { leadsApi } from "./services/leads";
 import { leadDetailsApi } from "./services/leadDetail";
 import { assignUsersAPi } from "./services/assigningUsers";
+import { meetingsApi } from "./services/meetings";
+import { meetingDetailsApi } from "./services/meetingDetail";
 
 export const store = configureStore({
   reducer: {
@@ -29,7 +31,9 @@ export const store = configureStore({
     [leaveApi.reducerPath]: leaveApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
     [leadsApi.reducerPath]: leadsApi.reducer,
+    [meetingsApi.reducerPath]: meetingsApi.reducer,
     [leadDetailsApi.reducerPath]: leadDetailsApi.reducer,
+    [meetingDetailsApi.reducerPath]: meetingDetailsApi.reducer,
     [assignUsersAPi.reducerPath]: assignUsersAPi.reducer,
     auth: authReducer,
     users: userReducer,
@@ -52,6 +56,8 @@ export const store = configureStore({
       userApi.middleware,
       leadsApi.middleware,
       leadDetailsApi.middleware,
-      assignUsersAPi.middleware
+      assignUsersAPi.middleware,
+      meetingsApi.middleware,
+      meetingDetailsApi.middleware
     ),
 });

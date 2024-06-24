@@ -81,16 +81,16 @@ const MeetingAdForm = ({ handleClose }) => {
         }
         setLoading(true);
         try {
-          const { type } = await dispatch(
-            getAdvanceSearch({ apiEndpoint: Apis.filterMeetings, values })
-          );
+          // const { type } = await dispatch(
+          //   getAdvanceSearch({ apiEndpoint: Apis.filterMeetings, values })
+          // );
           dispatch(setQuery({ values, type: "meeting" }));
           setLoading(false);
-          if (type === `lead/filterLeads/fulfilled`) {
-            navigate(`/meetings`);
-            //popup Close
-            handleClose();
-          }
+          // if (type === `lead/filterLeads/fulfilled`) {
+          navigate(`/meetings`);
+          //popup Close
+          handleClose();
+          // }
         } catch (err) {
           console.log("err", err);
         }

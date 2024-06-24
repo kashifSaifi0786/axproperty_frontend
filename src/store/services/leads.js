@@ -23,6 +23,7 @@ export const leadsApi = createApi({
         agent,
         startDate,
         endDate,
+        skipType,
       }) => ({
         url: Apis.leads,
         params: {
@@ -40,6 +41,7 @@ export const leadsApi = createApi({
           agent,
           startDate,
           endDate,
+          skipType,
         },
       }),
       providesTags: ["Leads"],

@@ -13,6 +13,7 @@ const Apis = {
   booking: baseUrl + "booking",
   developer: baseUrl + "developer",
   getLeadById: baseUrl + "lead/getLeadById",
+  meetingDetailsById: baseUrl + "meeting/meetingDetailsById",
   assignUsers: baseUrl + "user/assigningUsers",
   developerUpdateById: baseUrl + "developer/developerUpdateById",
   userUpdateById: baseUrl + "user/userUpdateById",

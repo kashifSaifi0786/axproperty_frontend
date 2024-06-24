@@ -13,6 +13,7 @@ import dayjs from "dayjs";
 import OtpVerify from "../../components/Meeting/OtpVerify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
+import { useGetMeetingDetailsByIdQuery } from "../../store/services/meetingDetail";
 
 const MeetingDetails = () => {
   const { id } = useParams();
@@ -22,12 +23,13 @@ const MeetingDetails = () => {
   const todayDate = dayjs(Date.now()).format("DD/MM/YYYY");
   const [openreschedule, setRescheduleopen] = useState(false);
   const [openOtpVerify, setOpenOtpVerify] = useState(false);
-  const { meetings } = useSelector((state) => state.meetings);
+  // const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
-  const meeting = useSelector((state) =>
-    state.meetings.meetings.find((meet) => meet._id === id)
-  );
+  const { data: meeting, refetch } = useGetMeetingDetailsByIdQuery(id);
+  // const meeting = useSelector((state) =>
+  //   state.meetings.meetings.find((meet) => meet._id === id)
+  // );
 
   const rescheduleopen = () => {
     setRescheduleopen(true);
@@ -461,7 +463,7 @@ const MeetingDetails = () => {
             return (
               <Grid item key={index} xs={12}>
                 <Grid container spacing={2}>
-                  {meetings.length !== null ? (
+                  {meeting?.meetings.length !== null ? (
                     <Grid
                       item
                       xs={12}

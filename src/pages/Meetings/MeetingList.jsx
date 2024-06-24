@@ -1,30 +1,63 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Header from "../../components/Meeting/Header";
 import BasicTable from "../../components/BasicTable";
 import { Delete, MoreVert } from "@mui/icons-material";
 import { IconButton, Menu, MenuItem } from "@mui/material";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
+import {
+  checkInTeam,
+  formatDate,
+  formatTime,
+  updateSearchParams,
+} from "../../utils/commonMethods";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { API_AXIOS } from "../../http/interceptor";
 import { getMeetings } from "../../store/reducers/meeting";
 import { toast } from "react-toastify";
 import Apis from "../../utils/apis";
 import { meetingStatus, userTypes } from "../../utils/menuItems";
+import { useGetMeetingsDataQuery } from "../../store/services/meetings";
+import ServerTable from "../../components/ServerTable";
 
 const MeetingList = () => {
   const dispatch = useDispatch();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
-  const { type, exist } = useSelector((state) => state.query);
+  const { type, exist, query } = useSelector((state) => state.query);
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
+  const [search, setSearch] = useState("");
+  const [searchValue, setSearchValue] = useState("");
 
+  const [paginationModel, setPaginationModel] = useState({
+    page: searchParams.get("page") || 0,
+    pageSize: 20,
+  });
+
+  const checkQuery = type === "meeting";
+
+  const { data, isFetching } = useGetMeetingsDataQuery({
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+    ...(checkQuery && query),
+  });
+
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setSearch(searchValue);
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [searchValue]);
   const handleDelete = async () => {
     setLoading(true);
     try {
@@ -215,7 +248,77 @@ const MeetingList = () => {
     <>
       <Header />
 
-      <BasicTable
+      <ServerTable
+        title={`All Leads`}
+        columns={
+          auth?.role === "sup_admin" ||
+          auth?.role === "sub_admin" ||
+          auth?.role === "sr_manager" ||
+          auth?.role === "manager"
+            ? exportColumns
+            : columns
+        }
+        rows={data?.data}
+        getRowId={(row) => row._id}
+        rowCountState={data?.pagination?.totalItem}
+        paginationModel={paginationModel}
+        setPaginationModel={(newModel) => {
+          updateSearchParams(setSearchParams, { page: newModel?.page });
+          setPaginationModel(newModel);
+        }}
+        onRowSelectionModelChange={(newRowSelectionModel) => {
+          setRowSelectionModel(newRowSelectionModel);
+        }}
+        rowSelectionModel={rowSelectionModel}
+        onSearchChange={(v) => setSearchValue(v)}
+        loading={isFetching}
+        customButtons={
+          <>
+            {auth?.role === "sup_admin" && (
+              <IconButton color="custom" onClick={handleOpen}>
+                <Delete />
+              </IconButton>
+            )}
+          </>
+        }
+        sx={{
+          "& .schedule": {
+            backgroundColor: "#b9d5ff91",
+            color: "#1a3e72",
+          },
+          "& .reschedule": {
+            backgroundColor: "#ff943975",
+            color: "#1a3e72",
+          },
+          "& .conducted": {
+            backgroundColor: "#ECFFDC",
+            color: "#1a3e72",
+          },
+        }}
+        getRowClassName={(params) => {
+          const meetings = params.row?.meetings;
+          const lastIndex = meetings?.length > 0 ? meetings.length - 1 : 0;
+
+          if (
+            meetings?.length > 0 &&
+            meetings[lastIndex]?.status === "schedule"
+          ) {
+            return "schedule";
+          } else if (
+            meetings?.length > 0 &&
+            meetings[lastIndex]?.status === "reschedule"
+          ) {
+            return "reschedule";
+          } else if (
+            meetings?.length > 0 &&
+            meetings[lastIndex]?.status === "conducted"
+          ) {
+            return "conducted";
+          }
+        }}
+      />
+
+      {/* <BasicTable
         title={"All Meetings"}
         columns={
           auth?.role === "sup_admin" ||
@@ -275,7 +378,7 @@ const MeetingList = () => {
             return "conducted";
           }
         }}
-      />
+      /> */}
       <ConfirmDialog
         open={openDelete}
         title={`Are you sure, you want to delete`}
