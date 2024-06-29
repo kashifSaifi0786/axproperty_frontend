@@ -17,8 +17,12 @@ import { getMeetings } from "../../store/reducers/meeting";
 import { toast } from "react-toastify";
 import Apis from "../../utils/apis";
 import { meetingStatus, userTypes } from "../../utils/menuItems";
-import { useGetMeetingsDataQuery } from "../../store/services/meetings";
+import {
+  meetingsApi,
+  useGetMeetingsDataQuery,
+} from "../../store/services/meetings";
 import ServerTable from "../../components/ServerTable";
+import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
 
 const MeetingList = () => {
   const dispatch = useDispatch();
@@ -34,6 +38,8 @@ const MeetingList = () => {
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const [search, setSearch] = useState("");
   const [searchValue, setSearchValue] = useState("");
+
+  const { refetch: dashMeetRefetch } = useGetDashboardMeetingQuery();
 
   const [paginationModel, setPaginationModel] = useState({
     page: searchParams.get("page") || 0,
@@ -66,7 +72,9 @@ const MeetingList = () => {
         rowSelectionModel
       );
       setRowSelectionModel([]);
-      dispatch(getMeetings());
+
+      dispatch(meetingsApi.util.invalidateTags(["Meetings"]));
+      dashMeetRefetch();
       toast.success(data);
       setOpenDelete(false);
     } catch (err) {

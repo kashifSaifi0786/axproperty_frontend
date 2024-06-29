@@ -38,6 +38,7 @@ import { useGetLeadsDataQuery } from "../../store/services/leads";
 import { isAdmin } from "../../utils/menuItems";
 import { useGetLeadDetailsByIdQuery } from "../../store/services/leadDetail";
 import { useGetMeetingDetailsByIdQuery } from "../../store/services/meetingDetail";
+import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
 
 const status = [
   { value: "schedule", label: "Meeting Schedule" },
@@ -67,6 +68,8 @@ const AddMeeting = () => {
     page,
     ...(!isAdmin.includes(auth?.role) && { individual: true }),
   });
+  const { refetch: dashMeetRefetch } = useGetDashboardMeetingQuery();
+
   const { data: leadFetch } = useGetLeadDetailsByIdQuery(
     type === "lead" && id ? id : undefined,
     {
@@ -153,45 +156,6 @@ const AddMeeting = () => {
     };
   }, [inputValue]);
 
-  // useEffect(() => {
-  //   if (type === "lead" && id) {
-  //     const lead = leads.find((lead) => lead._id === id);
-  //     if (lead) {
-  //       setLead(lead);
-  //       setLeadVal({ id: lead._id, label: lead.clientName });
-  //       setValues((state) => ({
-  //         ...state,
-  //         lead: lead._id,
-  //         self: lead.self,
-  //         agents: lead?.assign?.role === "agent" ? [lead.assign._id] : [],
-  //       }));
-  //     }
-  //   } else if (type === "meeting" && id) {
-  //     const meeting = meetings.find((meet) => meet._id === id);
-  //     if (meeting) {
-  //       const { createdBy, lead, meetings: meets, ...rest } = meeting;
-  //       const firstMeet = meets[0] || {};
-  //       console.log(firstMeet);
-  //       const coorStr = firstMeet.coordinates;
-  //       const coordinates = {
-  //         lat: parseFloat(coorStr?.lat) || null,
-  //         lng: parseFloat(coorStr?.lng) || null,
-  //       };
-  //       setLead(lead);
-  //       setLeadVal({ id: lead?._id, label: lead?.clientName });
-  //       setValues({
-  //         ...rest,
-  //         lead: lead?._id,
-  //         location: firstMeet.location,
-  //         remarks: firstMeet.remarks,
-  //         status: firstMeet.status,
-  //         coordinates: coordinates,
-  //         scheduleDate: dayjs(firstMeet?.scheduleDate),
-  //       });
-  //     }
-  //   }
-  // }, [type, id]);
-
   const onLoadMore = () => {
     setPage((page) => page + 1);
   };
@@ -245,6 +209,7 @@ const AddMeeting = () => {
                 toast.success(data);
               }
               dispatch(meetingsApi.util.invalidateTags(["Meetings"]));
+              dashMeetRefetch();
 
               if (type === "meeting" && id) {
                 refetch();

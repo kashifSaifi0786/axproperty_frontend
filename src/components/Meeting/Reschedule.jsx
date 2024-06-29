@@ -15,10 +15,12 @@ import MapAuto from "../MapAuto";
 import Map from "../Map";
 import { meetingsApi } from "../../store/services/meetings";
 import { meetingDetailsApi } from "../../store/services/meetingDetail";
+import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
 
 const Reschedule = ({ title, handleClose, id }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { refetch: dashMeetRefetch } = useGetDashboardMeetingQuery();
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     scheduleDate: dayjs(Date.now()),
@@ -67,6 +69,7 @@ const Reschedule = ({ title, handleClose, id }) => {
               dispatch(
                 meetingDetailsApi.util.invalidateTags(["MeetingDetail"])
               );
+              dashMeetRefetch();
 
               navigate("/meetings");
               toast.success(data);

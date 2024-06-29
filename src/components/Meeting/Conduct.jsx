@@ -10,10 +10,12 @@ import { toast } from "react-toastify";
 import { getAddressFromCoordinates } from "../../utils/commonMethods";
 import { meetingsApi } from "../../store/services/meetings";
 import { meetingDetailsApi } from "../../store/services/meetingDetail";
+import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
 
 const Conduct = ({ id, followUpId, token, handleClose }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { refetch: dashMeetRefetch } = useGetDashboardMeetingQuery();
   const [remarks, setRemarks] = useState("");
   const [loading, setLoading] = useState(false);
   const [conductCoordinates, setconductCoordinates] = useState({});
@@ -69,6 +71,7 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
 
       dispatch(meetingsApi.util.invalidateTags(["Meetings"]));
       dispatch(meetingDetailsApi.util.invalidateTags(["MeetingDetail"]));
+      dashMeetRefetch();
 
       navigate("/meetings");
       toast.success(data);

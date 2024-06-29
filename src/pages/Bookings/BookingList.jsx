@@ -32,6 +32,7 @@ import {
   useGetBookingDataQuery,
 } from "../../store/services/booking";
 import ServerTable from "../../components/ServerTable";
+import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
 
 // const developerObj = {};
 
@@ -57,6 +58,8 @@ const BookingsList = () => {
   const [search, setSearch] = useState("");
   const [searchValue, setSearchValue] = useState("");
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
+  const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
+
   const [paginationModel, setPaginationModel] = useState({
     page: searchParams.get("page") || 0,
     pageSize: 20,
@@ -103,6 +106,7 @@ const BookingsList = () => {
       );
       setRowSelectionModel([]);
       dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
+      dashBookRefetch();
       toast.success(data);
       setOpenDelete(false);
     } catch (err) {

@@ -20,6 +20,8 @@ import ImageReviewIcon from "../../ImageReviewIcon.svg";
 import LoadButton from "../../components/LoadButton";
 import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
 import { bookingsApi } from "../../store/services/booking";
+import { useGetCommissionDataQuery } from "../../store/services/commissionData";
+import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
 
 // const developerObj = {};
 
@@ -41,6 +43,8 @@ const BookingDetails = () => {
     isFetching,
     refetch,
   } = useGetBookingDetailsByIdQuery(id);
+  const { refetch: commRefetch } = useGetCommissionDataQuery();
+  const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
 
   const BORDER_COLOR = "#FFC857";
 
@@ -53,6 +57,8 @@ const BookingDetails = () => {
 
       refetch();
       dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
+      commRefetch();
+      dashBookRefetch();
 
       toast.success(data);
     } catch (err) {
@@ -79,6 +85,7 @@ const BookingDetails = () => {
 
       refetch();
       dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
+      dashBookRefetch();
 
       toast.success(data);
     } catch (err) {

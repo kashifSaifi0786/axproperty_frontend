@@ -36,6 +36,7 @@ import {
 } from "../../utils/commonMethods";
 import { useGetMeetingDetailsByIdQuery } from "../../store/services/meetingDetail";
 import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
+import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
 
 const BORDER_COLOR = "#FFC857";
 
@@ -52,6 +53,7 @@ const AddBooking = () => {
   const { developers } = useSelector((state) => state.developers);
   const [loading, setLoading] = useState(false);
   const [agentCounts, setAgentCounts] = useState([]);
+  const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
 
   const [meetings, setMeetings] = useState([]);
   const [search, setSearch] = useState("");
@@ -218,22 +220,22 @@ const AddBooking = () => {
 
   //multi images end
 
-  const modifiedMeetings = useMemo(() => {
-    // if (auth?.role === "sup_admin") {
-    return meetings.map((meet) => ({
-      id: meet._id,
-      label: `${meet.lead?.clientName}(${meet.clientAddress})`,
-    }));
-    // }
-    // return (
-    //   meetings
-    //      .filter((meet) => meet.createdBy?._id === auth?._id)
-    //     .map((meet) => ({
-    //       id: meet._id,
-    //       label: `${meet.lead?.clientName}(${meet.clientAddress})`,
-    //     }))
-    // );
-  }, [meetings]);
+  // const modifiedMeetings = useMemo(() => {
+  //   // if (auth?.role === "sup_admin") {
+  //   return meetings.map((meet) => ({
+  //     id: meet._id,
+  //     label: `${meet.lead?.clientName}(${meet.clientAddress})`,
+  //   }));
+  //   // }
+  //   // return (
+  //   //   meetings
+  //   //      .filter((meet) => meet.createdBy?._id === auth?._id)
+  //   //     .map((meet) => ({
+  //   //       id: meet._id,
+  //   //       label: `${meet.lead?.clientName}(${meet.clientAddress})`,
+  //   //     }))
+  //   // );
+  // }, [meetings]);
 
   // useEffect(() => {
   //   if (type === "booking" && id) {
@@ -375,6 +377,7 @@ const AddBooking = () => {
                 toast.success(data);
               }
               dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
+              dashBookRefetch();
 
               navigate("/bookings");
             } catch (err) {
