@@ -105,16 +105,16 @@ const BookingAdForm = ({ handleClose }) => {
         }
         setLoading(true);
         try {
-          const { type } = await dispatch(
-            getAdvanceSearch({ apiEndpoint: Apis.filterBookings, values })
-          );
+          // const { type } = await dispatch(
+          //   getAdvanceSearch({ apiEndpoint: Apis.filterBookings, values })
+          // );
           dispatch(setQuery({ values, type: "booking" }));
           setLoading(false);
-          if (type === `lead/filterLeads/fulfilled`) {
-            navigate(`/bookings`);
-            //popup Close
-            handleClose();
-          }
+          // if (type === `lead/filterLeads/fulfilled`) {
+          navigate(`/bookings`);
+          //popup Close
+          handleClose();
+          // }
         } catch (err) {
           console.log("err", err);
         }

@@ -3,6 +3,8 @@ import { Box, Typography, CircularProgress } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import { useSelector } from "react-redux";
 import dayjs from "dayjs";
+import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
+import { meetingStatus } from "../../utils/menuItems";
 
 /********circular Progress size***********/
 let radius = 50;
@@ -20,7 +22,8 @@ const MeetingsProgress = () => {
   const [scheduledPercentage, setScheduledPercentage] = useState(0);
   const [conductedPercentage, setConductedPercentage] = useState(0);
   const [reScheduledPercentage, setReScheduledPercentage] = useState(0);
-
+  const { data } = useGetDashboardMeetingQuery();
+  console.log(data);
   const { meetings } = useSelector((state) => state.meetings);
 
   const handleSelectChange = (event) => {
@@ -143,46 +146,49 @@ const MeetingsProgress = () => {
             justifyContent: "space-between",
           }}
         >
-          <Box>
-            <Box position="relative" display="inline-flex">
-              <CircularProgress
-                variant="determinate"
-                value={scheduledPercentage}
-                thickness={strokeWidth}
-                size={diameter}
-                style={{ color: "#3A82EF" }}
-              />
-              <Box
-                top={0}
-                left={0}
-                bottom={0}
-                right={0}
-                position="absolute"
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-              >
-                <div
-                  style={{
+          {data &&
+            data[selectedValue]?.data?.map((item) => (
+              <Box key={item.status}>
+                <Box position="relative" display="inline-flex">
+                  <CircularProgress
+                    variant="determinate"
+                    value={parseFloat(item.percentage) || 0}
+                    thickness={strokeWidth}
+                    size={diameter}
+                    style={{ color: "#3A82EF" }}
+                  />
+                  <Box
+                    top={0}
+                    left={0}
+                    bottom={0}
+                    right={0}
+                    position="absolute"
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="center"
+                  >
+                    <div
+                      style={{
+                        fontWeight: "600",
+                        fontSize: { xs: "15px", sm: "20.18px" },
+                      }}
+                    >{`${item.percentage || 0}%`}</div>
+                  </Box>
+                </Box>
+                <Typography
+                  sx={{
+                    textAlign: "center",
+                    fontSize: { xs: "13px", sm: "20.18px" },
                     fontWeight: "600",
-                    fontSize: { xs: "15px", sm: "20.18px" },
+                    color: "#000000",
+                    lineHeight: "23.65px",
                   }}
-                >{`${scheduledPercentage || 0}%`}</div>
+                >
+                  {meetingStatus[item.status]?.replace("Meeting", "")}
+                </Typography>
               </Box>
-            </Box>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontSize: { xs: "13px", sm: "20.18px" },
-                fontWeight: "600",
-                color: "#000000",
-                lineHeight: "23.65px",
-              }}
-            >
-              Scheduled
-            </Typography>
-          </Box>
-          <Box>
+            ))}
+          {/* <Box>
             <Box position="relative" display="inline-flex">
               <CircularProgress
                 variant="determinate"
@@ -259,7 +265,7 @@ const MeetingsProgress = () => {
             >
               Re-Scheduled
             </Typography>
-          </Box>
+          </Box> */}
         </Box>
       </Box>
     </>

@@ -1,19 +1,22 @@
 import { Box, Button, IconButton, Menu, MenuItem } from "@mui/material";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Header from "../../components/Booking/Header";
 import BasicTable from "../../components/BasicTable";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
+import {
+  checkInTeam,
+  formatDate,
+  formatTime,
+  updateSearchParams,
+} from "../../utils/commonMethods";
 import { useDispatch, useSelector } from "react-redux";
-import { Delete, Download, FileDownload, MoreVert } from "@mui/icons-material";
-import { Link } from "react-router-dom";
+import { Delete, MoreVert } from "@mui/icons-material";
+import { Link, useSearchParams } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
-import { getBookigs } from "../../store/reducers/booking";
 import { toast } from "react-toastify";
 import {
   bookingEntryStatusObj,
-  developers,
   leadTypeObj,
   meetingStatus,
   paymentModeObj,
@@ -24,6 +27,11 @@ import {
 import BasicDialog from "../../components/BasicDialog";
 import UploadCaseFile from "../../components/Booking/UploadCaseFile";
 import * as XLSX from "xlsx";
+import {
+  bookingsApi,
+  useGetBookingDataQuery,
+} from "../../store/services/booking";
+import ServerTable from "../../components/ServerTable";
 
 // const developerObj = {};
 
@@ -33,6 +41,7 @@ import * as XLSX from "xlsx";
 
 const BookingsList = () => {
   const dispatch = useDispatch();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { auth } = useSelector((state) => state.auth);
   const { bookings } = useSelector((state) => state.bookings);
   const { developers } = useSelector((state) => state.developers);
@@ -40,16 +49,50 @@ const BookingsList = () => {
   const { teams } = useSelector((state) => state.teams);
   const { users } = useSelector((state) => state.users);
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
-  const { type, exist } = useSelector((state) => state.query);
+  const { type, exist, query } = useSelector((state) => state.query);
   const [openDelete, setOpenDelete] = useState(false);
   const [openUploadFile, setOpenUploadFile] = useState(false);
   const [bookingId, setBookingId] = useState("");
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
+  const [searchValue, setSearchValue] = useState("");
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
+  const [paginationModel, setPaginationModel] = useState({
+    page: searchParams.get("page") || 0,
+    pageSize: 20,
+  });
+
+  const checkQuery = type === "booking";
+
+  const { data, isFetching } = useGetBookingDataQuery({
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+    ...(checkQuery && query),
+  });
+
   const isSupSubadminSrMan =
     auth?.role === "sup_admin" ||
     auth?.role === "sub_admin" ||
     auth?.role === "sr_manager";
+
+  useEffect(() => {
+    setPaginationModel((model) => ({
+      ...model,
+      page: searchParams.get("page"),
+    }));
+  }, [searchParams.get("page")]);
+
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setSearch(searchValue);
+      // setSearchParams({ page: 0 });
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [searchValue]);
 
   const handleDelete = async () => {
     setLoading(true);
@@ -59,7 +102,7 @@ const BookingsList = () => {
         rowSelectionModel
       );
       setRowSelectionModel([]);
-      dispatch(getBookigs());
+      dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
       toast.success(data);
       setOpenDelete(false);
     } catch (err) {
@@ -68,6 +111,15 @@ const BookingsList = () => {
     setLoading(false);
   };
 
+  const getData = async () => {
+    try {
+      const { data } = await API_AXIOS.get(Apis.booking, {
+        params: {
+          user: ["user1"],
+        },
+      });
+    } catch (error) {}
+  };
   const developerObj = useMemo(() => {
     let obj = {};
     developers?.forEach((item) => (obj[item._id] = item.name));
@@ -174,8 +226,8 @@ const BookingsList = () => {
       field: "leadInfo",
       headerName: "Lead Information",
       valueGetter: (params) => {
-        const leadId = params.row?.meeting?.lead;
-        const lead = leads.filter((lead) => lead._id === leadId)[0] || {};
+        const lead = params.row.lead || {};
+
         let text = "";
         text += `Source: ${lead?.name}\n`;
         text += `Client Name: ${lead?.clientName}\n`;
@@ -270,7 +322,6 @@ const BookingsList = () => {
       headerName: "Created By",
       valueGetter: (params) => {
         const user = users.find((user) => user._id === params.row.createdBy);
-        console.log(user);
         return user ? `${user.name} (${userTypes[user.role]})` : "";
       },
       minWidth: 150,
@@ -304,13 +355,13 @@ const BookingsList = () => {
     },
   ];
 
-  const advanceSearchBooking = useMemo(() => {
-    if (exist === true && type === "booking") {
-      return advanceSearch;
-    } else {
-      return bookings;
-    }
-  }, [advanceSearch, bookings, exist, type]);
+  // const advanceSearchBooking = useMemo(() => {
+  //   if (exist === true && type === "booking") {
+  //     return advanceSearch;
+  //   } else {
+  //     return bookings;
+  //   }
+  // }, [advanceSearch, bookings, exist, type]);
 
   const modifiedExportData = useMemo(() => {
     let data = bookings?.map((item) => {
@@ -388,8 +439,35 @@ const BookingsList = () => {
   return (
     <Box>
       <Header />
+      <ServerTable
+        title={`All Bookings`}
+        columns={isSupSubadminSrMan ? exportColumns : columns}
+        rows={data?.data}
+        getRowId={(row) => row._id}
+        rowCountState={data?.pagination?.totalItem}
+        paginationModel={paginationModel}
+        setPaginationModel={(newModel) => {
+          updateSearchParams(setSearchParams, { page: newModel?.page });
+          setPaginationModel(newModel);
+        }}
+        onRowSelectionModelChange={(newRowSelectionModel) => {
+          setRowSelectionModel(newRowSelectionModel);
+        }}
+        rowSelectionModel={rowSelectionModel}
+        onSearchChange={(v) => setSearchValue(v)}
+        loading={isFetching}
+        customButtons={
+          <>
+            {auth?.role === "sup_admin" && (
+              <IconButton color="custom" onClick={handleOpenDelete}>
+                <Delete />
+              </IconButton>
+            )}
+          </>
+        }
+      />
 
-      <BasicTable
+      {/* <BasicTable
         title={"All Bookings"}
         columns={isSupSubadminSrMan ? exportColumns : columns}
         rows={advanceSearchBooking}
@@ -417,7 +495,7 @@ const BookingsList = () => {
           setRowSelectionModel(newRowSelectionModel);
         }}
         rowSelectionModel={rowSelectionModel}
-      />
+      /> */}
       <ConfirmDialog
         open={openDelete}
         title={`Are you sure, you want to delete`}

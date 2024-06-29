@@ -38,9 +38,7 @@ const MainLayout = () => {
     if (meetings.length === 0) {
       // dispatch(getMeetings());
     }
-    if (bookings.length === 0) {
-      dispatch(getBookigs());
-    }
+
     if (developers.length === 0) {
       dispatch(getDeveloper());
     }
@@ -133,43 +131,22 @@ const MainLayout = () => {
     socket.on("Add Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
 
-      if (isGetting(data)) {
-        dispatch(getBookigs());
-        getNotifications();
-      }
       console.log("Add Booking");
     });
     socket.on("Update Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
-
-      if (isGetting(data)) {
-        dispatch(getBookigs());
-        getNotifications();
-        console.log("Update Booking");
-      }
     });
     socket.on("Delete Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
-
-      dispatch(getBookigs());
-      console.log("Delete Booking");
     });
     socket.on("Approve Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
 
-      if (isGetting(data)) {
-        dispatch(getBookigs());
-        getNotifications();
-      }
       console.log("Approve Booking");
     });
     socket.on("Reject Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
 
-      if (isGetting(data)) {
-        dispatch(getBookigs());
-        getNotifications();
-      }
       console.log("Reject Booking");
     });
 

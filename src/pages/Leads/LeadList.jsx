@@ -90,6 +90,7 @@ const LeadList = () => {
   useEffect(() => {
     const debounceTime = setTimeout(() => {
       setSearch(searchValue);
+      // setSearchParams({ page: 0 });
     }, 500);
 
     return () => {
@@ -284,13 +285,13 @@ const LeadList = () => {
     },
   ];
 
-  const advanceSearchLeads = useMemo(() => {
-    if (exist === true && type === "lead") {
-      return filterArr(advanceSearch, "type", leadType);
-    } else {
-      return filterArr(leads, "type", leadType);
-    }
-  }, [advanceSearch, leads, exist, type, leadType]);
+  // const advanceSearchLeads = useMemo(() => {
+  //   if (exist === true && type === "lead") {
+  //     return filterArr(advanceSearch, "type", leadType);
+  //   } else {
+  //     return filterArr(leads, "type", leadType);
+  //   }
+  // }, [advanceSearch, leads, exist, type, leadType]);
 
   return (
     <Box>
