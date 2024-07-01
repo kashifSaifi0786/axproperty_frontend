@@ -33,6 +33,7 @@ import {
 import ServerTable from "../../components/ServerTable";
 import { leadsApi, useGetLeadsDataQuery } from "../../store/services/leads";
 import { useGetAssignUsersQuery } from "../../store/services/assigningUsers";
+import DownloadExcel from "../../components/DownloadExcel";
 
 // const socket = io("http://localhost:5000/");
 
@@ -59,7 +60,7 @@ const LeadList = () => {
   });
   const checkQuery = type === "lead";
 
-  const { data, isFetching } = useGetLeadsDataQuery({
+  let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
@@ -74,7 +75,8 @@ const LeadList = () => {
     // agent: searchParams.get("agent") || "",
     // startDate: searchParams.get("startDate") || "",
     // endDate: searchParams.get("endDate") || "",
-  });
+  };
+  const { data, isFetching } = useGetLeadsDataQuery(params);
 
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
   const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
@@ -285,14 +287,6 @@ const LeadList = () => {
     },
   ];
 
-  // const advanceSearchLeads = useMemo(() => {
-  //   if (exist === true && type === "lead") {
-  //     return filterArr(advanceSearch, "type", leadType);
-  //   } else {
-  //     return filterArr(leads, "type", leadType);
-  //   }
-  // }, [advanceSearch, leads, exist, type, leadType]);
-
   return (
     <Box>
       <Header leadType={leadType} setLeadType={setLeadType} />
@@ -303,16 +297,7 @@ const LeadList = () => {
           justifyContent: "end",
           px: 2,
         }}
-      >
-        {/* {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-          <IconButton color="custom" onClick={() => setOpenDelete(true)}>
-            <Delete />
-          </IconButton>
-        )}
-        <IconButton sx={{ ml: 1 }} color="custom" onClick={handleClickOpen}>
-          <Assignment />
-        </IconButton> */}
-      </Box>
+      ></Box>
 
       <ServerTable
         title={`All Leads`}
@@ -333,6 +318,13 @@ const LeadList = () => {
         loading={isFetching}
         customButtons={
           <>
+            {isAdmin && (
+              <DownloadExcel
+                api={Apis.leads}
+                params={params}
+                module={"Leads"}
+              />
+            )}
             {isAdmin && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />

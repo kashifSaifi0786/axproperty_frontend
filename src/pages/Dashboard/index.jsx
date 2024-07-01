@@ -98,7 +98,8 @@ const Dashboard = () => {
   const { data: leadsData, isFetching } = useGetLeadsDataQuery({
     page: parseInt(leadPaginationModel.page) + 1 || 1,
     limit: leadPaginationModel.pageSize,
-    // search,
+    pagination: true,
+    search: "",
     type: "lead",
   });
 

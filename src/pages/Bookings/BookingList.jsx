@@ -17,6 +17,7 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import {
   bookingEntryStatusObj,
+  isAdmin,
   leadTypeObj,
   meetingStatus,
   paymentModeObj,
@@ -33,6 +34,7 @@ import {
 } from "../../store/services/booking";
 import ServerTable from "../../components/ServerTable";
 import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
+import DownloadExcel from "../../components/DownloadExcel";
 
 // const developerObj = {};
 
@@ -44,13 +46,13 @@ const BookingsList = () => {
   const dispatch = useDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
   const { auth } = useSelector((state) => state.auth);
-  const { bookings } = useSelector((state) => state.bookings);
+  // const { bookings } = useSelector((state) => state.bookings);
   const { developers } = useSelector((state) => state.developers);
-  const { leads } = useSelector((state) => state.leads);
-  const { teams } = useSelector((state) => state.teams);
+  // const { leads } = useSelector((state) => state.leads);
+  // const { teams } = useSelector((state) => state.teams);
   const { users } = useSelector((state) => state.users);
-  const { advanceSearch } = useSelector((state) => state.advanceSearch);
-  const { type, exist, query } = useSelector((state) => state.query);
+  // const { advanceSearch } = useSelector((state) => state.advanceSearch);
+  const { type, query } = useSelector((state) => state.query);
   const [openDelete, setOpenDelete] = useState(false);
   const [openUploadFile, setOpenUploadFile] = useState(false);
   const [bookingId, setBookingId] = useState("");
@@ -66,13 +68,14 @@ const BookingsList = () => {
   });
 
   const checkQuery = type === "booking";
-
-  const { data, isFetching } = useGetBookingDataQuery({
+  let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
     ...(checkQuery && query),
-  });
+  };
+
+  const { data, isFetching } = useGetBookingDataQuery(params);
 
   const isSupSubadminSrMan =
     auth?.role === "sup_admin" ||
@@ -115,15 +118,15 @@ const BookingsList = () => {
     setLoading(false);
   };
 
-  const getData = async () => {
-    try {
-      const { data } = await API_AXIOS.get(Apis.booking, {
-        params: {
-          user: ["user1"],
-        },
-      });
-    } catch (error) {}
-  };
+  // const getData = async () => {
+  //   try {
+  //     const { data } = await API_AXIOS.get(Apis.booking, {
+  //       params: {
+  //         user: ["user1"],
+  //       },
+  //     });
+  //   } catch (error) {}
+  // };
   const developerObj = useMemo(() => {
     let obj = {};
     developers?.forEach((item) => (obj[item._id] = item.name));
@@ -220,6 +223,16 @@ const BookingsList = () => {
       ),
       sortable: false,
       minWidth: 80,
+      flex: 1,
+    },
+    {
+      field: "updatedAt",
+      headerName: "Last Update",
+      valueGetter: (params) =>
+        `${formatTime(params.row.updatedAt)} ${formatDate(
+          params.row.updatedAt
+        )}`,
+      minWidth: 170,
       flex: 1,
     },
   ];
@@ -347,16 +360,6 @@ const BookingsList = () => {
       minWidth: 150,
       flex: 1,
     },
-    {
-      field: "updatedAt",
-      headerName: "Last Update",
-      valueGetter: (params) =>
-        `${formatTime(params.row.updatedAt)} ${formatDate(
-          params.row.updatedAt
-        )}`,
-      minWidth: 170,
-      flex: 1,
-    },
   ];
 
   // const advanceSearchBooking = useMemo(() => {
@@ -367,78 +370,78 @@ const BookingsList = () => {
   //   }
   // }, [advanceSearch, bookings, exist, type]);
 
-  const modifiedExportData = useMemo(() => {
-    let data = bookings?.map((item) => {
-      const createdBy = item.createdBy;
-      const team = checkInTeam(teams, { _id: createdBy });
-      const user = users?.find((user) => user._id === item.createdBy);
-      const lead = leads?.find((lead) => lead._id === item.lead) || {};
-      // let developerName =
-      //   developers?.find((dev) => dev._id === item?.developer)?.name || "N/A";
+  // const modifiedExportData = useMemo(() => {
+  //   let data = bookings?.map((item) => {
+  //     const createdBy = item.createdBy;
+  //     const team = checkInTeam(teams, { _id: createdBy });
+  //     const user = users?.find((user) => user._id === item.createdBy);
+  //     const lead = leads?.find((lead) => lead._id === item.lead) || {};
+  //     // let developerName =
+  //     //   developers?.find((dev) => dev._id === item?.developer)?.name || "N/A";
 
-      //calculating slab %, slab % after discount;
-      let clientLoyalty = item.clientLoyalty ?? 0;
-      let brokerReferral = item?.brokerReferral ?? 0;
-      let netRevenue = item.commission - clientLoyalty - brokerReferral;
-      let netRevenueAfterDis = (netRevenue / item.total) * 100;
+  //     //calculating slab %, slab % after discount;
+  //     let clientLoyalty = item.clientLoyalty ?? 0;
+  //     let brokerReferral = item?.brokerReferral ?? 0;
+  //     let netRevenue = item.commission - clientLoyalty - brokerReferral;
+  //     let netRevenueAfterDis = (netRevenue / item.total) * 100;
 
-      return {
-        "Closure Status": bookingEntryStatusObj[item.inputStatus],
-        "Date of Closure / Booking Date": `${formatTime(
-          item.createdAt
-        )} ${formatDate(item.createdAt)}`,
-        "PNL / Managers": team?.manager?.name,
-        AM: team?.assistantManager?.name,
-        "Team Leaders": team?.teamLead?.name,
-        Agent: user?.name,
-        RM: item.relationshipManager,
-        "Name of Customer": lead.clientName,
-        "Date of Birth": formatDate(item.dateOfBirth),
-        "Passport No": item.passportNumber,
-        Developer: developerObj[item.developer],
-        "Project Name": item.projectName,
-        "Payment Plan": item.paymentPlan,
-        "Type Of Property": item.typeOfProperty,
-        "Unit No": item.unit,
-        "Super Area": item.areaSQFT,
-        "Value of Property": item.total,
-        "Slab %": item.commissionPerc,
-        "Client Loyalty": item.clientLoyalty,
-        "Broker Referral": item.brokerReferral,
-        // Slab % after discount
-        "Slab % ( after discount)": netRevenueAfterDis,
-        "Gross Revenue": item.commission,
-        "Net Revenue": netRevenue,
-        "Booking Status / Remarks": item.remarks,
-        "Mode of Payment": paymentModeObj[item.paymentMode],
-        "Email ID": lead.clientEmail,
-        "Contact Details": lead.clientMobile,
-        "Source of Closure": leadTypeObj[lead.type],
-        Address: item.address,
-      };
-    });
-    return data;
-  }, [bookings, teams, users, developers, leads]);
+  //     return {
+  //       "Closure Status": bookingEntryStatusObj[item.inputStatus],
+  //       "Date of Closure / Booking Date": `${formatTime(
+  //         item.createdAt
+  //       )} ${formatDate(item.createdAt)}`,
+  //       "PNL / Managers": team?.manager?.name,
+  //       AM: team?.assistantManager?.name,
+  //       "Team Leaders": team?.teamLead?.name,
+  //       Agent: user?.name,
+  //       RM: item.relationshipManager,
+  //       "Name of Customer": lead.clientName,
+  //       "Date of Birth": formatDate(item.dateOfBirth),
+  //       "Passport No": item.passportNumber,
+  //       Developer: developerObj[item.developer],
+  //       "Project Name": item.projectName,
+  //       "Payment Plan": item.paymentPlan,
+  //       "Type Of Property": item.typeOfProperty,
+  //       "Unit No": item.unit,
+  //       "Super Area": item.areaSQFT,
+  //       "Value of Property": item.total,
+  //       "Slab %": item.commissionPerc,
+  //       "Client Loyalty": item.clientLoyalty,
+  //       "Broker Referral": item.brokerReferral,
+  //       // Slab % after discount
+  //       "Slab % ( after discount)": netRevenueAfterDis,
+  //       "Gross Revenue": item.commission,
+  //       "Net Revenue": netRevenue,
+  //       "Booking Status / Remarks": item.remarks,
+  //       "Mode of Payment": paymentModeObj[item.paymentMode],
+  //       "Email ID": lead.clientEmail,
+  //       "Contact Details": lead.clientMobile,
+  //       "Source of Closure": leadTypeObj[lead.type],
+  //       Address: item.address,
+  //     };
+  //   });
+  //   return data;
+  // }, [bookings, teams, users, developers, leads]);
 
-  const handleExport = () => {
-    const ws = XLSX.utils.json_to_sheet(modifiedExportData);
-    const csvData = XLSX.utils.sheet_to_csv(ws);
-    const blob = new Blob([csvData], { type: "text/csv" });
+  // const handleExport = () => {
+  //   const ws = XLSX.utils.json_to_sheet(modifiedExportData);
+  //   const csvData = XLSX.utils.sheet_to_csv(ws);
+  //   const blob = new Blob([csvData], { type: "text/csv" });
 
-    // Create download link
-    const downloadLink = document.createElement("a");
-    downloadLink.href = URL.createObjectURL(blob);
-    downloadLink.download = `download.csv`;
+  //   // Create download link
+  //   const downloadLink = document.createElement("a");
+  //   downloadLink.href = URL.createObjectURL(blob);
+  //   downloadLink.download = `download.csv`;
 
-    // Append the link to the body
-    document.body.appendChild(downloadLink);
+  //   // Append the link to the body
+  //   document.body.appendChild(downloadLink);
 
-    // Trigger the download
-    downloadLink.click();
+  //   // Trigger the download
+  //   downloadLink.click();
 
-    // Remove the link from the DOM
-    document.body.removeChild(downloadLink);
-  };
+  //   // Remove the link from the DOM
+  //   document.body.removeChild(downloadLink);
+  // };
 
   return (
     <Box>
@@ -462,6 +465,13 @@ const BookingsList = () => {
         loading={isFetching}
         customButtons={
           <>
+            {isAdmin.includes(auth?.role) && (
+              <DownloadExcel
+                api={Apis.booking}
+                params={params}
+                module={"Bookings"}
+              />
+            )}
             {auth?.role === "sup_admin" && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />

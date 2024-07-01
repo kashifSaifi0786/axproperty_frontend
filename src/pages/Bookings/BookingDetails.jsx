@@ -45,6 +45,15 @@ const BookingDetails = () => {
   } = useGetBookingDetailsByIdQuery(id);
   const { refetch: commRefetch } = useGetCommissionDataQuery();
   const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
+  let lead = {
+    name: booking?.name || booking?.lead?.name || "NA",
+    clientName: booking?.clientName || booking?.lead?.clientName || "NA",
+    clientEmail: booking?.clientEmail || booking?.lead?.clientEmail || "NA",
+    clientMobile: booking?.clientMobile || booking?.lead?.clientMobile || "NA",
+    comments: booking?.comments || booking?.lead?.comments || "NA",
+    type: booking?.type || booking?.lead?.type || "NA",
+    whatsapp: booking?.whatsapp || booking?.lead?.whatsapp || "NA",
+  };
 
   const BORDER_COLOR = "#FFC857";
 
@@ -322,7 +331,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.lead?.name || "NA"}</Box>
+              : <Box>{lead.name}</Box>
             </Grid>
             <Grid
               item
@@ -346,7 +355,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.lead?.clientName || "NA"}</Box>
+              : <Box>{lead.clientName}</Box>
             </Grid>
             <Grid
               item
@@ -371,9 +380,9 @@ const BookingDetails = () => {
               }}
             >
               :{" "}
-              {booking?.lead?.clientMobile ? (
-                <Link to={`tel:+${booking?.lead?.clientMobile}`}>
-                  {booking?.lead?.clientMobile}
+              {lead?.clientMobile ? (
+                <Link to={`tel:+${lead?.clientMobile}`}>
+                  {lead?.clientMobile}
                 </Link>
               ) : (
                 <Box>NA</Box>
@@ -402,9 +411,9 @@ const BookingDetails = () => {
               }}
             >
               :{" "}
-              {booking?.lead?.clientEmail ? (
-                <Link to={`mailto:${booking?.lead?.clientEmail}`}>
-                  {booking?.lead?.clientEmail}{" "}
+              {lead?.clientEmail ? (
+                <Link to={`mailto:${lead?.clientEmail}`}>
+                  {lead?.clientEmail}{" "}
                 </Link>
               ) : null}
             </Grid>
@@ -431,7 +440,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{leadTypeObj[booking?.lead?.type] || "NA"}</Box>
+              : <Box>{leadTypeObj[lead?.type] || "NA"}</Box>
             </Grid>
 
             <Grid
@@ -457,9 +466,9 @@ const BookingDetails = () => {
               }}
             >
               :
-              {booking?.lead?.whatsapp ? (
+              {lead?.whatsapp ? (
                 <Box>
-                  <Link target="_blank" to={booking?.lead?.whatsapp}>
+                  <Link target="_blank" to={lead?.whatsapp}>
                     <WhatsApp
                       sx={{
                         color: "#25d366",
@@ -497,7 +506,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.lead?.comments || "NA"}</Box>
+              : <Box>{lead?.comments}</Box>
             </Grid>
 
             <Grid
@@ -1410,6 +1419,7 @@ const BookingDetails = () => {
                         key={item}
                         alt="imagereview"
                         style={{ height: 30, width: 30, cursor: "pointer" }}
+                        onClick={() => handleReviewOpen(item)}
                       />
                     ))
                   : null}
@@ -1561,7 +1571,8 @@ const BookingDetails = () => {
                       fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
                     }}
                   >
-                    {users?.find((user) => user._id === agent?._id)?.name}
+                    {agent?.name}
+                    {/* {users?.find((user) => user._id === agent?._id)?.name} */}
                   </Grid>
                   <Grid
                     item

@@ -16,13 +16,14 @@ import { API_AXIOS } from "../../http/interceptor";
 import { getMeetings } from "../../store/reducers/meeting";
 import { toast } from "react-toastify";
 import Apis from "../../utils/apis";
-import { meetingStatus, userTypes } from "../../utils/menuItems";
+import { isAdmin, meetingStatus, userTypes } from "../../utils/menuItems";
 import {
   meetingsApi,
   useGetMeetingsDataQuery,
 } from "../../store/services/meetings";
 import ServerTable from "../../components/ServerTable";
 import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
+import DownloadExcel from "../../components/DownloadExcel";
 
 const MeetingList = () => {
   const dispatch = useDispatch();
@@ -47,13 +48,13 @@ const MeetingList = () => {
   });
 
   const checkQuery = type === "meeting";
-
-  const { data, isFetching } = useGetMeetingsDataQuery({
+  let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
     ...(checkQuery && query),
-  });
+  };
+  const { data, isFetching } = useGetMeetingsDataQuery(params);
 
   useEffect(() => {
     const debounceTime = setTimeout(() => {
@@ -244,20 +245,20 @@ const MeetingList = () => {
     },
   ];
 
-  const advanceSearchMeeting = useMemo(() => {
-    if (exist === true && type === "meeting") {
-      return advanceSearch;
-    } else {
-      return meetings;
-    }
-  }, [advanceSearch, meetings, exist, type]);
+  // const advanceSearchMeeting = useMemo(() => {
+  //   if (exist === true && type === "meeting") {
+  //     return advanceSearch;
+  //   } else {
+  //     return meetings;
+  //   }
+  // }, [advanceSearch, meetings, exist, type]);
 
   return (
     <>
       <Header />
 
       <ServerTable
-        title={`All Leads`}
+        title={`All Meetings`}
         columns={
           auth?.role === "sup_admin" ||
           auth?.role === "sub_admin" ||
@@ -282,6 +283,13 @@ const MeetingList = () => {
         loading={isFetching}
         customButtons={
           <>
+            {isAdmin.includes(auth?.role) && (
+              <DownloadExcel
+                api={Apis.meeting}
+                params={params}
+                module={"Meetings"}
+              />
+            )}
             {auth?.role === "sup_admin" && (
               <IconButton color="custom" onClick={handleOpen}>
                 <Delete />
