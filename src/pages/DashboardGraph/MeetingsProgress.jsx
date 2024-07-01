@@ -11,10 +11,22 @@ let radius = 50;
 const diameter = radius * 2;
 let strokeWidth = 7;
 
+const colors = {
+  conducted: "#1DC624",
+  schedule: "#3A82EF",
+  reschedule: "#FF495F",
+};
+
 const meeting = [
   { value: "weekly", label: "Weekly" },
   { value: "monthly", label: "Monthly" },
   { value: "yearly", label: "Yearly" },
+];
+
+const defaultData = [
+  { status: "conducted", percentage: 0 },
+  { status: "schedule", percentage: 0 },
+  { status: "reschedule", percentage: 0 },
 ];
 
 const MeetingsProgress = () => {
@@ -23,85 +35,11 @@ const MeetingsProgress = () => {
   const [conductedPercentage, setConductedPercentage] = useState(0);
   const [reScheduledPercentage, setReScheduledPercentage] = useState(0);
   const { data } = useGetDashboardMeetingQuery();
-  console.log(data);
-  const { meetings } = useSelector((state) => state.meetings);
 
   const handleSelectChange = (event) => {
     setSelectedValue(event.target.value);
     // meetingCalculate(event.target.value);
   };
-
-  const meetingCalculate = useCallback(
-    (type) => {
-      const date = dayjs(Date.now());
-      const totalMeetings = meetings?.filter((meet) => {
-        if (
-          type === "weekly" &&
-          date.diff(dayjs(meet.scheduleDate), "week") === 0
-        ) {
-          return meet;
-        }
-        if (
-          type === "monthly" &&
-          date.diff(dayjs(meet.scheduleDate), "month") === 0
-        ) {
-          return meet;
-        }
-        if (
-          type === "yearly" &&
-          date.diff(dayjs(meet.scheduleDate), "year") === 0
-        ) {
-          return meet;
-        }
-        return false;
-      });
-
-      const scheduled = totalMeetings?.filter(
-        (meet) =>
-          meet?.meetings?.length > 0 &&
-          meet?.meetings[meet?.meetings?.length - 1]?.status === "schedule"
-      );
-      const schedulePerc = (
-        (scheduled?.length / totalMeetings?.length) *
-        100
-      )?.toFixed(2);
-
-      const conducted = totalMeetings.filter(
-        (meet) =>
-          meet?.meetings?.length > 0 &&
-          meet?.meetings[meet?.meetings?.length - 1]?.status === "conducted"
-      );
-      const conductedPerc = (
-        (conducted?.length / totalMeetings?.length) *
-        100
-      )?.toFixed(2);
-
-      const reschedule = totalMeetings.filter(
-        (meet) =>
-          meet?.meetings?.length > 0 &&
-          meet?.meetings[meet?.meetings?.length - 1]?.status === "reschedule"
-      );
-      const reschedulePerc = (
-        (reschedule?.length / totalMeetings?.length) *
-        100
-      )?.toFixed(2);
-
-      setScheduledPercentage(
-        isNaN(schedulePerc) ? 0 : parseFloat(schedulePerc)
-      );
-      setConductedPercentage(
-        isNaN(conductedPerc) ? 0 : parseFloat(conductedPerc)
-      );
-      setReScheduledPercentage(
-        isNaN(reschedulePerc) ? 0 : parseFloat(reschedulePerc)
-      );
-    },
-    [meetings]
-  );
-
-  useEffect(() => {
-    meetingCalculate(selectedValue);
-  }, [meetingCalculate, selectedValue]);
 
   return (
     <>
@@ -146,48 +84,89 @@ const MeetingsProgress = () => {
             justifyContent: "space-between",
           }}
         >
-          {data &&
-            data[selectedValue]?.data?.map((item) => (
-              <Box key={item.status}>
-                <Box position="relative" display="inline-flex">
-                  <CircularProgress
-                    variant="determinate"
-                    value={parseFloat(item.percentage) || 0}
-                    thickness={strokeWidth}
-                    size={diameter}
-                    style={{ color: "#3A82EF" }}
-                  />
-                  <Box
-                    top={0}
-                    left={0}
-                    bottom={0}
-                    right={0}
-                    position="absolute"
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="center"
-                  >
-                    <div
-                      style={{
-                        fontWeight: "600",
-                        fontSize: { xs: "15px", sm: "20.18px" },
-                      }}
-                    >{`${item.percentage || 0}%`}</div>
+          {data && data[selectedValue]?.data?.length > 0
+            ? data[selectedValue]?.data?.map((item) => (
+                <Box key={item.status}>
+                  <Box position="relative" display="inline-flex">
+                    <CircularProgress
+                      variant="determinate"
+                      value={parseFloat(item.percentage) || 0}
+                      thickness={strokeWidth}
+                      size={diameter}
+                      style={{ color: colors[item.status] }}
+                    />
+                    <Box
+                      top={0}
+                      left={0}
+                      bottom={0}
+                      right={0}
+                      position="absolute"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                    >
+                      <div
+                        style={{
+                          fontWeight: "600",
+                          fontSize: { xs: "15px", sm: "20.18px" },
+                        }}
+                      >{`${item.percentage || 0}%`}</div>
+                    </Box>
                   </Box>
+                  <Typography
+                    sx={{
+                      textAlign: "center",
+                      fontSize: { xs: "13px", sm: "20.18px" },
+                      fontWeight: "600",
+                      color: "#000000",
+                      lineHeight: "23.65px",
+                    }}
+                  >
+                    {meetingStatus[item.status]?.replace("Meeting", "")}
+                  </Typography>
                 </Box>
-                <Typography
-                  sx={{
-                    textAlign: "center",
-                    fontSize: { xs: "13px", sm: "20.18px" },
-                    fontWeight: "600",
-                    color: "#000000",
-                    lineHeight: "23.65px",
-                  }}
-                >
-                  {meetingStatus[item.status]?.replace("Meeting", "")}
-                </Typography>
-              </Box>
-            ))}
+              ))
+            : defaultData?.map((item) => (
+                <Box key={item.status}>
+                  <Box position="relative" display="inline-flex">
+                    <CircularProgress
+                      variant="determinate"
+                      value={parseFloat(item.percentage) || 0}
+                      thickness={strokeWidth}
+                      size={diameter}
+                      style={{ color: "#3A82EF" }}
+                    />
+                    <Box
+                      top={0}
+                      left={0}
+                      bottom={0}
+                      right={0}
+                      position="absolute"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                    >
+                      <div
+                        style={{
+                          fontWeight: "600",
+                          fontSize: { xs: "15px", sm: "20.18px" },
+                        }}
+                      >{`${item.percentage || 0}%`}</div>
+                    </Box>
+                  </Box>
+                  <Typography
+                    sx={{
+                      textAlign: "center",
+                      fontSize: { xs: "13px", sm: "20.18px" },
+                      fontWeight: "600",
+                      color: "#000000",
+                      lineHeight: "23.65px",
+                    }}
+                  >
+                    {meetingStatus[item.status]?.replace("Meeting", "")}
+                  </Typography>
+                </Box>
+              ))}
           {/* <Box>
             <Box position="relative" display="inline-flex">
               <CircularProgress
