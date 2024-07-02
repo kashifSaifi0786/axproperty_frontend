@@ -11,7 +11,12 @@ import { useSelector } from "react-redux";
 import { API_AXIOS } from "../../../http/interceptor";
 import { useParams } from "react-router-dom";
 import Apis from "../../../utils/apis";
-import { HrmsStatusObj, isAdmin, userTypes } from "../../../utils/menuItems";
+import {
+  HrmsStatusObj,
+  isAdmin,
+  isAdminSrmanager,
+  userTypes,
+} from "../../../utils/menuItems";
 import { formatDate } from "../../../utils/commonMethods";
 import { formatTime } from "../../../utils/commonMethods";
 import AttUpdateStatus from "../../../components/HrManagements/AttUpdateStatus";
@@ -184,7 +189,7 @@ const AttendenceDetails = () => {
           <Grid item xs={7} sm={6} md={8}>
             <DetailsSubTitleName name={attendaceDetails?.remarks || "NA"} />
           </Grid>
-          {issueDetails?.oldStatus && (
+          {isAdminSrmanager.includes(auth?.role) && issueDetails?.oldStatus && (
             <>
               <Grid item xs={5} sm={6} md={4}>
                 <DetailsSubTitle title={"Old Status"} />
@@ -196,7 +201,7 @@ const AttendenceDetails = () => {
               </Grid>
             </>
           )}
-          {issueDetails?.name && (
+          {isAdminSrmanager.includes(auth?.role) && issueDetails?.name && (
             <>
               <Grid item xs={5} sm={6} md={4}>
                 <DetailsSubTitle title={"Status Updating User"} />

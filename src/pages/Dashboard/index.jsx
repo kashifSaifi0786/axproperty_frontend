@@ -1,5 +1,5 @@
 import { Grid } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Card from "../../components/Dashboard/Card";
 import BasicTable from "../../components/BasicTable";
 import { formatDate } from "../../utils/commonMethods";
@@ -89,24 +89,49 @@ const Dashboard = () => {
     page: 0,
     pageSize: 20,
   });
-  const { data: meetingsData } = useGetMeetingsDataQuery({
-    page: parseInt(meetingPaginationModel.page) + 1 || 1,
-    limit: meetingPaginationModel.pageSize,
-    // search,
-  });
+  const [leadSearch, setLeadSearch] = useState("");
+  const [leadSearchValue, setLeadSearchValue] = useState("");
+  const [meetSearch, setMeetSearch] = useState("");
+  const [meetSearchValue, setMeetSearchValue] = useState("");
+  const { data: meetingsData, isFetching: meetingFetch } =
+    useGetMeetingsDataQuery({
+      page: parseInt(meetingPaginationModel.page) + 1 || 1,
+      limit: meetingPaginationModel.pageSize,
+      search: meetSearch,
+    });
 
   const { data: leadsData, isFetching } = useGetLeadsDataQuery({
     page: parseInt(leadPaginationModel.page) + 1 || 1,
     limit: leadPaginationModel.pageSize,
     pagination: true,
-    search: "",
+    search: leadSearch,
     type: "lead",
   });
+
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setLeadSearch(leadSearchValue);
+      // setSearchParams({ page: 0 });
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [leadSearchValue]);
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setMeetSearch(meetSearchValue);
+      // setSearchParams({ page: 0 });
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [meetSearchValue]);
 
   const leads = [...(leadsData?.data || [])];
   const meetings = [...(meetingsData?.data || [])];
 
-  console.log(meetings);
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
       <Grid
@@ -174,7 +199,10 @@ const Dashboard = () => {
           setPaginationModel={(newModel) => {
             setLeadPaginationModel(newModel);
           }}
-          // onSearchChange={(v) => setSearchValue(v)}
+          onSearchChange={(v) => {
+            setLeadSearchValue(v);
+            setLeadPaginationModel((model) => ({ ...model, page: 0 }));
+          }}
           loading={isFetching}
         />
       </Grid>
@@ -190,7 +218,11 @@ const Dashboard = () => {
           setPaginationModel={(newModel) => {
             setMeetingPaginationModel(newModel);
           }}
-          // onSearchChange={(v) => setSearchValue(v)}
+          onSearchChange={(v) => {
+            setMeetSearchValue(v);
+            setMeetingPaginationModel((model) => ({ ...model, page: 0 }));
+          }}
+          loading={meetingFetch}
         />
       </Grid>
     </Grid>
