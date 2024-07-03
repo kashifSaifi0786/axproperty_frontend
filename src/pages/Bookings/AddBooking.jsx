@@ -26,6 +26,17 @@ import { API_AXIOS_MULTIPART } from "../../http/interceptor";
 import { getBookigs } from "../../store/reducers/booking";
 import { BookingSchema } from "../../utils/validation";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+import { useGetMeetsDataQuery } from "../../store/services/meetingsForBooking";
+import CustomAutocomplete from "../../components/CustomAutoCom";
+import { bookingsApi } from "../../store/services/booking";
+import {
+  calculateBookingPercentage,
+  calculateBookingValues,
+  calculateNetCommission,
+} from "../../utils/commonMethods";
+import { useGetMeetingDetailsByIdQuery } from "../../store/services/meetingDetail";
+import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
+import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
 
 const BORDER_COLOR = "#FFC857";
 
@@ -37,22 +48,36 @@ const AddBooking = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
   const { users } = useSelector((state) => state.users);
-  const { meetings } = useSelector((state) => state.meetings);
-  const { bookings } = useSelector((state) => state.bookings);
+  // const { meetings } = useSelector((state) => state.meetings);
+  // const { bookings } = useSelector((state) => state.bookings);
   const { developers } = useSelector((state) => state.developers);
   const [loading, setLoading] = useState(false);
   const [agentCounts, setAgentCounts] = useState([]);
-  //autocompelete
-  const [meetingVal, setMeetingVal] = useState(
-    type === "meeting"
-      ? meetings
-          ?.filter((meet) => meet._id === id)
-          ?.map((meet) => ({
-            id: meet._id,
-            label: `${meet.lead?.clientName}(${meet.clientAddress})`,
-          }))[0] || null
-      : null
+  const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
+
+  const [meetings, setMeetings] = useState([]);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const { data, isFetching } = useGetMeetsDataQuery({
+    page,
+    search,
+  });
+  const { data: meeting } = useGetMeetingDetailsByIdQuery(
+    type === "meeting" && id ? id : undefined,
+    {
+      skip: type !== "meeting" || !id,
+    }
   );
+
+  const { data: booking, refetch } = useGetBookingDetailsByIdQuery(
+    type === "booking" && id ? id : undefined,
+    {
+      skip: type !== "booking" || !id,
+    }
+  );
+
+  //autocompelete
+  const [meetingVal, setMeetingVal] = useState({});
   const [inputValue, setInputValue] = React.useState("");
   //files
   const [passport, setPassport] = useState([]);
@@ -102,6 +127,85 @@ const AddBooking = () => {
   //multi images start
   const [imageFields, setImageFields] = useState([{ images: [] }]);
   const [otherDocs, setOtherDocs] = useState([{ images: [] }]);
+
+  useEffect(() => {
+    if (data?.data?.length > 0) {
+      let arr = [...data.data];
+      arr = arr.map((meet) => ({
+        ...meet,
+        _id: meet._id,
+        label: `${meet.lead?.clientName} (${meet.clientAddress})`,
+      }));
+
+      setMeetings((prev) => [...prev, ...arr]);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (meeting) {
+      let meet = {
+        ...meeting,
+        label: `${meeting.lead?.clientName} (${meeting.clientAddress})`,
+      };
+      setMeetingVal(meet);
+    }
+  }, [meeting]);
+
+  useEffect(() => {
+    if (booking) {
+      const { meeting, ...rest } = booking;
+      let meet = meeting || {};
+      setMeetingVal({
+        ...meet,
+        label: `${booking?.lead?.clientName} (${meet.clientAddress})`,
+      });
+
+      let paymentProofInitialValue = rest.paymentProofArr?.map((item) => ({
+        images: [],
+      }));
+      let otherDocsInitialValue = rest.otherDocs?.map((item) => ({
+        images: [],
+      }));
+      setImageFields(paymentProofInitialValue);
+      setOtherDocs(otherDocsInitialValue);
+      setValues({
+        ...rest,
+        meeting: meeting?._id,
+        date: dayjs(rest.date),
+        dateOfBirth: dayjs(rest.dateOfBirth),
+
+        agents: booking.agents?.map((ag) => ({
+          _id: ag._id,
+          commission: ag.commission,
+          commissionPerc: calculateBookingPercentage(
+            ag.commission,
+            booking.commission
+          ),
+          // commissionPerc: (ag.commission / booking.commission) * 100,
+        })),
+      });
+      setAgentCounts(booking.agents?.map((ag, index) => index + 1));
+    }
+  }, [booking]);
+
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setPage(1);
+      setSearch(inputValue);
+      if (meetings.length > 0) {
+        setMeetings([]);
+      }
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [inputValue]);
+
+  const onLoadMore = () => {
+    setPage((page) => page + 1);
+  };
+
   const handleImageChange = (index, e, fields, setFields) => {
     const newImageFields = [...fields];
     newImageFields[index].images = [...Array.from(e.target.files)];
@@ -116,57 +220,57 @@ const AddBooking = () => {
 
   //multi images end
 
-  const modifiedMeetings = useMemo(() => {
-    // if (auth?.role === "sup_admin") {
-    return meetings.map((meet) => ({
-      id: meet._id,
-      label: `${meet.lead?.clientName}(${meet.clientAddress})`,
-    }));
-    // }
-    // return (
-    //   meetings
-    //      .filter((meet) => meet.createdBy?._id === auth?._id)
-    //     .map((meet) => ({
-    //       id: meet._id,
-    //       label: `${meet.lead?.clientName}(${meet.clientAddress})`,
-    //     }))
-    // );
-  }, [meetings]);
+  // const modifiedMeetings = useMemo(() => {
+  //   // if (auth?.role === "sup_admin") {
+  //   return meetings.map((meet) => ({
+  //     id: meet._id,
+  //     label: `${meet.lead?.clientName}(${meet.clientAddress})`,
+  //   }));
+  //   // }
+  //   // return (
+  //   //   meetings
+  //   //      .filter((meet) => meet.createdBy?._id === auth?._id)
+  //   //     .map((meet) => ({
+  //   //       id: meet._id,
+  //   //       label: `${meet.lead?.clientName}(${meet.clientAddress})`,
+  //   //     }))
+  //   // );
+  // }, [meetings]);
 
-  useEffect(() => {
-    if (type === "booking" && id) {
-      const booking = bookings.find((book) => book._id === id);
-      if (booking) {
-        const { meeting, ...rest } = booking;
-        const filteredMeeting = modifiedMeetings.find(
-          (meet) => meet.id === meeting?._id
-        );
-        // console.log
-        let paymentProofInitialValue = rest.paymentProofArr?.map((item) => ({
-          images: [],
-        }));
-        let otherDocsInitialValue = rest.otherDocs?.map((item) => ({
-          images: [],
-        }));
-        setImageFields(paymentProofInitialValue);
-        setOtherDocs(otherDocsInitialValue);
-        setMeetingVal(filteredMeeting);
-        setValues({
-          ...rest,
-          meeting: meeting?._id,
-          date: dayjs(rest.date),
-          dateOfBirth: dayjs(rest.dateOfBirth),
+  // useEffect(() => {
+  //   if (type === "booking" && id) {
+  //     const booking = bookings.find((book) => book._id === id);
+  //     if (booking) {
+  //       const { meeting, ...rest } = booking;
+  //       const filteredMeeting = modifiedMeetings.find(
+  //         (meet) => meet.id === meeting?._id
+  //       );
+  //       // console.log
+  //       let paymentProofInitialValue = rest.paymentProofArr?.map((item) => ({
+  //         images: [],
+  //       }));
+  //       let otherDocsInitialValue = rest.otherDocs?.map((item) => ({
+  //         images: [],
+  //       }));
+  //       setImageFields(paymentProofInitialValue);
+  //       setOtherDocs(otherDocsInitialValue);
+  //       setMeetingVal(filteredMeeting);
+  //       setValues({
+  //         ...rest,
+  //         meeting: meeting?._id,
+  //         date: dayjs(rest.date),
+  //         dateOfBirth: dayjs(rest.dateOfBirth),
 
-          agents: booking.agents?.map((ag) => ({
-            _id: ag._id,
-            commission: ag.commission,
-            commissionPerc: (ag.commission / booking.commission) * 100,
-          })),
-        });
-        setAgentCounts(booking.agents?.map((ag, index) => index + 1));
-      }
-    }
-  }, [type, id, bookings, modifiedMeetings]);
+  //         agents: booking.agents?.map((ag) => ({
+  //           _id: ag._id,
+  //           commission: ag.commission,
+  //           commissionPerc: (ag.commission / booking.commission) * 100,
+  //         })),
+  //       });
+  //       setAgentCounts(booking.agents?.map((ag, index) => index + 1));
+  //     }
+  //   }
+  // }, [type, id, bookings, modifiedMeetings]);
 
   const filterUsers = (value) => {
     return users?.map((user) => ({ value: user._id, label: user.name }));
@@ -264,6 +368,7 @@ const AddBooking = () => {
                   formData
                 );
                 toast.success(data);
+                refetch();
               } else {
                 const { data } = await API_AXIOS_MULTIPART.post(
                   Apis.booking,
@@ -271,7 +376,9 @@ const AddBooking = () => {
                 );
                 toast.success(data);
               }
-              dispatch(getBookigs());
+              dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
+              dashBookRefetch();
+
               navigate("/bookings");
             } catch (err) {
               toast.error(err.response.data || "Something went wrong");
@@ -347,7 +454,23 @@ const AddBooking = () => {
                   </Box>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  <Autocomplete
+                  <CustomAutocomplete
+                    options={meetings || []}
+                    label={"label"}
+                    value={meetingVal}
+                    // secondaryLabel={}
+                    title={"Meeting"}
+                    keyValue={"_id"}
+                    onSearchChange={setInputValue}
+                    onOptionSelect={(newValue) => {
+                      setMeetingVal(newValue);
+                      setFieldValue("meeting", newValue?._id || "");
+                    }}
+                    onLoadMore={onLoadMore}
+                    isFetching={isFetching}
+                    hasNextPage={data?.pagination?.hasNext}
+                  />
+                  {/* <Autocomplete
                     value={meetingVal}
                     onChange={(event, newValue) => {
                       setMeetingVal(newValue);
@@ -380,7 +503,7 @@ const AddBooking = () => {
                     renderInput={(params) => (
                       <TextField {...params} label="Meeting" />
                     )}
-                  />
+                  /> */}
                   {errors.meeting && touched.meeting ? (
                     <Box sx={{ color: "red" }}>{errors.meeting}</Box>
                   ) : null}
@@ -512,12 +635,11 @@ const AddBooking = () => {
                   <TextField
                     value={values.clientLoyalty}
                     onChange={(e) => {
-                      setFieldValue(
-                        "clientLoyaltyPerc",
-                        !e.target.value
-                          ? 0
-                          : (e.target.value / values.total) * 100
+                      let clientLoyaltyPerc = calculateBookingPercentage(
+                        e.target.value,
+                        values.total
                       );
+                      setFieldValue("clientLoyaltyPerc", clientLoyaltyPerc);
                       handleChange(e);
                     }}
                     onBlur={handleBlur}
@@ -536,12 +658,11 @@ const AddBooking = () => {
                   <TextField
                     value={values.clientLoyaltyPerc}
                     onChange={(e) => {
-                      setFieldValue(
-                        "clientLoyalty",
-                        !e.target.value === 0
-                          ? 0
-                          : (e.target.value / 100) * values.total
+                      let clientLoyalty = calculateBookingValues(
+                        e.target.value,
+                        values.total
                       );
+                      setFieldValue("clientLoyalty", clientLoyalty);
                       handleChange(e);
                     }}
                     onBlur={handleBlur}
@@ -560,12 +681,11 @@ const AddBooking = () => {
                   <TextField
                     value={values.brokerReferral}
                     onChange={(e) => {
-                      setFieldValue(
-                        "brokerReferralPerc",
-                        !e.target.value
-                          ? 0
-                          : (e.target.value / values.total) * 100
+                      let brokerReferralPerc = calculateBookingPercentage(
+                        e.target.value,
+                        values.total
                       );
+                      setFieldValue("brokerReferralPerc", brokerReferralPerc);
                       handleChange(e);
                     }}
                     onBlur={handleBlur}
@@ -584,12 +704,11 @@ const AddBooking = () => {
                   <TextField
                     value={values.brokerReferralPerc}
                     onChange={(e) => {
-                      setFieldValue(
-                        "brokerReferral",
-                        !e.target.value === 0
-                          ? 0
-                          : (e.target.value / 100) * values.total
+                      let brokerReferral = calculateBookingValues(
+                        e.target.value,
+                        values.total
                       );
+                      setFieldValue("brokerReferral", brokerReferral);
                       handleChange(e);
                     }}
                     onBlur={handleBlur}
@@ -608,12 +727,11 @@ const AddBooking = () => {
                   <TextField
                     value={values.commission}
                     onChange={(e) => {
-                      setFieldValue(
-                        "commissionPerc",
-                        !e.target.value
-                          ? 0
-                          : (e.target.value / values.total) * 100
+                      let commissionPerc = calculateBookingPercentage(
+                        e.target.value,
+                        values.total
                       );
+                      setFieldValue("commissionPerc", commissionPerc);
                       handleChange(e);
                     }}
                     onBlur={handleBlur}
@@ -628,12 +746,11 @@ const AddBooking = () => {
                   <TextField
                     value={values.commissionPerc}
                     onChange={(e) => {
-                      setFieldValue(
-                        "commission",
-                        !e.target.value === 0
-                          ? 0
-                          : (e.target.value / 100) * values.total
+                      let commission = calculateBookingValues(
+                        e.target.value,
+                        values.total
                       );
+                      setFieldValue("commission", commission);
                       handleChange(e);
                     }}
                     onBlur={handleBlur}
@@ -687,13 +804,19 @@ const AddBooking = () => {
                     ) : null}
                   </Grid>
                 )}
+
                 {values.clientLoyalty >= 0 && values.commission >= 0 && (
                   <Grid item xs={12} sm={6} md={4}>
                     <TextField
                       label="Net Commission"
                       value={
-                        values.commission -
-                        (values.clientLoyalty + values.brokerReferral)
+                        calculateNetCommission(
+                          values.commission,
+                          values.clientLoyalty,
+                          values.brokerReferral
+                        )
+                        // values.commission -
+                        // (values.clientLoyalty + values.brokerReferral)
                       }
                       onBlur={handleBlur}
                       fullWidth
@@ -1141,11 +1264,13 @@ const AddBooking = () => {
                           <TextField
                             value={values.agents[index]?.commission}
                             onChange={(e) => {
+                              let commissionPerc = calculateBookingPercentage(
+                                e.target.value,
+                                values.commission
+                              );
                               setFieldValue(
                                 `agents[${index}].commissionPerc`,
-                                !e.target.value
-                                  ? 0
-                                  : (e.target.value / values.commission) * 100
+                                !commissionPerc
                               );
                               setFieldValue(e.target.name, e.target.value);
                             }}
@@ -1166,11 +1291,13 @@ const AddBooking = () => {
                           <TextField
                             value={values.agents[index]?.commissionPerc}
                             onChange={(e) => {
+                              let commission = calculateBookingValues(
+                                e.target.value,
+                                values.commission
+                              );
                               setFieldValue(
                                 `agents[${index}].commission`,
-                                !e.target.value === 0
-                                  ? 0
-                                  : (e.target.value / 100) * values.commission
+                                commission
                               );
                               setFieldValue(e.target.name, e.target.value);
                             }}

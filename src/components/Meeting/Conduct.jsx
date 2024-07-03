@@ -5,17 +5,18 @@ import LoadButton from "../LoadButton";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { getMeetings } from "../../store/reducers/meeting";
+import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { getAdvanceSearch } from "../../store/reducers/queryData";
 import { getAddressFromCoordinates } from "../../utils/commonMethods";
+import { meetingsApi } from "../../store/services/meetings";
+import { meetingDetailsApi } from "../../store/services/meetingDetail";
+import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
 
 const Conduct = ({ id, followUpId, token, handleClose }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { refetch: dashMeetRefetch } = useGetDashboardMeetingQuery();
   const [remarks, setRemarks] = useState("");
-  const { type, exist, query } = useSelector((state) => state.query);
   const [loading, setLoading] = useState(false);
   const [conductCoordinates, setconductCoordinates] = useState({});
   const [err, setErr] = useState("");
@@ -68,17 +69,11 @@ const Conduct = ({ id, followUpId, token, handleClose }) => {
         values
       );
 
-      if (exist && type === "meeting") {
-        dispatch(
-          getAdvanceSearch({
-            apiEndpoint: Apis.filterMeetings,
-            values: query,
-          })
-        );
-      }
+      dispatch(meetingsApi.util.invalidateTags(["Meetings"]));
+      dispatch(meetingDetailsApi.util.invalidateTags(["MeetingDetail"]));
+      dashMeetRefetch();
 
       navigate("/meetings");
-      dispatch(getMeetings());
       toast.success(data);
     } catch (err) {
       toast.error(err.response.data);

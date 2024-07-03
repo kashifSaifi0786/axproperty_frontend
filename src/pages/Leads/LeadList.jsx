@@ -14,11 +14,10 @@ import BasicTable from "../../components/BasicTable";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../components/Lead/Header";
 import { Assignment, Delete, MoreVert } from "@mui/icons-material";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import BasicSelect from "../../components/BasicSelect";
 import BasicDialog from "../../components/BasicDialog";
 import { API_AXIOS } from "../../http/interceptor";
-import { getLeads } from "../../store/reducers/lead";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
@@ -29,8 +28,12 @@ import {
   filterArr,
   formatDate,
   formatTime,
+  updateSearchParams,
 } from "../../utils/commonMethods";
-import { getAdvanceSearch } from "../../store/reducers/queryData";
+import ServerTable from "../../components/ServerTable";
+import { leadsApi, useGetLeadsDataQuery } from "../../store/services/leads";
+import { useGetAssignUsersQuery } from "../../store/services/assigningUsers";
+import DownloadExcel from "../../components/DownloadExcel";
 
 // const socket = io("http://localhost:5000/");
 
@@ -48,9 +51,54 @@ const LeadList = () => {
   );
   const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [search, setSearch] = useState("");
+  const [searchValue, setSearchValue] = useState("");
+  const [paginationModel, setPaginationModel] = useState({
+    page: searchParams.get("page") || 0,
+    pageSize: 20,
+  });
+  const checkQuery = type === "lead";
+
+  let params = {
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+    type: leadType,
+    ...(checkQuery && query),
+    // type: "calling_data",
+    // status: searchParams.get("status") || "",
+    // srManager: searchParams.get("srManager") || "",
+    // manager: searchParams.get("manager") || "",
+    // assistantManager: searchParams.get("assistantManager") || "",
+    // teamLead: searchParams.get("teamLead") || "",
+    // agent: searchParams.get("agent") || "",
+    // startDate: searchParams.get("startDate") || "",
+    // endDate: searchParams.get("endDate") || "",
+  };
+  const { data, isFetching } = useGetLeadsDataQuery(params);
+
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
   const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
   const adminToManager = isAdminSrManager || auth?.role === "manager";
+
+  useEffect(() => {
+    setPaginationModel((model) => ({
+      ...model,
+      page: searchParams.get("page"),
+    }));
+  }, [searchParams.get("page")]);
+
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setSearch(searchValue);
+      // setSearchParams({ page: 0 });
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [searchValue]);
 
   const handleClickOpen = (lead) => {
     if (rowSelectionModel.length === 0) {
@@ -81,12 +129,8 @@ const LeadList = () => {
         rowSelectionModel
       );
       setRowSelectionModel([]);
-      if (exist && type === "lead") {
-        dispatch(
-          getAdvanceSearch({ apiEndpoint: Apis.filterLeads, values: query })
-        );
-      }
-      dispatch(getLeads());
+
+      dispatch(leadsApi.util.invalidateTags(["Leads"]));
       toast.success(data);
       setOpenDelete(false);
     } catch (err) {
@@ -198,7 +242,6 @@ const LeadList = () => {
       minWidth: 80,
       flex: 1,
     },
-    
   ];
 
   const exportColumns = [
@@ -244,15 +287,6 @@ const LeadList = () => {
     },
   ];
 
-  const advanceSearchLeads = useMemo(() => {
-    if (exist === true && type === "lead") {
-      return filterArr(advanceSearch, "type", leadType);
-    } else {
-      return filterArr(leads, "type", leadType);
-    }
-  }, [advanceSearch, leads, exist, type, leadType]);
-
-
   return (
     <Box>
       <Header leadType={leadType} setLeadType={setLeadType} />
@@ -263,24 +297,34 @@ const LeadList = () => {
           justifyContent: "end",
           px: 2,
         }}
-      >
-        {/* {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-          <IconButton color="custom" onClick={() => setOpenDelete(true)}>
-            <Delete />
-          </IconButton>
-        )}
-        <IconButton sx={{ ml: 1 }} color="custom" onClick={handleClickOpen}>
-          <Assignment />
-        </IconButton> */}
-      </Box>
+      ></Box>
 
-      <BasicTable
-        title={"All Leads"}
+      <ServerTable
+        title={`All Leads`}
         columns={isAdminSrManager ? exportColumns : columns}
-        rows={advanceSearchLeads}
+        rows={data?.data}
         getRowId={(row) => row._id}
+        rowCountState={data?.pagination?.totalItem}
+        paginationModel={paginationModel}
+        setPaginationModel={(newModel) => {
+          updateSearchParams(setSearchParams, { page: newModel?.page });
+          setPaginationModel(newModel);
+        }}
+        onRowSelectionModelChange={(newRowSelectionModel) => {
+          setRowSelectionModel(newRowSelectionModel);
+        }}
+        rowSelectionModel={rowSelectionModel}
+        onSearchChange={(v) => setSearchValue(v)}
+        loading={isFetching}
         customButtons={
           <>
+            {isAdmin && (
+              <DownloadExcel
+                api={Apis.leads}
+                params={params}
+                module={"Leads"}
+              />
+            )}
             {isAdmin && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
@@ -297,10 +341,6 @@ const LeadList = () => {
             )}
           </>
         }
-        onRowSelectionModelChange={(newRowSelectionModel) => {
-          setRowSelectionModel(newRowSelectionModel);
-        }}
-        rowSelectionModel={rowSelectionModel}
         sx={{
           "& .new": {
             backgroundColor: "#b9d5ff91",
@@ -319,6 +359,7 @@ const LeadList = () => {
           }
         }}
       />
+
       <ConfirmDialog
         open={openDelete}
         title={`Are you sure, you want to delete`}
@@ -375,131 +416,25 @@ const More = (params) => {
 
 const AssignForm = ({ leads, handleClose }) => {
   const dispatch = useDispatch();
-  const { exist, type, query } = useSelector((state) => state.query);
   const { users } = useSelector((state) => state.users);
-  const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
   const [srManager, setSrManager] = useState("");
   const [value, setValue] = React.useState("");
   const [inputValue, setInputValue] = React.useState("");
+  const { data } = useGetAssignUsersQuery(srManager);
 
   const handleChange = (e) => {
-    console.log(e.target.value);
     setSrManager(e.target.value);
   };
 
-  const filterUsersAuto = useCallback(
-    (value, type) => {
-      if (auth?.role === "sup_admin" || auth?.role === "sub_admin") {
-        let ids = [];
-        const filteredTeam = teams?.filter(
-          (team) => team.srManager?._id === srManager
-        );
-        filteredTeam?.forEach((team) => {
-          ids.push(team.manager?._id);
-          ids.push(team.teamLead?._id);
-          ids.push(team.assistantManager?._id);
-
-          team.agents?.forEach((agent) => ids.push(agent?._id));
-        });
-
-        return users
-          ?.filter((user) => ids.includes(user._id))
-          .map((user) => ({
-            id: user?._id,
-            label: user?.name,
-            role: user?.role,
-          }));
-      } else {
-        // } else if (auth?.role === "sr_manager") {
-        let allUsers_Team = [];
-        teams?.forEach((team) => {
-          team.agents?.forEach((agent) => {
-            allUsers_Team.push({
-              _id: agent._id,
-              name: agent.name,
-              role: agent.role,
-            });
-          });
-
-          if (team?.srManager) {
-            allUsers_Team.push({
-              _id: team.srManager._id,
-              name: team.srManager.name,
-              role: team.srManager.role,
-            });
-          }
-
-          if (team?.assistantManager) {
-            allUsers_Team.push({
-              _id: team.assistantManager._id,
-              name: team.assistantManager.name,
-              role: team.assistantManager.role,
-            });
-          }
-
-          if (team?.teamLead) {
-            allUsers_Team.push({
-              _id: team.teamLead._id,
-              name: team.teamLead.name,
-              role: team.teamLead.role,
-            });
-          }
-
-          if (team?.manager && auth?._id !== team?.manager?._id) {
-            allUsers_Team.push({
-              _id: team.manager._id,
-              name: team.manager.name,
-              role: team.manager.role,
-            });
-          }
-        });
-        const filteredUsers = allUsers_Team
-          ?.filter((user) =>
-            type === "add"
-              ? user?.role === value
-              : user?.role !== value
-              ? { _id: user?._id, value: user?.name }
-              : null
-          )
-          .map((user) => ({
-            id: user?._id,
-            label: user?.name,
-            role: user?.role,
-          }));
-        return filteredUsers;
-      }
-    },
-
-    [users, auth, teams, srManager]
-  );
-  // const filterUsersAuto = (value, type) => {
-  //   return users
-  //     ?.filter((user) =>
-  //       type === "add"
-  //         ? user?.role === value
-  //         : user?.role !== value
-  //         ? { _id: user?._id, value: user?.name }
-  //         : null
-  //     )
-  //     .map((user) => ({ id: user?._id, label: user?.name, role: user?.role }));
-  // };
-
   const filterUsers = (value) => {
     return users
-      ?.filter((user) =>
-        user.role === value ? { _id: user._id, value: user.name } : null
-      )
+      ?.filter((user) => (user.role === value ? true : false))
       .map((user) => ({ value: user._id, label: user.name }));
   };
 
   const handleSubmit = async () => {
-    console.log({
-      srManager,
-      assign: value?.id || srManager,
-      data: leads,
-    });
     setLoading(true);
     try {
       const { data } = await API_AXIOS.put(Apis.leadAssignById, {
@@ -508,13 +443,7 @@ const AssignForm = ({ leads, handleClose }) => {
         leads,
       });
 
-      if (exist && type === "lead") {
-        dispatch(
-          getAdvanceSearch({ apiEndpoint: Apis.filterLeads, values: query })
-        );
-      }
-
-      dispatch(getLeads());
+      dispatch(leadsApi.util.invalidateTags(["Leads"]));
       toast.success("Leads Assigned successfully");
       handleClose();
     } catch (err) {
@@ -552,7 +481,7 @@ const AssignForm = ({ leads, handleClose }) => {
           setInputValue(newInputValue);
         }}
         id="controllable-states-demo"
-        options={filterUsersAuto("sr_manager") || []}
+        options={data?.data || []}
         renderOption={(props, option) => (
           <Box
             component="li"

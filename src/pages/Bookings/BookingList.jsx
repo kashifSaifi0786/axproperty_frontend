@@ -1,19 +1,23 @@
 import { Box, Button, IconButton, Menu, MenuItem } from "@mui/material";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Header from "../../components/Booking/Header";
 import BasicTable from "../../components/BasicTable";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { checkInTeam, formatDate, formatTime } from "../../utils/commonMethods";
+import {
+  checkInTeam,
+  formatDate,
+  formatTime,
+  updateSearchParams,
+} from "../../utils/commonMethods";
 import { useDispatch, useSelector } from "react-redux";
-import { Delete, Download, FileDownload, MoreVert } from "@mui/icons-material";
-import { Link } from "react-router-dom";
+import { Delete, MoreVert } from "@mui/icons-material";
+import { Link, useSearchParams } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
-import { getBookigs } from "../../store/reducers/booking";
 import { toast } from "react-toastify";
 import {
   bookingEntryStatusObj,
-  developers,
+  isAdmin,
   leadTypeObj,
   meetingStatus,
   paymentModeObj,
@@ -24,6 +28,13 @@ import {
 import BasicDialog from "../../components/BasicDialog";
 import UploadCaseFile from "../../components/Booking/UploadCaseFile";
 import * as XLSX from "xlsx";
+import {
+  bookingsApi,
+  useGetBookingDataQuery,
+} from "../../store/services/booking";
+import ServerTable from "../../components/ServerTable";
+import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
+import DownloadExcel from "../../components/DownloadExcel";
 
 // const developerObj = {};
 
@@ -33,23 +44,61 @@ import * as XLSX from "xlsx";
 
 const BookingsList = () => {
   const dispatch = useDispatch();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { auth } = useSelector((state) => state.auth);
-  const { bookings } = useSelector((state) => state.bookings);
+  // const { bookings } = useSelector((state) => state.bookings);
   const { developers } = useSelector((state) => state.developers);
-  const { leads } = useSelector((state) => state.leads);
-  const { teams } = useSelector((state) => state.teams);
+  // const { leads } = useSelector((state) => state.leads);
+  // const { teams } = useSelector((state) => state.teams);
   const { users } = useSelector((state) => state.users);
-  const { advanceSearch } = useSelector((state) => state.advanceSearch);
-  const { type, exist } = useSelector((state) => state.query);
+  // const { advanceSearch } = useSelector((state) => state.advanceSearch);
+  const { type, query } = useSelector((state) => state.query);
   const [openDelete, setOpenDelete] = useState(false);
   const [openUploadFile, setOpenUploadFile] = useState(false);
   const [bookingId, setBookingId] = useState("");
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
+  const [searchValue, setSearchValue] = useState("");
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
+  const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
+
+  const [paginationModel, setPaginationModel] = useState({
+    page: searchParams.get("page") || 0,
+    pageSize: 20,
+  });
+
+  const checkQuery = type === "booking";
+  let params = {
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+    ...(checkQuery && query),
+  };
+
+  const { data, isFetching } = useGetBookingDataQuery(params);
+
   const isSupSubadminSrMan =
     auth?.role === "sup_admin" ||
     auth?.role === "sub_admin" ||
     auth?.role === "sr_manager";
+
+  useEffect(() => {
+    setPaginationModel((model) => ({
+      ...model,
+      page: searchParams.get("page"),
+    }));
+  }, [searchParams.get("page")]);
+
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setSearch(searchValue);
+      // setSearchParams({ page: 0 });
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [searchValue]);
 
   const handleDelete = async () => {
     setLoading(true);
@@ -59,7 +108,8 @@ const BookingsList = () => {
         rowSelectionModel
       );
       setRowSelectionModel([]);
-      dispatch(getBookigs());
+      dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
+      dashBookRefetch();
       toast.success(data);
       setOpenDelete(false);
     } catch (err) {
@@ -68,6 +118,15 @@ const BookingsList = () => {
     setLoading(false);
   };
 
+  // const getData = async () => {
+  //   try {
+  //     const { data } = await API_AXIOS.get(Apis.booking, {
+  //       params: {
+  //         user: ["user1"],
+  //       },
+  //     });
+  //   } catch (error) {}
+  // };
   const developerObj = useMemo(() => {
     let obj = {};
     developers?.forEach((item) => (obj[item._id] = item.name));
@@ -166,6 +225,16 @@ const BookingsList = () => {
       minWidth: 80,
       flex: 1,
     },
+    {
+      field: "updatedAt",
+      headerName: "Last Update",
+      valueGetter: (params) =>
+        `${formatTime(params.row.updatedAt)} ${formatDate(
+          params.row.updatedAt
+        )}`,
+      minWidth: 170,
+      flex: 1,
+    },
   ];
 
   const exportColumns = [
@@ -174,8 +243,8 @@ const BookingsList = () => {
       field: "leadInfo",
       headerName: "Lead Information",
       valueGetter: (params) => {
-        const leadId = params.row?.meeting?.lead;
-        const lead = leads.filter((lead) => lead._id === leadId)[0] || {};
+        const lead = params.row.lead || {};
+
         let text = "";
         text += `Source: ${lead?.name}\n`;
         text += `Client Name: ${lead?.clientName}\n`;
@@ -270,7 +339,6 @@ const BookingsList = () => {
       headerName: "Created By",
       valueGetter: (params) => {
         const user = users.find((user) => user._id === params.row.createdBy);
-        console.log(user);
         return user ? `${user.name} (${userTypes[user.role]})` : "";
       },
       minWidth: 150,
@@ -292,104 +360,128 @@ const BookingsList = () => {
       minWidth: 150,
       flex: 1,
     },
-    {
-      field: "updatedAt",
-      headerName: "Last Update",
-      valueGetter: (params) =>
-        `${formatTime(params.row.updatedAt)} ${formatDate(
-          params.row.updatedAt
-        )}`,
-      minWidth: 170,
-      flex: 1,
-    },
   ];
 
-  const advanceSearchBooking = useMemo(() => {
-    if (exist === true && type === "booking") {
-      return advanceSearch;
-    } else {
-      return bookings;
-    }
-  }, [advanceSearch, bookings, exist, type]);
+  // const advanceSearchBooking = useMemo(() => {
+  //   if (exist === true && type === "booking") {
+  //     return advanceSearch;
+  //   } else {
+  //     return bookings;
+  //   }
+  // }, [advanceSearch, bookings, exist, type]);
 
-  const modifiedExportData = useMemo(() => {
-    let data = bookings?.map((item) => {
-      const createdBy = item.createdBy;
-      const team = checkInTeam(teams, { _id: createdBy });
-      const user = users?.find((user) => user._id === item.createdBy);
-      const lead = leads?.find((lead) => lead._id === item.lead) || {};
-      // let developerName =
-      //   developers?.find((dev) => dev._id === item?.developer)?.name || "N/A";
+  // const modifiedExportData = useMemo(() => {
+  //   let data = bookings?.map((item) => {
+  //     const createdBy = item.createdBy;
+  //     const team = checkInTeam(teams, { _id: createdBy });
+  //     const user = users?.find((user) => user._id === item.createdBy);
+  //     const lead = leads?.find((lead) => lead._id === item.lead) || {};
+  //     // let developerName =
+  //     //   developers?.find((dev) => dev._id === item?.developer)?.name || "N/A";
 
-      //calculating slab %, slab % after discount;
-      let clientLoyalty = item.clientLoyalty ?? 0;
-      let brokerReferral = item?.brokerReferral ?? 0;
-      let netRevenue = item.commission - clientLoyalty - brokerReferral;
-      let netRevenueAfterDis = (netRevenue / item.total) * 100;
+  //     //calculating slab %, slab % after discount;
+  //     let clientLoyalty = item.clientLoyalty ?? 0;
+  //     let brokerReferral = item?.brokerReferral ?? 0;
+  //     let netRevenue = item.commission - clientLoyalty - brokerReferral;
+  //     let netRevenueAfterDis = (netRevenue / item.total) * 100;
 
-      return {
-        "Closure Status": bookingEntryStatusObj[item.inputStatus],
-        "Date of Closure / Booking Date": `${formatTime(
-          item.createdAt
-        )} ${formatDate(item.createdAt)}`,
-        "PNL / Managers": team?.manager?.name,
-        AM: team?.assistantManager?.name,
-        "Team Leaders": team?.teamLead?.name,
-        Agent: user?.name,
-        RM: item.relationshipManager,
-        "Name of Customer": lead.clientName,
-        "Date of Birth": formatDate(item.dateOfBirth),
-        "Passport No": item.passportNumber,
-        Developer: developerObj[item.developer],
-        "Project Name": item.projectName,
-        "Payment Plan": item.paymentPlan,
-        "Type Of Property": item.typeOfProperty,
-        "Unit No": item.unit,
-        "Super Area": item.areaSQFT,
-        "Value of Property": item.total,
-        "Slab %": item.commissionPerc,
-        "Client Loyalty": item.clientLoyalty,
-        "Broker Referral": item.brokerReferral,
-        // Slab % after discount
-        "Slab % ( after discount)": netRevenueAfterDis,
-        "Gross Revenue": item.commission,
-        "Net Revenue": netRevenue,
-        "Booking Status / Remarks": item.remarks,
-        "Mode of Payment": paymentModeObj[item.paymentMode],
-        "Email ID": lead.clientEmail,
-        "Contact Details": lead.clientMobile,
-        "Source of Closure": leadTypeObj[lead.type],
-        Address: item.address,
-      };
-    });
-    return data;
-  }, [bookings, teams, users, developers, leads]);
+  //     return {
+  //       "Closure Status": bookingEntryStatusObj[item.inputStatus],
+  //       "Date of Closure / Booking Date": `${formatTime(
+  //         item.createdAt
+  //       )} ${formatDate(item.createdAt)}`,
+  //       "PNL / Managers": team?.manager?.name,
+  //       AM: team?.assistantManager?.name,
+  //       "Team Leaders": team?.teamLead?.name,
+  //       Agent: user?.name,
+  //       RM: item.relationshipManager,
+  //       "Name of Customer": lead.clientName,
+  //       "Date of Birth": formatDate(item.dateOfBirth),
+  //       "Passport No": item.passportNumber,
+  //       Developer: developerObj[item.developer],
+  //       "Project Name": item.projectName,
+  //       "Payment Plan": item.paymentPlan,
+  //       "Type Of Property": item.typeOfProperty,
+  //       "Unit No": item.unit,
+  //       "Super Area": item.areaSQFT,
+  //       "Value of Property": item.total,
+  //       "Slab %": item.commissionPerc,
+  //       "Client Loyalty": item.clientLoyalty,
+  //       "Broker Referral": item.brokerReferral,
+  //       // Slab % after discount
+  //       "Slab % ( after discount)": netRevenueAfterDis,
+  //       "Gross Revenue": item.commission,
+  //       "Net Revenue": netRevenue,
+  //       "Booking Status / Remarks": item.remarks,
+  //       "Mode of Payment": paymentModeObj[item.paymentMode],
+  //       "Email ID": lead.clientEmail,
+  //       "Contact Details": lead.clientMobile,
+  //       "Source of Closure": leadTypeObj[lead.type],
+  //       Address: item.address,
+  //     };
+  //   });
+  //   return data;
+  // }, [bookings, teams, users, developers, leads]);
 
-  const handleExport = () => {
-    const ws = XLSX.utils.json_to_sheet(modifiedExportData);
-    const csvData = XLSX.utils.sheet_to_csv(ws);
-    const blob = new Blob([csvData], { type: "text/csv" });
+  // const handleExport = () => {
+  //   const ws = XLSX.utils.json_to_sheet(modifiedExportData);
+  //   const csvData = XLSX.utils.sheet_to_csv(ws);
+  //   const blob = new Blob([csvData], { type: "text/csv" });
 
-    // Create download link
-    const downloadLink = document.createElement("a");
-    downloadLink.href = URL.createObjectURL(blob);
-    downloadLink.download = `download.csv`;
+  //   // Create download link
+  //   const downloadLink = document.createElement("a");
+  //   downloadLink.href = URL.createObjectURL(blob);
+  //   downloadLink.download = `download.csv`;
 
-    // Append the link to the body
-    document.body.appendChild(downloadLink);
+  //   // Append the link to the body
+  //   document.body.appendChild(downloadLink);
 
-    // Trigger the download
-    downloadLink.click();
+  //   // Trigger the download
+  //   downloadLink.click();
 
-    // Remove the link from the DOM
-    document.body.removeChild(downloadLink);
-  };
+  //   // Remove the link from the DOM
+  //   document.body.removeChild(downloadLink);
+  // };
 
   return (
     <Box>
       <Header />
+      <ServerTable
+        title={`All Bookings`}
+        columns={isSupSubadminSrMan ? exportColumns : columns}
+        rows={data?.data}
+        getRowId={(row) => row._id}
+        rowCountState={data?.pagination?.totalItem}
+        paginationModel={paginationModel}
+        setPaginationModel={(newModel) => {
+          updateSearchParams(setSearchParams, { page: newModel?.page });
+          setPaginationModel(newModel);
+        }}
+        onRowSelectionModelChange={(newRowSelectionModel) => {
+          setRowSelectionModel(newRowSelectionModel);
+        }}
+        rowSelectionModel={rowSelectionModel}
+        onSearchChange={(v) => setSearchValue(v)}
+        loading={isFetching}
+        customButtons={
+          <>
+            {isAdmin.includes(auth?.role) && (
+              <DownloadExcel
+                api={Apis.booking}
+                params={params}
+                module={"Bookings"}
+              />
+            )}
+            {auth?.role === "sup_admin" && (
+              <IconButton color="custom" onClick={handleOpenDelete}>
+                <Delete />
+              </IconButton>
+            )}
+          </>
+        }
+      />
 
-      <BasicTable
+      {/* <BasicTable
         title={"All Bookings"}
         columns={isSupSubadminSrMan ? exportColumns : columns}
         rows={advanceSearchBooking}
@@ -417,7 +509,7 @@ const BookingsList = () => {
           setRowSelectionModel(newRowSelectionModel);
         }}
         rowSelectionModel={rowSelectionModel}
-      />
+      /> */}
       <ConfirmDialog
         open={openDelete}
         title={`Are you sure, you want to delete`}

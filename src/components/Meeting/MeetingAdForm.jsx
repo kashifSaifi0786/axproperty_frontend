@@ -17,7 +17,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setQuery } from "../../store/reducers/query";
 import { meeting } from "../../utils/menuItems";
-import Apis from "../../utils/apis";
 import dayjs from "dayjs";
 import MultiSelect from "../MultiSelect";
 
@@ -81,16 +80,16 @@ const MeetingAdForm = ({ handleClose }) => {
         }
         setLoading(true);
         try {
-          const { type } = await dispatch(
-            getAdvanceSearch({ apiEndpoint: Apis.filterMeetings, values })
-          );
+          // const { type } = await dispatch(
+          //   getAdvanceSearch({ apiEndpoint: Apis.filterMeetings, values })
+          // );
           dispatch(setQuery({ values, type: "meeting" }));
           setLoading(false);
-          if (type === `lead/filterLeads/fulfilled`) {
-            navigate(`/meetings`);
-            //popup Close
-            handleClose();
-          }
+          // if (type === `lead/filterLeads/fulfilled`) {
+          navigate(`/meetings`);
+          //popup Close
+          handleClose();
+          // }
         } catch (err) {
           console.log("err", err);
         }

@@ -3,6 +3,8 @@ import { Box, Typography, CircularProgress } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import { useSelector } from "react-redux";
 import dayjs from "dayjs";
+import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
+import { HrmsStatusObj, statusColor } from "../../utils/menuItems";
 
 /********circular Progress size***********/
 
@@ -17,67 +19,80 @@ const booking = [
   { value: "yearly", label: "Yearly" },
 ];
 
+const defaultData = [
+  { status: "approved", percentage: 0 },
+  { status: "pending", percentage: 0 },
+  { status: "rejected", percentage: 0 },
+];
+
 const BookingsGraph = () => {
   const [selectedValue, setSelectedValue] = useState("weekly");
   const [approvedPercentage, setApprovedPercentage] = useState(0);
   const [pendingPercentage, setPendingPercentage] = useState(0);
   const [rejectedPercentage, setRejectedPercentage] = useState(0);
+  const { data } = useGetDashboardBookingQuery();
 
-  const { bookings } = useSelector((state) => state.bookings);
+  // const { bookings } = useSelector((state) => state.bookings);
 
-  const bookingCalculate = useCallback(
-    (type) => {
-      const date = dayjs(Date.now());
-      const totalBookings = bookings?.filter((meet) => {
-        if (
-          type === "weekly" &&
-          date.diff(dayjs(meet.createdAt), "week") === 0
-        ) {
-          return meet;
-        }
-        if (
-          type === "monthly" &&
-          date.diff(dayjs(meet.createdAt), "month") === 0
-        ) {
-          return meet;
-        }
-        if (
-          type === "yearly" &&
-          date.diff(dayjs(meet.createdAt), "year") === 0
-        ) {
-          return meet;
-        }
-        return false;
-      });
+  // const bookingCalculate = useCallback(
+  //   (type) => {
+  //     const date = dayjs(Date.now());
+  //     const totalBookings = bookings?.filter((meet) => {
+  //       if (
+  //         type === "weekly" &&
+  //         date.diff(dayjs(meet.createdAt), "week") === 0
+  //       ) {
+  //         return meet;
+  //       }
+  //       if (
+  //         type === "monthly" &&
+  //         date.diff(dayjs(meet.createdAt), "month") === 0
+  //       ) {
+  //         return meet;
+  //       }
+  //       if (
+  //         type === "yearly" &&
+  //         date.diff(dayjs(meet.createdAt), "year") === 0
+  //       ) {
+  //         return meet;
+  //       }
+  //       return false;
+  //     });
 
-      const approved = totalBookings?.filter(
-        (booking) => booking?.status === "approved"
-      )?.length;
-      const approvedPerc = ((approved / totalBookings?.length) * 100)?.toFixed(
-        2
-      );
+  //     const approved = totalBookings?.filter(
+  //       (booking) => booking?.status === "approved"
+  //     )?.length;
+  //     const approvedPerc = ((approved / totalBookings?.length) * 100)?.toFixed(
+  //       2
+  //     );
 
-      const pending = totalBookings?.filter(
-        (booking) => booking?.status === "pending"
-      )?.length;
-      const pendingPerc = ((pending / totalBookings?.length) * 100)?.toFixed(2);
-      const rejected = totalBookings?.filter(
-        (booking) => booking?.status === "rejected"
-      )?.length;
-      const rejectedPerc = ((rejected / totalBookings?.length) * 100)?.toFixed(
-        2
-      );
+  //     const pending = totalBookings?.filter(
+  //       (booking) => booking?.status === "pending"
+  //     )?.length;
+  //     const pendingPerc = ((pending / totalBookings?.length) * 100)?.toFixed(2);
+  //     const rejected = totalBookings?.filter(
+  //       (booking) => booking?.status === "rejected"
+  //     )?.length;
+  //     const rejectedPerc = ((rejected / totalBookings?.length) * 100)?.toFixed(
+  //       2
+  //     );
 
-      setApprovedPercentage(isNaN(approvedPerc) ? 0 : parseFloat(approvedPerc));
-      setPendingPercentage(isNaN(pendingPerc) ? 0 : parseFloat(pendingPerc));
-      setRejectedPercentage(isNaN(rejectedPerc) ? 0 : parseFloat(rejectedPerc));
-    },
-    [bookings]
-  );
+  //     setApprovedPercentage(isNaN(approvedPerc) ? 0 : parseFloat(approvedPerc));
+  //     setPendingPercentage(isNaN(pendingPerc) ? 0 : parseFloat(pendingPerc));
+  //     setRejectedPercentage(isNaN(rejectedPerc) ? 0 : parseFloat(rejectedPerc));
+  //   },
+  //   [bookings]
+  // );
+
+  // useEffect(() => {
+  //   bookingCalculate(selectedValue);
+  // }, [bookingCalculate, selectedValue]);
 
   useEffect(() => {
-    bookingCalculate(selectedValue);
-  }, [bookingCalculate, selectedValue]);
+    if (data) {
+      let arr = data[selectedValue]?.data;
+    }
+  }, [data, selectedValue]);
 
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
@@ -126,46 +141,90 @@ const BookingsGraph = () => {
             justifyContent: "space-between",
           }}
         >
-          <Box>
-            <Box position="relative" display="inline-flex">
-              <CircularProgress
-                variant="determinate"
-                value={approvedPercentage}
-                thickness={strokeWidth}
-                size={diameter}
-                style={{ color: "#1DC323" }}
-              />
-              <Box
-                top={0}
-                left={0}
-                bottom={0}
-                right={0}
-                position="absolute"
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-              >
-                <div
-                  style={{
-                    fontWeight: "600",
-                    fontSize: { xs: "15px", sm: "20.18px" },
-                  }}
-                >{`${approvedPercentage || 0}%`}</div>
-              </Box>
-            </Box>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontSize: { xs: "13px", sm: "20.18px" },
-                fontWeight: "600",
-                color: "#000000",
-                lineHeight: "23.65px",
-              }}
-            >
-              Aproved
-            </Typography>
-          </Box>
-          <Box>
+          {data && data[selectedValue]?.data?.length > 0
+            ? data[selectedValue]?.data?.map((item) => (
+                <Box key={item.status}>
+                  <Box position="relative" display="inline-flex">
+                    <CircularProgress
+                      variant="determinate"
+                      value={parseFloat(item.percentage) || 0}
+                      thickness={strokeWidth}
+                      size={diameter}
+                      style={{ color: statusColor[item.status] }}
+                    />
+                    <Box
+                      top={0}
+                      left={0}
+                      bottom={0}
+                      right={0}
+                      position="absolute"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                    >
+                      <div
+                        style={{
+                          fontWeight: "600",
+                          fontSize: { xs: "15px", sm: "20.18px" },
+                        }}
+                      >{`${item.percentage || 0}%`}</div>
+                    </Box>
+                  </Box>
+                  <Typography
+                    sx={{
+                      textAlign: "center",
+                      fontSize: { xs: "13px", sm: "20.18px" },
+                      fontWeight: "600",
+                      color: "#000000",
+                      lineHeight: "23.65px",
+                    }}
+                  >
+                    {HrmsStatusObj[item.status]}
+                  </Typography>
+                </Box>
+              ))
+            : defaultData?.map((item) => (
+                <Box key={item.status}>
+                  <Box position="relative" display="inline-flex">
+                    <CircularProgress
+                      variant="determinate"
+                      value={parseFloat(item.percentage) || 0}
+                      thickness={strokeWidth}
+                      size={diameter}
+                      style={{ color: statusColor[item.status] }}
+                    />
+                    <Box
+                      top={0}
+                      left={0}
+                      bottom={0}
+                      right={0}
+                      position="absolute"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                    >
+                      <div
+                        style={{
+                          fontWeight: "600",
+                          fontSize: { xs: "15px", sm: "20.18px" },
+                        }}
+                      >{`${item.percentage || 0}%`}</div>
+                    </Box>
+                  </Box>
+                  <Typography
+                    sx={{
+                      textAlign: "center",
+                      fontSize: { xs: "13px", sm: "20.18px" },
+                      fontWeight: "600",
+                      color: "#000000",
+                      lineHeight: "23.65px",
+                    }}
+                  >
+                    {HrmsStatusObj[item.status]}
+                  </Typography>
+                </Box>
+              ))}
+          {/* <Box>
             <Box position="relative" display="inline-flex">
               <CircularProgress
                 variant="determinate"
@@ -243,7 +302,7 @@ const BookingsGraph = () => {
             >
               Pending
             </Typography>
-          </Box>
+          </Box> */}
         </Box>
       </Box>
     </>
