@@ -176,8 +176,8 @@ const BookingsList = () => {
       field: "createdAt",
       headerName: "Registration Date",
       valueGetter: (params) =>
-        `${formatTime(params.row.updatedAt)} ${formatDate(
-          params.row.updatedAt
+        `${formatTime(params.row.createdAt)} ${formatDate(
+          params.row.createdAt
         )}`,
       minWidth: 170,
       flex: 1,
