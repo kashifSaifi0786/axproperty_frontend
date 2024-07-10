@@ -60,7 +60,7 @@ const ServerTable = ({
         //     },
         //   },
         // }}
-        // pageSizeOptions={[pageSize || 5, 10, 20]}
+        pageSizeOptions={[pageSize || 20, 40, 100]}
         slotProps={{
           baseButton: {
             sx: {},

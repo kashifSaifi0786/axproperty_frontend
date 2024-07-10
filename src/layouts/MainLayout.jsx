@@ -177,11 +177,11 @@ const MainLayout = () => {
     return null;
   }
 
-  if (user?.email && user?.email === "mohdkashif1008@gmail.com") {
-    localStorage.clear();
-    dispatch(logout());
-    navigate("/");
-  }
+  // if (user?.email && user?.email === "mohdkashif1008@gmail.com") {
+  //   localStorage.clear();
+  //   dispatch(logout());
+  //   navigate("/");
+  // }
 
   // if(user && user.activeStatus !== "onboard") {
   if (user && ["resign", "terminated"].includes(user.activeStatus)) {
