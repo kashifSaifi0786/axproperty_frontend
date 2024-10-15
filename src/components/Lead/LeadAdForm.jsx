@@ -1,6 +1,5 @@
 import { Formik } from "formik";
 import React, { useCallback, useState } from "react";
-import { getAdvanceSearch } from "../../store/reducers/queryData";
 import { Grid, Typography } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers";
 import BasicSelect from "../BasicSelect";
@@ -9,9 +8,15 @@ import { jsonSort, teamUsers } from "../../utils/commonMethods";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setQuery } from "../../store/reducers/query";
-import { isAdminSrmanager, leadType, status } from "../../utils/menuItems";
+import {
+  isAdmin,
+  isAdminSrmanager,
+  leadType,
+  status,
+} from "../../utils/menuItems";
 import Apis from "../../utils/apis";
 import dayjs from "dayjs";
+import CustomRadio from "../CustomRadio";
 
 const LeadAdForm = ({ handleClose }) => {
   const dispatch = useDispatch();
@@ -29,7 +34,7 @@ const LeadAdForm = ({ handleClose }) => {
     ManagerAMTeamLeadAgent || auth?.role === "sr_manager";
 
   const [values, setValues] = useState({
-    type: query?.type ? query?.type : "",
+    // type: query?.type ? query?.type : "lead",
     status: query?.status ? query?.status : "",
     startDate: query?.startDate
       ? dayjs(query?.startDate).startOf("day")
@@ -42,6 +47,7 @@ const LeadAdForm = ({ handleClose }) => {
     assistantManager: query?.assistantManager ?? "",
     teamLead: query?.teamLead ? query?.teamLead : "",
     agent: query?.agent ? query?.agent : "",
+    individual: query?.individual ?? "false",
   });
 
   const filterUsers = useCallback(
@@ -63,24 +69,47 @@ const LeadAdForm = ({ handleClose }) => {
       onSubmit={async (values) => {
         setLoading(true);
         try {
-          const { type } = await dispatch(
-            getAdvanceSearch({ apiEndpoint: Apis.filterLeads, values })
-          );
           dispatch(setQuery({ values, type: "lead" }));
-          setLoading(false);
-          if (type === `lead/filterLeads/fulfilled`) {
-            navigate(`/leads`);
-            //popup Close
-            handleClose();
-          }
+          // setLoading(false);
+          // if (type === `lead/filterLeads/fulfilled`) {
+          navigate(`/leads`);
+          //   //popup Close
+          handleClose();
+          // }
         } catch (err) {
           console.log("err", err);
         }
+        setLoading(false);
       }}
     >
       {({ values, handleChange, setFieldValue, handleSubmit }) => (
         <form onSubmit={handleSubmit}>
           <Grid container rowSpacing={3} columnSpacing={3} mt={0}>
+            {![...isAdmin, "agent"].includes(auth?.role) && (
+              <Grid item xs={12}>
+                <Typography
+                  sx={{
+                    fontSize: 18,
+                    mb: 1,
+                    fontWeight: 500,
+                    color: "#000000",
+                  }}
+                >
+                  Teams Option
+                </Typography>
+                <CustomRadio
+                  items={[
+                    { value: true, label: "My Leads" },
+                    { value: false, label: "Teams Lead" },
+                  ]}
+                  value={values.individual}
+                  handleChange={handleChange}
+                  name={"individual"}
+                  size={"small"}
+                  row
+                />
+              </Grid>
+            )}
             <Grid item xs={12} sm={6} md={4}>
               <Typography
                 sx={{
@@ -129,7 +158,7 @@ const LeadAdForm = ({ handleClose }) => {
                 }}
               />
             </Grid>
-            <Grid item xs={12} sm={6} md={4}>
+            {/* <Grid item xs={12} sm={6} md={4}>
               <Typography
                 sx={{
                   fontSize: 18,
@@ -147,7 +176,7 @@ const LeadAdForm = ({ handleClose }) => {
                 handleChange={handleChange}
                 items={leadType}
               />
-            </Grid>
+            </Grid> */}
 
             <Grid item xs={12} sm={6} md={4}>
               <Typography
@@ -169,114 +198,120 @@ const LeadAdForm = ({ handleClose }) => {
               />
             </Grid>
 
-            {isAdminSrmanager.includes(auth?.role) && (
-              <Grid item xs={12} sm={6} md={4}>
-                <Typography
-                  sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
-                  }}
-                >
-                  Sr Manager
-                </Typography>
-                <BasicSelect
-                  value={values.srManager}
-                  name={"srManager"}
-                  size="small"
-                  handleChange={handleChange}
-                  items={filterUsers("sr_manager")}
-                />
-              </Grid>
+            {console.log("207", values.individual)}
+            {values.individual === "false" && (
+              <>
+                {isAdminSrmanager.includes(auth?.role) && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <Typography
+                      sx={{
+                        fontSize: 18,
+                        mb: 1,
+                        fontWeight: 500,
+                        color: "#000000",
+                      }}
+                    >
+                      Sr Manager
+                    </Typography>
+                    <BasicSelect
+                      value={values.srManager}
+                      name={"srManager"}
+                      size="small"
+                      handleChange={handleChange}
+                      items={filterUsers("sr_manager")}
+                    />
+                  </Grid>
+                )}
+
+                {!ManagerAMTeamLeadAgent && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <Typography
+                      sx={{
+                        fontSize: 18,
+                        mb: 1,
+                        fontWeight: 500,
+                        color: "#000000",
+                      }}
+                    >
+                      Team Manager
+                    </Typography>
+                    <BasicSelect
+                      value={values.manager}
+                      name={"manager"}
+                      size="small"
+                      handleChange={handleChange}
+                      items={filterUsers("manager")}
+                    />
+                  </Grid>
+                )}
+
+                {!AMTeamLeadAgent && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <Typography
+                      sx={{
+                        fontSize: 18,
+                        mb: 1,
+                        fontWeight: 500,
+                        color: "#000000",
+                      }}
+                    >
+                      Assistant Manager
+                    </Typography>
+                    <BasicSelect
+                      value={values.assistantManager}
+                      name={"assistantManager"}
+                      size="small"
+                      handleChange={handleChange}
+                      items={filterUsers("assistant_manager")}
+                    />
+                  </Grid>
+                )}
+
+                {!teamLeadAgent && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <Typography
+                      sx={{
+                        fontSize: 18,
+                        mb: 1,
+                        fontWeight: 500,
+                        color: "#000000",
+                      }}
+                    >
+                      Team Lead
+                    </Typography>
+                    <BasicSelect
+                      value={values.teamLead}
+                      name={"teamLead"}
+                      size="small"
+                      handleChange={handleChange}
+                      items={filterUsers("team_lead")}
+                    />
+                  </Grid>
+                )}
+                {!agent && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <Typography
+                      sx={{
+                        fontSize: 18,
+                        mb: 1,
+                        fontWeight: 500,
+                        color: "#000000",
+                      }}
+                    >
+                      Agents
+                    </Typography>
+                    <BasicSelect
+                      value={values.agent}
+                      name={"agent"}
+                      size="small"
+                      handleChange={handleChange}
+                      items={filterUsers("agent")}
+                    />
+                  </Grid>
+                )}
+              </>
             )}
 
-            {!ManagerAMTeamLeadAgent && (
-              <Grid item xs={12} sm={6} md={4}>
-                <Typography
-                  sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
-                  }}
-                >
-                  Team Manager
-                </Typography>
-                <BasicSelect
-                  value={values.manager}
-                  name={"manager"}
-                  size="small"
-                  handleChange={handleChange}
-                  items={filterUsers("manager")}
-                />
-              </Grid>
-            )}
-
-            {!AMTeamLeadAgent && (
-              <Grid item xs={12} sm={6} md={4}>
-                <Typography
-                  sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
-                  }}
-                >
-                  Assistant Manager
-                </Typography>
-                <BasicSelect
-                  value={values.assistantManager}
-                  name={"assistantManager"}
-                  size="small"
-                  handleChange={handleChange}
-                  items={filterUsers("assistant_manager")}
-                />
-              </Grid>
-            )}
-
-            {!teamLeadAgent && (
-              <Grid item xs={12} sm={6} md={4}>
-                <Typography
-                  sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
-                  }}
-                >
-                  Team Lead
-                </Typography>
-                <BasicSelect
-                  value={values.teamLead}
-                  name={"teamLead"}
-                  size="small"
-                  handleChange={handleChange}
-                  items={filterUsers("team_lead")}
-                />
-              </Grid>
-            )}
-            {!agent && (
-              <Grid item xs={12} sm={6} md={4}>
-                <Typography
-                  sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
-                  }}
-                >
-                  Agents
-                </Typography>
-                <BasicSelect
-                  value={values.agent}
-                  name={"agent"}
-                  size="small"
-                  handleChange={handleChange}
-                  items={filterUsers("agent")}
-                />
-              </Grid>
-            )}
             <Grid item xs={12}>
               <LoadButton
                 loading={loading}

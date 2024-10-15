@@ -10,7 +10,6 @@ import {
   paymentModeObj,
   paymentStatusObj,
 } from "../../utils/menuItems";
-import { getBookigs } from "../../store/reducers/booking";
 import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
@@ -19,6 +18,10 @@ import { downloadFile, formatDate } from "../../utils/commonMethods";
 import BasicDialog from "../../components/BasicDialog";
 import ImageReviewIcon from "../../ImageReviewIcon.svg";
 import LoadButton from "../../components/LoadButton";
+import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
+import { bookingsApi } from "../../store/services/booking";
+import { useGetCommissionDataQuery } from "../../store/services/commissionData";
+import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
 
 // const developerObj = {};
 
@@ -30,17 +33,27 @@ const BookingDetails = () => {
   const dispatch = useDispatch();
   const { id } = useParams();
   const { users } = useSelector((state) => state.users);
-  const { leads } = useSelector((state) => state.leads);
   const { auth } = useSelector((state) => state.auth);
   const { developers } = useSelector((state) => state.developers);
   const [openImage, setOpenImage] = useState(false);
   const [url, setUrl] = useState("");
   const [openDialog, setOpenDialog] = useState("");
-  const booking = useSelector((state) =>
-    state.bookings.bookings.find((book) => book._id === id)
-  );
-  const filterLead = leads.find((lead) => lead._id === booking?.meeting?.lead);
-  // const [lead, setLead] = useState(booking?.meeting?)
+  const {
+    data: booking,
+    isFetching,
+    refetch,
+  } = useGetBookingDetailsByIdQuery(id);
+  const { refetch: commRefetch } = useGetCommissionDataQuery();
+  const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
+  let lead = {
+    name: booking?.name || booking?.lead?.name || "NA",
+    clientName: booking?.clientName || booking?.lead?.clientName || "NA",
+    clientEmail: booking?.clientEmail || booking?.lead?.clientEmail || "NA",
+    clientMobile: booking?.clientMobile || booking?.lead?.clientMobile || "NA",
+    comments: booking?.comments || booking?.lead?.comments || "NA",
+    type: booking?.type || booking?.lead?.type || "NA",
+    whatsapp: booking?.whatsapp || booking?.lead?.whatsapp || "NA",
+  };
 
   const BORDER_COLOR = "#FFC857";
 
@@ -51,7 +64,11 @@ const BookingDetails = () => {
         { remarks }
       );
 
-      dispatch(getBookigs());
+      refetch();
+      dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
+      commRefetch();
+      dashBookRefetch();
+
       toast.success(data);
     } catch (err) {
       toast.error(err.response.data);
@@ -75,7 +92,10 @@ const BookingDetails = () => {
         }
       );
 
-      dispatch(getBookigs());
+      refetch();
+      dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
+      dashBookRefetch();
+
       toast.success(data);
     } catch (err) {
       toast.error(err.response.data);
@@ -132,7 +152,9 @@ const BookingDetails = () => {
         </Box>
 
         {/* Approve buttons for higher level users */}
-        {auth?.role === "sup_admin" || auth?.role === "sr_manager" ? (
+        {!isFetching &&
+        booking &&
+        (auth?.role === "sup_admin" || auth?.role === "sr_manager") ? (
           booking?.status === "rejected" ? (
             <Button
               variant="contained"
@@ -309,7 +331,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{filterLead?.name || "NA"}</Box>
+              : <Box>{lead.name}</Box>
             </Grid>
             <Grid
               item
@@ -333,7 +355,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{filterLead?.clientName || "NA"}</Box>
+              : <Box>{lead.clientName}</Box>
             </Grid>
             <Grid
               item
@@ -358,9 +380,9 @@ const BookingDetails = () => {
               }}
             >
               :{" "}
-              {filterLead?.clientMobile ? (
-                <Link to={`tel:+${filterLead?.clientMobile}`}>
-                  {filterLead?.clientMobile}
+              {lead?.clientMobile ? (
+                <Link to={`tel:+${lead?.clientMobile}`}>
+                  {lead?.clientMobile}
                 </Link>
               ) : (
                 <Box>NA</Box>
@@ -389,9 +411,9 @@ const BookingDetails = () => {
               }}
             >
               :{" "}
-              {filterLead?.clientEmail ? (
-                <Link to={`mailto:${filterLead?.clientEmail}`}>
-                  {filterLead?.clientEmail}{" "}
+              {lead?.clientEmail ? (
+                <Link to={`mailto:${lead?.clientEmail}`}>
+                  {lead?.clientEmail}{" "}
                 </Link>
               ) : null}
             </Grid>
@@ -418,7 +440,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{leadTypeObj[filterLead?.type] || "NA"}</Box>
+              : <Box>{leadTypeObj[lead?.type] || "NA"}</Box>
             </Grid>
 
             <Grid
@@ -444,9 +466,9 @@ const BookingDetails = () => {
               }}
             >
               :
-              {filterLead?.whatsapp ? (
+              {lead?.whatsapp ? (
                 <Box>
-                  <Link target="_blank" to={filterLead?.whatsapp}>
+                  <Link target="_blank" to={lead?.whatsapp}>
                     <WhatsApp
                       sx={{
                         color: "#25d366",
@@ -484,7 +506,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{filterLead?.comments || "NA"}</Box>
+              : <Box>{lead?.comments}</Box>
             </Grid>
 
             <Grid
@@ -538,7 +560,10 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{formatDate(booking?.dateOfBirth) || "NA"}</Box>
+              :{" "}
+              <Box>
+                {booking?.dateOfBirth ? formatDate(booking?.dateOfBirth) : "NA"}
+              </Box>
             </Grid>
           </Grid>
         </Grid>
@@ -1394,7 +1419,7 @@ const BookingDetails = () => {
                         key={item}
                         alt="imagereview"
                         style={{ height: 30, width: 30, cursor: "pointer" }}
-                        
+                        onClick={() => handleReviewOpen(item)}
                       />
                     ))
                   : null}
@@ -1546,7 +1571,8 @@ const BookingDetails = () => {
                       fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
                     }}
                   >
-                    {users?.find((user) => user._id === agent?._id)?.name}
+                    {agent?.name}
+                    {/* {users?.find((user) => user._id === agent?._id)?.name} */}
                   </Grid>
                   <Grid
                     item

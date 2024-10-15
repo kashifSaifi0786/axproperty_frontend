@@ -117,7 +117,10 @@ const AddUser = () => {
                     value={values.role}
                     handleChange={handleChange}
                     size="small"
-                    items={userTypeArr}
+                    items={[
+                      { value: "sub_admin", label: "Sub Admin" },
+                      ...userTypeArr,
+                    ]}
                   />
                   {errors.role && touched.role ? (
                     <Box sx={{ color: "red" }}>{errors.role}</Box>

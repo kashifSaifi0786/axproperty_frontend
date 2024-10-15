@@ -104,6 +104,13 @@ export const jsonSort = (array = [], key, ascending = false) => {
   return [];
 };
 
+export const filterArr = (arr = [], key, value) => {
+  console.log(key, value);
+  return arr.filter((item) => {
+    return item[key] === value;
+  });
+};
+
 export const getAddressFromCoordinates = async (coordinates, key) => {
   const { lat, lng } = coordinates;
   try {
@@ -120,7 +127,7 @@ export const getAddressFromCoordinates = async (coordinates, key) => {
   }
 };
 
-export const customCsvDownload  = (data) => {
+export const customCsvDownload = (data) => {
   const ws = XLSX.utils.json_to_sheet(data);
   const csvData = XLSX.utils.sheet_to_csv(ws);
   const blob = new Blob([csvData], { type: "text/csv" });
@@ -139,3 +146,75 @@ export const customCsvDownload  = (data) => {
   // Remove the link from the DOM
   document.body.removeChild(downloadLink);
 };
+
+export const updateSearchParams = (setSearchParams, updates) => {
+  setSearchParams((prevParams) => {
+    const params = new URLSearchParams(prevParams);
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value) {
+        params.set(key, value);
+      } else {
+        params.delete(key);
+      }
+    });
+    return params;
+  });
+};
+
+export function createParams(prevParams, updates) {
+  const params = new URLSearchParams(prevParams);
+  Object.entries(updates).forEach(([key, value]) => {
+    if (value) {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+  });
+  return params.toString();
+}
+
+export function calculateBookingPercentage(commission, total) {
+  const commissionValue = parseFloat(commission);
+  const totalValue = parseFloat(total);
+
+  if (isNaN(commissionValue) || isNaN(totalValue) || totalValue === 0) {
+    return 0;
+  }
+
+  const commissionPercentage = (commissionValue / totalValue) * 100;
+  return commissionPercentage.toFixed(2);
+}
+
+export function calculateBookingValues(commissionPerc, total) {
+  const commissionPercentage = parseFloat(commissionPerc);
+  const totalValue = parseFloat(total);
+
+  if (isNaN(commissionPercentage) || isNaN(totalValue)) {
+    return 0;
+  }
+
+  const commission = (commissionPercentage / 100) * totalValue;
+  return commission.toFixed(2);
+}
+
+export function calculateNetCommission(
+  commission,
+  clientLoyalty,
+  brokerReferral
+) {
+  const commissionValue = parseFloat(commission);
+  const clientLoyaltyValue = parseFloat(clientLoyalty);
+  const brokerReferralValue = parseFloat(brokerReferral);
+
+  if (
+    isNaN(commissionValue) ||
+    isNaN(clientLoyaltyValue) ||
+    isNaN(brokerReferralValue)
+  ) {
+    return 0;
+  }
+
+  return (commissionValue - (clientLoyaltyValue + brokerReferralValue)).toFixed(
+    2
+  );
+}

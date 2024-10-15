@@ -15,6 +15,18 @@ import { latestAuthApi } from "./services/authService";
 import { attendaceApi } from "./services/attendance";
 import { leaveApi } from "./services/leaves";
 import { userApi } from "./services/user";
+import { leadsApi } from "./services/leads";
+import { leadDetailsApi } from "./services/leadDetail";
+import { assignUsersAPi } from "./services/assigningUsers";
+import { meetingsApi } from "./services/meetings";
+import { meetingDetailsApi } from "./services/meetingDetail";
+import { bookingsApi } from "./services/booking";
+import { meetingsFrBApi } from "./services/meetingsForBooking";
+import { bookingDetailsApi } from "./services/bookingDetail";
+import { dashboardDataApi } from "./services/dashboardData";
+import { dashboardMeetingApi } from "./services/meetingDashboard";
+import { dashboardBookingApi } from "./services/bookingDashboard";
+import { commissionDataApi } from "./services/commissionData";
 
 export const store = configureStore({
   reducer: {
@@ -25,6 +37,18 @@ export const store = configureStore({
     [attendaceApi.reducerPath]: attendaceApi.reducer,
     [leaveApi.reducerPath]: leaveApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
+    [leadsApi.reducerPath]: leadsApi.reducer,
+    [meetingsApi.reducerPath]: meetingsApi.reducer,
+    [leadDetailsApi.reducerPath]: leadDetailsApi.reducer,
+    [meetingDetailsApi.reducerPath]: meetingDetailsApi.reducer,
+    [assignUsersAPi.reducerPath]: assignUsersAPi.reducer,
+    [bookingsApi.reducerPath]: bookingsApi.reducer,
+    [meetingsFrBApi.reducerPath]: meetingsFrBApi.reducer,
+    [bookingDetailsApi.reducerPath]: bookingDetailsApi.reducer,
+    [dashboardDataApi.reducerPath]: dashboardDataApi.reducer,
+    [dashboardMeetingApi.reducerPath]: dashboardMeetingApi.reducer,
+    [dashboardBookingApi.reducerPath]: dashboardBookingApi.reducer,
+    [commissionDataApi.reducerPath]: commissionDataApi.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -43,6 +67,18 @@ export const store = configureStore({
       latestAuthApi.middleware,
       attendaceApi.middleware,
       leaveApi.middleware,
-      userApi.middleware
+      userApi.middleware,
+      leadsApi.middleware,
+      leadDetailsApi.middleware,
+      assignUsersAPi.middleware,
+      meetingsApi.middleware,
+      meetingDetailsApi.middleware,
+      bookingsApi.middleware,
+      meetingsFrBApi.middleware,
+      bookingDetailsApi.middleware,
+      dashboardDataApi.middleware,
+      dashboardMeetingApi.middleware,
+      dashboardBookingApi.middleware,
+      commissionDataApi.middleware
     ),
 });

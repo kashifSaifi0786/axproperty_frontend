@@ -14,7 +14,7 @@ export const attendaceApi = createApi({
         startDate = "",
         endDate = "",
         issue = false,
-        userId = ''
+        userId = "",
       }) => ({
         url: Apis.getAttendance,
         params: {
@@ -22,8 +22,8 @@ export const attendaceApi = createApi({
           search,
           startDate,
           endDate,
-          ...(issue && {issue}),
-          ...(userId && {userId})
+          ...(issue && { issue }),
+          ...(userId && { userId }),
         },
       }),
       providesTags: ["Attendance"],

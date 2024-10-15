@@ -5,13 +5,15 @@ import { toast } from "react-toastify";
 import { API_AXIOS, API_AXIOS_MULTIPART } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { useDispatch } from "react-redux";
-import { getBookigs } from "../../store/reducers/booking";
+import { bookingsApi } from "../../store/services/booking";
+import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
 
 const UploadCaseFile = ({ handleClose, buttonColor, id }) => {
   const dispatch = useDispatch();
   const [remarks, setRemarks] = useState("");
   const [caseFile, setCaseFile] = useState(null);
   const [loading, setLoading] = useState(false);
+  const { refetch } = useGetBookingDetailsByIdQuery(id);
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -31,7 +33,8 @@ const UploadCaseFile = ({ handleClose, buttonColor, id }) => {
         `${Apis.caseFileUpload}/${id}`,
         formData
       );
-      dispatch(getBookigs());
+      refetch();
+      dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
       handleClose();
       toast.success(data);
     } catch (err) {

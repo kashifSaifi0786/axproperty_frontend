@@ -10,16 +10,17 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { getMeetings } from "../../store/reducers/meeting";
 import dayjs from "dayjs";
-import { getAdvanceSearch } from "../../store/reducers/queryData";
 import MapAuto from "../MapAuto";
 import Map from "../Map";
+import { meetingsApi } from "../../store/services/meetings";
+import { meetingDetailsApi } from "../../store/services/meetingDetail";
+import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
 
 const Reschedule = ({ title, handleClose, id }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { type, exist, query } = useSelector((state) => state.query);
+  const { refetch: dashMeetRefetch } = useGetDashboardMeetingQuery();
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     scheduleDate: dayjs(Date.now()),
@@ -64,17 +65,13 @@ const Reschedule = ({ title, handleClose, id }) => {
                 values
               );
 
-              if (exist && type === "meeting") {
-                dispatch(
-                  getAdvanceSearch({
-                    apiEndpoint: Apis.filterMeetings,
-                    values: query,
-                  })
-                );
-              }
+              dispatch(meetingsApi.util.invalidateTags(["Meetings"]));
+              dispatch(
+                meetingDetailsApi.util.invalidateTags(["MeetingDetail"])
+              );
+              dashMeetRefetch();
 
               navigate("/meetings");
-              dispatch(getMeetings());
               toast.success(data);
             } catch (err) {
               toast.error(err.response.data);

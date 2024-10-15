@@ -4,7 +4,6 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Header from "../components/Header";
 import { useDispatch, useSelector } from "react-redux";
-import { getLeads } from "../store/reducers/lead";
 import { getUsers } from "../store/reducers/user";
 import { getTeams } from "../store/reducers/team";
 import { getMeetings } from "../store/reducers/meeting";
@@ -22,7 +21,6 @@ const MainLayout = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
-  const { leads } = useSelector((state) => state.leads);
   const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { meetings } = useSelector((state) => state.meetings);
@@ -31,9 +29,6 @@ const MainLayout = () => {
   const { data: user } = useGetLatestAuthQuery(auth?._id);
 
   const getData = useCallback(() => {
-    if (leads.length === 0) {
-      dispatch(getLeads());
-    }
     if (users.length === 0) {
       dispatch(getUsers());
     }
@@ -41,11 +36,9 @@ const MainLayout = () => {
       dispatch(getTeams());
     }
     if (meetings.length === 0) {
-      dispatch(getMeetings());
+      // dispatch(getMeetings());
     }
-    if (bookings.length === 0) {
-      dispatch(getBookigs());
-    }
+
     if (developers.length === 0) {
       dispatch(getDeveloper());
     }
@@ -83,7 +76,7 @@ const MainLayout = () => {
       if (data?.actionBy === auth?._id) return;
 
       if (isGetting(data)) {
-        dispatch(getLeads());
+        // dispatch(getLeads());
         getNotifications();
         return;
       }
@@ -93,7 +86,7 @@ const MainLayout = () => {
       if (data?.actionBy === auth?._id) return;
 
       if (isGetting(data)) {
-        dispatch(getLeads());
+        // dispatch(getLeads());
         getNotifications();
       }
     });
@@ -102,79 +95,58 @@ const MainLayout = () => {
       if (data?.actionBy === auth?._id) return;
 
       if (isGetting(data)) {
-        dispatch(getLeads());
+        // dispatch(getLeads());
         getNotifications();
       }
     });
     socket.on("Delete Lead", (data) => {
       if (data?.actionBy === auth?._id) return;
-      dispatch(getLeads());
+      // dispatch(getLeads());
       console.log("Delete Lead");
     });
     socket.on("Add Meeting", (data) => {
       console.log("Add Meeting");
       if (data?.actionBy === auth?._id) return;
 
-      if (isGetting(data)) {
-        dispatch(getMeetings());
-        getNotifications();
-      }
+      // if (isGetting(data)) {
+      //   // dispatch(getMeetings());
+      //   getNotifications();
+      // }
     });
     socket.on("Update Meeting", (data) => {
       console.log("Update Meeting");
       if (data?.actionBy === auth?._id) return;
 
-      if (isGetting(data)) {
-        dispatch(getMeetings());
-        getNotifications();
-      }
+      // if (isGetting(data)) {
+      //   // dispatch(getMeetings());
+      //   getNotifications();
+      // }
     });
     socket.on("Delete Meeting", (data) => {
       if (data?.actionBy === auth?._id) return;
 
-      dispatch(getMeetings());
-      console.log("Delete Meeting");
+      // dispatch(getMeetings());
+      // console.log("Delete Meeting");
     });
     socket.on("Add Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
 
-      if (isGetting(data)) {
-        dispatch(getBookigs());
-        getNotifications();
-      }
       console.log("Add Booking");
     });
     socket.on("Update Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
-
-      if (isGetting(data)) {
-        dispatch(getBookigs());
-        getNotifications();
-        console.log("Update Booking");
-      }
     });
     socket.on("Delete Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
-
-      dispatch(getBookigs());
-      console.log("Delete Booking");
     });
     socket.on("Approve Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
 
-      if (isGetting(data)) {
-        dispatch(getBookigs());
-        getNotifications();
-      }
       console.log("Approve Booking");
     });
     socket.on("Reject Booking", (data) => {
       if (data?.actionBy === auth?._id) return;
 
-      if (isGetting(data)) {
-        dispatch(getBookigs());
-        getNotifications();
-      }
       console.log("Reject Booking");
     });
 
@@ -204,6 +176,12 @@ const MainLayout = () => {
     navigate("/auth/login");
     return null;
   }
+
+  // if (user?.email && user?.email === "mohdkashif1008@gmail.com") {
+  //   localStorage.clear();
+  //   dispatch(logout());
+  //   navigate("/");
+  // }
 
   // if(user && user.activeStatus !== "onboard") {
   if (user && ["resign", "terminated"].includes(user.activeStatus)) {

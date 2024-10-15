@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { formatDate } from "../../../utils/commonMethods";
+import { formatDate, updateSearchParams } from "../../../utils/commonMethods";
 import { formatTime } from "../../../utils/commonMethods";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
@@ -17,6 +17,7 @@ import { statusColor } from "../../../utils/menuItems";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 import { useSelector } from "react-redux";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
+import dayjs from "dayjs";
 
 const colors = {
   leave: "#0095FF",
@@ -139,14 +140,19 @@ const columns = [
 const AgentAttendence = () => {
   const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
+  let [searchParams, setSearchParams] = useSearchParams();
   const [paginationModel, setPaginationModel] = useState({
-    page: 0,
+    page: searchParams.get("page") || 0,
     pageSize: 10,
   });
   const [tableSearch, setTableSearch] = useState("");
   const [search, setSearch] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  const [startDate, setStartDate] = useState(
+    searchParams.get("startDate") ? dayjs(searchParams.get("startDate")) : ""
+  );
+  const [endDate, setEndDate] = useState(
+    searchParams.get("endDate") ? dayjs(searchParams.get("endDate")) : ""
+  );
 
   const { data, isFetching } = useGetAttendaceDataQuery({
     page: paginationModel.page + 1,
@@ -165,6 +171,10 @@ const AgentAttendence = () => {
     };
   }, [tableSearch]);
 
+  useEffect(() => {
+    updateSearchParams(setSearchParams, { page: paginationModel.page });
+  }, [paginationModel.page, setSearchParams]);
+
   const handleSearchChange = (v, setValue, setPaginationModel) => {
     setValue(v);
     setPaginationModel((state) => ({ ...state, page: 0 }));
@@ -182,15 +192,20 @@ const AgentAttendence = () => {
         paginationModel={paginationModel}
         setPaginationModel={setPaginationModel}
         // handleSearchChange={handleSearch}
-        handleSearchChange={(v) =>
-          handleSearchChange(v, setTableSearch, setPaginationModel)
-        }
-        setStartDate={(v) =>
-          handleSearchChange(v, setStartDate, setPaginationModel)
-        }
-        setEndDate={(v) =>
-          handleSearchChange(v, setEndDate, setPaginationModel)
-        }
+        startDate={startDate}
+        endDate={endDate}
+        handleSearchChange={(v) => {
+          handleSearchChange(v, setTableSearch, setPaginationModel);
+          updateSearchParams(setSearchParams, { search: v });
+        }}
+        setStartDate={(v) => {
+          handleSearchChange(v, setStartDate, setPaginationModel);
+          updateSearchParams(setSearchParams, { startDate: v });
+        }}
+        setEndDate={(v) => {
+          handleSearchChange(v, setEndDate, setPaginationModel);
+          updateSearchParams(setSearchParams, { endDate: v });
+        }}
         loading={isFetching}
       />
       {auth?.role === "agent" && <IssueList />}

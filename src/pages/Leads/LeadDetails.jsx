@@ -13,12 +13,13 @@ import {
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
-import { getLeads } from "../../store/reducers/lead";
 import { WhatsApp } from "@mui/icons-material";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
 import dayjs from "dayjs";
 import duration from "dayjs/plugin/duration";
 import { formatDate, formatTime } from "../../utils/commonMethods";
+import { useGetLeadDetailsByIdQuery } from "../../store/services/leadDetail";
+import { leadsApi } from "../../store/services/leads";
 dayjs.extend(duration);
 
 const LeadDetails = () => {
@@ -26,10 +27,7 @@ const LeadDetails = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
-  const { exist, type, query } = useSelector((state) => state.query);
-  const lead = useSelector((state) =>
-    state.leads.leads.find((lead) => lead._id === id)
-  );
+  const { data: lead, refetch } = useGetLeadDetailsByIdQuery(id);
 
   const [values, setValues] = useState({
     status: lead?.status || "",
@@ -37,6 +35,13 @@ const LeadDetails = () => {
     comments: lead?.comments || "",
   });
 
+  useEffect(() => {
+    setValues({
+      status: lead?.status,
+      statusInfo: lead?.statusInfo,
+      comments: lead?.comments,
+    });
+  }, [lead]);
   const handleChange = (e) => {
     setValues((state) => ({ ...state, [e.target.name]: e.target.value }));
   };
@@ -48,13 +53,8 @@ const LeadDetails = () => {
         values
       );
 
-      if (exist && type === "lead") {
-        dispatch(
-          getAdvanceSearch({ apiEndpoint: Apis.filterLeads, values: query })
-        );
-      }
-
-      dispatch(getLeads());
+      refetch();
+      dispatch(leadsApi.util.invalidateTags(["Leads"]));
       toast.success("Lead updated successfully");
       navigate("/leads");
     } catch (err) {
@@ -109,7 +109,7 @@ const LeadDetails = () => {
               },
             }}
           >
-            Source
+            Project
           </Grid>
           <Grid
             item

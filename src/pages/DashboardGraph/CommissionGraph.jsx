@@ -9,31 +9,32 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { API_AXIOS } from "../../http/interceptor";
-import Apis from "../../utils/apis";
+
+import { useGetCommissionDataQuery } from "../../store/services/commissionData";
 
 const commission = [
-  { value: "lastWeekDailyCommission", label: "Weekly" },
+  { value: "weeklyCommission", label: "Weekly" },
   { value: "monthlyCommission", label: "Monthly" },
   { value: "yearlyCommission", label: "Yearly" },
 ];
 
 const CommissionGraph = () => {
-  const [selectedValue, setSelectedValue] = useState("lastWeekDailyCommission");
-  const [data, setData] = useState({});
+  const [selectedValue, setSelectedValue] = useState("weeklyCommission");
+  const { data = {} } = useGetCommissionDataQuery();
+  // const [data, setData] = useState({});
 
-  const getData = useCallback(async () => {
-    try {
-      const { data } = await API_AXIOS.get(Apis.getCommissionData);
-      setData(data);
-    } catch (err) {
-      console.log(err);
-    }
-  }, []);
+  // const getData = useCallback(async () => {
+  //   try {
+  //     const { data } = await API_AXIOS.get(Apis.getCommissionData);
+  //     setData(data);
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // }, []);
 
-  useEffect(() => {
-    getData();
-  }, [getData]);
+  // useEffect(() => {
+  //   getData();
+  // }, [getData]);
 
   const handleSelectChange = (event) => {
     setSelectedValue(event.target.value);
@@ -113,7 +114,7 @@ const CommissionGraph = () => {
               >
                 <XAxis
                   dataKey={
-                    selectedValue === "lastWeekDailyCommission"
+                    selectedValue === "weeklyCommission"
                       ? "dayOfWeek"
                       : selectedValue === "monthlyCommission"
                       ? "month"

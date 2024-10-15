@@ -10,6 +10,11 @@ import {
   TextField,
   Typography,
   Autocomplete,
+  Popper,
+  Paper,
+  List,
+  ListItem,
+  ListItemText,
 } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
@@ -23,10 +28,17 @@ import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { DateTimePicker } from "@mui/x-date-pickers";
-import { getMeetings } from "../../store/reducers/meeting";
+
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import MapAuto from "../../components/MapAuto";
 import Map from "../../components/Map";
+import { meetingsApi } from "../../store/services/meetings";
+import CustomAutocomplete from "../../components/CustomAutoCom";
+import { useGetLeadsDataQuery } from "../../store/services/leads";
+import { isAdmin } from "../../utils/menuItems";
+import { useGetLeadDetailsByIdQuery } from "../../store/services/leadDetail";
+import { useGetMeetingDetailsByIdQuery } from "../../store/services/meetingDetail";
+import { useGetDashboardMeetingQuery } from "../../store/services/meetingDashboard";
 
 const status = [
   { value: "schedule", label: "Meeting Schedule" },
@@ -42,13 +54,34 @@ const AddMeeting = () => {
   const [lead, setLead] = useState({});
   const { auth } = useSelector((state) => state.auth);
   const { users } = useSelector((state) => state.users);
-  const { meetings } = useSelector((state) => state.meetings);
-  const { leads } = useSelector((state) => state.leads);
+  // const { leads } = useSelector((state) => state.leads);
   //below two status used for autocomplete
   const [leadVal, setLeadVal] = useState(null);
   const [inputValue, setInputValue] = React.useState("");
+  const [search, setSearch] = useState("");
   // const [coordinates, setCoordinates] = useState({ lat: null, lng: null });
+  const [leads, setLeads] = useState([]);
+  const [page, setPage] = useState(1);
+  const { data, isFetching } = useGetLeadsDataQuery({
+    skipType: true,
+    search,
+    page,
+    ...(!isAdmin.includes(auth?.role) && { individual: true }),
+  });
+  const { refetch: dashMeetRefetch } = useGetDashboardMeetingQuery();
 
+  const { data: leadFetch } = useGetLeadDetailsByIdQuery(
+    type === "lead" && id ? id : undefined,
+    {
+      skip: type !== "lead" || !id,
+    }
+  );
+  const { data: meeting, refetch } = useGetMeetingDetailsByIdQuery(
+    type === "meeting" && id ? id : undefined,
+    {
+      skip: type !== "meeting" || !id,
+    }
+  );
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     lead: "",
@@ -65,64 +98,71 @@ const AddMeeting = () => {
     agents: [],
   });
 
-  const selectedLeads = useMemo(() => {
-    if (auth?.role === "sup_admin") {
-      return leads;
-    } else {
-      return leads?.filter((lead) => lead.assign?._id === auth?._id);
+  useEffect(() => {
+    if (data?.data?.length > 0) {
+      setLeads((prev) => [...prev, ...data?.data]);
     }
-  }, [auth, leads]);
-
-  const modifiedLeads = useMemo(() => {
-    return selectedLeads.map((lead) => ({
-      id: lead._id,
-      label: lead.clientName,
-    }));
-  }, [selectedLeads]);
+  }, [data]);
 
   useEffect(() => {
-    if (type === "lead" && id) {
-      const lead = leads.find((lead) => lead._id === id);
-      if (lead) {
-        setLead(lead);
-        setLeadVal({ id: lead._id, label: lead.clientName });
-        setValues((state) => ({
+    if (leadFetch && !isFetching) {
+      setLead(leadFetch);
+      setValues((state) => {
+        return {
           ...state,
-          lead: lead._id,
-          self: lead.self,
-          agents: lead?.assign?.role === "agent" ? [lead.assign._id] : [],
-        }));
-      }
-    } else if (type === "meeting" && id) {
-      const meeting = meetings.find((meet) => meet._id === id);
-      if (meeting) {
-        const { createdBy, lead, meetings: meets, ...rest } = meeting;
-        const firstMeet = meets[0] || {};
-        console.log(firstMeet);
-        const coorStr = firstMeet.coordinates;
-        const coordinates = {
-          lat: parseFloat(coorStr?.lat) || null,
-          lng: parseFloat(coorStr?.lng) || null,
+          lead: leadFetch?._id,
+          self: leadFetch?.self,
+          agents:
+            leadFetch?.assign?.role === "agent" ? [leadFetch?.assign?._id] : [],
         };
-        setLead(lead);
-        setLeadVal({ id: lead?._id, label: lead?.clientName });
-        setValues({
-          ...rest,
-          lead: lead?._id,
-          location: firstMeet.location,
-          remarks: firstMeet.remarks,
-          status: firstMeet.status,
-          coordinates: coordinates,
-          scheduleDate: dayjs(firstMeet?.scheduleDate),
-        });
-      }
+      });
     }
-  }, [type, id]);
+  }, [leadFetch, isFetching]);
+
+  useEffect(() => {
+    if (meeting) {
+      const { createdBy, lead, meetings: meets, ...rest } = meeting;
+      const firstMeet = meets[0] || {};
+      const coorStr = firstMeet.coordinates;
+      const coordinates = {
+        lat: parseFloat(coorStr?.lat) || null,
+        lng: parseFloat(coorStr?.lng) || null,
+      };
+      setLead(lead);
+
+      setValues({
+        ...rest,
+        lead: lead?._id,
+        location: firstMeet.location,
+        remarks: firstMeet.remarks,
+        status: firstMeet.status,
+        coordinates: coordinates,
+        scheduleDate: dayjs(firstMeet?.scheduleDate),
+      });
+    }
+  }, [meeting]);
+
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setPage(1);
+      setSearch(inputValue);
+      if (leads.length > 0) {
+        setLeads([]);
+      }
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [inputValue]);
+
+  const onLoadMore = () => {
+    setPage((page) => page + 1);
+  };
 
   const filterUsers = (value) => {
     return users?.map((user) => ({ value: user._id, label: user.name }));
   };
-
   return (
     <>
       <Typography
@@ -161,13 +201,20 @@ const AddMeeting = () => {
 
                 toast.success(data);
               } else {
+                console.log("vaules", values);
                 const { data } = await API_AXIOS.post(Apis.meeting, {
                   ...values,
                   self: lead?.self,
                 });
                 toast.success(data);
               }
-              dispatch(getMeetings());
+              dispatch(meetingsApi.util.invalidateTags(["Meetings"]));
+              dashMeetRefetch();
+
+              if (type === "meeting" && id) {
+                refetch();
+              }
+
               navigate("/meetings");
             } catch (err) {
               toast.error(err.response.data || "Something went wrong");
@@ -190,32 +237,37 @@ const AddMeeting = () => {
                   Meeting Details
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  {/* <BasicSelect
-                    name="lead"
-                    label={"Lead"}
-                    size="small"
-                    value={values.lead}
-                    handleChange={(e) => {
-                      handleChange(e);
-                      const lead =
-                        leads.find((lead) => lead._id === e.target.value) || {};
-                      setLead(lead);
-                      if (lead?.assign?.role === "agent") {
-                        setFieldValue("agents", [lead.assign._id]);
+                  <CustomAutocomplete
+                    options={leads || []}
+                    label={"clientName"}
+                    value={lead}
+                    // secondaryLabel={}
+                    title={"Lead"}
+                    keyValue={"_id"}
+                    onSearchChange={setInputValue}
+                    onOptionSelect={(newValue) => {
+                      setLeadVal(newValue);
+                      setFieldValue("lead", newValue?._id || "");
+
+                      setLead(newValue);
+                      if (newValue?.assign?.role === "agent") {
+                        setFieldValue("agents", [newValue?.assign?._id]);
                       } else {
                         setFieldValue("agents", []);
                       }
-                      setFieldValue("self", lead?.self ? true : false);
+                      setFieldValue("self", newValue?.self ? true : false);
                     }}
-                    items={modifiedLeads}
-                  /> */}
-                  <Autocomplete
+                    onLoadMore={onLoadMore}
+                    isFetching={isFetching}
+                    hasNextPage={data?.pagination?.hasNext}
+                  />
+                  {/* <Autocomplete
                     value={leadVal}
                     onChange={(event, newValue) => {
                       setLeadVal(newValue);
-                      setFieldValue("lead", newValue?.id || "");
                       const lead =
-                        leads.find((lead) => lead._id === newValue?.id) || {};
+                        data?.data?.find((lead) => lead._id === newValue?.id) ||
+                        {};
                       setLead(lead);
                       if (lead?.assign?.role === "agent") {
                         setFieldValue("agents", [lead.assign._id]);
@@ -228,16 +280,14 @@ const AddMeeting = () => {
                     onInputChange={(event, newInputValue) => {
                       setInputValue(newInputValue);
                     }}
-                    id="controllable-states-demo"
-                    options={modifiedLeads}
-                    isOptionEqualToValue={(option, value) => {
-                      return value?.id === option.id || value?.id === "";
-                    }}
+                    options={modifiedLeads || []}
+                    getOptionLabel={(option) => option.label}
+                    placeholder="hi"
                     size="small"
                     renderInput={(params) => (
-                      <TextField {...params} label="Lead" />
+                      <TextField {...params} label="Select an option" />
                     )}
-                  />
+                  /> */}
                   {errors.lead && touched.lead ? (
                     <Box sx={{ color: "red" }}>{errors.lead}</Box>
                   ) : null}
