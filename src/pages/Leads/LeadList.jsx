@@ -142,7 +142,7 @@ const LeadList = () => {
   const columns = [
     {
       field: "name",
-      headerName: "Source",
+      headerName: "Project",
       minWidth: 120,
       flex: 1,
     },

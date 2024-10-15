@@ -109,7 +109,7 @@ const LeadDetails = () => {
               },
             }}
           >
-            Source
+            Project
           </Grid>
           <Grid
             item
