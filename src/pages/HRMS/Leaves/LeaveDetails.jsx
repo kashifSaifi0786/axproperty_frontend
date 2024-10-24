@@ -19,11 +19,13 @@ import {
   HrmsStatusObj,
   isAdminSrmanager,
   LeaveTypeObj,
+  leaveTypeVals,
   statusColor,
   userTypes,
 } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
+import LeaveItem from "../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
 
 const LeaveDetails = () => {
   const navigate = useNavigate();
@@ -242,80 +244,53 @@ const LeaveDetails = () => {
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Personal Details"} />
             </Grid>
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"Name"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName name={leaveDetails?.name || "NA"} />
-            </Grid>
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"Role"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName
-                name={userTypes[leaveDetails?.user?.role] || "NA"}
-              />
-            </Grid>
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"Mobile Number"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName name={leaveDetails?.user?.mobile || "NA"} />
-            </Grid>
+            <LeaveItem lable={"Name"} value={leaveDetails?.name || "NA"} />
+            <LeaveItem
+              lable={"Role"}
+              value={userTypes[leaveDetails?.user?.role] || "NA"}
+            />
+            <LeaveItem
+              lable={"Mobile Number"}
+              value={leaveDetails?.user?.mobile || "NA"}
+            />
+            <LeaveItem lable={"Name"} value={leaveDetails?.name || "NA"} />
+
             <Grid item xs={3} md={4}>
               <DetailsSubTitle title={"Email Address"} />
             </Grid>
             <Grid item xs={9} md={8}>
               <DetailsSubTitleName name={leaveDetails?.user?.email || "NA"} />
             </Grid>
-            
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Leave Details"} />
             </Grid>
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"Pay Type"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName name={LeaveTypeObj[leaveDetails?.payType]} />
-            </Grid>
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"Reason"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName name={leaveDetails?.reason || "NA"} />
-            </Grid>
-
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"Total Days"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName name={leaveDetails?.days || "NA"} />
-            </Grid>
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"Start Date"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName
-                name={formatDate(leaveDetails?.startDate) || "NA"}
-              />
-            </Grid>
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"End Date"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName
-                name={formatDate(leaveDetails?.endDate) || "NA"}
-              />
-            </Grid>
-            <Grid item xs={5} md={4}>
-              <DetailsSubTitle title={"Remarks"} />
-            </Grid>
-            <Grid item xs={7} md={8}>
-              <DetailsSubTitleName name={leaveDetails?.remarks || "NA"} />
-            </Grid>
-           
+            <LeaveItem
+              lable={"Leave Type"}
+              value={leaveTypeVals[leaveDetails?.leaveType]}
+            />
+            <LeaveItem
+              lable={"Pay Type"}
+              value={LeaveTypeObj[leaveDetails?.payType]}
+            />
+            <LeaveItem lable={"Reason"} value={leaveDetails?.reason || "NA"} />
+            <LeaveItem
+              lable={"Total Days"}
+              value={leaveDetails?.days || "NA"}
+            />
+            <LeaveItem
+              lable={"Start Date"}
+              value={formatDate(leaveDetails?.startDate) || "NA"}
+            />
+            <LeaveItem
+              lable={"End Date"}
+              value={formatDate(leaveDetails?.endDate) || "NA"}
+            />
+            <LeaveItem
+              lable={"Remarks"}
+              value={leaveDetails?.remarks || "NA"}
+            />
           </Grid>
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <Grid item xs={12} md={12}>

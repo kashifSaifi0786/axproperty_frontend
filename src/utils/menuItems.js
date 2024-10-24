@@ -43,9 +43,16 @@ export const isAdminSrmanager = ["sup_admin", "sub_admin", "sr_manager"];
 export const isAdmin = ["sup_admin", "sub_admin"];
 
 export const LeaveType = [
+  { value: "fullDay", label: "Full Day" },
+  { value: "halfDay", label: "Half Day" },
+];
+
+export const LeavePayType = [
   { value: "paid", label: "Paid" },
   { value: "unpaid", label: "Un Paid" },
 ];
+
+export const leaveTypeVals = { fullDay: "Full Day", halfDay: "Half Day" };
 
 export const LeaveTypeObj = { paid: "Paid", unpaid: "Un Paid" };
 

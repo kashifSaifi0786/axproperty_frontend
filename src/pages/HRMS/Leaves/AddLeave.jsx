@@ -12,7 +12,7 @@ import { Formik } from "formik";
 import { API_AXIOS_MULTIPART } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { useSelector } from "react-redux";
-import { LeaveType, userTypes } from "../../../utils/menuItems";
+import { LeavePayType, LeaveType, userTypes } from "../../../utils/menuItems";
 import { toast } from "react-toastify";
 import dayjs from "dayjs";
 import CustomRadio from "../../../components/CustomRadio";
@@ -41,6 +41,7 @@ const AddLeave = () => {
     startDate: dayjs(Date.now()) || "",
     endDate: dayjs(Date.now()) || "",
     payType: "paid",
+    leaveType: "fullDay",
     // attachments: ""
     remarks: "",
   });
@@ -125,6 +126,17 @@ const AddLeave = () => {
                   />
                 </Grid>
 
+                <Grid item xs={12}>
+                  <CustomRadio
+                    items={LeaveType}
+                    label={"Leave Type"}
+                    row
+                    value={values.leaveType}
+                    name={"leaveType"}
+                    handleChange={handleChange}
+                  />
+                </Grid>
+
                 <Grid item xs={12} sm={6} md={6}>
                   <SimpleDatePicker
                     label={"Start Date"}
@@ -145,7 +157,7 @@ const AddLeave = () => {
                 </Grid>
                 <Grid item xs={12}>
                   <CustomRadio
-                    items={LeaveType}
+                    items={LeavePayType}
                     label={"Pay Type"}
                     row
                     value={values.payType}
