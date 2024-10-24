@@ -26,6 +26,10 @@ import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
 import { ArrowBack, DeleteOutline, Edit } from "@mui/icons-material";
 import { useSelector } from "react-redux";
+import LeaveItem from "../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
+import CustomDialog from "../../../components/HrManagements/CustomDialog";
+import UserAdvanceLeave from "../../../components/HrManagements/User/UserAdvanceLeave";
+import BasicDialog from "../../../components/BasicDialog";
 
 let displayFlex = {
   display: "flex",
@@ -43,6 +47,7 @@ const UserDetails = () => {
   const [openImage, setOpenImage] = useState(false);
   const [url, setUrl] = useState("");
   const [openDelete, setOpenDelete] = useState(false);
+  const [openAdvance, setOpenAdvance] = useState(false);
 
   const handleGoBack = () => {
     window.history.back();
@@ -328,26 +333,53 @@ const UserDetails = () => {
           </Grid>
         </Grid>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-          <Grid item xs={12} md={12}>
+          <Grid
+            item
+            xs={12}
+            md={12}
+            sx={{ display: "flex", alignItems: "center", gap: 1 }}
+          >
             <DetailsHeader heading={"Leaves Information"} />
+            {isAdmin.includes(auth?.role) && (
+              <Edit
+                color="custom"
+                sx={{ ml: 2, cursor: "pointer" }}
+                onClick={() => setOpenAdvance(true)}
+              />
+            )}
           </Grid>
           <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Total Leaves"} />
           </Grid>
           <Grid item xs={7} md={8}>
-            <DetailsSubTitleName
-              name={userDetails?.totalLeaves || "0"}
-            />
+            <DetailsSubTitleName name={userDetails?.totalLeaves || "0"} />
           </Grid>
           <Grid item xs={5} md={4}>
             <DetailsSubTitle title={"Used Leaves"} />
           </Grid>
           <Grid item xs={7} md={8}>
-            <DetailsSubTitleName
-              name={userDetails?.usedLeaves || "0"}
-            />
+            <DetailsSubTitleName name={userDetails?.usedLeaves || "0"} />
           </Grid>
-          
+          <LeaveItem
+            lable="Advance Leaves"
+            value={userDetails?.advanceLeaves}
+          />
+          <LeaveItem
+            lable="Used Advance Leaves"
+            value={userDetails?.usedAdvanceLeaves}
+          />
+          <BasicDialog
+            open={openAdvance}
+            title={"Set Advance Leaves"}
+            handleClose={() => setOpenAdvance(false)}
+            showCancel
+          >
+            <UserAdvanceLeave
+              id={userDetails?._id}
+              setUser={setUserDetails}
+              handleClose={() => setOpenAdvance(false)}
+            />
+          </BasicDialog>
         </Grid>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
           <Grid item xs={12} md={12}>
@@ -652,7 +684,6 @@ const UserDetails = () => {
             </DetailsSubTitleName>
           </Grid>
 
-
           <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Resume"} />
           </Grid>
@@ -679,7 +710,7 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-          <Grid item xs={5} md={4}  mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Emirates Id"} />
           </Grid>
           <Grid item xs={7} md={8}>
@@ -705,7 +736,7 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-          <Grid item xs={5} md={4}  mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Pan Card"} />
           </Grid>
           <Grid item xs={7} md={8}>
@@ -731,7 +762,7 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-          <Grid item xs={5} md={4}  mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Aadhar Card"} />
           </Grid>
           <Grid item xs={7} md={8}>
@@ -757,7 +788,7 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-          <Grid item xs={5} md={4}  mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Ssc Document"} />
           </Grid>
           <Grid item xs={7} md={8}>
@@ -783,7 +814,7 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-          <Grid item xs={5} md={4}  mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Hsc Document"} />
           </Grid>
           <Grid item xs={7} md={8}>
@@ -809,7 +840,7 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-          <Grid item xs={5} md={4}  mt={2}>
+          <Grid item xs={5} md={4} mt={2}>
             <DetailsSubTitle title={"Degree Certificate"} />
           </Grid>
           <Grid item xs={7} md={8}>
@@ -835,8 +866,6 @@ const UserDetails = () => {
               </Box>
             </DetailsSubTitleName>
           </Grid>
-
-
         </Grid>
       </CustomBox>
       {/* Delete popop */}
