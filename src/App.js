@@ -53,6 +53,10 @@ const AddLeave = Loadable(lazy(() => import("./pages/HRMS/Leaves/AddLeave")));
 const LeaveDetails = Loadable(
   lazy(() => import("./pages/HRMS/Leaves/LeaveDetails"))
 );
+const Projects = Loadable(lazy (() => import("./pages/Projects/ProjectList")));
+const AddProject = Loadable(lazy(() => import("./pages/Projects/CreateProject")))
+
+const Payments = Loadable(lazy(() => import("./pages/Payments/PaymentList")));
 
 // const Login = Loadable(lazy(() => import("./pages/Login")));
 
@@ -168,6 +172,18 @@ function App() {
         {
           path: "dashboard",
           element: <Dashboard />,
+        },        
+        {
+          path: "project",
+          element: <Projects/>,
+        },
+        {
+          path: "project/create-project",
+          element: <AddProject/>,
+        },
+        {
+          path: "payment",
+          element: <Payments/>,
         },
         {
           path: "users",
