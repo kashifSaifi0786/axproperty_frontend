@@ -6,7 +6,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
-import { Grid, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import SimpleTimePicker from "./SimpleTimePicker";
 import dayjs from "dayjs";
 import {
@@ -14,6 +14,18 @@ import {
   useGetAttendaceDataQuery,
 } from "../../store/services/attendance";
 import { useDispatch } from "react-redux";
+import CustomRadio from "../CustomRadio";
+import { LeavePayType, LeaveType, leaveTypeVals } from "../../utils/menuItems";
+
+let commonStyle = {
+  color: "#000000",
+  fontWeight: "600",
+  fontSize: "15px",
+  marginBottom: "2px",
+  "@media(max-width:600px)": {
+    fontSize: "13px",
+  },
+};
 
 const AttUpdateStatus = ({
   attStatus,
@@ -24,6 +36,7 @@ const AttUpdateStatus = ({
   const dispatch = useDispatch();
   const [status, setSelectedValue] = useState(attStatus ?? "");
   const [loading, setLoading] = useState(false);
+  const [payType, setPayType] = useState("");
   const [punchedIn, setPunchedIn] = useState(
     punchInState ? dayjs(punchInState) : ""
   );
@@ -35,9 +48,15 @@ const AttUpdateStatus = ({
   const [remarks, setRemarks] = useState("");
   const { refetch } = useGetAttendaceDataQuery();
   const date = dayjs(createdAt);
+  let leave = "leave";
+  let halfDay = "halfDay";
 
   const handleChange = (event) => {
-    setSelectedValue(event.target.value);
+    const value = event.target.value;
+    setSelectedValue(value);
+    if (value !== leave && value !== halfDay) {
+      setPayType("");
+    }
   };
 
   const updateStatus = [
@@ -53,6 +72,7 @@ const AttUpdateStatus = ({
       const { data } = await API_AXIOS.post(`${Apis.attUpdateStatus}/${id}`, {
         status,
         remarks,
+        payType: payType,
         ...(punchedIn && { punchedIn }),
         ...(punchedOut && { punchedOut }),
       });
@@ -75,17 +95,31 @@ const AttUpdateStatus = ({
         label="Select Status"
         items={updateStatus}
       />
+
+      {[leave, halfDay].includes(status) && (
+        <Box sx={{ mt: 1 }}>
+          <Typography
+            sx={{
+              ...commonStyle,
+            }}
+          >
+            Pay Type
+          </Typography>
+          <CustomRadio
+            items={LeavePayType}
+            // label={"Pay Type"}
+            row
+            value={payType}
+            name={"payType"}
+            handleChange={(e) => setPayType(e.target.value)}
+          />
+        </Box>
+      )}
       <Grid container rowSpacing={2} columnSpacing={2} mt={1}>
         <Grid item xs={12} sm={6} md={6}>
           <Typography
             sx={{
-              color: "#000000",
-              fontWeight: "600",
-              fontSize: "15px",
-              marginBottom: "2px",
-              "@media(max-width:600px)": {
-                fontSize: "13px",
-              },
+              ...commonStyle,
             }}
           >
             Punch-In
@@ -105,13 +139,7 @@ const AttUpdateStatus = ({
         <Grid item xs={12} sm={6} md={6}>
           <Typography
             sx={{
-              color: "#000000",
-              fontWeight: "600",
-              fontSize: "15px",
-              marginBottom: "2px",
-              "@media(max-width:600px)": {
-                fontSize: "13px",
-              },
+              ...commonStyle,
             }}
           >
             Punch-Out
@@ -129,7 +157,6 @@ const AttUpdateStatus = ({
           />
         </Grid>
       </Grid>
-
       <CustomTextInput
         labelStyle={{ marginTop: "2rem" }}
         label={"Remarks"}
