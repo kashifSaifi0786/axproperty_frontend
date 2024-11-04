@@ -1,61 +1,36 @@
-import {
-  Autocomplete,
-  Box,
-  Button,
-  CircularProgress,
-  IconButton,
-  Menu,
-  MenuItem,
-  TextField,
-  Tooltip,
-} from "@mui/material";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import BasicTable from "../../components/BasicTable";
+import { Box, IconButton, Menu, MenuItem } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import Header from "../../components/Lead/Header";
-import { Assignment, Delete, MoreVert } from "@mui/icons-material";
+import { Delete, MoreVert } from "@mui/icons-material";
 import { Link, useSearchParams } from "react-router-dom";
-import BasicSelect from "../../components/BasicSelect";
-import BasicDialog from "../../components/BasicDialog";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { WhatsApp } from "@mui/icons-material";
-import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
-import {
-  checkInTeam,
-  filterArr,
-  formatDate,
-  formatTime,
-  updateSearchParams,
-} from "../../utils/commonMethods";
+import { formatDate, updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
-import { leadsApi, useGetLeadsDataQuery } from "../../store/services/leads";
-import { useGetAssignUsersQuery } from "../../store/services/assigningUsers";
+import { leadsApi } from "../../store/services/leads";
 import DownloadExcel from "../../components/DownloadExcel";
 import ProjectHeader from "../../components/Project/ProjectHeader";
+import { useGetProjectsDataQuery } from "../../store/services/project";
 
 const ProjectList = () => {
   const dispatch = useDispatch();
-  const { leads } = useSelector((state) => state.leads);
-  const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
-  const { advanceSearch } = useSelector((state) => state.advanceSearch);
-  const { type, exist, query } = useSelector((state) => state.query);
+  const { type, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
-  const [leadType, setLeadType] = useState(
+  const [projectType, setProjectType] = useState(
     localStorage.getItem("projectType") || "project"
   );
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const [searchParams, setSearchParams] = useSearchParams();
-  const [search, setSearch] = useState("");
   const [searchValue, setSearchValue] = useState("");
   const [paginationModel, setPaginationModel] = useState({
     page: searchParams.get("page") || 0,
-    pageSize: 20,
+    pageSize: 10,
   });
   const checkQuery = type === "project";
 
@@ -63,45 +38,37 @@ const ProjectList = () => {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
-    type: leadType,
+    type: projectType,
     ...(checkQuery && query),
-    // type: "calling_data",
-    // status: searchParams.get("status") || "",
-    // srManager: searchParams.get("srManager") || "",
-    // manager: searchParams.get("manager") || "",
-    // assistantManager: searchParams.get("assistantManager") || "",
-    // teamLead: searchParams.get("teamLead") || "",
-    // agent: searchParams.get("agent") || "",
-    // startDate: searchParams.get("startDate") || "",
-    // endDate: searchParams.get("endDate") || "",
   };
-  // const { data, isFetching } = useGetLeadsDataQuery(params);
+  const { data, isFetching } = useGetProjectsDataQuery(params);
+  // console.log("integrateData", data?.data);
 
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
-  const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
-  const adminToManager = isAdminSrManager || auth?.role === "manager";
+  // const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
+  // const adminToManager = isAdminSrManager || auth?.role === "manager";
 
-  // useEffect(() => {
-  //   setPaginationModel((model) => ({
-  //     ...model,
-  //     page: searchParams.get("page"),
-  //   }));
-  // }, [searchParams.get("page")]);
+  useEffect(() => {
+    setPaginationModel((model) => ({
+      ...model,
+      page: searchParams.get("page"),
+    }));
+  }, [searchParams.get("page")]);
 
-  // useEffect(() => {
-  //   const debounceTime = setTimeout(() => {
-  //     setSearch(searchValue);
-  //     // setSearchParams({ page: 0 });
-  //   }, 500);
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setSearch(searchValue);
+      // setSearchParams({ page: 0 });
+    }, 500);
 
-  //   return () => {
-  //     clearTimeout(debounceTime);
-  //   };
-  // }, [searchValue]);
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [searchValue]);
 
-  const handleClickOpen = (lead) => {
+  const handleClickOpen = (project) => {
     if (rowSelectionModel.length === 0) {
-      toast.success("Please select at least 1 Lead");
+      toast.success("Please select at least 1 Project");
       return;
     }
     setOpen(true);
@@ -114,128 +81,90 @@ const ProjectList = () => {
 
   const handleOpenDelete = () => {
     if (rowSelectionModel.length === 0) {
-      toast.success("Please select at least 1 Lead");
+      toast.success("Please select at least 1 Project");
       return;
     }
     setOpenDelete(true);
   };
 
-  const handleDelete = async () => {
-    setLoading(true);
-    try {
-      const { data } = await API_AXIOS.post(
-        Apis.deleteLeadsByIds,
-        rowSelectionModel
-      );
-      setRowSelectionModel([]);
+  // const handleDelete = async () => {
+  //   setLoading(true);
+  //   try {
+  //     const { data } = await API_AXIOS.post(
+  //       Apis.deleteLeadsByIds,
+  //       rowSelectionModel
+  //     );
+  //     setRowSelectionModel([]);
 
-      dispatch(leadsApi.util.invalidateTags(["Leads"]));
-      toast.success(data);
-      setOpenDelete(false);
-    } catch (err) {
-      toast.error(err?.response?.data || err);
-    }
-    setLoading(false);
-  };
+  //     dispatch(leadsApi.util.invalidateTags(["Leads"]));
+  //     toast.success(data);
+  //     setOpenDelete(false);
+  //   } catch (err) {
+  //     toast.error(err?.response?.data || err);
+  //   }
+  //   setLoading(false);
+  // };
 
   const columns = [
     {
-      field: "name",
+      field: "projectName",
       headerName: "Project Name",
       minWidth: 120,
       flex: 1,
+      valueGetter: (params) =>
+        params?.row?.projectName ? params?.row?.projectName : "N/A",
     },
     {
-      field: "clientName",
+      field: "creationDate",
       headerName: "Creation Date",
-      // renderCell: (params) => (
-      //   <Tooltip title={params.row.clientName}>
-      //     <Link to={`/leads/${params.row._id}`}>{params.row.clientName}</Link>
-      //   </Tooltip>
-      // ),
+      valueGetter: (params) => {
+        const date = params?.row?.createdAt
+          ? formatDate(params.row.createdAt)
+          : "N/A";
+        return date;
+      },
       minWidth: 200,
       flex: 1,
     },
     {
-      field: "clientMobile",
+      field: "totalLeads",
       headerName: "Total Leads",
-      // valueGetter: (params) =>
-      //   params.row.clientMobile ? params.row.clientMobile : "Restricted",
+      valueGetter: (params) => params?.row?.totalLeads,
       minWidth: 120,
       flex: 1,
     },
 
     {
-      field: "clientEmail",
+      field: "srManager",
       headerName: "Sr. Manager",
-      // valueGetter: (params) =>
-      //   params.row.clientEmail ? params.row.clientEmail : "Restricted",
+      valueGetter: (params) =>
+        params?.row?.srManager?.name ? params?.row?.srManager?.name : "N/A",
       minWidth: 120,
       flex: 1,
     },
     {
-      field: "type",
+      field: "totalMember",
       headerName: "Total Members",
-      // valueGetter: (params) => leadTypeObj[params.row.type],
+      valueGetter: (params) => params?.row?.totalMembers,
       minWidth: 120,
       flex: 1,
     },
     {
       field: "action",
       headerName: "Action",
-      // renderCell: (params) => <More {...params} />,
+      renderCell: (params) => <More {...params} />,
       sortable: false,
       minWidth: 80,
       flex: 1,
     },
   ];
 
-  // const exportColumns = [
-  //   ...columns,
-  //   {
-  //     field: "createdAt",
-  //     headerName: "Created At",
-  //     valueGetter: (params) =>
-  //       `${formatTime(params.row.createdAt)} ${formatDate(
-  //         params.row.createdAt
-  //       )}`,
-  //     minWidth: 170,
-  //     flex: 1,
-  //   },
-  //   {
-  //     field: "updatedAt",
-  //     headerName: "Last Update",
-  //     valueGetter: (params) =>
-  //       `${formatTime(params.row.updatedAt)} ${formatDate(
-  //         params.row.updatedAt
-  //       )}`,
-  //     minWidth: 170,
-  //     flex: 1,
-  //   },
-  //   {
-  //     field: "srManager",
-  //     headerName: "Team",
-  //     minWidth: 120,
-  //     valueGetter: (params) => {
-  //       const assign = params.row.assign;
-  //       const team = checkInTeam(teams, assign);
-
-  //       return `Sr Manager: ${team?.srManager?.name}\n Manager: ${team?.manager?.name}\n Team Lead: ${team?.teamLead?.name}`;
-  //     },
-  //     flex: 1,
-  //   },
-  //   {
-  //     field: "comments",
-  //     headerName: "Comments",
-  //     valueGetter: (params) => params?.row?.comments,
-  //     minWidth: 170,
-  //     flex: 1,
-  //   },
-  // ];
-
   return (
     <Box>
-      <ProjectHeader leadType={leadType} setLeadType={setLeadType} />
+      <ProjectHeader
+        projectType={projectType}
+        setProjectType={setProjectType}
+      />
       <Box
         sx={{
           display: "flex",
@@ -248,9 +177,9 @@ const ProjectList = () => {
       <ServerTable
         title={`Project Listing`}
         columns={columns}
-        // rows={data?.data}
+        rows={data?.data}
         getRowId={(row) => row._id}
-        // rowCountState={data?.pagination?.totalItem}
+        rowCountState={data?.pagination?.totalItem}
         paginationModel={paginationModel}
         setPaginationModel={(newModel) => {
           updateSearchParams(setSearchParams, { page: newModel?.page });
@@ -261,7 +190,7 @@ const ProjectList = () => {
         }}
         rowSelectionModel={rowSelectionModel}
         onSearchChange={(v) => setSearchValue(v)}
-        // loading={isFetching}
+        loading={isFetching}
         customButtons={
           <>
             {isAdmin && (
@@ -274,15 +203,6 @@ const ProjectList = () => {
             {isAdmin && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
-              </IconButton>
-            )}
-            {adminToManager && (
-              <IconButton
-                sx={{ ml: { xs: "0px", md: 1 } }}
-                color="custom"
-                onClick={handleClickOpen}
-              >
-                <Assignment />
               </IconButton>
             )}
           </>
@@ -310,152 +230,45 @@ const ProjectList = () => {
         open={openDelete}
         title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
-        handleConfirm={handleDelete}
+        // handleConfirm={handleDelete}
         loading={loading}
         handleClose={() => {
           handleClose();
           setOpenDelete(false);
         }}
       />
-      {/* <BasicDialog open={open} handleClose={handleClose} title={"Assign Lead"}> */}
-      {/* <AssignForm handleClose={handleClose} leads={rowSelectionModel} /> */}
-      {/* </BasicDialog> */}
     </Box>
   );
 };
 
-// const More = (params) => {
-//   const [anchorEl, setAnchorEl] = React.useState(null);
-//   const { auth } = useSelector((state) => state.auth);
-//   const open = Boolean(anchorEl);
-//   const handleClick = (event) => {
-//     setAnchorEl(event.currentTarget);
-//   };
-//   const handleClose = () => {
-//     setAnchorEl(null);
-//   };
+const More = (params) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
-//   return (
-//     <>
-//       <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
-//       <Menu
-//         id="basic-menu"
-//         anchorEl={anchorEl}
-//         open={open}
-//         onClose={handleClose}
-//         MenuListProps={{
-//           "aria-labelledby": "basic-button",
-//         }}
-//       >
-//         <Link to={`/leads/${params.row._id}`}>
-//           <MenuItem>View Details</MenuItem>
-//         </Link>
-//         {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-//           <Link to={`/leads/addLead?id=${params.row._id}`}>
-//             <MenuItem>Edit</MenuItem>
-//           </Link>
-//         )}
-//       </Menu>
-//     </>
-//   );
-// };
-
-// const AssignForm = ({ leads, handleClose }) => {
-//   const dispatch = useDispatch();
-//   const { users } = useSelector((state) => state.users);
-//   const { auth } = useSelector((state) => state.auth);
-//   const [loading, setLoading] = useState(false);
-//   const [srManager, setSrManager] = useState("");
-//   const [value, setValue] = React.useState("");
-//   const [inputValue, setInputValue] = React.useState("");
-//   const { data } = useGetAssignUsersQuery(srManager);
-
-//   const handleChange = (e) => {
-//     setSrManager(e.target.value);
-//   };
-
-//   const filterUsers = (value) => {
-//     return users
-//       ?.filter((user) => (user.role === value ? true : false))
-//       .map((user) => ({ value: user._id, label: user.name }));
-//   };
-
-//   const handleSubmit = async () => {
-//     setLoading(true);
-//     try {
-//       const { data } = await API_AXIOS.put(Apis.leadAssignById, {
-//         srManager: auth?.role === "sr_manager" ? auth?._id : srManager,
-//         assign: value.id || srManager,
-//         leads,
-//       });
-
-//       dispatch(leadsApi.util.invalidateTags(["Leads"]));
-//       toast.success("Leads Assigned successfully");
-//       handleClose();
-//     } catch (err) {
-//       toast.error(err?.response?.data || err);
-//     }
-//     setLoading(false);
-//   };
-
-//   return (
-//     <Box
-//       sx={{
-//         minWidth: "20rem",
-//         display: "flex",
-//         flexDirection: "column",
-//         gap: 1,
-//       }}
-//     >
-//       {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
-//         <BasicSelect
-//           label={"Sr Manager"}
-//           items={filterUsers("sr_manager")}
-//           name="sr_manager"
-//           size="small"
-//           value={srManager}
-//           handleChange={handleChange}
-//         />
-//       ) : null}
-//       <Autocomplete
-//         value={value}
-//         onChange={(event, newValue) => {
-//           setValue(newValue);
-//         }}
-//         inputValue={inputValue}
-//         onInputChange={(event, newInputValue) => {
-//           setInputValue(newInputValue);
-//         }}
-//         id="controllable-states-demo"
-//         options={data?.data || []}
-//         renderOption={(props, option) => (
-//           <Box
-//             component="li"
-//             sx={{
-//               display: "flex",
-//               alignItems: "end",
-//               justifyContent: "space-between",
-//             }}
-//             {...props}
-//           >
-//             <Box>{option.label}</Box>
-//             <Box sx={{ fontSize: "12px", color: "gray", mr: 5 }}>
-//               ({userTypes[option.role]})
-//             </Box>
-//           </Box>
-//         )}
-//         isOptionEqualToValue={(option, value) => {
-//           return value.id === option.id || value.id === "";
-//         }}
-//         size="small"
-//         renderInput={(params) => <TextField {...params} label="Users" />}
-//       />
-
-//       <Button disabled={loading} onClick={handleSubmit}>
-//         {loading ? <CircularProgress size={24} /> : "Save"}
-//       </Button>
-//     </Box>
-//   );
-// };
+  return (
+    <>
+      <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        <Link to={`/project/${params.row._id}`}>
+          <MenuItem>View Details</MenuItem>
+        </Link>
+      </Menu>
+    </>
+  );
+};
 
 export default ProjectList;

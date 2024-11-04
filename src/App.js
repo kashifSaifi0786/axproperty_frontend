@@ -55,10 +55,10 @@ const LeaveDetails = Loadable(
 );
 const Projects = Loadable(lazy (() => import("./pages/Projects/ProjectList")));
 const AddProject = Loadable(lazy(() => import("./pages/Projects/CreateProject")))
+const ProjectDetails = Loadable(lazy(() => import("./pages/Projects/PaymentDetails")))
 
 const Payments = Loadable(lazy(() => import("./pages/Payments/PaymentList")));
-
-// const Login = Loadable(lazy(() => import("./pages/Login")));
+const PaymentDetails = Loadable(lazy(() => import("./pages/Payments/PaymentDetails")));
 
 const Forget = Loadable(lazy(() => import("./pages/Forget/ForgetPassword")));
 const Dashboard = Loadable(lazy(() => import("./pages/Dashboard")));
@@ -184,6 +184,14 @@ function App() {
         {
           path: "payment",
           element: <Payments/>,
+        },
+        {
+          path: "payment/payment-details",
+          element: <PaymentDetails/>,
+        },
+        {
+          path: "project/:id",
+          element: <ProjectDetails/>,
         },
         {
           path: "users",

@@ -1,26 +1,18 @@
-import {
-  Box,
-  Grid,
-  MenuItem,
-  Select,
-  TextField,
-  Typography,
-} from "@mui/material";
-import React, { useEffect, useState } from "react";
+import { Box, debounce, Grid, TextField, Typography } from "@mui/material";
+import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import AddBulk from "../../components/Lead/AddBulk";
 import { Formik } from "formik";
-import { LeadSchema, LeadSchemaAdmin } from "../../utils/validation";
-import { API_AXIOS } from "../../http/interceptor";
-import Apis from "../../utils/apis";
-import { toast } from "react-toastify";
-import { leadsApi } from "../../store/services/leads";
-import { leadType } from "../../utils/menuItems";
 import LoadButton from "../../components/LoadButton";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import { DatePicker } from "@mui/x-date-pickers";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import DropDown from "../../components/DropDown";
+import { toast } from "react-toastify";
+import { getProjects } from "../../store/reducers/project";
+import { projectsList } from "../../store/services/project";
+import * as Yup from "yup";
 
 const CreateProject = () => {
   const [searchParams] = useSearchParams();
@@ -28,76 +20,73 @@ const CreateProject = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { users } = useSelector((state) => state.users);
-  const { teams } = useSelector((state) => state.teams);
-  const { leads } = useSelector((state) => state.leads);
-  const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
+  const [inputValue, setInputValue] = React.useState("");
+  const [rows, setRows] = useState([]);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [hasMore, setHasMore] = useState(true);
   const [values, setValues] = useState({
-    name: "",
-    mobile: "",
-    code: "971",
-    clientName: "",
-    clientEmail: "",
-    type: "",
-    whatsapp: "",
+    projectName: "",
     srManager: "",
-    assign: "",
+    formId: "",
+    members: [],
   });
 
-  useEffect(() => {
-    let srManager = "";
-    const lead = leads.find((lead) => lead._id === id);
-    if (lead) {
-      const whtsppSplit = lead.whatsapp?.split("/");
-      const whatsappNumber = whtsppSplit[whtsppSplit.length - 1];
-
-      const [code, mobile] = lead.clientMobile.split("-");
-
-      if (lead.self) {
-        teams?.forEach((team) => {
-          if (team.srManager?._id === lead.assign?._id) {
-            srManager = team.srManager?._id;
-            return;
-          } else if (team.manager?._id === lead.assign?._id) {
-            srManager = team.srManager?._id;
-            return;
-          } else if (team.assigntantManager?._id === lead.assign?._id) {
-            srManager = team.srManager?._id;
-            return;
-          } else if (team.teamLead?._id === lead.assign?._id) {
-            srManager = team.srManager?._id;
-            return;
-          } else if (team.agents && team.agents.length > 0) {
-            team.agents.forEach((ag) => {
-              if (ag._id === lead.assign?._id) {
-                srManager = team.srManager?._id;
-                return;
-              }
-            });
-          }
-        });
-      }
-
-      setValues({
-        name: lead.name,
-        clientName: lead.clientName,
-        clientEmail: lead.clientEmail,
-        code,
-        mobile,
-        type: lead.type,
-        srManager: lead.team ? lead.team?.srManager : srManager,
-        whatsapp: whatsappNumber,
-        assign: lead.assign?._id,
-      });
-    }
-  }, [id, leads]);
-
   const filterUsers = (value) => {
+    if (!Array.isArray(users)) return [];
     return users
       ?.filter((user) =>
-        user?.role === value ? { _id: user?._id, value: user?.name } : null
+        user.role === value ? { _id: user._id, value: user.name } : null
       )
-      .map((user) => ({ value: user?._id, label: user?.name }));
+      .map((user) => ({ value: user._id, label: user.name }));
+  };
+
+  const getUsers = async () => {
+    if (!hasMore) return;
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.hrmsUser}`, {
+        params: {
+          page,
+          status: "approved",
+        },
+      });
+      if (page === 1) {
+        setRows(data.data);
+      } else {
+        setRows((prev) => [...prev, ...data.data]);
+      }
+      setHasMore(page < data.pagination.totalPage);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    getUsers();
+  }, [page, search]);
+
+  const debouncedHandleInputChange = useMemo(
+    () =>
+      debounce((newValue) => {
+        setInputValue(newValue);
+        setPage(1);
+        setRows([]);
+        setHasMore(true);
+      }, 1000),
+    []
+  );
+
+  const handleInputChange = (newValue) => {
+    debouncedHandleInputChange(newValue);
+  };
+
+  const handleMenuScrollToBottom = () => {
+    if (hasMore && !loading) {
+      setPage((prev) => prev + 1);
+    }
   };
 
   return (
@@ -124,47 +113,22 @@ const CreateProject = () => {
         <Formik
           initialValues={values}
           enableReinitialize
-          validationSchema={
-            auth?.role === "sup_admin" || auth?.role === "sub_admin"
-              ? LeadSchemaAdmin
-              : LeadSchema
-          }
+          validationSchema={validationSchema}
           onSubmit={async (values) => {
+            let sendData = {
+              ...values,
+              members: values.members.map((item) => item._id),
+            };
             setLoading(true);
-            const { srManager, code, mobile, whatsapp, assign, ...rest } =
-              values;
             try {
               if (id) {
-                const { data } = await API_AXIOS.put(
-                  `${Apis.leadUpdateById}${id}`,
-                  {
-                    data: {
-                      ...rest,
-                      clientMobile: `${code}-${mobile}`,
-                      whatsapp: `https://wa.me/${whatsapp}`,
-                    },
-                    srManager,
-                    assign: assign ? assign : srManager,
-                  }
-                );
-
-                toast.success("Lead Updated successfully");
               } else {
-                const { data } = await API_AXIOS.post(Apis.leads, {
-                  data: {
-                    ...rest,
-                    clientMobile: `${code}-${mobile}`,
-                    whatsapp: `https://wa.me/${whatsapp}`,
-                  },
-                  srManager,
-                  assign: srManager,
-                });
-
-                toast.success("Lead saved successfully");
+                const { data } = await API_AXIOS.post(Apis.project, sendData);
+                toast.success("Project created successfully");
               }
-              // dispatch(getLeads());
-              dispatch(leadsApi.util.invalidateTags(["Leads"]));
-              navigate("/leads");
+              dispatch(getProjects());
+              dispatch(projectsList.util.invalidateTags(["Projects"]));
+              navigate("/project");
             } catch (err) {
               toast.error(err?.response?.data || err);
             }
@@ -177,6 +141,7 @@ const CreateProject = () => {
             touched,
             handleChange,
             handleBlur,
+            setFieldValue,
             handleSubmit,
           }) => (
             <form onSubmit={handleSubmit}>
@@ -187,75 +152,66 @@ const CreateProject = () => {
                 <Grid item xs={12} sm={6}>
                   <TextField
                     label="Project Name"
-                    name="name"
-                    value={values.name}
+                    name="projectName"
+                    value={values.projectName}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
                   />
-                  {errors.name && touched.name ? (
-                    <Box sx={{ color: "red" }}>{errors.name}</Box>
+                  {errors.projectName && touched.projectName ? (
+                    <Box sx={{ color: "red" }}>{errors.projectName}</Box>
                   ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={6}>
                   <BasicSelect
-                    name="type"
+                    name="srManager"
                     label={"Select Sr. Manager"}
                     size="small"
-                    value={values.type}
+                    value={values.srManager}
                     handleChange={handleChange}
                     onBlur={handleBlur}
-                    items={leadType}
+                    items={filterUsers("sr_manager")}
                   />
-                  {errors.type && touched.type ? (
-                    <Box sx={{ color: "red" }}>{errors.type}</Box>
+                  {errors.srManager && touched.srManager ? (
+                    <Box sx={{ color: "red" }}>{errors.srManager}</Box>
                   ) : null}
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
                     label="Form ID"
-                    name="name"
-                    value={values.name}
+                    name="formId"
+                    value={values.formId}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
                   />
-                  {errors.name && touched.name ? (
-                    <Box sx={{ color: "red" }}>{errors.name}</Box>
+                  {errors.formId && touched.formId ? (
+                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
                   ) : null}
                 </Grid>
-                {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-                  <>
-                    <Grid
-                      item
-                      xs={12}
-                      sx={{ fontSize: "1.5rem", fontWeight: 700 }}
-                    >
-                      Add Members
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                      <BasicSelect
-                        name="srManager"
-                        label={"Select Members"}
-                        size="small"
-                        value={values.srManager}
-                        handleChange={handleChange}
-                        handleBlur={handleBlur}
-                        items={filterUsers("sr_manager")}
-                      />
-                      {errors.srManager && touched.srManager ? (
-                        <Box sx={{ color: "red" }}>{errors.srManager}</Box>
-                      ) : null}
-                    </Grid>
-                  </>
-                )}
-
-                <Grid item xs={6} md={6}></Grid>
-
+                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                  Add Members
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <DropDown
+                    name="members"
+                    value={values?.members}
+                    placeholder="Search"
+                    isMulti={true}
+                    options={rows || []}
+                    onInputChange={handleInputChange}
+                    onMenuScrollToBottom={() => handleMenuScrollToBottom()}
+                    isLoading={loading}
+                    onChange={(v) => setFieldValue("members", v)}
+                    getOptionLabel={(option) => option?.name}
+                  />
+                  {errors.members && touched.members ? (
+                    <Box sx={{ color: "red" }}>{errors.members}</Box>
+                  ) : null}
+                </Grid>
                 <Grid item xs={12}>
                   <LoadButton
                     loading={loading}
@@ -276,3 +232,12 @@ const CreateProject = () => {
 };
 
 export default CreateProject;
+
+const validationSchema = Yup.object().shape({
+  projectName: Yup.string().required("Project Name is required"),
+  srManager: Yup.string().required("Sr. Manager is required"),
+  formId: Yup.string().required("Form ID is required"),
+  members: Yup.array()
+    .min(1, "At least one member is required")
+    .required("Members are required"),
+});
