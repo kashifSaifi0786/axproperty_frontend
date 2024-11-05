@@ -60,6 +60,8 @@ const ProjectDetails = Loadable(lazy(() => import("./pages/Projects/PaymentDetai
 const Payments = Loadable(lazy(() => import("./pages/Payments/PaymentList")));
 const PaymentDetails = Loadable(lazy(() => import("./pages/Payments/PaymentDetails")));
 
+const About = Loadable(lazy(() => import("./pages/About/index")))
+
 const Forget = Loadable(lazy(() => import("./pages/Forget/ForgetPassword")));
 const Dashboard = Loadable(lazy(() => import("./pages/Dashboard")));
 const UserList = Loadable(lazy(() => import("./pages/Users/UserList")));
@@ -96,6 +98,10 @@ function App() {
     {
       path: "/auth/forget",
       element: <Forget />,
+    },
+    {
+      path: "about",
+      element: <About />,
     },
     {
       path: "userApplication",
@@ -160,6 +166,7 @@ function App() {
               path: "leaveDetails/:id",
               element: <LeaveDetails />,
             },
+            
           ],
         },
       ],
@@ -249,6 +256,7 @@ function App() {
           path: "developers",
           element: <DeveloperList />,
         },
+        
       ],
     },
   ]);
