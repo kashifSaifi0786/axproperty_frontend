@@ -79,7 +79,10 @@ const About = () => {
           <Typography variant="h5" fontWeight={"bold"}>
             Our Services
           </Typography>
-          <List sx={{ pl: 3, py: 2 }}>  
+          <Typography sx={{ py: 2 }} variant="h6">
+            At AX Property, we offer a wide range of real estate services, including:
+            </Typography>
+          <List sx={{ pl: 3 }}>  
             <ListItem>
               <Typography variant="h6">
                 <b>Property Sales and Purchases:</b> Assisting clients in buying and selling properties across Dubai.
