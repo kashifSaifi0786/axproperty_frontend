@@ -11,6 +11,7 @@ import {
   Notifications,
   MiscellaneousServices,
   Engineering,
+  Dashboard,
 } from "@mui/icons-material";
 import LogoutIcon from "@mui/icons-material/Logout";
 import KeyIcon from "@mui/icons-material/Key";
@@ -32,8 +33,8 @@ import MenuIcon from "@mui/icons-material/Menu";
 import Slide from "@mui/material/Slide";
 import SearchIcon from "@mui/icons-material/Search";
 import AdvanceSearch from "./AdvanceSearch";
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import DashboardCustomizeIcon from '@mui/icons-material/DashboardCustomize';
+import DashboardIcon from "@mui/icons-material/Dashboard";
+import DashboardCustomizeIcon from "@mui/icons-material/DashboardCustomize";
 import HrmsButton from "./Dashboard/HrmsButton";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -70,7 +71,7 @@ const Header = () => {
   const openNotification = Boolean(notificationopen);
   const [opendilog, setOpendilog] = React.useState(false);
   const [openAdvanceSearch, setOpenAdvanceSearch] = useState(false);
-  
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -205,7 +206,16 @@ const Header = () => {
                 </Box>
               </Link>
             )}
-            
+
+            <Link to={"/payment"}>
+              <Box sx={{ display: "flex" }}>
+                <MenuItem>
+                  <Dashboard sx={{ color: "#FFC857" }} />
+                </MenuItem>
+                <MenuItem>Payments</MenuItem>
+              </Box>
+            </Link>
+
             <HrmsButton />
             <Box sx={{ display: "flex" }} onClick={handleLogout}>
               <MenuItem>

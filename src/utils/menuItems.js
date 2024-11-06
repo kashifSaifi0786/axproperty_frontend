@@ -13,6 +13,11 @@ export const navItems = [
     icon: <Dashboard />,
   },
   {
+    title: "Projects",
+    url: "/project",
+    icon: <Dashboard />,
+  },
+  {
     title: "Leads",
     url: "/leads",
     icon: <Person />,
@@ -27,6 +32,11 @@ export const navItems = [
     url: "/bookings",
     icon: <Dashboard />,
   },
+  // {
+  //   title: "Payments",
+  //   url: "/payment",
+  //   icon: <Dashboard />,
+  // },
   {
     title: "Users",
     url: "/users",

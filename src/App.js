@@ -53,8 +53,14 @@ const AddLeave = Loadable(lazy(() => import("./pages/HRMS/Leaves/AddLeave")));
 const LeaveDetails = Loadable(
   lazy(() => import("./pages/HRMS/Leaves/LeaveDetails"))
 );
+const Projects = Loadable(lazy (() => import("./pages/Projects/ProjectList")));
+const AddProject = Loadable(lazy(() => import("./pages/Projects/CreateProject")))
+const ProjectDetails = Loadable(lazy(() => import("./pages/Projects/PaymentDetails")))
 
-// const Login = Loadable(lazy(() => import("./pages/Login")));
+const Payments = Loadable(lazy(() => import("./pages/Payments/PaymentList")));
+const PaymentDetails = Loadable(lazy(() => import("./pages/Payments/PaymentDetails")));
+
+const About = Loadable(lazy(() => import("./pages/About/index")))
 
 const Forget = Loadable(lazy(() => import("./pages/Forget/ForgetPassword")));
 const Dashboard = Loadable(lazy(() => import("./pages/Dashboard")));
@@ -92,6 +98,10 @@ function App() {
     {
       path: "/auth/forget",
       element: <Forget />,
+    },
+    {
+      path: "about",
+      element: <About />,
     },
     {
       path: "userApplication",
@@ -156,6 +166,7 @@ function App() {
               path: "leaveDetails/:id",
               element: <LeaveDetails />,
             },
+            
           ],
         },
       ],
@@ -168,6 +179,26 @@ function App() {
         {
           path: "dashboard",
           element: <Dashboard />,
+        },        
+        {
+          path: "project",
+          element: <Projects/>,
+        },
+        {
+          path: "project/create-project",
+          element: <AddProject/>,
+        },
+        {
+          path: "payment",
+          element: <Payments/>,
+        },
+        {
+          path: "payment/payment-details",
+          element: <PaymentDetails/>,
+        },
+        {
+          path: "project/:id",
+          element: <ProjectDetails/>,
         },
         {
           path: "users",
@@ -225,6 +256,7 @@ function App() {
           path: "developers",
           element: <DeveloperList />,
         },
+        
       ],
     },
   ]);

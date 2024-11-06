@@ -1,0 +1,243 @@
+import { Box, debounce, Grid, TextField, Typography } from "@mui/material";
+import React, { useEffect, useMemo, useState } from "react";
+import BasicSelect from "../../components/BasicSelect";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Formik } from "formik";
+import LoadButton from "../../components/LoadButton";
+import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import DropDown from "../../components/DropDown";
+import { toast } from "react-toastify";
+import { getProjects } from "../../store/reducers/project";
+import { projectsList } from "../../store/services/project";
+import * as Yup from "yup";
+
+const CreateProject = () => {
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get("id");
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { users } = useSelector((state) => state.users);
+  const [loading, setLoading] = useState(false);
+  const [inputValue, setInputValue] = React.useState("");
+  const [rows, setRows] = useState([]);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [hasMore, setHasMore] = useState(true);
+  const [values, setValues] = useState({
+    projectName: "",
+    srManager: "",
+    formId: "",
+    members: [],
+  });
+
+  const filterUsers = (value) => {
+    if (!Array.isArray(users)) return [];
+    return users
+      ?.filter((user) =>
+        user.role === value ? { _id: user._id, value: user.name } : null
+      )
+      .map((user) => ({ value: user._id, label: user.name }));
+  };
+
+  const getUsers = async () => {
+    if (!hasMore) return;
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.hrmsUser}`, {
+        params: {
+          page,
+          status: "approved",
+        },
+      });
+      if (page === 1) {
+        setRows(data.data);
+      } else {
+        setRows((prev) => [...prev, ...data.data]);
+      }
+      setHasMore(page < data.pagination.totalPage);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    getUsers();
+  }, [page, search]);
+
+  const debouncedHandleInputChange = useMemo(
+    () =>
+      debounce((newValue) => {
+        setInputValue(newValue);
+        setPage(1);
+        setRows([]);
+        setHasMore(true);
+      }, 1000),
+    []
+  );
+
+  const handleInputChange = (newValue) => {
+    debouncedHandleInputChange(newValue);
+  };
+
+  const handleMenuScrollToBottom = () => {
+    if (hasMore && !loading) {
+      setPage((prev) => prev + 1);
+    }
+  };
+
+  return (
+    <>
+      <Typography
+        sx={{ fontSize: "30px", fontWeight: "800", lineHeight: "39.84px" }}
+      >
+        Project
+      </Typography>
+      <Breadcrumbs />
+      <Box
+        sx={{
+          p: "2.8rem",
+          marginTop: "1rem",
+          border: "1px solid",
+          borderColor: "custom.main",
+          borderRadius: 2,
+          bgcolor: "#FCFAFA",
+          "@media(max-width: 600px)": {
+            p: "18px",
+          },
+        }}
+      >
+        <Formik
+          initialValues={values}
+          enableReinitialize
+          validationSchema={validationSchema}
+          onSubmit={async (values) => {
+            let sendData = {
+              ...values,
+              members: values.members.map((item) => item._id),
+            };
+            setLoading(true);
+            try {
+              if (id) {
+              } else {
+                const { data } = await API_AXIOS.post(Apis.project, sendData);
+                toast.success("Project created successfully");
+              }
+              dispatch(getProjects());
+              dispatch(projectsList.util.invalidateTags(["Projects"]));
+              navigate("/project");
+            } catch (err) {
+              toast.error(err?.response?.data || err);
+            }
+            setLoading(false);
+          }}
+        >
+          {({
+            values,
+            errors,
+            touched,
+            handleChange,
+            handleBlur,
+            setFieldValue,
+            handleSubmit,
+          }) => (
+            <form onSubmit={handleSubmit}>
+              <Grid container rowSpacing={6} columnSpacing={4}>
+                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                  Project Information
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    label="Project Name"
+                    name="projectName"
+                    value={values.projectName}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.projectName && touched.projectName ? (
+                    <Box sx={{ color: "red" }}>{errors.projectName}</Box>
+                  ) : null}
+                </Grid>
+
+                <Grid item xs={12} sm={6}>
+                  <BasicSelect
+                    name="srManager"
+                    label={"Select Sr. Manager"}
+                    size="small"
+                    value={values.srManager}
+                    handleChange={handleChange}
+                    onBlur={handleBlur}
+                    items={filterUsers("sr_manager")}
+                  />
+                  {errors.srManager && touched.srManager ? (
+                    <Box sx={{ color: "red" }}>{errors.srManager}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    label="Form ID"
+                    name="formId"
+                    value={values.formId}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.formId && touched.formId ? (
+                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                  Add Members
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <DropDown
+                    name="members"
+                    value={values?.members}
+                    placeholder="Search"
+                    isMulti={true}
+                    options={rows || []}
+                    onInputChange={handleInputChange}
+                    onMenuScrollToBottom={() => handleMenuScrollToBottom()}
+                    isLoading={loading}
+                    onChange={(v) => setFieldValue("members", v)}
+                    getOptionLabel={(option) => option?.name}
+                  />
+                  {errors.members && touched.members ? (
+                    <Box sx={{ color: "red" }}>{errors.members}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={12}>
+                  <LoadButton
+                    loading={loading}
+                    type="submit"
+                    variant="contained"
+                    color="custom"
+                  >
+                    Submit
+                  </LoadButton>
+                </Grid>
+              </Grid>
+            </form>
+          )}
+        </Formik>
+      </Box>
+    </>
+  );
+};
+
+export default CreateProject;
+
+const validationSchema = Yup.object().shape({
+  projectName: Yup.string().required("Project Name is required"),
+  srManager: Yup.string().required("Sr. Manager is required"),
+  formId: Yup.string().required("Form ID is required"),
+  members: Yup.array()
+    .min(1, "At least one member is required")
+    .required("Members are required"),
+});
