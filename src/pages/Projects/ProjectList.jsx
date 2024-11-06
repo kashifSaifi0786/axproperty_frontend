@@ -195,13 +195,13 @@ const ProjectList = () => {
           <>
             {isAdmin && (
               <DownloadExcel
-                api={Apis.leads}
-                params={params}
-                module={"Leads"}
+              // api={Apis.leads}
+              // params={params}
+              // module={"Leads"}
               />
             )}
             {isAdmin && (
-              <IconButton color="custom" onClick={handleOpenDelete}>
+              <IconButton color="custom">
                 <Delete />
               </IconButton>
             )}

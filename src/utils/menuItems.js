@@ -31,12 +31,7 @@ export const navItems = [
     title: "Bookings",
     url: "/bookings",
     icon: <Dashboard />,
-  },
-  // {
-  //   title: "Payments",
-  //   url: "/payment",
-  //   icon: <Dashboard />,
-  // },
+  }, 
   {
     title: "Users",
     url: "/users",

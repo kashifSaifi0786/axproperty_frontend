@@ -206,15 +206,16 @@ const Header = () => {
                 </Box>
               </Link>
             )}
-
-            <Link to={"/payment"}>
-              <Box sx={{ display: "flex" }}>
-                <MenuItem>
-                  <Dashboard sx={{ color: "#FFC857" }} />
-                </MenuItem>
-                <MenuItem>Payments</MenuItem>
-              </Box>
-            </Link>
+            {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+              <Link to={"/payment"}>
+                <Box sx={{ display: "flex" }}>
+                  <MenuItem>
+                    <Dashboard sx={{ color: "#FFC857" }} />
+                  </MenuItem>
+                  <MenuItem>Payments</MenuItem>
+                </Box>
+              </Link>
+            )}
 
             <HrmsButton />
             <Box sx={{ display: "flex" }} onClick={handleLogout}>

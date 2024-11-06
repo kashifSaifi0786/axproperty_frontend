@@ -72,6 +72,12 @@ const Navbar = () => {
                 item.title === "Users"
               ) {
                 return false;
+              } else if (
+                auth?.role !== "sup_admin" &&
+                auth?.role !== "sub_admin" &&
+                item.title === "Projects"
+              ) {
+                return false;
               } else {
                 return item;
               }
