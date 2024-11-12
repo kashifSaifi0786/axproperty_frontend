@@ -87,26 +87,7 @@ const PaymentDetails = () => {
             Project
             <Breadcrumbs />
           </Box>
-          {/* {auth?._id === meeting?.createdBy?._id ? ( */}
-          <Link to={`/bookings/addBooking?type=meeting&id=${meeting?._id}`}>
-            <Button
-              variant="contained"
-              sx={{
-                bgcolor: "#BFBFBF",
-                color: "black",
-                fontWeight: "bold",
-                "&:hover": { bgcolor: "#BFBFBF" },
-                "@media(max-width: 600px)": {
-                  width: "118px",
-                  height: "40px",
-                  padding: "3px",
-                  fontSize: "11px",
-                },
-              }}
-            >
-              Edit Team
-            </Button>
-          </Link>
+
           {/* ) : null} */}
         </Box>
 
@@ -170,7 +151,12 @@ const PaymentDetails = () => {
               },
             }}
           >
-            : <Box>{project?.data?.createdAt}</Box>
+            :{" "}
+            <Box>
+              {project?.data?.createdAt
+                ? formatDate(project?.data?.createdAt)
+                : "N/A"}
+            </Box>
           </Grid>
 
           <Grid
