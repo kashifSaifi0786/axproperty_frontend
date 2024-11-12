@@ -41,6 +41,11 @@ export default function DropDown({
         disableClearable={!isMulti}
         disabled={isDisabled}
         loading={isLoading}
+        // isOptionEqualToValue={(option, value) => {
+        //   return options.some((option) => option._id === value);
+        //   console.log("options", option);
+        //   console.log("value", value);
+        // }}
         ListboxProps={{
           style: {
             maxHeight: "300px",

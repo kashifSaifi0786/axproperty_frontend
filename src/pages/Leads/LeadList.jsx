@@ -34,6 +34,7 @@ import ServerTable from "../../components/ServerTable";
 import { leadsApi, useGetLeadsDataQuery } from "../../store/services/leads";
 import { useGetAssignUsersQuery } from "../../store/services/assigningUsers";
 import DownloadExcel from "../../components/DownloadExcel";
+import SelectProject from "../Projects/SelectProject";
 
 // const socket = io("http://localhost:5000/");
 
@@ -60,11 +61,16 @@ const LeadList = () => {
   });
   const checkQuery = type === "lead";
 
+  //lead pool
+  const isLeadPool = searchParams.get("leadpool");
+  const [projectId, setProjectId] = useState("");
+
   let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
     type: leadType,
+    ...(isLeadPool && projectId && { projectId }),
     ...(checkQuery && query),
     // type: "calling_data",
     // status: searchParams.get("status") || "",
@@ -88,6 +94,12 @@ const LeadList = () => {
       page: searchParams.get("page"),
     }));
   }, [searchParams.get("page")]);
+
+  useEffect(() => {
+    if (!isLeadPool) {
+      setProjectId("");
+    }
+  }, [isLeadPool]);
 
   useEffect(() => {
     const debounceTime = setTimeout(() => {
@@ -300,7 +312,13 @@ const LeadList = () => {
       ></Box>
 
       <ServerTable
-        title={`All Leads`}
+        title={
+          isLeadPool ? (
+            <SelectProject onChange={(value) => setProjectId(value)} />
+          ) : (
+            `All Leads`
+          )
+        }
         columns={isAdminSrManager ? exportColumns : columns}
         rows={data?.data}
         getRowId={(row) => row._id}

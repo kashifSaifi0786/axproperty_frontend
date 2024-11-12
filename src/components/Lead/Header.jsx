@@ -5,6 +5,13 @@ import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
 import LeadDrop from "./LeadDrop";
 
+let style = {
+  "@media(max-width: 600px)": {
+    fontSize: "13px",
+    padding: "5px 20px",
+  },
+};
+
 const Header = ({ leadType, setLeadType }) => {
   return (
     <>
@@ -23,17 +30,13 @@ const Header = ({ leadType, setLeadType }) => {
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <LeadDrop value={leadType} setValue={setLeadType} />
           <CloseAdvance />
+          <Link to={`/leads?leadpool=${true}`}>
+            <Button variant="contained" color="custom" sx={style}>
+              Lead Pool
+            </Button>
+          </Link>
           <Link to={"/leads/addLead"}>
-            <Button
-              variant="contained"
-              color="custom"
-              sx={{
-                "@media(max-width: 600px)": {
-                  fontSize: "13px",
-                  padding: "5px 20px",
-                },
-              }}
-            >
+            <Button variant="contained" color="custom" sx={style}>
               Add Leads
             </Button>
           </Link>
