@@ -1,7 +1,7 @@
 // export let baseUrl = process.env.REACT_APP_BASE_URL;
 // export let baseUrl = "https://axproperty-api-new.onrender.com/api/"
-export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
-// export let baseUrl = "http://localhost:5000/api/";
+// export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
+export let baseUrl = "http://localhost:5000/api/";
 // let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
 
 const Apis = {
@@ -76,7 +76,7 @@ const Apis = {
   hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",
 
   //project
-  project: baseUrl + 'project'
+  project: baseUrl + "project",
 };
 
 export default Apis;
