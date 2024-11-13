@@ -33,6 +33,7 @@ const AddLead = () => {
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
+    source: "",
     name: "",
     mobile: "",
     code: "971",
@@ -79,6 +80,7 @@ const AddLead = () => {
       }
 
       setValues({
+        source: lead.source,
         name: lead.name,
         clientName: lead.clientName,
         clientEmail: lead.clientEmail,
@@ -186,6 +188,20 @@ const AddLead = () => {
               <Grid container rowSpacing={6} columnSpacing={4}>
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Lead Information
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    label="Source"
+                    name="source"
+                    value={values.source}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.source && touched.source ? (
+                    <Box sx={{ color: "red" }}>{errors.source}</Box>
+                  ) : null}
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField

@@ -74,9 +74,6 @@ const Apis = {
   // Attendance Dashboard api
   hrmsDashboard: baseUrl + "hrms/dashboard",
   hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",
-
-  //project
-  project: baseUrl + "project",
 };
 
 export default Apis;
