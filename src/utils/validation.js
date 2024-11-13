@@ -1,6 +1,7 @@
 import * as Yup from "yup";
 
 export const LeadSchemaAdmin = Yup.object().shape({
+  source: Yup.string().min(3).optional().label("Source"),
   name: Yup.string().min(3).required("Project is Required"),
   mobile: Yup.number().min(5).required("Mobile is Required"),
   code: Yup.string().required("Code is Required"),
@@ -14,6 +15,7 @@ export const LeadSchemaAdmin = Yup.object().shape({
 });
 
 export const LeadSchema = Yup.object().shape({
+  source: Yup.string().min(3).optional().label("Source"),
   name: Yup.string().min(3).required("Name is Required"),
   mobile: Yup.number().min(5).required("Mobile is Required"),
   code: Yup.string().required("Code is Required"),
@@ -106,7 +108,7 @@ export const RescheduleSchema = Yup.object().shape({
 });
 
 export const HrmsAddUserSchema = Yup.object().shape({
-   name: Yup.string().required("First Name is Required"),
-   email: Yup.string().email("Invalid Email").required("Email is required"),
-   //role: Yup.string().required("Role is Required")
-})
+  name: Yup.string().required("First Name is Required"),
+  email: Yup.string().email("Invalid Email").required("Email is required"),
+  //role: Yup.string().required("Role is Required")
+});
