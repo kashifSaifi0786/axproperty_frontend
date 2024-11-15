@@ -53,6 +53,7 @@ const AddBulk = () => {
     setLoading(true);
     const updatedData = leads.map((lead) => ({
       ...lead,
+      source: lead?.Source,
       comments: lead?.Comments,
       type: leadType.filter((type) => type.label === lead.Type)?.[0]?.value,
       status: status.filter((st) => st.label === lead.Status)?.[0]?.value,
