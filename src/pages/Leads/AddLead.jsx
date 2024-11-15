@@ -17,7 +17,7 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import AddBulk from "../../components/Lead/AddBulk";
-import { leadType } from "../../utils/menuItems";
+import { countryCodes, leadType } from "../../utils/menuItems";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import CustomAutoCom from "../../components/CustomAutoCom";
 import { leadsApi } from "../../store/services/leads";
@@ -243,11 +243,16 @@ const AddLead = () => {
                         name="code"
                         sx={{ minWidth: "4rem" }}
                       >
-                        <MenuItem value="1">+1 (USA)</MenuItem>
+                        {/* <MenuItem value="1">+1 (USA)</MenuItem>
                         <MenuItem value="44">+44 (UK)</MenuItem>
                         <MenuItem value="91">+91 (IN)</MenuItem>
-                        <MenuItem value="971">+971 (UAE)</MenuItem>
+                        <MenuItem value="971">+971 (UAE)</MenuItem> */}
                         {/* Add more country codes as needed */}
+                        {countryCodes.map(({ code, country }) => (
+                          <MenuItem key={code} value={code}>
+                            +{code} ({country})
+                          </MenuItem>
+                        ))}
                       </Select>
                       <TextField
                         label="Mobile Number"
