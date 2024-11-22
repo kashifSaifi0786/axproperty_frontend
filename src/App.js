@@ -53,14 +53,20 @@ const AddLeave = Loadable(lazy(() => import("./pages/HRMS/Leaves/AddLeave")));
 const LeaveDetails = Loadable(
   lazy(() => import("./pages/HRMS/Leaves/LeaveDetails"))
 );
-const Projects = Loadable(lazy (() => import("./pages/Projects/ProjectList")));
-const AddProject = Loadable(lazy(() => import("./pages/Projects/CreateProject")))
-const ProjectDetails = Loadable(lazy(() => import("./pages/Projects/PaymentDetails")))
+const Projects = Loadable(lazy(() => import("./pages/Projects/ProjectList")));
+const AddProject = Loadable(
+  lazy(() => import("./pages/Projects/CreateProject"))
+);
+const ProjectDetails = Loadable(
+  lazy(() => import("./pages/Projects/PaymentDetails"))
+);
 
 const Payments = Loadable(lazy(() => import("./pages/Payments/PaymentList")));
-const PaymentDetails = Loadable(lazy(() => import("./pages/Payments/PaymentDetails")));
+const PaymentDetails = Loadable(
+  lazy(() => import("./pages/Payments/PaymentDetails"))
+);
 
-const About = Loadable(lazy(() => import("./pages/About/index")))
+const About = Loadable(lazy(() => import("./pages/About/index")));
 
 const Forget = Loadable(lazy(() => import("./pages/Forget/ForgetPassword")));
 const Dashboard = Loadable(lazy(() => import("./pages/Dashboard")));
@@ -69,6 +75,7 @@ const AddUser = Loadable(lazy(() => import("./pages/Users/AddUser")));
 const AddTeam = Loadable(lazy(() => import("./pages/Teams/AddTeam")));
 const TeamList = Loadable(lazy(() => import("./pages/Teams/TeamList")));
 const LeadList = Loadable(lazy(() => import("./pages/Leads/LeadList")));
+const LeadPool = Loadable(lazy(() => import("./pages/Leads/LeadPool")));
 const AddLead = Loadable(lazy(() => import("./pages/Leads/AddLead")));
 const LeadDetails = Loadable(lazy(() => import("./pages/Leads/LeadDetails")));
 const MeetingList = Loadable(
@@ -175,7 +182,6 @@ function App() {
               path: "leaveDetails/:id",
               element: <LeaveDetails />,
             },
-            
           ],
         },
       ],
@@ -188,26 +194,26 @@ function App() {
         {
           path: "dashboard",
           element: <Dashboard />,
-        },        
+        },
         {
           path: "project",
-          element: <Projects/>,
+          element: <Projects />,
         },
         {
           path: "project/create-project",
-          element: <AddProject/>,
+          element: <AddProject />,
         },
         {
           path: "payment",
-          element: <Payments/>,
+          element: <Payments />,
         },
         {
           path: "payment/payment-details",
-          element: <PaymentDetails/>,
+          element: <PaymentDetails />,
         },
         {
           path: "project/:id",
-          element: <ProjectDetails/>,
+          element: <ProjectDetails />,
         },
         {
           path: "users",
@@ -228,6 +234,10 @@ function App() {
         {
           path: "leads",
           element: <LeadList />,
+        },
+        {
+          path: "leads/leadpool",
+          element: <LeadPool />,
         },
         {
           path: "leads/:id",
