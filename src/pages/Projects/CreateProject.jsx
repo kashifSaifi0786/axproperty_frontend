@@ -1,7 +1,12 @@
 import { Box, debounce, Grid, TextField, Typography } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Formik } from "formik";
 import LoadButton from "../../components/LoadButton";
@@ -13,10 +18,13 @@ import { toast } from "react-toastify";
 import { getProjects } from "../../store/reducers/project";
 import { projectsList } from "../../store/services/project";
 import * as Yup from "yup";
+import { useGetProjectDetailsByIdQuery } from "../../store/services/projectDetails";
 
 const CreateProject = () => {
-  const [searchParams] = useSearchParams();
-  const id = searchParams.get("id");
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const id = queryParams.get("id");
+  console.log("id", id);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { users } = useSelector((state) => state.users);
@@ -26,6 +34,10 @@ const CreateProject = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [hasMore, setHasMore] = useState(true);
+  const { data: project, refetch } = useGetProjectDetailsByIdQuery(id, {
+    skip: !id,
+  });
+  console.log("updateProject", project);
   const [values, setValues] = useState({
     projectName: "",
     srManager: "",
@@ -33,8 +45,13 @@ const CreateProject = () => {
     members: [],
   });
 
+  useEffect(() => {
+    if (id) {
+      refetch();
+    }
+  }, [id, refetch]);
+
   const filterUsers = (value) => {
-    if (!Array.isArray(users)) return [];
     return users
       ?.filter((user) =>
         user.role === value ? { _id: user._id, value: user.name } : null
@@ -89,6 +106,17 @@ const CreateProject = () => {
     }
   };
 
+  useEffect(() => {
+    if (id && project) {
+      setValues({
+        projectName: project?.data?.projectName || "",
+        srManager: project?.data?.srManager?._id,
+        formId: project?.data?.formId || "",
+        members: project?.data?.members || [],
+      });
+    }
+  }, [id, project]);
+
   return (
     <>
       <Typography
@@ -121,7 +149,13 @@ const CreateProject = () => {
             };
             setLoading(true);
             try {
-              if (id) {
+              if (id && project) {
+                console.log("values", values);
+                const { data } = await API_AXIOS.post(
+                  `${Apis.updateProject}/${id}`,
+                  sendData
+                );
+                toast.success("Project updated successfully");
               } else {
                 const { data } = await API_AXIOS.post(Apis.project, sendData);
                 toast.success("Project created successfully");

@@ -1,5 +1,5 @@
 import { Box, Button, Grid, Typography } from "@mui/material";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { formatDate, formatTime } from "../../utils/commonMethods";
@@ -27,46 +27,17 @@ const PaymentDetails = () => {
   // const { meetings } = useSelector((state) => state.meetings);
   const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
-  const { data: project } = useGetProjectDetailsByIdQuery(id);
+  const { data: project, refetch } = useGetProjectDetailsByIdQuery(id);
 
   console.log("projectDetails", project);
-  const meeting = {};
+  // const meeting = {};
   // console.log("data", data);
 
-  const rescheduleopen = () => {
-    setRescheduleopen(true);
-  };
-
-  const rescheduleClose = () => {
-    setRescheduleopen(false);
-  };
-
-  const handleConductOpen = (token) => {
-    setOpenConduct(true);
-    setToken(token);
-
-    //remove this code when otp service is regain
-    setFollowUpId(token);
-  };
-
-  const handleConductClose = () => {
-    setOpenConduct(false);
-    setFollowUpId("");
-  };
-
-  const handleOtpVerifyOpen = async (_id) => {
-    try {
-      await API_AXIOS.post(`${Apis.meetingOtpGenerate}/${id}`);
-      setFollowUpId(_id);
-      setOpenOtpVerify(true);
-    } catch (err) {
-      console.log("err", err);
+  useEffect(() => {
+    if (id) {
+      refetch();
     }
-  };
-  const handleOtpVerifyClose = () => {
-    setOpenOtpVerify(false);
-  };
-
+  }, [id, refetch]);
   return (
     <Box>
       <Box sx={{ bgcolor: "#FCFAFA", p: { xs: "1rem", md: "1.8rem" } }}>
@@ -87,27 +58,6 @@ const PaymentDetails = () => {
             Project
             <Breadcrumbs />
           </Box>
-          {/* {auth?._id === meeting?.createdBy?._id ? ( */}
-          <Link to={`/bookings/addBooking?type=meeting&id=${meeting?._id}`}>
-            <Button
-              variant="contained"
-              sx={{
-                bgcolor: "#BFBFBF",
-                color: "black",
-                fontWeight: "bold",
-                "&:hover": { bgcolor: "#BFBFBF" },
-                "@media(max-width: 600px)": {
-                  width: "118px",
-                  height: "40px",
-                  padding: "3px",
-                  fontSize: "11px",
-                },
-              }}
-            >
-              Edit Team
-            </Button>
-          </Link>
-          {/* ) : null} */}
         </Box>
 
         <Grid container spacing={{ xs: 2, md: 4 }}>
@@ -170,7 +120,7 @@ const PaymentDetails = () => {
               },
             }}
           >
-            : <Box>{project?.data?.createdAt}</Box>
+            : <Box>{formatDate(project?.data?.createdAt)}</Box>
           </Grid>
 
           <Grid
@@ -417,35 +367,6 @@ const PaymentDetails = () => {
           >
             : <Box>{project?.data?.totalMembers}</Box>
           </Grid>
-
-          {/**************RescheduleOpen*****************/}
-          <BasicDialog open={openreschedule} handleClose={rescheduleClose}>
-            <Reschedule
-              id={id}
-              handleClose={rescheduleClose}
-              title="Resechedule Meeting"
-            />
-          </BasicDialog>
-
-          {/***************** Conduct popup *****************/}
-          <BasicDialog open={openConduct} handleClose={handleConductClose}>
-            <Conduct
-              id={id}
-              followUpId={followUpId}
-              token={token}
-              handleClose={handleConductClose}
-            />
-          </BasicDialog>
-
-          {/* ************** Otp Verify *************/}
-          <BasicDialog open={openOtpVerify} handleClose={handleOtpVerifyClose}>
-            <OtpVerify
-              id={id}
-              handleClose={handleOtpVerifyClose}
-              handleOpenConduct={handleConductOpen}
-              handleConductClose={handleConductClose}
-            />
-          </BasicDialog>
         </Grid>
       </Box>
     </Box>

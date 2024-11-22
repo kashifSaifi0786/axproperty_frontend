@@ -89,6 +89,15 @@ const DeveloperList = Loadable(
   lazy(() => import("./pages/Developers/DeveloperList"))
 );
 
+const ExpenseCatList = Loadable(lazy(() => import("./pages/Expense/ExpenseCatList")));
+const ExpenseCategory = Loadable(lazy(() => import("./pages/Expense/ExpenseCategory")));
+const ExpenseList = Loadable(lazy(() => import("./pages/Expense/ExpenseList")));
+const AddExpenses = Loadable(lazy(() => import("./pages/Expense/AddExpenses")));
+
+// Invoice list
+const InvoiceList = Loadable(lazy(() => import("./pages/Invoice/InvoiceList")));
+const AddInvoice = Loadable(lazy(() => import("./pages/Invoice/AddInvoice")))
+
 function App() {
   const router = createBrowserRouter([
     {
@@ -255,6 +264,30 @@ function App() {
         {
           path: "developers",
           element: <DeveloperList />,
+        },
+        {
+          path: "expense",
+          element: <ExpenseCatList />,
+        },
+        {
+          path: "expense/expanse-category",
+          element: <ExpenseCategory />,
+        },
+        {
+          path: "expense/expense-list",
+          element: <ExpenseList />,
+        },
+        {
+          path: "expense/add-expense",
+          element: <AddExpenses />,
+        },
+        {
+          path: "invoice",
+          element: <InvoiceList />,
+        },
+        {
+          path: "invoice/add-invoice",
+          element: <AddInvoice />,
         },
         
       ],
