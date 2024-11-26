@@ -4,8 +4,21 @@ import { Box, Grid, TextField, Typography } from "@mui/material";
 import { Formik } from "formik";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import LoadButton from "../../components/LoadButton";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { getExpenseCat } from "../../store/reducers/expenseCat";
+import {
+  expenseCatList,
+  useGetExpenseCatDataQuery,
+} from "../../store/services/expenseCat";
 
 const ExpenseCategory = () => {
+  const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   return (
     <>
       <Typography
@@ -46,13 +59,36 @@ const ExpenseCategory = () => {
         />
         <Formik
           initialValues={{
-            expense: "",
-            category: "",
+            categoryName: "",
+            subCategories: [],
           }}
           enableReinitialize
-          onSubmit={(values) => {
+          onSubmit={async (values) => {
             // Log all form values upon submission
-            console.log("Form Values: ", values);
+            const formattedSubCategories = values.subCategories.map(
+              (subCategory) => ({
+                subCategoryName: subCategory,
+              })
+            );
+            let sendData = {
+              categoryName: values.categoryName,
+              subCategories: formattedSubCategories,
+            };
+            setLoading(true);
+            try {
+              const { data } = await API_AXIOS.post(
+                Apis.addExpenseCat,
+                sendData
+              );
+              toast.success("Category added successfully");
+              dispatch(getExpenseCat());
+              dispatch(expenseCatList.util.invalidateTags(["ExpenseCat"]));
+              // refetch();
+              navigate("/expense");
+            } catch (err) {
+              toast.error(err?.response?.data || err);
+            }
+            setLoading(false);
           }}
         >
           {({
@@ -72,8 +108,8 @@ const ExpenseCategory = () => {
                 <Grid item xs={12} sm={6}>
                   <TextField
                     label="Enter Expenses"
-                    name="expense"
-                    value={values.expense}
+                    name="categoryName"
+                    value={values.categoryName}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     fullWidth
@@ -87,12 +123,28 @@ const ExpenseCategory = () => {
                   Add Sub Category
                 </Grid>
                 <Grid item xs={12} sm={6}>
+                  {/* <CustomInputWithButtons
+                    title="Enter Category"
+                    placeholder="Type category"
+                    value={values.subCategories}
+                    // onChange={handleChange}
+                    name="subCategories" // This will be used to identify the field
+                    onChange={(e) => {
+                      const values = Array.from(
+                        e.target.selectedOptions,
+                        (option) => option.value
+                      );
+                      setFieldValue("subCategories", values);
+                    }}
+                  /> */}
                   <CustomInputWithButtons
                     title="Enter Category"
                     placeholder="Type category"
-                    value={values.category}
-                    onChange={handleChange}
-                    name="category" // This will be used to identify the field
+                    value={values.subCategories} // Pass subCategories here
+                    name="subCategories" // Name should match the field in Formik
+                    onChange={(e) =>
+                      setFieldValue("subCategories", e.target.value)
+                    } // Pass setFieldValue here
                   />
                 </Grid>
                 <Grid item xs={12}>

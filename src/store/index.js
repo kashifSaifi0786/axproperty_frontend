@@ -29,6 +29,8 @@ import { dashboardBookingApi } from "./services/bookingDashboard";
 import { commissionDataApi } from "./services/commissionData";
 import { projectsList } from "./services/project";
 import { projectDetailsApi } from "./services/projectDetails";
+import { expenseList } from "./services/expense";
+import { expenseCatList } from "./services/expenseCat";
 
 export const store = configureStore({
   reducer: {
@@ -53,6 +55,8 @@ export const store = configureStore({
     [commissionDataApi.reducerPath]: commissionDataApi.reducer,
     [projectsList.reducerPath] : projectsList.reducer,
     [projectDetailsApi.reducerPath]: projectDetailsApi.reducer,
+    [expenseList.reducerPath]: expenseList.reducer,
+    [expenseCatList.reducerPath]: expenseCatList.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -86,5 +90,7 @@ export const store = configureStore({
       commissionDataApi.middleware,
       projectsList.middleware,
       projectDetailsApi.middleware,
+      expenseList.middleware,
+      expenseCatList.middleware,
     ),
 });

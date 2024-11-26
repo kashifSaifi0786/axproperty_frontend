@@ -1,7 +1,8 @@
 // export let baseUrl = process.env.REACT_APP_BASE_URL;
 // export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
-export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
-// export let baseUrl = "http://localhost:5000/api/";
+// export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
+export let baseUrl = "http://192.168.0.155:5000/api/";
+// export let baseUrl = "http://192.168.0.132:5000/api/";
 // let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
 
 const Apis = {
@@ -77,7 +78,19 @@ const Apis = {
 
   //project
   updateProject: baseUrl + 'Project/updateProject',
-  deleteProject: baseUrl + 'project/deleteProject'
+  deleteProject: baseUrl + 'project/deleteProjects',
+
+  //expense cat api
+  expanseList: baseUrl + 'lead/get-all-category',
+  expenseCatList: baseUrl + 'lead/getExpenses',
+  addExpenseCat: baseUrl + 'lead/add-category',
+  deleteExpenseCat: baseUrl + 'lead/delete-category',
+
+  //expense list api
+  addExpenseList: baseUrl + 'lead/add-expense',
+  deleteExpenseList: baseUrl + 'lead/delete-expenses'
+
+
 };
 
 export default Apis;
