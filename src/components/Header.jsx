@@ -207,12 +207,12 @@ const Header = () => {
               </Link>
             )}
             {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-              <Link to={"/payment"}>
+              <Link to={"/expense/expense-list"}>
                 <Box sx={{ display: "flex" }}>
                   <MenuItem>
                     <Dashboard sx={{ color: "#FFC857" }} />
                   </MenuItem>
-                  <MenuItem>Payments</MenuItem>
+                  <MenuItem>Accounts</MenuItem>
                 </Box>
               </Link>
             )}

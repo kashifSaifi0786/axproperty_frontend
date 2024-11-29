@@ -137,19 +137,20 @@ export default function DropDown({
         </Typography>
       )}
       <Autocomplete
-        multiple={isMulti} // Allow multiple selections if `isMulti` is true
-        options={options} // The list of options
-        getOptionLabel={(option) => getOptionLabel(option)} // Get the label of each option
-        value={actualValue} // Ensure value is not undefined
-        onInputChange={(event, newInputValue) => onInputChange(newInputValue)} // Handle input change
-        onChange={(event, newValue) => onChange(newValue)} // Handle option change
-        disableClearable={!isMulti} // Disable clear if it's single selection
-        disabled={isDisabled} // Disable the dropdown if needed
-        loading={isLoading} // Show a loading spinner while options are loading
+        label={label}
+        multiple={isMulti}
+        options={options}
+        getOptionLabel={(option) => getOptionLabel(option)}
+        value={actualValue}
+        onInputChange={(event, newInputValue) => onInputChange(newInputValue)}
+        onChange={(event, newValue) => onChange(newValue)}
+        disableClearable={!isMulti}
+        disabled={isDisabled}
+        loading={isLoading}
         ListboxProps={{
           style: {
-            maxHeight: "300px", // Limit the dropdown list height
-            overflow: "auto", // Allow scrolling if there are too many options
+            maxHeight: "300px",
+            overflow: "auto",
           },
           onScroll: (event) => {
             const listboxNode = event.currentTarget;
@@ -169,7 +170,7 @@ export default function DropDown({
                 ? actualValue?.length === 0
                   ? placeholder || label || "Search and select..."
                   : ""
-                : placeholder || "Select..." // Display placeholder when value is undefined or empty
+                : placeholder || "Select Responsible Person"
             }
             variant="outlined"
             InputProps={{

@@ -1,8 +1,8 @@
 // export let baseUrl = process.env.REACT_APP_BASE_URL;
-// export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
+export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
-export let baseUrl = "http://192.168.0.155:5000/api/";
-// export let baseUrl = "http://192.168.0.132:5000/api/";
+// export let baseUrl = "http://10.5.50.173:5000/api/";
+// export let baseUrl = "https://8c6f-103-172-252-128.ngrok-free.app/api/";
 // let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
 
 const Apis = {
@@ -85,11 +85,19 @@ const Apis = {
   expenseCatList: baseUrl + 'lead/getExpenses',
   addExpenseCat: baseUrl + 'lead/add-category',
   deleteExpenseCat: baseUrl + 'lead/delete-category',
+  expenseCatDetails: baseUrl + 'lead/get-category',
 
   //expense list api
   addExpenseList: baseUrl + 'lead/add-expense',
-  deleteExpenseList: baseUrl + 'lead/delete-expenses'
+  deleteExpenseList: baseUrl + 'lead/delete-expenses',
+  expenseListDetails: baseUrl + 'lead/get-expenses',
+  updateExpense: baseUrl + 'lead/update-expenses',
 
+  //invoice list api
+  invoiceList: baseUrl + 'lead/getInvoices',
+  invoiceDelete: baseUrl + 'lead/deleteInvoice',
+  invoiceDetails: baseUrl + 'lead/getInvoiceById',
+  invoiceCreate: baseUrl + 'lead/add-invoice',
 
 };
 

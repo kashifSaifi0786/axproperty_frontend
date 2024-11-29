@@ -31,6 +31,10 @@ import { projectsList } from "./services/project";
 import { projectDetailsApi } from "./services/projectDetails";
 import { expenseList } from "./services/expense";
 import { expenseCatList } from "./services/expenseCat";
+import { expenseCatDetailsApi } from "./services/expenseCatDetails";
+import { expenseListDetailsApi } from "./services/expenseListDetails";
+import { invoiceList } from "./services/Invoice";
+import { invoiceDetailsApi } from "./services/invoiceDetails";
 
 export const store = configureStore({
   reducer: {
@@ -57,6 +61,10 @@ export const store = configureStore({
     [projectDetailsApi.reducerPath]: projectDetailsApi.reducer,
     [expenseList.reducerPath]: expenseList.reducer,
     [expenseCatList.reducerPath]: expenseCatList.reducer,
+    [expenseCatDetailsApi.reducerPath]: expenseCatDetailsApi.reducer,
+    [expenseListDetailsApi.reducerPath]: expenseListDetailsApi.reducer,
+    [invoiceList.reducerPath]: invoiceList.reducer,
+    [invoiceDetailsApi.reducerPath]: invoiceDetailsApi.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -92,5 +100,9 @@ export const store = configureStore({
       projectDetailsApi.middleware,
       expenseList.middleware,
       expenseCatList.middleware,
+      expenseCatDetailsApi.middleware,
+      expenseListDetailsApi.middleware,
+      invoiceList.middleware,
+      invoiceDetailsApi.middleware,
     ),
 });

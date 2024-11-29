@@ -42,11 +42,12 @@ const ExpenseCatList = () => {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
-    type: expenseType,
+    // type: expenseType,
     ...(checkQuery && query),
   };
   const { data: expense, isFetching, refetch } = useGetExpenseDataQuery(params);
 
+  console.log("expense", expense);
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
 
   useEffect(() => {
@@ -112,7 +113,7 @@ const ExpenseCatList = () => {
       field: "CategoryName",
       headerName: "Expense Category",
       valueGetter: (params) =>
-        params?.row?.Category ? params?.row?.Category?.CategoryName : "N/A",
+        params?.row?.CategoryName ? params?.row?.CategoryName : "N/A",
       minWidth: 200,
       flex: 1,
     },
@@ -120,7 +121,7 @@ const ExpenseCatList = () => {
       field: "subCategoryName",
       headerName: "Sub Categories",
       valueGetter: (params) => {
-        const subCategory = params?.row?.Category?.subCategory;
+        const subCategory = params?.row?.subCategory;
         if (subCategory && subCategory.length > 0) {
           return (
             subCategory.map((item) => item.subCategoryName).join(", ") || "N/A"
@@ -128,7 +129,7 @@ const ExpenseCatList = () => {
         }
         return "N/A";
       },
-      minWidth: 120,
+      minWidth: 300,
       flex: 1,
     },
     {
@@ -136,7 +137,7 @@ const ExpenseCatList = () => {
       headerName: "Creation Date",
       valueGetter: (params) =>
         params?.row?.createdAt ? formatDate(params?.row?.createdAt) : "N/A",
-      minWidth: 120,
+      minWidth: 200,
       flex: 1,
     },
     {
@@ -144,7 +145,7 @@ const ExpenseCatList = () => {
       headerName: "Last Update",
       valueGetter: (params) =>
         params?.row?.updatedAt ? formatDate(params?.row?.updatedAt) : "N/A",
-      minWidth: 120,
+      minWidth: 200,
       flex: 1,
     },
     {
@@ -152,7 +153,7 @@ const ExpenseCatList = () => {
       headerName: "Action",
       renderCell: (params) => <More {...params} />,
       sortable: false,
-      minWidth: 80,
+      minWidth: 150,
       flex: 1,
     },
   ];
@@ -176,7 +177,7 @@ const ExpenseCatList = () => {
         title={`Expense Categories`}
         columns={columns}
         rows={expense?.data}
-        getRowId={(row) => row?.Category?._id}
+        getRowId={(row) => row?._id}
         rowCountState={expense?.pagination?.totalItem}
         paginationModel={paginationModel}
         setPaginationModel={(newModel) => {
@@ -196,7 +197,7 @@ const ExpenseCatList = () => {
                 <Delete />
               </IconButton>
             )}
-            <Link to={"/expense/expanse-category"}>
+            <Link to={"/expense/add-category"}>
               <Button
                 variant="contained"
                 color="custom"
@@ -248,6 +249,7 @@ const ExpenseCatList = () => {
 };
 
 const More = (params) => {
+  console.log("params", params);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -269,16 +271,15 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={""}>
+        {/* {console.log("params.row._id:", params.row?.Category?._id)} */}
+        <Link to={`/expense/category-details/${params?.row?._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
         <Link
-          to={
-            {
-              // pathname: "/project/create-project",
-              // search: `?id=${params.row._id}`,
-            }
-          }
+          to={{
+            pathname: "/expense/add-category",
+            search: `?id=${params.row?._id}`,
+          }}
         >
           <MenuItem>Edit</MenuItem>
         </Link>

@@ -32,6 +32,8 @@ import UploadCaseFile from "../../components/Booking/UploadCaseFile";
 import { useGetExpenseDataQuery } from "../../store/services/expense";
 import { DatePicker } from "@mui/x-date-pickers";
 import SingleSelect from "../../components/SingleSelect";
+import { useGetExpenseListDetailsByIdQuery } from "../../store/services/expenseListDetails";
+import dayjs from "dayjs";
 
 const AddExpenses = () => {
   const [searchParams] = useSearchParams();
@@ -48,13 +50,18 @@ const AddExpenses = () => {
   const [openUploadFile, setOpenUploadFile] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [imageFields, setImageFields] = useState([{ images: [] }]);
+  const { data: expenseID } = useGetExpenseListDetailsByIdQuery(id, {
+    skip: !id,
+  });
+
+  console.log("id", expenseID);
   const [values, setValues] = useState({
     expenseCategory: "",
     expenseSubCategory: "",
-    expenseAmount: null,
-    vatPercent: null,
+    expenseAmount: "",
+    vatPercent: "",
     officeName: "",
-    expenseDate: "",
+    expenseDate: dayjs(Date.now()),
     responsiblePerson: "",
     team: "",
     remarks: "",
@@ -86,12 +93,14 @@ const AddExpenses = () => {
     refetch,
   } = useGetExpenseDataQuery(params);
 
+  console.log("expense", expense);
+
   const ExpenseList = useMemo(() => {
     return (
       expense?.data?.map((dev) => ({
-        value: dev?.Category?._id,
-        label: dev?.Category?.CategoryName,
-        subCategories: dev?.Category?.subCategory || [],
+        value: dev?._id,
+        label: dev?.CategoryName || "Unknown Category",
+        subCategories: dev?.subCategory || [],
       })) || []
     );
   }, [expense]);
@@ -102,6 +111,8 @@ const AddExpenses = () => {
     );
     return category ? category.subCategories : [];
   }, [selectedCategory, ExpenseList]);
+
+  console.log("filteredSubCategories", filteredSubCategories);
 
   const getUsers = async () => {
     if (!hasMore) return;
@@ -150,21 +161,12 @@ const AddExpenses = () => {
     }
   };
 
-  // const handleImageChange = (index, e, fields, setFields) => {
-  //   const newImageFields = [...fields];
-  //   newImageFields[index].images = [...Array.from(e.target.files)];
-  //   setFields(newImageFields);
-  // };
   const handleImageChange = (e, fields, setFields) => {
     const newImageFields = [...fields];
-    const selectedFiles = Array.from(e.target.files); // Convert FileList to array
-
-    // Store files directly, not URLs, as you want to send them as binary data
+    const selectedFiles = Array.from(e.target.files);
     newImageFields.forEach((item, index) => {
       item.images = selectedFiles; // Store the file objects
     });
-
-    setFields(newImageFields); // Update the state with the new files
   };
 
   const addImageField = (fields, setField, limit = 4) => {
@@ -172,6 +174,26 @@ const AddExpenses = () => {
       setField([...fields, { images: [] }]);
     }
   };
+
+  // console.log("expenseID", expenseID);
+  useEffect(() => {
+    if (id && expenseID) {
+      // const expenseCategoryId = expenseID?.data?.expenseCategory || "";
+      setValues({
+        expenseCategory: expenseID?.data?.expenseCategory,
+        expenseSubCategory: expenseID?.data?.expenseSubCategory,
+        expenseAmount: expenseID?.data?.expenseAmount || null,
+        vatPercent: expenseID?.data?.vatPercent || null,
+        officeName: expenseID?.data?.officeName || "",
+        expenseDate: dayjs(expenseID?.data?.expenseDate),
+        responsiblePerson: expenseID?.data?.responsiblePerson || "",
+        team: expenseID?.data?.team || "",
+        remarks: expenseID?.data?.remarks || "",
+        vatAmount: expenseID?.data?.vatAmount,
+        amountExcludedVat: expenseID?.data?.amountExcludedVat,
+      });
+    }
+  }, [id, expenseID]);
 
   return (
     <>
@@ -194,12 +216,13 @@ const AddExpenses = () => {
           },
         }}
       >
+        {console.log("formDataID", id)}
         <Formik
           initialValues={values}
           enableReinitialize
           validationSchema={validationSchema}
           onSubmit={async (values) => {
-            let imageIndex = [];
+            // let imageIndex = [];
             console.log("value", values);
             let sendData = {
               ...values,
@@ -208,13 +231,6 @@ const AddExpenses = () => {
             const formData = new FormData();
 
             formData.append("data", JSON.stringify(sendData));
-            // imageFields?.forEach((item, index) => {
-            //   let images = item.images;
-            //   if (images && images.length > 0) {
-            //     formData.append("receipt", images[0]);
-            //     imageIndex.push(index);
-            //   }
-            // });
             imageFields.forEach((item, index) => {
               const files = item.images; // Array of file objects
               if (files && files.length > 0) {
@@ -225,11 +241,20 @@ const AddExpenses = () => {
             });
             setLoading(true);
             try {
-              const { data } = await API_AXIOS_MULTIPART.post(
-                Apis.addExpenseList,
-                formData
-              );
-              console.log("API Response", data);
+              if (id) {
+                console.log("updateExpense", values);
+                const { data } = await API_AXIOS.put(
+                  `${Apis.updateExpense}/${id}`,
+                  sendData
+                );
+                toast.success("Expense updated successfully");
+              } else {
+                const { data } = await API_AXIOS_MULTIPART.post(
+                  Apis.addExpenseList,
+                  formData
+                );
+              }
+              // console.log("API Response", data);
               toast.success("Expense created successfully");
               navigate("/expense/expense-list");
             } catch (err) {
@@ -260,8 +285,10 @@ const AddExpenses = () => {
                     label="Select Expense Category"
                     name="expenseCategory"
                     value={values.expenseCategory}
+                    // onChange{(v) => setFieldValue()}
                     handleChange={(e) => {
                       const selectedCategoryId = e.target.value;
+
                       setSelectedCategory(selectedCategoryId);
                       handleChange(e);
                     }}
@@ -278,16 +305,19 @@ const AddExpenses = () => {
                 {/* Select Subcategory */}
                 <Grid item xs={12} sm={4}>
                   <BasicSelect
+                    value={values.expenseSubCategory}
                     name="expenseSubCategory"
                     label="Select Expense Sub Category"
                     size="small"
-                    value={values.expenseSubCategory}
                     handleChange={handleChange}
                     onBlur={handleBlur}
-                    items={filteredSubCategories.map((subCategory) => ({
-                      value: subCategory._id,
-                      label: subCategory.subCategoryName,
-                    }))}
+                    items={filteredSubCategories.map((item) =>
+                      // (item) => console.log("item", item)
+                      ({
+                        value: item?._id,
+                        label: item?.subCategoryName,
+                      })
+                    )}
                   />
                   {errors.expenseSubCategory && touched.expenseSubCategory ? (
                     <Box sx={{ color: "red" }}>{errors.expenseSubCategory}</Box>
@@ -310,9 +340,9 @@ const AddExpenses = () => {
                       const expenseAmount = parseFloat(e.target.value) || 0;
                       const vatPercent = parseFloat(values.vatPercent) || 0;
                       const amountVAT = (expenseAmount * vatPercent) / 100;
-                      setFieldValue("amountVAT", amountVAT.toFixed(2));
+                      setFieldValue("vatAmount", amountVAT.toFixed(2));
                       const excludeVAT = expenseAmount - amountVAT;
-                      setFieldValue("excludeVAT", excludeVAT.toFixed(2));
+                      setFieldValue("amountExcludedVat", excludeVAT.toFixed(2));
                     }}
                     onBlur={handleBlur}
                     fullWidth
@@ -335,11 +365,11 @@ const AddExpenses = () => {
                       const expenseAmount =
                         parseFloat(values.expenseAmount) || 0;
                       const amountVAT = (expenseAmount * vatPercent) / 100;
-                      setFieldValue("amountVAT", amountVAT.toFixed(2));
+                      setFieldValue("vatAmount", amountVAT.toFixed(2));
 
                       // Calculate Amount Excluded VAT (Expense Amount - VAT Amount)
                       const excludeVAT = expenseAmount - amountVAT;
-                      setFieldValue("excludeVAT", excludeVAT.toFixed(2));
+                      setFieldValue("amountExcludedVat", excludeVAT.toFixed(2));
                     }}
                     onBlur={handleBlur}
                     fullWidth
@@ -354,8 +384,8 @@ const AddExpenses = () => {
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="VAT Amount"
-                    name="amountVAT"
-                    value={values.amountVAT}
+                    name="vatAmount"
+                    value={values.vatAmount}
                     onChange={handleChange}
                     fullWidth
                     size="small"
@@ -371,8 +401,8 @@ const AddExpenses = () => {
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="Amount Excluded VAT"
-                    name="excludeVAT"
-                    value={values.excludeVAT}
+                    name="amountExcludedVat"
+                    value={values.amountExcludedVat}
                     onChange={handleChange}
                     fullWidth
                     size="small"
@@ -400,11 +430,13 @@ const AddExpenses = () => {
 
                 <Grid item xs={12} sm={4}>
                   <DatePicker
-                    value={values.dateOfBirth}
+                    label={"Enter Expense Date"}
+                    value={values.expenseDate}
+                    name="expenseDate"
+                    a
                     onChange={(newValue) =>
                       setFieldValue("expenseDate", newValue)
                     }
-                    label={"Enter Expense Date"}
                     sx={{ width: "100%" }}
                     format="DD/MM/YYYY"
                     slotProps={{
@@ -422,7 +454,7 @@ const AddExpenses = () => {
                 {console.log("rows", rows)}
                 <Grid item xs={12} sm={4}>
                   <DropDown
-                    name="Select Responsible Person"
+                    name="responsiblePerson"
                     value={values?.responsiblePerson}
                     // placeholder={"Select Name"}
                     options={rows || []}

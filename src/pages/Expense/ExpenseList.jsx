@@ -50,7 +50,7 @@ const ExpenseList = () => {
     refetch,
     isFetching,
   } = useGetExpenseCatDataQuery(params);
-  console.log("dataCat", expenseCat?.data);
+  console.log("dataCat", expenseCat);
 
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
 
@@ -117,7 +117,7 @@ const ExpenseList = () => {
     {
       field: "responsiblePerson",
       headerName: "Responsible Person",
-      valueGetter: (params) => params?.row?.responsiblePerson,
+      valueGetter: (params) => params?.row?.responsiblePerson?.name,
       minWidth: 200,
       flex: 1,
     },
@@ -131,14 +131,20 @@ const ExpenseList = () => {
     {
       field: "expenseCategory",
       headerName: "Expense Category",
-      valueGetter: (params) => params?.row?.expenseCategory,
+      valueGetter: (params) =>
+        params?.row?.expenseCategory?.name
+          ? params?.row?.expenseCategory?.name
+          : "N/A",
       minWidth: 150,
       flex: 1,
     },
     {
       field: "expenseSubCategory",
       headerName: "Sub Categories",
-      valueGetter: (params) => params?.row?.expenseSubCategory,
+      valueGetter: (params) =>
+        params?.row?.expenseSubCategory?.name
+          ? params?.row?.expenseSubCategory?.name
+          : "N/A",
       minWidth: 150,
       flex: 1,
     },
@@ -152,14 +158,16 @@ const ExpenseList = () => {
     {
       field: "vatAmount",
       headerName: "VAT Amount",
-      valueGetter: (params) => params?.row?.vatAmount,
+      valueGetter: (params) =>
+        `${parseFloat(params?.row?.vatAmount).toFixed(2)}`,
       minWidth: 150,
       flex: 1,
     },
     {
       field: "amountExcludedVat",
       headerName: "Amount (without VAT)",
-      valueGetter: (params) => params?.row?.amountExcludedVat,
+      valueGetter: (params) =>
+        `${parseFloat(params?.row?.amountExcludedVat).toFixed(2)}`,
       minWidth: 180,
       flex: 1,
     },
@@ -205,10 +213,10 @@ const ExpenseList = () => {
       ></Box>
 
       <ServerTable
-        title={`Expense List`}
+        title="Expense List"
         columns={columns}
-        rows={expenseCat?.data}
-        getRowId={(row) => row._id}
+        rows={expenseCat?.data || []} // Ensure the data is passed correctly
+        getRowId={(row) => row._id} // Use _id as the unique identifier for each row
         rowCountState={expenseCat?.pagination?.totalItem}
         paginationModel={paginationModel}
         setPaginationModel={(newModel) => {
@@ -228,7 +236,7 @@ const ExpenseList = () => {
                 <Delete />
               </IconButton>
             )}
-            <Link to={"/expense/add-expense"}>
+            <Link to="/expense/add-expense">
               <Button
                 variant="contained"
                 color="custom"
@@ -301,8 +309,16 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={""}>
+        <Link to={`/expense/expense-details/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
+        </Link>
+        <Link
+          to={{
+            pathname: "/expense/add-expense",
+            search: `?id=${params.row._id}`,
+          }}
+        >
+          <MenuItem>Edit</MenuItem>
         </Link>
       </Menu>
     </>
