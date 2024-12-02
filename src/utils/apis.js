@@ -103,11 +103,8 @@ const Apis = {
   invoiceUpdateById: baseUrl + 'lead/updateInvoice',
 
   //expense team role wise list
-  teamRoleExpense: baseUrl + 'lead/getUserByRole'
-  // /lead/getUserByRole?role[0]=sup_admin&role[1]=sr_manager
+  teamRoleExpense: baseUrl + 'lead/getUserByRole',
 
-  updateProject: baseUrl + "Project/updateProject",
-  deleteProject: baseUrl + "project/deleteProjects",
 
 };
 
