@@ -14,14 +14,12 @@ import {
   expenseCatList,
   useGetExpenseCatDataQuery,
 } from "../../store/services/expenseCat";
-import { useGetExpenseDataQuery } from "../../store/services/expense";
 import { getExpenseCat } from "../../store/reducers/expenseCat";
-// import { useGetExpensesDataQuery } from "../../store/services/expense";
 
 const ExpenseList = () => {
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
-  const { type, query } = useSelector((state) => state.query);
+  const { type } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [expenseType, setExpenseType] = useState(
@@ -94,13 +92,11 @@ const ExpenseList = () => {
   };
 
   const handleDelete = async () => {
-    console.log("values", rowSelectionModel);
     setLoading(true);
     try {
       const { data } = await API_AXIOS.post(Apis.deleteExpenseList, {
         ids: rowSelectionModel,
       });
-      // console.log("data", data);
       setRowSelectionModel([]);
       dispatch(getExpenseCat());
       dispatch(expenseCatList.util.invalidateTags(["ExpenseCat"]));
@@ -215,8 +211,8 @@ const ExpenseList = () => {
       <ServerTable
         title="Expense List"
         columns={columns}
-        rows={expenseCat?.data || []} // Ensure the data is passed correctly
-        getRowId={(row) => row._id} // Use _id as the unique identifier for each row
+        rows={expenseCat?.data || []}
+        getRowId={(row) => row._id}
         rowCountState={expenseCat?.pagination?.totalItem}
         paginationModel={paginationModel}
         setPaginationModel={(newModel) => {
@@ -290,6 +286,8 @@ const ExpenseList = () => {
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+  const { auth } = useSelector((state) => state.auth);
+  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -312,14 +310,16 @@ const More = (params) => {
         <Link to={`/expense/expense-details/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
-        <Link
-          to={{
-            pathname: "/expense/add-expense",
-            search: `?id=${params.row._id}`,
-          }}
-        >
-          <MenuItem>Edit</MenuItem>
-        </Link>
+        {isSupSubAdmin && (
+          <Link
+            to={{
+              pathname: "/expense/add-expense",
+              search: `?id=${params.row._id}`,
+            }}
+          >
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

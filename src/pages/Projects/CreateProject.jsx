@@ -1,12 +1,7 @@
 import { Box, debounce, Grid, TextField, Typography } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
-import {
-  useLocation,
-  useNavigate,
-  useParams,
-  useSearchParams,
-} from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Formik } from "formik";
 import LoadButton from "../../components/LoadButton";
@@ -29,10 +24,10 @@ const CreateProject = () => {
   const navigate = useNavigate();
   const { users } = useSelector((state) => state.users);
   const [loading, setLoading] = useState(false);
+  const [submitLoading, setsubmitLoading] = useState(false);
   const [inputValue, setInputValue] = React.useState("");
   const [rows, setRows] = useState([]);
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
   const [hasMore, setHasMore] = useState(true);
   const { data: project, refetch } = useGetProjectDetailsByIdQuery(id, {
     skip: !id,
@@ -67,8 +62,10 @@ const CreateProject = () => {
         params: {
           page,
           status: "approved",
+          search: inputValue,
         },
       });
+      console.log("data", data);
       if (page === 1) {
         setRows(data.data);
       } else {
@@ -83,7 +80,7 @@ const CreateProject = () => {
 
   useEffect(() => {
     getUsers();
-  }, [page, search]);
+  }, [page, inputValue, hasMore]);
 
   const debouncedHandleInputChange = useMemo(
     () =>
@@ -147,7 +144,7 @@ const CreateProject = () => {
               ...values,
               members: values.members.map((item) => item._id),
             };
-            setLoading(true);
+            setsubmitLoading(true);
             try {
               if (id && project) {
                 console.log("values", values);
@@ -166,7 +163,7 @@ const CreateProject = () => {
             } catch (err) {
               toast.error(err?.response?.data || err);
             }
-            setLoading(false);
+            setsubmitLoading(false);
           }}
         >
           {({
@@ -248,7 +245,7 @@ const CreateProject = () => {
                 </Grid>
                 <Grid item xs={12}>
                   <LoadButton
-                    loading={loading}
+                    loading={submitLoading}
                     type="submit"
                     variant="contained"
                     color="custom"

@@ -35,6 +35,7 @@ import { expenseCatDetailsApi } from "./services/expenseCatDetails";
 import { expenseListDetailsApi } from "./services/expenseListDetails";
 import { invoiceList } from "./services/Invoice";
 import { invoiceDetailsApi } from "./services/invoiceDetails";
+import { teamRoleExpense } from "./services/teamRoleExpense";
 
 export const store = configureStore({
   reducer: {
@@ -65,6 +66,7 @@ export const store = configureStore({
     [expenseListDetailsApi.reducerPath]: expenseListDetailsApi.reducer,
     [invoiceList.reducerPath]: invoiceList.reducer,
     [invoiceDetailsApi.reducerPath]: invoiceDetailsApi.reducer,
+    [teamRoleExpense.reducerPath]: teamRoleExpense.reducer,
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -104,5 +106,8 @@ export const store = configureStore({
       expenseListDetailsApi.middleware,
       invoiceList.middleware,
       invoiceDetailsApi.middleware,
+      // expenseCatList.middleware,
+      teamRoleExpense.middleware,
+
     ),
 });

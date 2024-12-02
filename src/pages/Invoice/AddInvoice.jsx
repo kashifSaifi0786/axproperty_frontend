@@ -1,32 +1,21 @@
-import {
-  Box,
-  Button,
-  debounce,
-  Grid,
-  TextField,
-  Typography,
-} from "@mui/material";
-import React, { useEffect, useMemo, useState } from "react";
-import BasicSelect from "../../components/BasicSelect";
+import { Box, Grid, TextField, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
 import { Formik } from "formik";
 import LoadButton from "../../components/LoadButton";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import { API_AXIOS, API_AXIOS_MULTIPART } from "../../http/interceptor";
+import { API_AXIOS_MULTIPART } from "../../http/interceptor";
 import Apis from "../../utils/apis";
-import DropDown from "../../components/DropDown";
 import { toast } from "react-toastify";
-import { getProjects } from "../../store/reducers/project";
-import { projectsList } from "../../store/services/project";
 import * as Yup from "yup";
 import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
 import dayjs from "dayjs";
 import { DatePicker } from "@mui/x-date-pickers";
+import { useGetInvoiceDetailsByIdQuery } from "../../store/services/invoiceDetails";
 
 const AddInvoice = () => {
   const [searchParams] = useSearchParams();
-  const id = searchParams.get("id");
+  const updateId = searchParams.get("uid");
   const location = useLocation();
   const rowData = location.state?.row?._id;
   const navigate = useNavigate();
@@ -35,7 +24,9 @@ const AddInvoice = () => {
     isFetching,
     refetch,
   } = useGetBookingDetailsByIdQuery(rowData);
-  console.log("rowData", booking);
+  const { data: invoiceList } = useGetInvoiceDetailsByIdQuery(updateId, {
+    skip: !updateId,
+  });
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     projectNo: "",
@@ -57,30 +48,38 @@ const AddInvoice = () => {
     booking: "",
   });
 
+  const setDataValues = (data) => {
+    return {
+      clientName: data?.clientName || "N/A",
+      saleDate: dayjs(data?.saleDate || Date.now()),
+      unitPrice: data?.unitPrice || data?.total || null,
+      companyCommission:
+        data?.companyCommission || data?.commission
+          ? `${data?.companyCommission || data?.commission}`
+          : null,
+      developer: data?.developer?.name || "N/A",
+      developerCompanyName: data?.developerCompanyName || "",
+      developerTrnNumber: data?.developerTrnNumber || "",
+      developerAddress: data?.developerAddress || "",
+      unitNumber: data?.unitNumber || data?.unit || null,
+      projectNo: data?.projectNo || null,
+      vatPercent: data?.vatPercent || null,
+      vatAmount: data?.vatAmount || null,
+      totalExcludedVat: data?.totalExcludedVat || null,
+      totalIncludedVat: data?.totalIncludedVat || null,
+      commissionRaisedDate: dayjs(data?.commissionRaisedDate || Date.now()),
+      commissionReceivedDate: dayjs(data?.commissionReceivedDate || Date.now()),
+      booking: data?._id || "",
+    };
+  };
+
   useEffect(() => {
     if (booking) {
-      setValues({
-        clientName: booking.clientName ? booking.clientName : "N/A",
-        saleDate: dayjs(booking.date) || dayjs(Date.now()), // default to today if booking.date is invalid
-        unitPrice: booking.total || null, // default to null if not provided
-        companyCommission: booking.commission ? `${booking.commission}` : null,
-        developer: booking.developer ? booking.developer : "N/A",
-        developerCompanyName: booking.developerCompanyName || "",
-        developerTrnNumber: booking.developerTrnNumber || "",
-        developerAddress: booking.address || "", // Make sure this is included
-        unitNumber: booking.unit || null, // default to null if not provided
-        projectNo: "", // make sure projectNo is included
-        vatPercent: null, // default to null if no value is available
-        vatAmount: null, // default to null if no value is available
-        totalExcludedVat: null, // default to null if no value is available
-        totalIncludedVat: null, // default to null if no value is available
-        commissionRaisedDate: dayjs(Date.now()), // default to today if no commission date
-        commissionReceivedDate: dayjs(Date.now()), // default to today if no received date
-        booking: booking?._id || "", // make sure this is included
-      });
+      setValues(setDataValues(booking));
+    } else if (invoiceList) {
+      setValues(setDataValues(invoiceList.data));
     }
-  }, [booking]);
-
+  }, [booking, invoiceList]);
   return (
     <>
       <Typography
@@ -112,19 +111,21 @@ const AddInvoice = () => {
             };
             const formData = new FormData();
             formData.append("data", JSON.stringify(sendData));
-            console.log("valuesend", sendData);
             setLoading(true);
             try {
-              // if (id) {
-              // }
-              //  else {
-              const { data } = await API_AXIOS_MULTIPART.post(
-                Apis.invoiceCreate,
-                formData
-              );
-              console.log("resInvoice", data);
-              toast.success("Invoice created successfully");
-              // }
+              if (updateId) {
+                const { data } = await API_AXIOS_MULTIPART.put(
+                  `${Apis.invoiceUpdateById}/${updateId}`,
+                  formData
+                );
+                toast.success("Invoice updated successfully");
+              } else {
+                const { data } = await API_AXIOS_MULTIPART.post(
+                  Apis.invoiceCreate,
+                  formData
+                );
+                toast.success("Invoice created successfully");
+              }
               // dispatch(getProjects());
               // dispatch(projectsList.util.invalidateTags(["Projects"]));
               navigate("/invoice");
@@ -153,7 +154,7 @@ const AddInvoice = () => {
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="Enter Project No"
-                    name="projectNo" // Changed from projectName to projectNo
+                    name="projectNo"
                     value={values.projectNo}
                     onChange={handleChange}
                     onBlur={handleBlur}
@@ -179,9 +180,6 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.unitNumber && touched.unitNumber ? (
-                    <Box sx={{ color: "red" }}>{errors.unitNumber}</Box>
-                  ) : null}
                 </Grid>
 
                 {/* Second row with 3 fields */}
@@ -199,9 +197,6 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.developer && touched.developer ? (
-                    <Box sx={{ color: "red" }}>{errors.developer}</Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
@@ -218,9 +213,6 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.clientName && touched.clientName ? (
-                    <Box sx={{ color: "red" }}>{errors.clientName}</Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
@@ -242,9 +234,6 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.saleDate && touched.saleDate ? (
-                    <Box sx={{ color: "red" }}>{errors.saleDate}</Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
@@ -261,114 +250,7 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.unitPrice && touched.unitPrice ? (
-                    <Box sx={{ color: "red" }}>{errors.unitPrice}</Box>
-                  ) : null}
                 </Grid>
-
-                {/* <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Company Commission"
-                    name="companyCommission" // Changed from formId to companyCommission
-                    value={values.companyCommission}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                    variant="standard"
-                    disabled
-                    InputLabelProps={{
-                      shrink: true,
-                    }}
-                  />
-                  {errors.companyCommission && touched.companyCommission ? (
-                    <Box sx={{ color: "red" }}>{errors.companyCommission}</Box>
-                  ) : null}
-                </Grid>
-
-                <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="VAT Percent"
-                    name="vatPercent" // Changed from formId to vatPercent
-                    value={values.vatPercent}
-                    onChange={handleChange}
-                    // onChange={(e) => {
-                    //   handleChange(e);
-                    //   const vatPercent = parseFloat(e.target.value) || 0;
-                    //   const expenseAmount =
-                    //     parseFloat(values.expenseAmount) || 0;
-                    //   const amountVAT = (expenseAmount * vatPercent) / 100;
-                    //   setFieldValue("vatAmount", amountVAT.toFixed(2));
-
-                    //   // Calculate Amount Excluded VAT (Expense Amount - VAT Amount)
-                    //   const excludeVAT = expenseAmount - amountVAT;
-                    //   setFieldValue("amountExcludedVat", excludeVAT.toFixed(2));
-                    // }}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.vatPercent && touched.vatPercent ? (
-                    <Box sx={{ color: "red" }}>{errors.vatPercent}</Box>
-                  ) : null}
-                </Grid>
-
-                <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="VAT Amount"
-                    name="vatAmount" // Changed from formId to vatAmount
-                    value={values.vatAmount}
-                    onChange={handleChange}
-                    // onChange={(e) => {
-                    //   handleChange(e);
-                    //   const vatAmount = parseFloat(e.target.value) || 0;
-                    //   const vatPercent = parseFloat(values.vatPercent) || 0;
-                    //   const amountVAT = (vatAmount * vatPercent) / 100;
-                    //   setFieldValue("vatAmount", amountVAT.toFixed(2));
-                    //   const excludeVAT = vatAmount - amountVAT;
-                    //   setFieldValue("amountExcludedVat", excludeVAT.toFixed(2));
-                    // }}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                    variant="standard"
-                  />
-                  {errors.vatAmount && touched.vatAmount ? (
-                    <Box sx={{ color: "red" }}>{errors.vatAmount}</Box>
-                  ) : null}
-                </Grid>
-
-                <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Total(AED) Excluded VAT"
-                    name="totalExcludedVat" // Changed from formId to totalExcludedVat
-                    value={values.totalExcludedVat}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                    variant="standard"
-                  />
-                  {errors.totalExcludedVat && touched.totalExcludedVat ? (
-                    <Box sx={{ color: "red" }}>{errors.totalExcludedVat}</Box>
-                  ) : null}
-                </Grid>
-
-                <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Total(AED) Included VAT"
-                    name="totalIncludedVat" // Changed from formId to totalIncludedVat
-                    value={values.totalIncludedVat}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                    variant="standard"
-                  />
-                  {errors.totalIncludedVat && touched.totalIncludedVat ? (
-                    <Box sx={{ color: "red" }}>{errors.totalIncludedVat}</Box>
-                  ) : null}
-                </Grid> */}
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="Company Commission"
@@ -384,9 +266,6 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.companyCommission && touched.companyCommission ? (
-                    <Box sx={{ color: "red" }}>{errors.companyCommission}</Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
@@ -400,18 +279,15 @@ const AddInvoice = () => {
                       const companyCommission =
                         parseFloat(values.companyCommission) || 0;
 
-                      // Calculate VAT Amount using the formula
                       const vatAmount = (companyCommission * vatPercent) / 100;
                       setFieldValue("vatAmount", vatAmount.toFixed(2));
 
-                      // Calculate Total Excluded VAT
                       const totalExcludedVat = companyCommission;
                       setFieldValue(
                         "totalExcludedVat",
                         totalExcludedVat.toFixed(2)
                       );
 
-                      // Calculate Total Included VAT
                       const totalIncludedVat = totalExcludedVat + vatAmount;
                       setFieldValue(
                         "totalIncludedVat",
@@ -421,6 +297,9 @@ const AddInvoice = () => {
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
+                    InputLabelProps={{
+                      shrink: true,
+                    }}
                   />
                   {errors.vatPercent && touched.vatPercent ? (
                     <Box sx={{ color: "red" }}>{errors.vatPercent}</Box>
@@ -442,12 +321,8 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.vatAmount && touched.vatAmount ? (
-                    <Box sx={{ color: "red" }}>{errors.vatAmount}</Box>
-                  ) : null}
                 </Grid>
 
-                {/* Third row with 3 fields */}
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="Total(AED) Excluded VAT"
@@ -463,9 +338,6 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.totalExcludedVat && touched.totalExcludedVat ? (
-                    <Box sx={{ color: "red" }}>{errors.totalExcludedVat}</Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
@@ -483,14 +355,11 @@ const AddInvoice = () => {
                       shrink: true,
                     }}
                   />
-                  {errors.totalIncludedVat && touched.totalIncludedVat ? (
-                    <Box sx={{ color: "red" }}>{errors.totalIncludedVat}</Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
                   <DatePicker
-                    label={"Enter Expense Date"}
+                    label={"Commission Raised Date"}
                     value={values.commissionRaisedDate}
                     name="commissionRaisedDate"
                     a
@@ -505,17 +374,11 @@ const AddInvoice = () => {
                       },
                     }}
                   />
-                  {errors.commissionRaisedDate &&
-                  touched.commissionRaisedDate ? (
-                    <Box sx={{ color: "red" }}>
-                      {errors.commissionRaisedDate}
-                    </Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
                   <DatePicker
-                    label={"Enter Expense Date"}
+                    label={"Commission Received Date"}
                     value={values.commissionReceivedDate}
                     name="commissionReceivedDate"
                     a
@@ -530,13 +393,6 @@ const AddInvoice = () => {
                       },
                     }}
                   />
-
-                  {errors.commissionReceivedDate &&
-                  touched.commissionReceivedDate ? (
-                    <Box sx={{ color: "red" }}>
-                      {errors.commissionReceivedDate}
-                    </Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
@@ -587,91 +443,6 @@ const AddInvoice = () => {
                   ) : null}
                 </Grid>
 
-                {/* <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Invoice Status"
-                    name="invoiceStatus" // Changed from formId to invoiceStatus
-                    value={values.invoiceStatus}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                    disabled
-                    InputLabelProps={{
-                      shrink: true,
-                    }}
-                  />
-                  {errors.invoiceStatus && touched.invoiceStatus ? (
-                    <Box sx={{ color: "red" }}>{errors.invoiceStatus}</Box>
-                  ) : null}
-                </Grid> */}
-
-                {/* <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Payment Mode"
-                    name="paymentMode" // Changed from formId to paymentMode
-                    value={values.paymentMode}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                    disabled
-                    InputLabelProps={{
-                      shrink: true,
-                    }}
-                  />
-                  {errors.paymentMode && touched.paymentMode ? (
-                    <Box sx={{ color: "red" }}>{errors.paymentMode}</Box>
-                  ) : null}
-                </Grid>
-
-                <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Received By"
-                    name="receivedBy" // Changed from formId to receivedBy
-                    value={values.receivedBy}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.receivedBy && touched.receivedBy ? (
-                    <Box sx={{ color: "red" }}>{errors.receivedBy}</Box>
-                  ) : null}
-                </Grid>
-
-                {/* Fourth row with 3 fields
-                <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Receipt #"
-                    name="receiptNumber" // Changed from formId to receiptNumber
-                    value={values.receiptNumber}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.receiptNumber && touched.receiptNumber ? (
-                    <Box sx={{ color: "red" }}>{errors.receiptNumber}</Box>
-                  ) : null}
-                </Grid>
-
-                <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Receipt Date"
-                    name="receiptDate" // Changed from formId to receiptDate
-                    value={values.receiptDate}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.receiptDate && touched.receiptDate ? (
-                    <Box sx={{ color: "red" }}>{errors.receiptDate}</Box>
-                  ) : null}
-                </Grid> */}
-
-                {/* Submit Button */}
                 <Grid item xs={12}>
                   <LoadButton
                     loading={loading}
@@ -695,42 +466,13 @@ export default AddInvoice;
 
 const validationSchema = Yup.object().shape({
   // Invoice Information
-  // projectNo: Yup.string().required("Project Number is required"),
-  // unitNumber: Yup.string().required("Unit Number is required"),
-  // developerName: Yup.string().required("Developer Name is required"),
-  // clientName: Yup.string().required("Client Name is required"),
-  // saleDate: Yup.string().required("Sale Date is required"),
-  // unitPrice: Yup.number()
-  //   .required("Unit Price is required")
-  //   .positive("Unit Price must be a positive number")
-  //   .nullable(),
-  // companyCommission: Yup.number()
-  //   .required("Company Commission is required")
-  //   .positive("Company Commission must be a positive number")
-  //   .nullable(),
-  // vatAmount: Yup.number()
-  //   .required("VAT Amount is required")
-  //   .positive("VAT Amount must be a positive number")
-  //   .nullable(),
-  // totalExcludedVat: Yup.number()
-  //   .required("Total Excluded VAT is required")
-  //   .positive("Total Excluded VAT must be a positive number")
-  //   .nullable(),
-  // totalIncludedVat: Yup.number()
-  //   .required("Total Included VAT is required")
-  //   .positive("Total Included VAT must be a positive number")
-  //   .nullable(),
-  // commissionRaisedDate: Yup.string().required(
-  //   "Commission Raised Date is required"
-  // ),
-  // developerCompanyName: Yup.string().required(
-  //   "Developer Company Name is required"
-  // ),
-  // developerTrnNumber: Yup.string().required("Developer TRN # is required"),
-  // developerAddress: Yup.string().required("Developer Address is required"),
-  // invoiceStatus: Yup.string().required("Invoice Status is required"),
-  // paymentMode: Yup.string().required("Payment Mode is required"),
-  // receivedBy: Yup.string().required("Received By is required"),
-  // receiptNumber: Yup.string().required("Receipt # is required"),
-  // receiptDate: Yup.string().required("Receipt Date is required"),
+  projectNo: Yup.string().required("Project Number is required"),
+  // vatPercent: Yup.number()
+  //   .required("VAT % is required")
+  //   .max(100, "VAT % cannot exceed 100"),
+  developerCompanyName: Yup.string().required(
+    "Developer Company Name is required"
+  ),
+  developerTrnNumber: Yup.string().required("Developer TRN # is required"),
+  developerAddress: Yup.string().required("Developer Address is required"),
 });

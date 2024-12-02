@@ -1,18 +1,4 @@
-import {
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  debounce,
-  FormControl,
-  Grid,
-  InputLabel,
-  MenuItem,
-  OutlinedInput,
-  Select,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Box, debounce, Grid, TextField, Typography } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -24,37 +10,43 @@ import { API_AXIOS, API_AXIOS_MULTIPART } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import DropDown from "../../components/DropDown";
 import { toast } from "react-toastify";
-import { getProjects } from "../../store/reducers/project";
-import { projectsList } from "../../store/services/project";
 import * as Yup from "yup";
-import BasicDialog from "../../components/BasicDialog";
-import UploadCaseFile from "../../components/Booking/UploadCaseFile";
 import { useGetExpenseDataQuery } from "../../store/services/expense";
 import { DatePicker } from "@mui/x-date-pickers";
-import SingleSelect from "../../components/SingleSelect";
 import { useGetExpenseListDetailsByIdQuery } from "../../store/services/expenseListDetails";
 import dayjs from "dayjs";
+import { useGetExpenseTeamDataQuery } from "../../store/services/teamRoleExpense";
 
 const AddExpenses = () => {
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
-  const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { users } = useSelector((state) => state.users);
   const [loading, setLoading] = useState(false);
+  const [submitLoading, setsubmitLoading] = useState(false);
   const [inputValue, setInputValue] = React.useState("");
   const [rows, setRows] = useState([]);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [hasMore, setHasMore] = useState(true);
-  const [openUploadFile, setOpenUploadFile] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [imageFields, setImageFields] = useState([{ images: [] }]);
   const { data: expenseID } = useGetExpenseListDetailsByIdQuery(id, {
     skip: !id,
   });
 
-  console.log("id", expenseID);
+  ////////////////////Expense Team Role///////////////////
+  const teamParams = {
+    role: ["sup_admin", "sr_manager"],
+    page: 1,
+    limit: 10,
+    pagination: true,
+  };
+  const { data } = useGetExpenseTeamDataQuery(teamParams);
+  const transformedTeamNames = data?.data.map((item) => ({
+    value: item._id,
+    label: item.name,
+  }));
+
   const [values, setValues] = useState({
     expenseCategory: "",
     expenseSubCategory: "",
@@ -66,18 +58,12 @@ const AddExpenses = () => {
     team: "",
     remarks: "",
   });
-  const BORDER_COLOR = "#FFC857";
 
   console.log("rows test", rows);
   const [paginationModel, setPaginationModel] = useState({
     page: searchParams.get("page") || 0,
     pageSize: 10,
   });
-
-  const teamName = [
-    { value: "673f38f45bca39bed94d7b59", label: "Suraj Kumar Gupta" },
-    { value: "673f38f45bca39bed94d7b59", label: "Nadeem Ahmed" },
-  ];
 
   let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
@@ -92,8 +78,6 @@ const AddExpenses = () => {
     isFetching: listFetching,
     refetch,
   } = useGetExpenseDataQuery(params);
-
-  console.log("expense", expense);
 
   const ExpenseList = useMemo(() => {
     return (
@@ -112,8 +96,6 @@ const AddExpenses = () => {
     return category ? category.subCategories : [];
   }, [selectedCategory, ExpenseList]);
 
-  console.log("filteredSubCategories", filteredSubCategories);
-
   const getUsers = async () => {
     if (!hasMore) return;
     setLoading(true);
@@ -122,6 +104,7 @@ const AddExpenses = () => {
         params: {
           page,
           status: "approved",
+          search: inputValue,
         },
       });
       if (page === 1) {
@@ -138,14 +121,14 @@ const AddExpenses = () => {
   console.log("setRows", rows);
   useEffect(() => {
     getUsers();
-  }, [page, search]);
+  }, [page, inputValue, hasMore]);
 
   const debouncedHandleInputChange = useMemo(
     () =>
       debounce((newValue) => {
         setInputValue(newValue);
         setPage(1);
-        // setRows([]);
+        setRows([]);
         setHasMore(true);
       }, 1000),
     []
@@ -165,7 +148,7 @@ const AddExpenses = () => {
     const newImageFields = [...fields];
     const selectedFiles = Array.from(e.target.files);
     newImageFields.forEach((item, index) => {
-      item.images = selectedFiles; // Store the file objects
+      item.images = selectedFiles;
     });
   };
 
@@ -175,13 +158,9 @@ const AddExpenses = () => {
     }
   };
 
-  // console.log("expenseID", expenseID);
   useEffect(() => {
-    if (id && expenseID) {
-      // const expenseCategoryId = expenseID?.data?.expenseCategory || "";
+    if (id && expenseID?.data) {
       setValues({
-        expenseCategory: expenseID?.data?.expenseCategory,
-        expenseSubCategory: expenseID?.data?.expenseSubCategory,
         expenseAmount: expenseID?.data?.expenseAmount || null,
         vatPercent: expenseID?.data?.vatPercent || null,
         officeName: expenseID?.data?.officeName || "",
@@ -194,6 +173,34 @@ const AddExpenses = () => {
       });
     }
   }, [id, expenseID]);
+
+  useEffect(() => {
+    if (id && expenseID?.data) {
+      const expenseCategoryName = expenseID?.data?.expenseCategory?.name;
+      const expenseSubCategoryName = expenseID?.data?.expenseSubCategory?.name;
+
+      const category = ExpenseList.find(
+        (item) => item.label === expenseCategoryName
+      );
+
+      if (category) {
+        setSelectedCategory(category.value);
+        setValues((prevValues) => {
+          const matchedSubCategory = category.subCategories.find(
+            (sub) => sub.subCategoryName === expenseSubCategoryName
+          );
+
+          return {
+            ...prevValues,
+            expenseCategory: category.value,
+            expenseSubCategory: matchedSubCategory
+              ? matchedSubCategory._id
+              : "",
+          };
+        });
+      }
+    }
+  }, [id, expenseID?.data, ExpenseList]);
 
   return (
     <>
@@ -223,7 +230,7 @@ const AddExpenses = () => {
           validationSchema={validationSchema}
           onSubmit={async (values) => {
             // let imageIndex = [];
-            console.log("value", values);
+            console.log("valueupdate", values);
             let sendData = {
               ...values,
               responsiblePerson: values?.responsiblePerson?._id,
@@ -232,20 +239,42 @@ const AddExpenses = () => {
 
             formData.append("data", JSON.stringify(sendData));
             imageFields.forEach((item, index) => {
-              const files = item.images; // Array of file objects
+              const files = item.images;
               if (files && files.length > 0) {
                 files.forEach((file) => {
-                  formData.append("receipt", file); // Append each file to the "receipt" key
+                  formData.append("receipt", file);
                 });
               }
             });
-            setLoading(true);
+            setsubmitLoading(true);
+            // try {
+            //   if (id) {
+            //     console.log("updateExpense", values);
+            //     const { data } = await API_AXIOS.put(
+            //       `${Apis.updateExpense}/${id}`,
+            //       sendData
+            //     );
+            //     toast.success("Expense updated successfully");
+            //   } else {
+            //     const { data } = await API_AXIOS_MULTIPART.post(
+            //       Apis.addExpenseList,
+            //       formData
+            //     );
+            //   }
+            //   // console.log("API Response", data);
+            //   toast.success("Expense created successfully");
+            //   navigate("/expense/expense-list");
+            // } catch (err) {
+            //   console.error("Error sending data", err);
+            //   toast.error(err?.response?.data || err);
+            // } finally {
+            //   setLoading(false);
+            // }
             try {
               if (id) {
-                console.log("updateExpense", values);
-                const { data } = await API_AXIOS.put(
+                const { data } = await API_AXIOS_MULTIPART.put(
                   `${Apis.updateExpense}/${id}`,
-                  sendData
+                  formData
                 );
                 toast.success("Expense updated successfully");
               } else {
@@ -253,15 +282,14 @@ const AddExpenses = () => {
                   Apis.addExpenseList,
                   formData
                 );
+                toast.success("Expense created successfully");
               }
-              // console.log("API Response", data);
-              toast.success("Expense created successfully");
               navigate("/expense/expense-list");
             } catch (err) {
               console.error("Error sending data", err);
               toast.error(err?.response?.data || err);
             } finally {
-              setLoading(false);
+              setsubmitLoading(false);
             }
           }}
         >
@@ -285,11 +313,14 @@ const AddExpenses = () => {
                     label="Select Expense Category"
                     name="expenseCategory"
                     value={values.expenseCategory}
-                    // onChange{(v) => setFieldValue()}
                     handleChange={(e) => {
                       const selectedCategoryId = e.target.value;
-
                       setSelectedCategory(selectedCategoryId);
+                      setValues((prevValues) => ({
+                        ...prevValues,
+                        expenseCategory: selectedCategoryId,
+                        expenseSubCategory: "",
+                      }));
                       handleChange(e);
                     }}
                     onBlur={handleBlur}
@@ -302,7 +333,6 @@ const AddExpenses = () => {
                   ) : null}
                 </Grid>
 
-                {/* Select Subcategory */}
                 <Grid item xs={12} sm={4}>
                   <BasicSelect
                     value={values.expenseSubCategory}
@@ -311,18 +341,16 @@ const AddExpenses = () => {
                     size="small"
                     handleChange={handleChange}
                     onBlur={handleBlur}
-                    items={filteredSubCategories.map((item) =>
-                      // (item) => console.log("item", item)
-                      ({
-                        value: item?._id,
-                        label: item?.subCategoryName,
-                      })
-                    )}
+                    items={filteredSubCategories.map((item) => ({
+                      value: item?._id,
+                      label: item?.subCategoryName,
+                    }))}
                   />
                   {errors.expenseSubCategory && touched.expenseSubCategory ? (
                     <Box sx={{ color: "red" }}>{errors.expenseSubCategory}</Box>
                   ) : null}
                 </Grid>
+
                 <Grid
                   item
                   sm={4}
@@ -367,7 +395,6 @@ const AddExpenses = () => {
                       const amountVAT = (expenseAmount * vatPercent) / 100;
                       setFieldValue("vatAmount", amountVAT.toFixed(2));
 
-                      // Calculate Amount Excluded VAT (Expense Amount - VAT Amount)
                       const excludeVAT = expenseAmount - amountVAT;
                       setFieldValue("amountExcludedVat", excludeVAT.toFixed(2));
                     }}
@@ -450,20 +477,16 @@ const AddExpenses = () => {
                   ) : null}
                 </Grid>
 
-                {/* Fourth row with 3 fields */}
                 {console.log("rows", rows)}
                 <Grid item xs={12} sm={4}>
                   <DropDown
                     name="responsiblePerson"
                     value={values?.responsiblePerson}
-                    // placeholder={"Select Name"}
                     options={rows || []}
-                    // handleChange={handleChange}
                     onInputChange={handleInputChange}
                     onMenuScrollToBottom={() => handleMenuScrollToBottom()}
                     isLoading={loading}
                     onChange={(v) => setFieldValue("responsiblePerson", v)}
-                    // getOptionValue={(option) => option._id}
                     getOptionLabel={(option) => option?.name}
                     width="100%"
                     isMulti={false}
@@ -482,34 +505,13 @@ const AddExpenses = () => {
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
-                    items={teamName}
+                    items={transformedTeamNames}
                   />
                   {errors.team && touched.team ? (
                     <Box sx={{ color: "red" }}>{errors.team}</Box>
                   ) : null}
                 </Grid>
 
-                {/* <Box
-                  sx={{
-                    borderBottom: {
-                      xs: `1px solid ${BORDER_COLOR}`,
-                      md: `2px solid ${BORDER_COLOR}`,
-                    },
-                    width: "fit-content",
-                  }}
-                >
-                  Payment Proof
-                </Box>
-                <Button
-                  variant="contained"
-                  size="small"
-                  color="custom"
-                  onClick={() => addImageField(imageFields, setImageFields, 9)}
-                >
-                  Add More
-                </Button> */}
-
-                {/* {imageFields.map((field, index) => ( */}
                 <Grid item xs={12} sm={6} md={4}>
                   <TextField
                     onChange={(e) => {
@@ -547,7 +549,7 @@ const AddExpenses = () => {
                 {/* Submit Button */}
                 <Grid item xs={12}>
                   <LoadButton
-                    loading={loading}
+                    loading={submitLoading}
                     type="submit"
                     variant="contained"
                     color="custom"
@@ -575,25 +577,7 @@ const validationSchema = Yup.object().shape({
     .max(100, "VAT percentage cannot exceed 100"),
   officeName: Yup.string().required("Office name is required"),
   expenseDate: Yup.date().required("Expense date is required"),
-  responsiblePerson: Yup.object()
-    // .shape({
-    //   _id: Yup.string()
-    //     .required("Responsible person ID is required"),
-    //   name: Yup.string().required("Responsible person is required"),
-    // })
-    .required("Responsible person is required"),
+  responsiblePerson: Yup.object().required("Responsible person is required"),
   team: Yup.string().required("Team is required"),
   remarks: Yup.string().required("Remarks are required"),
 });
-
-// {
-//   "expenseCategory": "Travel",
-//   "expenseSubCategory": "Flight Tickets",
-//   "expenseAmount": 1500,
-//   "vatPercent": 5,
-//   "officeName": "London Office",
-//   "expenseDate": "2024-11-18",
-//   "responsiblePerson": "653f38f45bca39bed94d7a59",
-//   "team": "673f38f45bca39bed94d7b59",
-//   "remarks": "Business trip to attend conference"
-// }

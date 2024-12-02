@@ -1,31 +1,14 @@
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-import { Link, useParams } from "react-router-dom";
-import { formatDate, formatTime } from "../../utils/commonMethods";
-import { Map, WhatsApp } from "@mui/icons-material";
-import { meetingStatus, userTypes } from "../../utils/menuItems";
-import BasicDialog from "../../components/BasicDialog";
-import Reschedule from "../../components/Meeting/Reschedule";
+import { useParams } from "react-router-dom";
+import { formatDate } from "../../utils/commonMethods";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import Conduct from "../../components/Meeting/Conduct";
 import dayjs from "dayjs";
-import OtpVerify from "../../components/Meeting/OtpVerify";
-import { API_AXIOS } from "../../http/interceptor";
-import Apis from "../../utils/apis";
 import { useGetExpenseListDetailsByIdQuery } from "../../store/services/expenseListDetails";
 
 const ExpenseListDetails = () => {
   const { id } = useParams();
-  console.log("DetailPage", id);
-  const [openConduct, setOpenConduct] = useState(false);
-  const [followUpId, setFollowUpId] = useState("");
-  const [token, setToken] = useState("");
-  const todayDate = dayjs(Date.now()).format("DD/MM/YYYY");
-  const [openreschedule, setRescheduleopen] = useState(false);
-  const [openOtpVerify, setOpenOtpVerify] = useState(false);
   const { data: expenseList, refetch } = useGetExpenseListDetailsByIdQuery(id);
-  console.log("expenseLIst", expenseList);
   useEffect(() => {
     if (id) {
       refetch();
@@ -292,7 +275,6 @@ const ExpenseListDetails = () => {
           >
             :{" "}
             <Box>
-              {/* <Box>{`${expenseList?.data?.amountExcludedVat}%`}</Box> */}
               <Box>{`${parseFloat(expenseList?.data?.amountExcludedVat).toFixed(
                 2
               )}`}</Box>
@@ -327,35 +309,6 @@ const ExpenseListDetails = () => {
           >
             : <Box>{expenseList?.data?.team}</Box>
           </Grid>
-
-          {/* <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            Total Members
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            : <Box>{project?.data?.totalMembers}</Box>
-          </Grid> */}
         </Grid>
       </Box>
     </Box>

@@ -9,10 +9,6 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { formatDate, updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
-import { leadsApi } from "../../store/services/leads";
-import DownloadExcel from "../../components/DownloadExcel";
-import ProjectHeader from "../../components/Project/ProjectHeader";
-import { useGetProjectsDataQuery } from "../../store/services/project";
 import ExpenseHeader from "../../components/Expense/ExpenseHeader";
 import { useGetExpenseDataQuery } from "../../store/services/expense";
 import { getExpenseCat } from "../../store/reducers/expenseCat";
@@ -249,7 +245,8 @@ const ExpenseCatList = () => {
 };
 
 const More = (params) => {
-  console.log("params", params);
+  const { auth } = useSelector((state) => state.auth);
+  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -271,18 +268,19 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        {/* {console.log("params.row._id:", params.row?.Category?._id)} */}
         <Link to={`/expense/category-details/${params?.row?._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
-        <Link
-          to={{
-            pathname: "/expense/add-category",
-            search: `?id=${params.row?._id}`,
-          }}
-        >
-          <MenuItem>Edit</MenuItem>
-        </Link>
+        {isSupSubAdmin && (
+          <Link
+            to={{
+              pathname: "/expense/add-category",
+              search: `?id=${params.row?._id}`,
+            }}
+          >
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

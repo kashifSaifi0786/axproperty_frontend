@@ -98,6 +98,13 @@ const Apis = {
   invoiceDelete: baseUrl + 'lead/deleteInvoice',
   invoiceDetails: baseUrl + 'lead/getInvoiceById',
   invoiceCreate: baseUrl + 'lead/add-invoice',
+  invoiceBookingById: baseUrl + 'lead/bookings',
+  invoiceReceivedById: baseUrl + 'lead/uploadReceivedStatus',
+  invoiceUpdateById: baseUrl + 'lead/updateInvoice',
+
+  //expense team role wise list
+  teamRoleExpense: baseUrl + 'lead/getUserByRole'
+  // /lead/getUserByRole?role[0]=sup_admin&role[1]=sr_manager
 
 };
 

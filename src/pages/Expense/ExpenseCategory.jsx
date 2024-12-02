@@ -334,8 +334,8 @@ const ExpenseCategory = () => {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <CustomInputWithButtons
-                    title="Enter Category"
-                    placeholder="Type category"
+                    title="Enter Sub Category"
+                    placeholder="Type Sub category"
                     value={values.subCategories} // Ensure it holds an array of category names
                     name="subCategories" // This should match Formik's field name
                     onChange={(e) => {
@@ -348,7 +348,7 @@ const ExpenseCategory = () => {
                         setFieldValue("subCategories", e.target.value);
                       } // Update with array of subcategories
                     }}
-                    id={id}
+                    // id={id}
                   />
                 </Grid>
                 <Grid item xs={12}>

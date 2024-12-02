@@ -1,6 +1,6 @@
-import { Box, Button, IconButton, Menu, MenuItem } from "@mui/material";
+import { Box, IconButton, Menu, MenuItem } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Delete, MoreVert } from "@mui/icons-material";
 import { Link, useSearchParams } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
@@ -9,16 +9,10 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { formatDate, updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
-import { leadsApi } from "../../store/services/leads";
-import DownloadExcel from "../../components/DownloadExcel";
-import ProjectHeader from "../../components/Project/ProjectHeader";
-import { useGetProjectsDataQuery } from "../../store/services/project";
-import ExpenseHeader from "../../components/Expense/ExpenseHeader";
 import InvoiceHeader from "../../components/Invoice/InvoiceHeader";
 import { useGetInvoiceDataQuery } from "../../store/services/Invoice";
 
 const InvoiceList = () => {
-  const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
   const { type, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
@@ -48,7 +42,6 @@ const InvoiceList = () => {
   };
 
   const { data, isFetching, refetch } = useGetInvoiceDataQuery(params);
-  console.log("invoiceLIst", data);
   useEffect(() => {
     setPaginationModel((model) => ({
       ...model,
@@ -89,7 +82,6 @@ const InvoiceList = () => {
   };
 
   const handleDelete = async () => {
-    console.log("values", rowSelectionModel);
     setLoading(true);
     try {
       const { data } = await API_AXIOS.post(Apis.invoiceDelete, {
@@ -234,21 +226,6 @@ const InvoiceList = () => {
                 <Delete />
               </IconButton>
             )}
-            {/* <Link to={"/invoice/add-invoice"}>
-              <Button
-                variant="contained"
-                color="custom"
-                sx={{
-                  "@media(max-width: 600px)": {
-                    fontSize: "13px",
-                    padding: "5px 20px",
-                    mr: "5px",
-                  },
-                }}
-              >
-                Create Invoice
-              </Button>
-            </Link> */}
           </>
         }
         sx={{
@@ -288,6 +265,8 @@ const InvoiceList = () => {
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+  const { auth } = useSelector((state) => state.auth);
+  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -310,6 +289,16 @@ const More = (params) => {
         <Link to={`/invoice/invoice-details/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
+        {isSupSubAdmin && (
+          <Link
+            to={{
+              pathname: "/invoice/add-invoice",
+              search: `?uid=${params.row._id}`,
+            }}
+          >
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );
