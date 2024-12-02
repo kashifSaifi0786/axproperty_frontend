@@ -1,8 +1,8 @@
-// export let baseUrl = process.env.REACT_APP_BASE_URL;
-export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
+
+export let baseUrl = process.env.REACT_APP_BASE_URL;
+// export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
-// export let baseUrl = "http://10.5.50.173:5000/api/";
-// export let baseUrl = "https://8c6f-103-172-252-128.ngrok-free.app/api/";
+// export let baseUrl = "http://localhost:5000/api/";
 // let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
 
 const Apis = {
@@ -76,7 +76,7 @@ const Apis = {
   hrmsDashboard: baseUrl + "hrms/dashboard",
   hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",
 
-  //project
+
   updateProject: baseUrl + 'Project/updateProject',
   deleteProject: baseUrl + 'project/deleteProjects',
 
@@ -105,6 +105,9 @@ const Apis = {
   //expense team role wise list
   teamRoleExpense: baseUrl + 'lead/getUserByRole'
   // /lead/getUserByRole?role[0]=sup_admin&role[1]=sr_manager
+
+  updateProject: baseUrl + "Project/updateProject",
+  deleteProject: baseUrl + "project/deleteProjects",
 
 };
 

@@ -95,7 +95,7 @@ const BookingDetails = Loadable(
 const DeveloperList = Loadable(
   lazy(() => import("./pages/Developers/DeveloperList"))
 );
-
+console.log('hi')
 const ExpenseCatList = Loadable(lazy(() => import("./pages/Expense/ExpenseCatList")));
 const ExpenseCategory = Loadable(lazy(() => import("./pages/Expense/ExpenseCategory")));
 const ExpenseListDetails = Loadable(lazy(() => import("./pages/Expense/ExpenseListDetails")));
