@@ -1,6 +1,6 @@
-import { Box, Button, IconButton, Menu, MenuItem } from "@mui/material";
+import { Box, IconButton, Menu, MenuItem } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Delete, MoreVert } from "@mui/icons-material";
 import { Link, useSearchParams } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
@@ -9,20 +9,16 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { formatDate, updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
-import { leadsApi } from "../../store/services/leads";
-import DownloadExcel from "../../components/DownloadExcel";
-import ProjectHeader from "../../components/Project/ProjectHeader";
-import { useGetProjectsDataQuery } from "../../store/services/project";
-import ExpenseHeader from "../../components/Expense/ExpenseHeader";
+import InvoiceHeader from "../../components/Invoice/InvoiceHeader";
+import { useGetInvoiceDataQuery } from "../../store/services/Invoice";
 
 const InvoiceList = () => {
-  const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
   const { type, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
-  const [expenseType, setExpenseType] = useState(
-    localStorage.getItem("expenseType") || "expense"
+  const [invoiceType, setInvoiceType] = useState(
+    localStorage.getItem("invoiceType") || "invoice"
   );
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
@@ -33,10 +29,19 @@ const InvoiceList = () => {
     page: searchParams.get("page") || 0,
     pageSize: 10,
   });
-  const checkQuery = type === "expense";
+  const checkQuery = type === "invoice";
 
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
 
+  let params = {
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+    type: invoiceType,
+    ...(checkQuery && query),
+  };
+
+  const { data, isFetching, refetch } = useGetInvoiceDataQuery(params);
   useEffect(() => {
     setPaginationModel((model) => ({
       ...model,
@@ -76,88 +81,99 @@ const InvoiceList = () => {
     setOpenDelete(true);
   };
 
+  const handleDelete = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(Apis.invoiceDelete, {
+        ids: rowSelectionModel,
+      });
+      setRowSelectionModel([]);
+      refetch();
+      toast.success(data.message);
+      setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    setLoading(false);
+  };
+
   const columns = [
     {
-      field: "sno",
-      headerName: "Sr. No.",
-      minWidth: 100,
+      field: "invoiceNumber",
+      headerName: "Invoice Number",
+      valueGetter: (params) =>
+        params?.row?.invoiceNo ? params?.row?.invoiceNo : "N/A",
+
+      minWidth: 200,
       flex: 1,
-      //   valueGetter: (params) =>
-      //     params?.row?.projectName ? params?.row?.projectName : "N/A",
     },
     {
-      field: "creationDate",
-      headerName: "Invoice Number",
+      field: "unitNumber",
+      headerName: "Unit Number",
+      valueGetter: (params) =>
+        params?.row?.unitNumber ? params?.row?.unitNumber : "N/A",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "developer",
+      headerName: "Developer Name",
+      valueGetter: (params) =>
+        params?.row?.developer?.name ? params?.row?.developer?.name : "N/A",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "clientName",
+      headerName: "Client Name",
+      valueGetter: (params) => params?.row?.clientName,
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "saleDate",
+      headerName: "Sales Date",
+      valueGetter: (params) => params?.row?.saleDate,
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "vatPercent",
+      headerName: "VAT %",
+      valueGetter: (params) => params?.row?.vatPercent,
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "vatAmount",
+      headerName: "VAT Amount",
+      valueGetter: (params) => params?.row?.vatAmount,
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "totalExcludedVat",
+      headerName: "Total Amount (without VAT)",
+      valueGetter: (params) => params?.row?.totalExcludedVat,
+      minWidth: 180,
+      flex: 1,
+    },
+    {
+      field: "totalIncludedVat",
+      headerName: "Total Amount (with VAT)",
+      valueGetter: (params) => params?.row?.totalIncludedVat,
+      minWidth: 180,
+      flex: 1,
+    },
+    {
+      field: "createdAt",
+      headerName: "Creation Date",
       valueGetter: (params) => {
         const date = params?.row?.createdAt
           ? formatDate(params.row.createdAt)
           : "N/A";
         return date;
       },
-      minWidth: 200,
-      flex: 1,
-    },
-    {
-      field: "totalLeads",
-      headerName: "Unit Number",
-      valueGetter: (params) => params?.row?.totalLeads,
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "srManager",
-      headerName: "Developer Name",
-      valueGetter: (params) =>
-        params?.row?.srManager?.name ? params?.row?.srManager?.name : "N/A",
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "toember",
-      headerName: "Client Name",
-      valueGetter: (params) => params?.row?.totalMembers,
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "totMember",
-      headerName: "Sales Date",
-      valueGetter: (params) => params?.row?.totalMembers,
-      minWidth: 100,
-      flex: 1,
-    },
-    {
-      field: "totdMember",
-      headerName: "VAT %",
-      valueGetter: (params) => params?.row?.totalMembers,
-      minWidth: 100,
-      flex: 1,
-    },
-    {
-      field: "totalfMembr",
-      headerName: "VAT Amount",
-      valueGetter: (params) => params?.row?.totalMembers,
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "totalMdsemr",
-      headerName: "Total Amount (without VAT)",
-      valueGetter: (params) => params?.row?.totalMembers,
-      minWidth: 180,
-      flex: 1,
-    },
-    {
-      field: "totalMdsaemr",
-      headerName: "Total Amount (with VAT)",
-      valueGetter: (params) => params?.row?.totalMembers,
-      minWidth: 180,
-      flex: 1,
-    },
-    {
-      field: "toedmber",
-      headerName: "Creation Date",
-      valueGetter: (params) => params?.row?.totalMembers,
       minWidth: 150,
       flex: 1,
     },
@@ -173,9 +189,9 @@ const InvoiceList = () => {
 
   return (
     <Box>
-      <ExpenseHeader
-        expenseType={expenseType}
-        setExpenseType={setExpenseType}
+      <InvoiceHeader
+        expenseType={invoiceType}
+        setExpenseType={setInvoiceType}
       />
       <Box
         sx={{
@@ -187,11 +203,11 @@ const InvoiceList = () => {
       ></Box>
 
       <ServerTable
-        title={`Expense List`}
+        title={`Invoice List`}
         columns={columns}
-        // rows={data?.data}
-        // getRowId={(row) => row._id}
-        // rowCountState={data?.pagination?.totalItem}
+        rows={data?.data}
+        getRowId={(row) => row._id}
+        rowCountState={data?.pagination?.totalItem}
         paginationModel={paginationModel}
         setPaginationModel={(newModel) => {
           updateSearchParams(setSearchParams, { page: newModel?.page });
@@ -202,29 +218,14 @@ const InvoiceList = () => {
         }}
         rowSelectionModel={rowSelectionModel}
         onSearchChange={(v) => setSearchValue(v)}
-        // loading={isFetching}
+        loading={isFetching}
         customButtons={
           <>
             {isAdmin && (
-              <IconButton color="custom">
+              <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
             )}
-            <Link to={" "}>
-              <Button
-                variant="contained"
-                color="custom"
-                sx={{
-                  "@media(max-width: 600px)": {
-                    fontSize: "13px",
-                    padding: "5px 20px",
-                    mr: "5px",
-                  },
-                }}
-              >
-                Add Categories
-              </Button>
-            </Link>
           </>
         }
         sx={{
@@ -250,7 +251,7 @@ const InvoiceList = () => {
         open={openDelete}
         title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
-        // handleConfirm={handleDelete}
+        handleConfirm={handleDelete}
         loading={loading}
         handleClose={() => {
           handleClose();
@@ -264,6 +265,8 @@ const InvoiceList = () => {
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+  const { auth } = useSelector((state) => state.auth);
+  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -283,9 +286,19 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={""}>
+        <Link to={`/invoice/invoice-details/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
+        {isSupSubAdmin && (
+          <Link
+            to={{
+              pathname: "/invoice/add-invoice",
+              search: `?uid=${params.row._id}`,
+            }}
+          >
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

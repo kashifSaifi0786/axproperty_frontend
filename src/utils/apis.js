@@ -1,3 +1,4 @@
+
 export let baseUrl = process.env.REACT_APP_BASE_URL;
 // export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
@@ -75,9 +76,39 @@ const Apis = {
   hrmsDashboard: baseUrl + "hrms/dashboard",
   hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",
 
-  //project
+
+  updateProject: baseUrl + 'Project/updateProject',
+  deleteProject: baseUrl + 'project/deleteProjects',
+
+  //expense cat api
+  expanseList: baseUrl + 'lead/get-all-category',
+  expenseCatList: baseUrl + 'lead/getExpenses',
+  addExpenseCat: baseUrl + 'lead/add-category',
+  deleteExpenseCat: baseUrl + 'lead/delete-category',
+  expenseCatDetails: baseUrl + 'lead/get-category',
+
+  //expense list api
+  addExpenseList: baseUrl + 'lead/add-expense',
+  deleteExpenseList: baseUrl + 'lead/delete-expenses',
+  expenseListDetails: baseUrl + 'lead/get-expenses',
+  updateExpense: baseUrl + 'lead/update-expenses',
+
+  //invoice list api
+  invoiceList: baseUrl + 'lead/getInvoices',
+  invoiceDelete: baseUrl + 'lead/deleteInvoice',
+  invoiceDetails: baseUrl + 'lead/getInvoiceById',
+  invoiceCreate: baseUrl + 'lead/add-invoice',
+  invoiceBookingById: baseUrl + 'lead/bookings',
+  invoiceReceivedById: baseUrl + 'lead/uploadReceivedStatus',
+  invoiceUpdateById: baseUrl + 'lead/updateInvoice',
+
+  //expense team role wise list
+  teamRoleExpense: baseUrl + 'lead/getUserByRole'
+  // /lead/getUserByRole?role[0]=sup_admin&role[1]=sr_manager
+
   updateProject: baseUrl + "Project/updateProject",
   deleteProject: baseUrl + "project/deleteProjects",
+
 };
 
 export default Apis;
