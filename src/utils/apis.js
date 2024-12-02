@@ -1,5 +1,5 @@
-// export let baseUrl = process.env.REACT_APP_BASE_URL;
-export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
+export let baseUrl = process.env.REACT_APP_BASE_URL;
+// export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
 // export let baseUrl = "http://10.5.50.173:5000/api/";
 // export let baseUrl = "https://8c6f-103-172-252-128.ngrok-free.app/api/";
