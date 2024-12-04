@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API_AXIOS } from "../../http/interceptor";
 import { jsonSort } from "../../utils/commonMethods";
+import { Api } from "@mui/icons-material";
 
 const initialState = {
     projects: [],
@@ -9,7 +10,7 @@ const initialState = {
 
 export const getProjects = createAsyncThunk("projectList", async (thunkApi) => {
     try {
-      const { data } = await API_AXIOS.get(`https://axproperty-api-project-branch.onrender.com/api/project`);
+      const { data } = await API_AXIOS.get(Api.projects);
       return jsonSort(data );
     } catch (err) {
       console.log(err);

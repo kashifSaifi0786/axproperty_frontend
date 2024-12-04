@@ -1,72 +1,22 @@
-import { Box, Button, Grid, Typography } from "@mui/material";
-import React, { useState } from "react";
+import { Box, Grid } from "@mui/material";
+import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { Link, useParams } from "react-router-dom";
-import { formatDate, formatTime } from "../../utils/commonMethods";
-import { Map, WhatsApp } from "@mui/icons-material";
-import { meetingStatus, userTypes } from "../../utils/menuItems";
-import BasicDialog from "../../components/BasicDialog";
-import Reschedule from "../../components/Meeting/Reschedule";
+import { useParams } from "react-router-dom";
+import { formatDate } from "../../utils/commonMethods";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import Conduct from "../../components/Meeting/Conduct";
 import dayjs from "dayjs";
-import OtpVerify from "../../components/Meeting/OtpVerify";
-import { API_AXIOS } from "../../http/interceptor";
-import Apis from "../../utils/apis";
 import { useGetProjectDetailsByIdQuery } from "../../store/services/projectDetails";
 
 const PaymentDetails = () => {
   const { id } = useParams();
   console.log("DetailPage", id);
-  const [openConduct, setOpenConduct] = useState(false);
-  const [followUpId, setFollowUpId] = useState("");
-  const [token, setToken] = useState("");
-  const todayDate = dayjs(Date.now()).format("DD/MM/YYYY");
-  const [openreschedule, setRescheduleopen] = useState(false);
-  const [openOtpVerify, setOpenOtpVerify] = useState(false);
-  // const { meetings } = useSelector((state) => state.meetings);
-  const { users } = useSelector((state) => state.users);
-  const { auth } = useSelector((state) => state.auth);
-  const { data: project } = useGetProjectDetailsByIdQuery(id);
+  const { data: project, refetch } = useGetProjectDetailsByIdQuery(id);
 
-  console.log("projectDetails", project);
-  const meeting = {};
-  // console.log("data", data);
-
-  const rescheduleopen = () => {
-    setRescheduleopen(true);
-  };
-
-  const rescheduleClose = () => {
-    setRescheduleopen(false);
-  };
-
-  const handleConductOpen = (token) => {
-    setOpenConduct(true);
-    setToken(token);
-
-    //remove this code when otp service is regain
-    setFollowUpId(token);
-  };
-
-  const handleConductClose = () => {
-    setOpenConduct(false);
-    setFollowUpId("");
-  };
-
-  const handleOtpVerifyOpen = async (_id) => {
-    try {
-      await API_AXIOS.post(`${Apis.meetingOtpGenerate}/${id}`);
-      setFollowUpId(_id);
-      setOpenOtpVerify(true);
-    } catch (err) {
-      console.log("err", err);
+  useEffect(() => {
+    if (id) {
+      refetch();
     }
-  };
-  const handleOtpVerifyClose = () => {
-    setOpenOtpVerify(false);
-  };
-
+  }, [id, refetch]);
   return (
     <Box>
       <Box sx={{ bgcolor: "#FCFAFA", p: { xs: "1rem", md: "1.8rem" } }}>
@@ -87,8 +37,6 @@ const PaymentDetails = () => {
             Project
             <Breadcrumbs />
           </Box>
-
-          {/* ) : null} */}
         </Box>
 
         <Grid container spacing={{ xs: 2, md: 4 }}>
@@ -151,12 +99,7 @@ const PaymentDetails = () => {
               },
             }}
           >
-            :{" "}
-            <Box>
-              {project?.data?.createdAt
-                ? formatDate(project?.data?.createdAt)
-                : "N/A"}
-            </Box>
+            : <Box>{formatDate(project?.data?.createdAt)}</Box>
           </Grid>
 
           <Grid
@@ -189,6 +132,35 @@ const PaymentDetails = () => {
           </Grid>
 
           <Grid
+            item
+            xs={4}
+            md={2}
+            sx={{
+              fontWeight: "600",
+              "@media(max-width: 600px)": {
+                fontSize: "0.8rem",
+              },
+            }}
+          >
+            Form ID
+          </Grid>
+          <Grid
+            item
+            xs={8}
+            md={10}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+              "@media(max-width: 600px)": {
+                fontSize: "0.8rem",
+              },
+            }}
+          >
+            : <Box>{project?.data?.formId}</Box>
+          </Grid>
+
+          {/* <Grid
             item
             xs={4}
             md={2}
@@ -273,7 +245,7 @@ const PaymentDetails = () => {
             }}
           >
             : <Box>{"N/A"}</Box>
-          </Grid>
+          </Grid> */}
 
           <Grid
             item
@@ -403,35 +375,6 @@ const PaymentDetails = () => {
           >
             : <Box>{project?.data?.totalMembers}</Box>
           </Grid>
-
-          {/**************RescheduleOpen*****************/}
-          <BasicDialog open={openreschedule} handleClose={rescheduleClose}>
-            <Reschedule
-              id={id}
-              handleClose={rescheduleClose}
-              title="Resechedule Meeting"
-            />
-          </BasicDialog>
-
-          {/***************** Conduct popup *****************/}
-          <BasicDialog open={openConduct} handleClose={handleConductClose}>
-            <Conduct
-              id={id}
-              followUpId={followUpId}
-              token={token}
-              handleClose={handleConductClose}
-            />
-          </BasicDialog>
-
-          {/* ************** Otp Verify *************/}
-          <BasicDialog open={openOtpVerify} handleClose={handleOtpVerifyClose}>
-            <OtpVerify
-              id={id}
-              handleClose={handleOtpVerifyClose}
-              handleOpenConduct={handleConductOpen}
-              handleConductClose={handleConductClose}
-            />
-          </BasicDialog>
         </Grid>
       </Box>
     </Box>
