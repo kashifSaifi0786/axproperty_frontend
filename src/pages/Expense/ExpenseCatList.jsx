@@ -15,7 +15,7 @@ import { getExpenseCat } from "../../store/reducers/expenseCat";
 import { expenseCatList } from "../../store/services/expenseCat";
 
 const ExpenseCatList = () => {
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
   const { type, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
@@ -38,7 +38,7 @@ const ExpenseCatList = () => {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
-    // type: expenseType,
+    type: expenseType,
     ...(checkQuery && query),
   };
   const { data: expense, isFetching, refetch } = useGetExpenseDataQuery(params);
@@ -93,8 +93,8 @@ const ExpenseCatList = () => {
       });
       console.log("data", data);
       setRowSelectionModel([]);
-      dispatch(getExpenseCat());
-      dispatch(expenseCatList.util.invalidateTags(["ExpenseCat"]));
+      // dispatch(getExpenseCat());
+      // dispatch(expenseCatList.util.invalidateTags(["ExpenseCat"]));
       refetch();
       toast.success(data.message);
       setOpenDelete(false);

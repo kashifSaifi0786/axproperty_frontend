@@ -161,6 +161,8 @@ const AddExpenses = () => {
   useEffect(() => {
     if (id && expenseID?.data) {
       setValues({
+        // expenseCategory: expenseID?.data?.expenseCategory?._id,
+        // expenseSubCategory: expenseID?.data?.expenseSubCategory?._id,
         expenseAmount: expenseID?.data?.expenseAmount || null,
         vatPercent: expenseID?.data?.vatPercent || null,
         officeName: expenseID?.data?.officeName || "",
@@ -168,8 +170,12 @@ const AddExpenses = () => {
         responsiblePerson: expenseID?.data?.responsiblePerson || "",
         team: expenseID?.data?.team || "",
         remarks: expenseID?.data?.remarks || "",
-        vatAmount: expenseID?.data?.vatAmount,
-        amountExcludedVat: expenseID?.data?.amountExcludedVat,
+        vatAmount: expenseID?.data?.vatAmount
+          ? expenseID?.data?.vatAmount.toFixed(2)
+          : null,
+        amountExcludedVat: expenseID?.data?.amountExcludedVat
+          ? expenseID?.data?.amountExcludedVat.toFixed(2)
+          : null,
       });
     }
   }, [id, expenseID]);
@@ -178,7 +184,7 @@ const AddExpenses = () => {
     if (id && expenseID?.data) {
       const expenseCategoryName = expenseID?.data?.expenseCategory?.name;
       const expenseSubCategoryName = expenseID?.data?.expenseSubCategory?.name;
-
+      console.log("expenseSubCategoryName", expenseSubCategoryName);
       const category = ExpenseList.find(
         (item) => item.label === expenseCategoryName
       );
