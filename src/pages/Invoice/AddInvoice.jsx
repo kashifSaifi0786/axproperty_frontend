@@ -4,7 +4,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Formik } from "formik";
 import LoadButton from "../../components/LoadButton";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import { API_AXIOS_MULTIPART } from "../../http/interceptor";
+import { API_AXIOS, API_AXIOS_MULTIPART } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
@@ -12,6 +12,7 @@ import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetai
 import dayjs from "dayjs";
 import { DatePicker } from "@mui/x-date-pickers";
 import { useGetInvoiceDetailsByIdQuery } from "../../store/services/invoiceDetails";
+import BasicSelect from "../../components/BasicSelect";
 
 const AddInvoice = () => {
   const [searchParams] = useSearchParams();
@@ -23,10 +24,28 @@ const AddInvoice = () => {
     data: booking,
     isFetching,
     refetch,
-  } = useGetBookingDetailsByIdQuery(rowData);
+  } = useGetBookingDetailsByIdQuery(rowData, { skip: !rowData });
   const { data: invoiceList } = useGetInvoiceDetailsByIdQuery(updateId, {
     skip: !updateId,
   });
+
+  const getDeveloperObj = (data) => {
+    return data?.developer
+      ? [
+          {
+            value: data.developer._id,
+            label: data.developer.name,
+          },
+        ]
+      : [];
+  };
+
+  const developerObj = booking?.developer
+    ? getDeveloperObj(booking)
+    : invoiceList?.data?.developer
+    ? getDeveloperObj(invoiceList.data)
+    : [];
+
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     projectNo: "",
@@ -57,7 +76,7 @@ const AddInvoice = () => {
         data?.companyCommission || data?.commission
           ? `${data?.companyCommission || data?.commission}`
           : null,
-      developer: data?.developer?.name || "N/A",
+      developer: data?.developer?._id || "N/A",
       developerCompanyName: data?.developerCompanyName || "",
       developerTrnNumber: data?.developerTrnNumber || "",
       developerAddress: data?.developerAddress || "",
@@ -105,24 +124,27 @@ const AddInvoice = () => {
           initialValues={values}
           enableReinitialize
           validationSchema={validationSchema}
+          a
           onSubmit={async (values) => {
             let sendData = {
               ...values,
+              // developer: values?.developer?._id,
             };
+            console.log("sendData", sendData);
             const formData = new FormData();
             formData.append("data", JSON.stringify(sendData));
             setLoading(true);
             try {
               if (updateId) {
-                const { data } = await API_AXIOS_MULTIPART.put(
+                const { data } = await API_AXIOS.put(
                   `${Apis.invoiceUpdateById}/${updateId}`,
-                  formData
+                  sendData
                 );
                 toast.success("Invoice updated successfully");
               } else {
-                const { data } = await API_AXIOS_MULTIPART.post(
+                const { data } = await API_AXIOS.post(
                   Apis.invoiceCreate,
-                  formData
+                  sendData
                 );
                 toast.success("Invoice created successfully");
               }
@@ -184,14 +206,15 @@ const AddInvoice = () => {
 
                 {/* Second row with 3 fields */}
                 <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Select Developer Name"
-                    name="developer" // Changed from formId to developerName
+                  <BasicSelect
+                    label="Select Developer"
+                    name="developer"
                     value={values.developer}
-                    onChange={handleChange}
+                    handleChange={handleChange}
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
+                    items={developerObj}
                     disabled
                     InputLabelProps={{
                       shrink: true,
