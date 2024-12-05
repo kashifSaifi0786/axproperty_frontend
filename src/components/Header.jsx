@@ -71,6 +71,7 @@ const Header = () => {
   const openNotification = Boolean(notificationopen);
   const [opendilog, setOpendilog] = React.useState(false);
   const [openAdvanceSearch, setOpenAdvanceSearch] = useState(false);
+  const [accountsOpen, setAccountsOpen] = useState(false);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -115,6 +116,11 @@ const Header = () => {
   };
   const handleAdvanceSearchClose = () => {
     setOpenAdvanceSearch(false);
+  };
+
+  const toggleAccountsMenu = (e) => {
+    e.preventDefault();
+    setAccountsOpen(!accountsOpen); // Toggle the state
   };
 
   return (
@@ -206,15 +212,44 @@ const Header = () => {
                 </Box>
               </Link>
             )}
+
             {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-              <Link to={"/payment"}>
+              <Link to={"/"}>
                 <Box sx={{ display: "flex" }}>
                   <MenuItem>
                     <Dashboard sx={{ color: "#FFC857" }} />
                   </MenuItem>
-                  <MenuItem>Payments</MenuItem>
+                  <MenuItem onClick={toggleAccountsMenu}>Accounts</MenuItem>
                 </Box>
               </Link>
+            )}
+
+            {accountsOpen && (
+              <Box sx={{ paddingLeft: 2 }}>
+                {/* <Link to={"/expense/expense-list"}>
+                  <MenuItem>Expenses</MenuItem>
+                </Link> */}
+                <Link to={"/expense/expense-list"}>
+                  <Box sx={{ display: "flex" }}>
+                    <MenuItem>
+                      <Dashboard sx={{ color: "#FFC857" }} />
+                    </MenuItem>
+                    <MenuItem>Expenses</MenuItem>
+                  </Box>
+                </Link>
+                <Link to={"/invoice"}>
+                  <Box sx={{ display: "flex" }}>
+                    <MenuItem>
+                      <Dashboard sx={{ color: "#FFC857" }} />
+                    </MenuItem>
+                    <MenuItem>Invoice</MenuItem>
+                  </Box>
+                </Link>
+
+                {/* <Link to={"/invoice/invoice-list"}>
+                  <MenuItem>Invoice</MenuItem>
+                </Link> */}
+              </Box>
             )}
 
             <HrmsButton />

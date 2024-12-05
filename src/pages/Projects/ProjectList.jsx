@@ -9,10 +9,12 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { formatDate, updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
-import { leadsApi } from "../../store/services/leads";
 import DownloadExcel from "../../components/DownloadExcel";
 import ProjectHeader from "../../components/Project/ProjectHeader";
-import { useGetProjectsDataQuery } from "../../store/services/project";
+import {
+  projectsList,
+  useGetProjectsDataQuery,
+} from "../../store/services/project";
 
 const ProjectList = () => {
   const dispatch = useDispatch();
@@ -30,7 +32,7 @@ const ProjectList = () => {
   const [searchValue, setSearchValue] = useState("");
   const [paginationModel, setPaginationModel] = useState({
     page: searchParams.get("page") || 0,
-    pageSize: 10,
+    pageSize: 20,
   });
   const checkQuery = type === "project";
 
@@ -42,11 +44,8 @@ const ProjectList = () => {
     ...(checkQuery && query),
   };
   const { data, isFetching } = useGetProjectsDataQuery(params);
-  // console.log("integrateData", data?.data);
 
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
-  // const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
-  // const adminToManager = isAdminSrManager || auth?.role === "manager";
 
   useEffect(() => {
     setPaginationModel((model) => ({
@@ -87,23 +86,23 @@ const ProjectList = () => {
     setOpenDelete(true);
   };
 
-  // const handleDelete = async () => {
-  //   setLoading(true);
-  //   try {
-  //     const { data } = await API_AXIOS.post(
-  //       Apis.deleteLeadsByIds,
-  //       rowSelectionModel
-  //     );
-  //     setRowSelectionModel([]);
-
-  //     dispatch(leadsApi.util.invalidateTags(["Leads"]));
-  //     toast.success(data);
-  //     setOpenDelete(false);
-  //   } catch (err) {
-  //     toast.error(err?.response?.data || err);
-  //   }
-  //   setLoading(false);
-  // };
+  const handleDelete = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(Apis.deleteProject, {
+        ids: rowSelectionModel,
+      });
+      console.log("data", data);
+      setRowSelectionModel([]);
+      // dispatch(getProjects());
+      dispatch(projectsList.util.invalidateTags(["Projects"]));
+      toast.success(data.message);
+      setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    setLoading(false);
+  };
 
   const columns = [
     {
@@ -201,7 +200,7 @@ const ProjectList = () => {
               />
             )}
             {isAdmin && (
-              <IconButton color="custom">
+              <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
             )}
@@ -230,7 +229,7 @@ const ProjectList = () => {
         open={openDelete}
         title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
-        // handleConfirm={handleDelete}
+        handleConfirm={handleDelete}
         loading={loading}
         handleClose={() => {
           handleClose();
@@ -244,6 +243,8 @@ const ProjectList = () => {
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+  const { auth } = useSelector((state) => state.auth);
+  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -266,6 +267,17 @@ const More = (params) => {
         <Link to={`/project/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
+        {console.log("params.row._id:", params.row._id)}
+        {isSupSubAdmin && (
+          <Link
+            to={{
+              pathname: "/project/create-project",
+              search: `?id=${params.row._id}`,
+            }}
+          >
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

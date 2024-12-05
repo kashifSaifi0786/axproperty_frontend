@@ -1,4 +1,4 @@
-import { Box, Button, Grid, TextField } from "@mui/material";
+import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Header from "../../components/Lead/Header";
@@ -20,12 +20,15 @@ import duration from "dayjs/plugin/duration";
 import { formatDate, formatTime } from "../../utils/commonMethods";
 import { useGetLeadDetailsByIdQuery } from "../../store/services/leadDetail";
 import { leadsApi } from "../../store/services/leads";
+import DetailsItem from "../../components/Lead/DetailsItem";
+import AddNotes from "../../components/Lead/AddNotes";
 dayjs.extend(duration);
 
 const LeadDetails = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [openNote, setOpenNote] = useState(false);
   const { auth } = useSelector((state) => state.auth);
   const { data: lead, refetch } = useGetLeadDetailsByIdQuery(id);
 
@@ -341,47 +344,6 @@ const LeadDetails = () => {
             )}
           </Grid>
 
-          {/* <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "12px",
-              },
-            }}
-          >
-            Status Information
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              // alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "12px",
-              },
-            }}
-          >
-            :{" "}
-            {auth?.role === "sup_admin" || lead?.assign?._id === auth?._id ? (
-              <TextField
-                name="statusInfo"
-                value={values.statusInfo}
-                size="small"
-                sx={{ minWidth: "250px" }}
-                onChange={handleChange}
-                multiline
-                rows={4}
-              />
-            ) : (
-              <Box>{lead?.statusInfo}</Box>
-            )}
-          </Grid> */}
           <Grid
             item
             xs={4}
@@ -496,6 +458,77 @@ const LeadDetails = () => {
           >
             : <Box>{userTypes[lead?.assign?.role]}</Box>
           </Grid>
+
+          {/* Notes */}
+
+          <Grid
+            item
+            xs={12}
+            sx={{
+              fontWeight: 300,
+              fontSize: "1.3rem",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 2,
+            }}
+          >
+            <Box>Notes</Box>
+            <Button
+              variant="contained"
+              color="custom"
+              onClick={() => {
+                setOpenNote(true);
+              }}
+            >
+              Add Note
+            </Button>
+          </Grid>
+
+          {lead?.notes?.map((note) => (
+            <Grid item xs={12} key={note.createdAt}>
+              <Box
+                sx={{
+                  border: "1px solid black",
+                  borderRadius: 2,
+                  py: 1,
+                  px: 2,
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <Typography>{note.createdByName}</Typography>
+                  <Typography>
+                    {formatDate(note.createdAt)} {formatTime(note.createdAt)}
+                  </Typography>
+                </Box>
+                <Typography fontSize={12} mt={1}>
+                  {note.note}
+                </Typography>
+              </Box>
+            </Grid>
+          ))}
+
+          {/* <>
+              <DetailsItem title={"Note"} value={note.note} />
+              <DetailsItem
+                title={"Note Date"}
+                value={formatDate(note.createdAt)}
+              />
+              <DetailsItem title={"Note By"} value={note.createdByName} />
+            </> */}
+
+          <AddNotes
+            isOpen={openNote}
+            handleClose={() => setOpenNote(false)}
+            id={id}
+            refetch={refetch}
+          />
 
           {/* Call logs */}
 

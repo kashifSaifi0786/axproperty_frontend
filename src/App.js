@@ -95,6 +95,18 @@ const BookingDetails = Loadable(
 const DeveloperList = Loadable(
   lazy(() => import("./pages/Developers/DeveloperList"))
 );
+console.log('hi')
+const ExpenseCatList = Loadable(lazy(() => import("./pages/Expense/ExpenseCatList")));
+const ExpenseCategory = Loadable(lazy(() => import("./pages/Expense/ExpenseCategory")));
+const ExpenseListDetails = Loadable(lazy(() => import("./pages/Expense/ExpenseListDetails")));
+const ExpenseList = Loadable(lazy(() => import("./pages/Expense/ExpenseList")));
+const AddExpenses = Loadable(lazy(() => import("./pages/Expense/AddExpenses")));
+const ExpenseCatDetails = Loadable(lazy(() => import("./pages/Expense/ExpenseCatDetails")));
+
+// Invoice list
+const InvoiceList = Loadable(lazy(() => import("./pages/Invoice/InvoiceList")));
+const AddInvoice = Loadable(lazy(() => import("./pages/Invoice/AddInvoice")))
+const InvoiceDetails = Loadable(lazy(() => import("./pages/Invoice/InvoiceDetails")))
 
 function App() {
   const router = createBrowserRouter([
@@ -266,6 +278,43 @@ function App() {
           path: "developers",
           element: <DeveloperList />,
         },
+        {
+          path: "expense",
+          element: <ExpenseCatList />,
+        },
+        {
+          path: "expense/add-category",
+          element: <ExpenseCategory />,
+        },
+        {
+          path: "expense/category-details/:id",
+          element: <ExpenseCatDetails />,
+        },        
+        {
+          path: "expense/expense-list",
+          element: <ExpenseList />,
+        },
+        {
+          path: "expense/add-expense",
+          element: <AddExpenses />,
+        },
+        {
+          path: "expense/expense-details/:id",
+          element: <ExpenseListDetails />,
+        },
+        {
+          path: "invoice",
+          element: <InvoiceList />,
+        },
+        {
+          path: "invoice/add-invoice",
+          element: <AddInvoice />,
+        },
+        {
+          path: "invoice/invoice-details/:id",
+          element: <InvoiceDetails />,
+        },
+        
       ],
     },
   ]);
