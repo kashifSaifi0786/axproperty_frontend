@@ -25,6 +25,7 @@ const Apis = {
   developerUpdateById: baseUrl + "developer/developerUpdateById",
   userUpdateById: baseUrl + "user/userUpdateById",
   leadUpdateById: baseUrl + "lead/leadUpdateById/",
+  addNote: baseUrl + "lead/addNotes",
   statusUpdateById: baseUrl + "lead/statusUpdateById/",
   teamUpdatedById: baseUrl + "team/teamUpdateById/",
   leadAssignById: baseUrl + "lead/leadAssignById",
