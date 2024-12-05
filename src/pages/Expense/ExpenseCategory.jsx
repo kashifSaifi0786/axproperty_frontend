@@ -1,11 +1,58 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import CustomInputWithButtons from "../../components/CustomInputWithButtons";
 import { Box, Grid, TextField, Typography } from "@mui/material";
 import { Formik } from "formik";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import LoadButton from "../../components/LoadButton";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { getExpenseCat } from "../../store/reducers/expenseCat";
+import {
+  expenseCatList,
+  useGetExpenseCatDataQuery,
+} from "../../store/services/expenseCat";
+import { useGetExpenseCatDetailsByIdQuery } from "../../store/services/expenseCatDetails";
 
 const ExpenseCategory = () => {
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const id = queryParams.get("id");
+  const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { data: expenseCatData, refetch } = useGetExpenseCatDetailsByIdQuery(
+    id,
+    { skip: !id }
+  );
+
+  // console.log("expenseCatData", id);
+
+  const [values, setValues] = useState({
+    categoryName: "",
+    subCategories: [],
+  });
+
+  useEffect(() => {
+    if (id) {
+      refetch();
+    }
+  }, [id, refetch]);
+
+  useEffect(() => {
+    if (id && expenseCatData) {
+      setValues({
+        categoryName: expenseCatData?.data?.CategoryName || "",
+        subCategories:
+          expenseCatData?.data?.subCategory.map(
+            (item) => item.subCategoryName
+          ) || [],
+      });
+    }
+  }, [id, expenseCatData]);
+
   return (
     <>
       <Typography
@@ -45,14 +92,40 @@ const ExpenseCategory = () => {
           }}
         />
         <Formik
-          initialValues={{
-            expense: "",
-            category: "",
-          }}
+          initialValues={values}
           enableReinitialize
-          onSubmit={(values) => {
-            // Log all form values upon submission
-            console.log("Form Values: ", values);
+          onSubmit={async (values) => {
+            const formattedSubCategories = values.subCategories.map(
+              (subCategory) => ({
+                subCategoryName: subCategory,
+              })
+            );
+            let sendData = {
+              categoryName: values.categoryName,
+              subCategories: formattedSubCategories,
+            };
+            setLoading(true);
+            try {
+              if (id) {
+                const { data } = await API_AXIOS.put(
+                  `${Apis.expenseCatUpdate}/${id}`,
+                  sendData
+                );
+                toast.success("Category updated successfully");
+              } else {
+                const { data } = await API_AXIOS.post(
+                  Apis.addExpenseCat,
+                  sendData
+                );
+                toast.success("Category added successfully");
+              }
+              dispatch(getExpenseCat());
+              dispatch(expenseCatList.util.invalidateTags(["ExpenseCat"]));
+              navigate("/expense");
+            } catch (err) {
+              toast.error(err?.response?.data || err);
+            }
+            setLoading(false);
           }}
         >
           {({
@@ -72,8 +145,8 @@ const ExpenseCategory = () => {
                 <Grid item xs={12} sm={6}>
                   <TextField
                     label="Enter Expenses"
-                    name="expense"
-                    value={values.expense}
+                    name="categoryName"
+                    value={values.categoryName}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     fullWidth
@@ -88,16 +161,18 @@ const ExpenseCategory = () => {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <CustomInputWithButtons
-                    title="Enter Category"
-                    placeholder="Type category"
-                    value={values.category}
-                    onChange={handleChange}
-                    name="category" // This will be used to identify the field
+                    title="Enter Sub Category"
+                    placeholder="Type Sub category"
+                    value={values.subCategories}
+                    name="subCategories"
+                    onChange={(e) => {
+                      setFieldValue("subCategories", e.target.value);
+                    }}
                   />
                 </Grid>
                 <Grid item xs={12}>
                   <LoadButton
-                    // loading={loading}
+                    loading={loading}
                     type="submit"
                     variant="contained"
                     color="custom"

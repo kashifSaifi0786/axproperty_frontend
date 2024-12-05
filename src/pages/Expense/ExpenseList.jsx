@@ -9,16 +9,17 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { formatDate, updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
-import { leadsApi } from "../../store/services/leads";
-import DownloadExcel from "../../components/DownloadExcel";
-import ProjectHeader from "../../components/Project/ProjectHeader";
-import { useGetProjectsDataQuery } from "../../store/services/project";
 import ExpenseHeader from "../../components/Expense/ExpenseHeader";
+import {
+  expenseCatList,
+  useGetExpenseCatDataQuery,
+} from "../../store/services/expenseCat";
+import { getExpenseCat } from "../../store/reducers/expenseCat";
 
 const ExpenseList = () => {
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
-  const { type, query } = useSelector((state) => state.query);
+  const { type } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [expenseType, setExpenseType] = useState(
@@ -34,6 +35,20 @@ const ExpenseList = () => {
     pageSize: 10,
   });
   const checkQuery = type === "expense";
+
+  let params = {
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+    // type: expenseType,
+    // ...(checkQuery && query),
+  };
+  const {
+    data: expenseCat,
+    refetch,
+    isFetching,
+  } = useGetExpenseCatDataQuery(params);
+  console.log("dataCat", expenseCat);
 
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
 
@@ -76,81 +91,95 @@ const ExpenseList = () => {
     setOpenDelete(true);
   };
 
+  const handleDelete = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(Apis.deleteExpenseList, {
+        ids: rowSelectionModel,
+      });
+      setRowSelectionModel([]);
+      dispatch(getExpenseCat());
+      dispatch(expenseCatList.util.invalidateTags(["ExpenseCat"]));
+      refetch();
+      toast.success(data.message);
+      setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    setLoading(false);
+  };
+
   const columns = [
     {
-      field: "sno",
-      headerName: "Sr. No.",
-      minWidth: 100,
-      flex: 1,
-      //   valueGetter: (params) =>
-      //     params?.row?.projectName ? params?.row?.projectName : "N/A",
-    },
-    {
-      field: "creationDate",
+      field: "responsiblePerson",
       headerName: "Responsible Person",
-      valueGetter: (params) => {
-        const date = params?.row?.createdAt
-          ? formatDate(params.row.createdAt)
-          : "N/A";
-        return date;
-      },
+      valueGetter: (params) => params?.row?.responsiblePerson?.name,
       minWidth: 200,
       flex: 1,
     },
     {
-      field: "totalLeads",
+      field: "team",
       headerName: "Team Name",
-      valueGetter: (params) => params?.row?.totalLeads,
+      valueGetter: (params) => params?.row?.team,
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "srManager",
+      field: "expenseCategory",
       headerName: "Expense Category",
       valueGetter: (params) =>
-        params?.row?.srManager?.name ? params?.row?.srManager?.name : "N/A",
+        params?.row?.expenseCategory?.name
+          ? params?.row?.expenseCategory?.name
+          : "N/A",
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "toember",
+      field: "expenseSubCategory",
       headerName: "Sub Categories",
-      valueGetter: (params) => params?.row?.totalMembers,
+      valueGetter: (params) =>
+        params?.row?.expenseSubCategory?.name
+          ? params?.row?.expenseSubCategory?.name
+          : "N/A",
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "totMember",
+      field: "vatPercent",
       headerName: "VAT %",
-      valueGetter: (params) => params?.row?.totalMembers,
+      valueGetter: (params) => params?.row?.vatPercent,
       minWidth: 100,
       flex: 1,
     },
     {
-      field: "totalMembr",
+      field: "vatAmount",
       headerName: "VAT Amount",
-      valueGetter: (params) => params?.row?.totalMembers,
+      valueGetter: (params) =>
+        `${parseFloat(params?.row?.vatAmount).toFixed(2)}`,
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "totalMemr",
+      field: "amountExcludedVat",
       headerName: "Amount (without VAT)",
-      valueGetter: (params) => params?.row?.totalMembers,
+      valueGetter: (params) =>
+        `${parseFloat(params?.row?.amountExcludedVat).toFixed(2)}`,
       minWidth: 180,
       flex: 1,
     },
     {
-      field: "totalMe",
+      field: "expenseDate",
       headerName: "Expense Date",
-      valueGetter: (params) => params?.row?.totalMembers,
+      valueGetter: (params) =>
+        params?.row?.expenseDate ? formatDate(params?.row?.expenseDate) : "N/A",
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "totalMedmber",
+      field: "createdAt",
       headerName: "Creation Date",
-      valueGetter: (params) => params?.row?.totalMembers,
+      valueGetter: (params) =>
+        params?.row?.createdAt ? formatDate(params?.row?.createdAt) : "N/A",
       minWidth: 150,
       flex: 1,
     },
@@ -180,11 +209,11 @@ const ExpenseList = () => {
       ></Box>
 
       <ServerTable
-        title={`Expense List`}
+        title="Expense List"
         columns={columns}
-        // rows={data?.data}
-        // getRowId={(row) => row._id}
-        // rowCountState={data?.pagination?.totalItem}
+        rows={expenseCat?.data || []}
+        getRowId={(row) => row._id}
+        rowCountState={expenseCat?.pagination?.totalItem}
         paginationModel={paginationModel}
         setPaginationModel={(newModel) => {
           updateSearchParams(setSearchParams, { page: newModel?.page });
@@ -195,15 +224,15 @@ const ExpenseList = () => {
         }}
         rowSelectionModel={rowSelectionModel}
         onSearchChange={(v) => setSearchValue(v)}
-        // loading={isFetching}
+        loading={isFetching}
         customButtons={
           <>
             {isAdmin && (
-              <IconButton color="custom">
+              <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
             )}
-            <Link to={" "}>
+            <Link to="/expense/add-expense">
               <Button
                 variant="contained"
                 color="custom"
@@ -215,7 +244,7 @@ const ExpenseList = () => {
                   },
                 }}
               >
-                Add Categories
+                Add Expenses
               </Button>
             </Link>
           </>
@@ -243,7 +272,7 @@ const ExpenseList = () => {
         open={openDelete}
         title={`Are you sure, you want to delete`}
         actionButtonLabel={"Delete"}
-        // handleConfirm={handleDelete}
+        handleConfirm={handleDelete}
         loading={loading}
         handleClose={() => {
           handleClose();
@@ -257,6 +286,8 @@ const ExpenseList = () => {
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+  const { auth } = useSelector((state) => state.auth);
+  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -276,9 +307,19 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={""}>
+        <Link to={`/expense/expense-details/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
+        {isSupSubAdmin && (
+          <Link
+            to={{
+              pathname: "/expense/add-expense",
+              search: `?id=${params.row._id}`,
+            }}
+          >
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

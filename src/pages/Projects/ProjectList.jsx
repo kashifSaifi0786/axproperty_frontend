@@ -9,14 +9,12 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { formatDate, updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
-import { leadsApi } from "../../store/services/leads";
 import DownloadExcel from "../../components/DownloadExcel";
 import ProjectHeader from "../../components/Project/ProjectHeader";
 import {
   projectsList,
   useGetProjectsDataQuery,
 } from "../../store/services/project";
-import { getProjects } from "../../store/reducers/project";
 
 const ProjectList = () => {
   const dispatch = useDispatch();
@@ -46,7 +44,6 @@ const ProjectList = () => {
     ...(checkQuery && query),
   };
   const { data, isFetching } = useGetProjectsDataQuery(params);
-  // console.log("integrateData", data?.data);
 
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
 
@@ -244,10 +241,10 @@ const ProjectList = () => {
 };
 
 const More = (params) => {
-  // console.log({ params });
-
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+  const { auth } = useSelector((state) => state.auth);
+  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -271,14 +268,16 @@ const More = (params) => {
           <MenuItem>View Details</MenuItem>
         </Link>
         {console.log("params.row._id:", params.row._id)}
-        <Link
-          to={{
-            pathname: "/project/create-project",
-            search: `?id=${params.row._id}`,
-          }}
-        >
-          <MenuItem>Edit</MenuItem>
-        </Link>
+        {isSupSubAdmin && (
+          <Link
+            to={{
+              pathname: "/project/create-project",
+              search: `?id=${params.row._id}`,
+            }}
+          >
+            <MenuItem>Edit</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

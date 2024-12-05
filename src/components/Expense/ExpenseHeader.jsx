@@ -1,11 +1,16 @@
 import { Box, Button } from "@mui/material";
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
 import LeadDrop from "../Lead/LeadDrop";
 
 const ExpenseHeader = () => {
+  const location = useLocation();
+
+  // Check if the current path is "/expense/expense-list"
+  const isExpenseListPage = location.pathname === "/expense/expense-list";
+  const isExpensePage = location.pathname === "/expense";
   return (
     <>
       <Box
@@ -21,34 +26,39 @@ const ExpenseHeader = () => {
           <Breadcrumbs />
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Link to={"/expense/expense-list"}>
-            <Button
-              variant="contained"
-              color="custom"
-              sx={{
-                "@media(max-width: 600px)": {
-                  fontSize: "13px",
-                  padding: "5px 20px",
-                },
-              }}
-            >
-              Expense List
-            </Button>
-          </Link>
-          <Link to={"/expense/expanse-category"}>
-            <Button
-              variant="contained"
-              color="custom"
-              sx={{
-                "@media(max-width: 600px)": {
-                  fontSize: "13px",
-                  padding: "5px 20px",
-                },
-              }}
-            >
-              Expense Categories
-            </Button>
-          </Link>
+          {!isExpenseListPage && (
+            <Link to={"/expense/expense-list"}>
+              <Button
+                variant="contained"
+                color="custom"
+                sx={{
+                  "@media(max-width: 600px)": {
+                    fontSize: "13px",
+                    padding: "5px 20px",
+                  },
+                }}
+              >
+                Expense List
+              </Button>
+            </Link>
+          )}
+
+          {!isExpensePage && (
+            <Link to={"/expense"}>
+              <Button
+                variant="contained"
+                color="custom"
+                sx={{
+                  "@media(max-width: 600px)": {
+                    fontSize: "13px",
+                    padding: "5px 20px",
+                  },
+                }}
+              >
+                Expense Categories
+              </Button>
+            </Link>
+          )}
         </Box>
       </Box>
     </>

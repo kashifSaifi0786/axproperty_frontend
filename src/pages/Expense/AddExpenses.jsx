@@ -1,11 +1,4 @@
-import {
-  Box,
-  Button,
-  debounce,
-  Grid,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Box, debounce, Grid, TextField, Typography } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -13,44 +6,95 @@ import { useDispatch, useSelector } from "react-redux";
 import { Formik } from "formik";
 import LoadButton from "../../components/LoadButton";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import { API_AXIOS } from "../../http/interceptor";
+import { API_AXIOS, API_AXIOS_MULTIPART } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import DropDown from "../../components/DropDown";
 import { toast } from "react-toastify";
-import { getProjects } from "../../store/reducers/project";
-import { projectsList } from "../../store/services/project";
 import * as Yup from "yup";
-import BasicDialog from "../../components/BasicDialog";
-import UploadCaseFile from "../../components/Booking/UploadCaseFile";
+import { useGetExpenseDataQuery } from "../../store/services/expense";
+import { DatePicker } from "@mui/x-date-pickers";
+import { useGetExpenseListDetailsByIdQuery } from "../../store/services/expenseListDetails";
+import dayjs from "dayjs";
+import { useGetExpenseTeamDataQuery } from "../../store/services/teamRoleExpense";
 
 const AddExpenses = () => {
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
-  const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { users } = useSelector((state) => state.users);
   const [loading, setLoading] = useState(false);
+  const [submitLoading, setsubmitLoading] = useState(false);
   const [inputValue, setInputValue] = React.useState("");
   const [rows, setRows] = useState([]);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [hasMore, setHasMore] = useState(true);
-  const [openUploadFile, setOpenUploadFile] = useState(false);
-  const [values, setValues] = useState({
-    projectName: "",
-    srManager: "",
-    formId: "",
-    members: [],
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [imageFields, setImageFields] = useState([{ images: [] }]);
+  const { data: expenseID } = useGetExpenseListDetailsByIdQuery(id, {
+    skip: !id,
   });
 
-  const filterUsers = (value) => {
-    if (!Array.isArray(users)) return [];
-    return users
-      ?.filter((user) =>
-        user.role === value ? { _id: user._id, value: user.name } : null
-      )
-      .map((user) => ({ value: user._id, label: user.name }));
+  ////////////////////Expense Team Role///////////////////
+  const teamParams = {
+    role: ["sup_admin", "sr_manager"],
+    page: 1,
+    limit: 10,
+    pagination: true,
   };
+  const { data } = useGetExpenseTeamDataQuery(teamParams);
+  const transformedTeamNames = data?.data.map((item) => ({
+    value: item._id,
+    label: item.name,
+  }));
+
+  const [values, setValues] = useState({
+    expenseCategory: "",
+    expenseSubCategory: "",
+    expenseAmount: "",
+    vatPercent: "",
+    officeName: "",
+    expenseDate: dayjs(Date.now()),
+    responsiblePerson: "",
+    team: "",
+    remarks: "",
+  });
+
+  console.log("rows test", rows);
+  const [paginationModel, setPaginationModel] = useState({
+    page: searchParams.get("page") || 0,
+    pageSize: 10,
+  });
+
+  let params = {
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+    // type: expenseType,
+    // ...(checkQuery && query),
+  };
+
+  const {
+    data: expense,
+    isFetching: listFetching,
+    refetch,
+  } = useGetExpenseDataQuery(params);
+
+  const ExpenseList = useMemo(() => {
+    return (
+      expense?.data?.map((dev) => ({
+        value: dev?._id,
+        label: dev?.CategoryName || "Unknown Category",
+        subCategories: dev?.subCategory || [],
+      })) || []
+    );
+  }, [expense]);
+
+  const filteredSubCategories = useMemo(() => {
+    const category = ExpenseList.find(
+      (item) => item.value === selectedCategory
+    );
+    return category ? category.subCategories : [];
+  }, [selectedCategory, ExpenseList]);
 
   const getUsers = async () => {
     if (!hasMore) return;
@@ -60,6 +104,7 @@ const AddExpenses = () => {
         params: {
           page,
           status: "approved",
+          search: inputValue,
         },
       });
       if (page === 1) {
@@ -73,10 +118,10 @@ const AddExpenses = () => {
     }
     setLoading(false);
   };
-
+  console.log("setRows", rows);
   useEffect(() => {
     getUsers();
-  }, [page, search]);
+  }, [page, inputValue, hasMore]);
 
   const debouncedHandleInputChange = useMemo(
     () =>
@@ -99,10 +144,69 @@ const AddExpenses = () => {
     }
   };
 
-  const handleCloseFile = () => {
-    // setBookingId("");
-    setOpenUploadFile(false);
+  const handleImageChange = (e, fields, setFields) => {
+    const newImageFields = [...fields];
+    const selectedFiles = Array.from(e.target.files);
+    newImageFields.forEach((item, index) => {
+      item.images = selectedFiles;
+    });
   };
+
+  const addImageField = (fields, setField, limit = 4) => {
+    if (fields.length < limit) {
+      setField([...fields, { images: [] }]);
+    }
+  };
+
+  useEffect(() => {
+    if (id && expenseID?.data) {
+      setValues({
+        // expenseCategory: expenseID?.data?.expenseCategory?._id,
+        // expenseSubCategory: expenseID?.data?.expenseSubCategory?._id,
+        expenseAmount: expenseID?.data?.expenseAmount || null,
+        vatPercent: expenseID?.data?.vatPercent || null,
+        officeName: expenseID?.data?.officeName || "",
+        expenseDate: dayjs(expenseID?.data?.expenseDate),
+        responsiblePerson: expenseID?.data?.responsiblePerson || "",
+        team: expenseID?.data?.team || "",
+        remarks: expenseID?.data?.remarks || "",
+        vatAmount: expenseID?.data?.vatAmount
+          ? expenseID?.data?.vatAmount.toFixed(2)
+          : null,
+        amountExcludedVat: expenseID?.data?.amountExcludedVat
+          ? expenseID?.data?.amountExcludedVat.toFixed(2)
+          : null,
+      });
+    }
+  }, [id, expenseID]);
+
+  useEffect(() => {
+    if (id && expenseID?.data) {
+      const expenseCategoryName = expenseID?.data?.expenseCategory?.name;
+      const expenseSubCategoryName = expenseID?.data?.expenseSubCategory?.name;
+      console.log("expenseSubCategoryName", expenseSubCategoryName);
+      const category = ExpenseList.find(
+        (item) => item.label === expenseCategoryName
+      );
+
+      if (category) {
+        setSelectedCategory(category.value);
+        setValues((prevValues) => {
+          const matchedSubCategory = category.subCategories.find(
+            (sub) => sub.subCategoryName === expenseSubCategoryName
+          );
+
+          return {
+            ...prevValues,
+            expenseCategory: category.value,
+            expenseSubCategory: matchedSubCategory
+              ? matchedSubCategory._id
+              : "",
+          };
+        });
+      }
+    }
+  }, [id, expenseID?.data, ExpenseList]);
 
   return (
     <>
@@ -125,29 +229,74 @@ const AddExpenses = () => {
           },
         }}
       >
+        {console.log("formDataID", id)}
         <Formik
           initialValues={values}
           enableReinitialize
           validationSchema={validationSchema}
           onSubmit={async (values) => {
+            // let imageIndex = [];
+            console.log("valueupdate", values);
             let sendData = {
               ...values,
-              members: values.members.map((item) => item._id),
+              responsiblePerson: values?.responsiblePerson?._id,
             };
-            setLoading(true);
+            const formData = new FormData();
+
+            formData.append("data", JSON.stringify(sendData));
+            imageFields.forEach((item, index) => {
+              const files = item.images;
+              if (files && files.length > 0) {
+                files.forEach((file) => {
+                  formData.append("receipt", file);
+                });
+              }
+            });
+            setsubmitLoading(true);
+            // try {
+            //   if (id) {
+            //     console.log("updateExpense", values);
+            //     const { data } = await API_AXIOS.put(
+            //       `${Apis.updateExpense}/${id}`,
+            //       sendData
+            //     );
+            //     toast.success("Expense updated successfully");
+            //   } else {
+            //     const { data } = await API_AXIOS_MULTIPART.post(
+            //       Apis.addExpenseList,
+            //       formData
+            //     );
+            //   }
+            //   // console.log("API Response", data);
+            //   toast.success("Expense created successfully");
+            //   navigate("/expense/expense-list");
+            // } catch (err) {
+            //   console.error("Error sending data", err);
+            //   toast.error(err?.response?.data || err);
+            // } finally {
+            //   setLoading(false);
+            // }
             try {
               if (id) {
+                const { data } = await API_AXIOS_MULTIPART.put(
+                  `${Apis.updateExpense}/${id}`,
+                  formData
+                );
+                toast.success("Expense updated successfully");
               } else {
-                const { data } = await API_AXIOS.post(Apis.project, sendData);
-                toast.success("Project created successfully");
+                const { data } = await API_AXIOS_MULTIPART.post(
+                  Apis.addExpenseList,
+                  formData
+                );
+                toast.success("Expense created successfully");
               }
-              dispatch(getProjects());
-              dispatch(projectsList.util.invalidateTags(["Projects"]));
-              navigate("/project");
+              navigate("/expense/expense-list");
             } catch (err) {
+              console.error("Error sending data", err);
               toast.error(err?.response?.data || err);
+            } finally {
+              setsubmitLoading(false);
             }
-            setLoading(false);
           }}
         >
           {({
@@ -160,363 +309,253 @@ const AddExpenses = () => {
             handleSubmit,
           }) => (
             <form onSubmit={handleSubmit}>
-              {/* <Grid container rowSpacing={6} columnSpacing={4}>
-                <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
-                  Expenses Information
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <BasicSelect
-                    label="Select Expense Category"
-                    // placeholder="Select Expense Category"
-                    name="projectName"
-                    value={values.projectName}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.projectName && touched.projectName ? (
-                    <Box sx={{ color: "red" }}>{errors.projectName}</Box>
-                  ) : null}
-                </Grid>
-
-                <Grid item xs={12} sm={6}>
-                  <BasicSelect
-                    name="srManager"
-                    label={"Select Expense Sub Category"}
-                    size="small"
-                    value={values.srManager}
-                    handleChange={handleChange}
-                    onBlur={handleBlur}
-                    items={filterUsers("sr_manager")}
-                  />
-                  {errors.srManager && touched.srManager ? (
-                    <Box sx={{ color: "red" }}>{errors.srManager}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="Enter Expense Amount"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="Enter VAT %"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="VAT Amount"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="Amount Excluded VAT"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="Enter Office Name"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="Enter Expense Date"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <BasicSelect
-                    label="Select Responsible Person"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <BasicSelect
-                    label="Select Team"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="Upload Receipt"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
-                  />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
-                </Grid>
-                <Grid item xs={12}>
-                  <LoadButton
-                    loading={loading}
-                    type="submit"
-                    variant="contained"
-                    color="custom"
-                  >
-                    Submit
-                  </LoadButton>
-                </Grid>
-              </Grid> */}
               <Grid container rowSpacing={6} columnSpacing={4}>
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Expenses Information
                 </Grid>
 
-                {/* First row with 2 fields */}
                 <Grid item xs={12} sm={4}>
                   <BasicSelect
                     label="Select Expense Category"
-                    name="projectName"
-                    value={values.projectName}
-                    onChange={handleChange}
+                    name="expenseCategory"
+                    value={values.expenseCategory}
+                    handleChange={(e) => {
+                      const selectedCategoryId = e.target.value;
+                      setSelectedCategory(selectedCategoryId);
+                      setValues((prevValues) => ({
+                        ...prevValues,
+                        expenseCategory: selectedCategoryId,
+                        expenseSubCategory: "",
+                      }));
+                      handleChange(e);
+                    }}
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
+                    items={ExpenseList}
                   />
-                  {errors.projectName && touched.projectName ? (
-                    <Box sx={{ color: "red" }}>{errors.projectName}</Box>
+                  {errors.expenseCategory && touched.expenseCategory ? (
+                    <Box sx={{ color: "red" }}>{errors.expenseCategory}</Box>
                   ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
                   <BasicSelect
-                    name="srManager"
-                    label={"Select Expense Sub Category"}
+                    value={values.expenseSubCategory}
+                    name="expenseSubCategory"
+                    label="Select Expense Sub Category"
                     size="small"
-                    value={values.srManager}
                     handleChange={handleChange}
                     onBlur={handleBlur}
-                    items={filterUsers("sr_manager")}
+                    items={filteredSubCategories.map((item) => ({
+                      value: item?._id,
+                      label: item?.subCategoryName,
+                    }))}
                   />
-                  {errors.srManager && touched.srManager ? (
-                    <Box sx={{ color: "red" }}>{errors.srManager}</Box>
+                  {errors.expenseSubCategory && touched.expenseSubCategory ? (
+                    <Box sx={{ color: "red" }}>{errors.expenseSubCategory}</Box>
                   ) : null}
                 </Grid>
-                <Grid item sm={4} sx={{ display: { xs: "none", sm: "block" } }}>
-                  {/* Your content here */}
-                </Grid>
+
+                <Grid
+                  item
+                  sm={4}
+                  sx={{ display: { xs: "none", sm: "block" } }}
+                ></Grid>
 
                 {/* Second row with 3 fields */}
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="Enter Expense Amount"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
+                    name="expenseAmount"
+                    value={values.expenseAmount}
+                    onChange={(e) => {
+                      handleChange(e);
+                      const expenseAmount = parseFloat(e.target.value) || 0;
+                      const vatPercent = parseFloat(values.vatPercent) || 0;
+                      const amountVAT = (expenseAmount * vatPercent) / 100;
+                      setFieldValue("vatAmount", amountVAT.toFixed(2));
+                      const excludeVAT = expenseAmount - amountVAT;
+                      setFieldValue("amountExcludedVat", excludeVAT.toFixed(2));
+                    }}
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
+                    type="number"
                   />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
+                  {errors.expenseAmount && touched.expenseAmount ? (
+                    <Box sx={{ color: "red" }}>{errors.expenseAmount}</Box>
                   ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="Enter VAT %"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
+                    name="vatPercent"
+                    value={values.vatPercent}
+                    onChange={(e) => {
+                      handleChange(e);
+                      const vatPercent = parseFloat(e.target.value) || 0;
+                      const expenseAmount =
+                        parseFloat(values.expenseAmount) || 0;
+                      const amountVAT = (expenseAmount * vatPercent) / 100;
+                      setFieldValue("vatAmount", amountVAT.toFixed(2));
+
+                      const excludeVAT = expenseAmount - amountVAT;
+                      setFieldValue("amountExcludedVat", excludeVAT.toFixed(2));
+                    }}
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
+                    type="number"
                   />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
+                  {errors.vatPercent && touched.vatPercent ? (
+                    <Box sx={{ color: "red" }}>{errors.vatPercent}</Box>
                   ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="VAT Amount"
-                    name="formId"
-                    value={values.formId}
+                    name="vatAmount"
+                    value={values.vatAmount}
                     onChange={handleChange}
-                    onBlur={handleBlur}
                     fullWidth
                     size="small"
                     variant="standard"
+                    disabled
+                    InputLabelProps={{
+                      shrink: true,
+                    }}
                   />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
                 </Grid>
 
                 {/* Third row with 3 fields */}
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="Amount Excluded VAT"
-                    name="formId"
-                    value={values.formId}
+                    name="amountExcludedVat"
+                    value={values.amountExcludedVat}
                     onChange={handleChange}
-                    onBlur={handleBlur}
                     fullWidth
                     size="small"
+                    disabled
+                    InputLabelProps={{
+                      shrink: true,
+                    }}
                   />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
-                  ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
                   <TextField
                     label="Enter Office Name"
-                    name="formId"
-                    value={values.formId}
+                    name="officeName"
+                    value={values.officeName}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
                   />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
+                  {errors.officeName && touched.officeName ? (
+                    <Box sx={{ color: "red" }}>{errors.officeName}</Box>
                   ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Enter Expense Date"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
+                  <DatePicker
+                    label={"Enter Expense Date"}
+                    value={values.expenseDate}
+                    name="expenseDate"
+                    a
+                    onChange={(newValue) =>
+                      setFieldValue("expenseDate", newValue)
+                    }
+                    sx={{ width: "100%" }}
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
                   />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
+                  {errors.expenseDate && touched.expenseDate ? (
+                    <Box sx={{ color: "red" }}>{errors.expenseDate}</Box>
                   ) : null}
                 </Grid>
 
-                {/* Fourth row with 3 fields */}
+                {console.log("rows", rows)}
                 <Grid item xs={12} sm={4}>
-                  <BasicSelect
-                    label="Select Responsible Person"
-                    name="formId"
-                    value={values.formId}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    fullWidth
-                    size="small"
+                  <DropDown
+                    name="responsiblePerson"
+                    value={values?.responsiblePerson}
+                    options={rows || []}
+                    onInputChange={handleInputChange}
+                    onMenuScrollToBottom={() => handleMenuScrollToBottom()}
+                    isLoading={loading}
+                    onChange={(v) => setFieldValue("responsiblePerson", v)}
+                    getOptionLabel={(option) => option?.name}
+                    width="100%"
+                    isMulti={false}
                   />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
+                  {errors.responsiblePerson && touched.responsiblePerson ? (
+                    <Box sx={{ color: "red" }}>{errors.responsiblePerson}</Box>
                   ) : null}
                 </Grid>
 
                 <Grid item xs={12} sm={4}>
                   <BasicSelect
                     label="Select Team"
-                    name="formId"
-                    value={values.formId}
+                    name="team"
+                    value={values.team}
+                    handleChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                    items={transformedTeamNames}
+                  />
+                  {errors.team && touched.team ? (
+                    <Box sx={{ color: "red" }}>{errors.team}</Box>
+                  ) : null}
+                </Grid>
+
+                <Grid item xs={12} sm={6} md={4}>
+                  <TextField
+                    onChange={(e) => {
+                      console.log("event", e);
+                      handleImageChange(
+                        // index,
+                        e,
+                        imageFields,
+                        setImageFields
+                      );
+                    }}
+                    type="file"
+                    accept=".png, .jpg, .jpeg"
+                    fullWidth
+                    size="small"
+                    inputProps={{ multiple: true }}
+                  />
+                </Grid>
+                {/* ))/} */}
+                <Grid item xs={12} sm={4}>
+                  <TextField
+                    label="Enter Remark"
+                    name="remarks"
+                    value={values.remarks}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     fullWidth
                     size="small"
                   />
-                  {errors.formId && touched.formId ? (
-                    <Box sx={{ color: "red" }}>{errors.formId}</Box>
+                  {errors.remarks && touched.remarks ? (
+                    <Box sx={{ color: "red" }}>{errors.remarks}</Box>
                   ) : null}
                 </Grid>
-
-                {/* {imageFields.map((field, index) => ( */}
-                <Grid key={1} item xs={12} sm={4} md={4}>
-                  <TextField
-                    //   onChange={(e) =>
-                    //     handleImageChange(index, e, imageFields, setImageFields)
-                    //   }
-                    label="Upload Receipt"
-                    type="file"
-                    accept=".png, .jpg, .jpeg"
-                    fullWidth
-                    size="small"
-                    InputLabelProps={{
-                      shrink: true,
-                    }}
-                  />
-                </Grid>
-                {/* ))
-                } */}
 
                 {/* Submit Button */}
                 <Grid item xs={12}>
                   <LoadButton
-                    loading={loading}
+                    loading={submitLoading}
                     type="submit"
                     variant="contained"
                     color="custom"
@@ -536,10 +575,15 @@ const AddExpenses = () => {
 export default AddExpenses;
 
 const validationSchema = Yup.object().shape({
-  projectName: Yup.string().required("Project Name is required"),
-  srManager: Yup.string().required("Sr. Manager is required"),
-  formId: Yup.string().required("Form ID is required"),
-  members: Yup.array()
-    .min(1, "At least one member is required")
-    .required("Members are required"),
+  expenseCategory: Yup.string().required("Expense is required"),
+  expenseSubCategory: Yup.string().required("Subcategory is required"),
+  expenseAmount: Yup.number().required("Expense amount is required"),
+  vatPercent: Yup.number()
+    .required("VAT percentage is required")
+    .max(100, "VAT percentage cannot exceed 100"),
+  officeName: Yup.string().required("Office name is required"),
+  expenseDate: Yup.date().required("Expense date is required"),
+  responsiblePerson: Yup.object().required("Responsible person is required"),
+  team: Yup.string().required("Team is required"),
+  remarks: Yup.string().required("Remarks are required"),
 });

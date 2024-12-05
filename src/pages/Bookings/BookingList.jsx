@@ -11,7 +11,7 @@ import {
 } from "../../utils/commonMethods";
 import { useDispatch, useSelector } from "react-redux";
 import { Delete, MoreVert } from "@mui/icons-material";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
@@ -76,7 +76,7 @@ const BookingsList = () => {
   };
 
   const { data, isFetching } = useGetBookingDataQuery(params);
-
+  console.log("dataStatus", data);
   const isSupSubadminSrMan =
     auth?.role === "sup_admin" ||
     auth?.role === "sub_admin" ||
@@ -531,8 +531,10 @@ const BookingsList = () => {
 };
 
 const More = (params) => {
+  console.log("paramsdata", params);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const { auth } = useSelector((state) => state.auth);
+  const navigate = useNavigate();
   const isSupAdmin = auth?.role === "sup_admin";
   const isSubSrmanagerCreatedby =
     auth?.role === "sub_admin" ||
@@ -545,6 +547,11 @@ const More = (params) => {
   };
   const handleClose = () => {
     setAnchorEl(null);
+  };
+  const handleNavigate = () => {
+    navigate("/invoice/add-invoice", {
+      state: { row: params?.row },
+    });
   };
 
   return (
@@ -572,6 +579,14 @@ const More = (params) => {
           <MenuItem onClick={() => params.handleOpenFile(params.row._id)}>
             Update Case
           </MenuItem>
+        )}
+        {console.log("booking", params.row)}
+        {auth?.role === "sup_admin" && params?.row?.status === "approved" && (
+          // <Link to="/invoice/add-invoice" state={{ row: params.row }}>
+          <MenuItem onClick={handleNavigate}>Create Invoice</MenuItem>
+          // </Link>
+          // <MenuItem>Create Invoice</MenuItem>
+          // </Link>
         )}
       </Menu>
     </>
