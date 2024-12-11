@@ -14,6 +14,7 @@ import { getProjects } from "../../store/reducers/project";
 import { projectsList } from "../../store/services/project";
 import * as Yup from "yup";
 import { useGetProjectDetailsByIdQuery } from "../../store/services/projectDetails";
+import { source } from "../../utils/menuItems";
 
 const CreateProject = () => {
   const location = useLocation();
@@ -37,6 +38,8 @@ const CreateProject = () => {
     projectName: "",
     srManager: "",
     formId: "",
+    source: "",
+    pageName: "",
     members: [],
   });
 
@@ -223,6 +226,34 @@ const CreateProject = () => {
                     <Box sx={{ color: "red" }}>{errors.formId}</Box>
                   ) : null}
                 </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    label="Page Name"
+                    name="pageName"
+                    value={values.pageName}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    fullWidth
+                    size="small"
+                  />
+                  {errors.pageName && touched.pageName ? (
+                    <Box sx={{ color: "red" }}>{errors.pageName}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <BasicSelect
+                    name="source"
+                    label={"Select Select"}
+                    size="small"
+                    value={values.source}
+                    handleChange={handleChange}
+                    onBlur={handleBlur}
+                    items={source}
+                  />
+                  {errors.source && touched.source ? (
+                    <Box sx={{ color: "red" }}>{errors.source}</Box>
+                  ) : null}
+                </Grid>
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Add Members
                 </Grid>
@@ -243,6 +274,7 @@ const CreateProject = () => {
                     <Box sx={{ color: "red" }}>{errors.members}</Box>
                   ) : null}
                 </Grid>
+
                 <Grid item xs={12}>
                   <LoadButton
                     loading={submitLoading}
@@ -268,6 +300,8 @@ const validationSchema = Yup.object().shape({
   projectName: Yup.string().required("Project Name is required"),
   srManager: Yup.string().required("Sr. Manager is required"),
   formId: Yup.string().required("Form ID is required"),
+  pageName: Yup.string().label("Page Name"),
+  source: Yup.string().required("Source is required"),
   members: Yup.array()
     .min(1, "At least one member is required")
     .required("Members are required"),

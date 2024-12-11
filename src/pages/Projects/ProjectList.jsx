@@ -15,6 +15,7 @@ import {
   projectsList,
   useGetProjectsDataQuery,
 } from "../../store/services/project";
+import { sourceObj } from "../../utils/menuItems";
 
 const ProjectList = () => {
   const dispatch = useDispatch();
@@ -112,6 +113,20 @@ const ProjectList = () => {
       flex: 1,
       valueGetter: (params) =>
         params?.row?.projectName ? params?.row?.projectName : "N/A",
+    },
+    {
+      field: "source",
+      headerName: "Source",
+      minWidth: 120,
+      flex: 1,
+      valueGetter: (params) =>
+        params?.row?.source ? sourceObj[params?.row?.source] : "N/A",
+    },
+    {
+      field: "pageName",
+      headerName: "Page Name",
+      minWidth: 120,
+      flex: 1,
     },
     {
       field: "creationDate",

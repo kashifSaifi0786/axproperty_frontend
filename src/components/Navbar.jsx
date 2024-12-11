@@ -75,6 +75,7 @@ const Navbar = () => {
               } else if (
                 auth?.role !== "sup_admin" &&
                 auth?.role !== "sub_admin" &&
+                auth?.role !== "sr_manager" &&
                 item.title === "Projects"
               ) {
                 return false;

@@ -6,6 +6,8 @@ import { formatDate } from "../../utils/commonMethods";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import dayjs from "dayjs";
 import { useGetProjectDetailsByIdQuery } from "../../store/services/projectDetails";
+import ProjectDetailItem from "./ProjectDetailItem";
+import { sourceObj } from "../../utils/menuItems";
 
 const PaymentDetails = () => {
   const { id } = useParams();
@@ -44,121 +46,51 @@ const PaymentDetails = () => {
             Project Details
           </Grid>
 
-          <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            Project Name
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            : <Box>{project?.data?.projectName}</Box>
-          </Grid>
+          <ProjectDetailItem
+            title={"Project Name"}
+            value={project?.data?.projectName}
+          />
+          <ProjectDetailItem
+            title={"Page Name"}
+            value={project?.data?.pageName}
+          />
+          <ProjectDetailItem
+            title={"Source"}
+            value={sourceObj[project?.data?.source]}
+          />
+          <ProjectDetailItem
+            title={"Creation Date"}
+            value={
+              project?.data?.createdAt
+                ? formatDate(project?.data?.createdAt)
+                : "N/A"
+            }
+          />
 
-          <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            Creation Date
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            : <Box>{formatDate(project?.data?.createdAt)}</Box>
-          </Grid>
+          <ProjectDetailItem
+            title={"Total Leads"}
+            value={project?.data?.totalLeads}
+          />
+          <ProjectDetailItem title={"Form ID"} value={project?.data?.formId} />
 
-          <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            Total Leads
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            : <Box>{project?.data?.totalLeads}</Box>
-          </Grid>
+          <ProjectDetailItem
+            title={"Sr.Manager"}
+            value={`${project?.data?.srManager?.name || ""} ${
+              project?.data?.srManager?.lastName || ""
+            }`}
+          />
 
-          <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            Form ID
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            : <Box>{project?.data?.formId}</Box>
-          </Grid>
+          <ProjectDetailItem
+            title={"Team Members"}
+            value={project?.data?.members
+              ?.map((member) => `${member.name || ""} ${member.lastName || ""}`)
+              .filter(Boolean)
+              .join(", ")}
+          />
+          <ProjectDetailItem
+            title={"Total Members"}
+            value={project?.data?.totalMembers}
+          />
 
           {/* <Grid
             item
@@ -247,7 +179,7 @@ const PaymentDetails = () => {
             : <Box>{"N/A"}</Box>
           </Grid> */}
 
-          <Grid
+          {/* <Grid
             item
             xs={4}
             md={2}
@@ -274,107 +206,7 @@ const PaymentDetails = () => {
             }}
           >
             : <Box>{"N/A"}</Box>
-          </Grid>
-
-          <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            Sr.Manager
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            :{" "}
-            <Box>
-              {`${project?.data?.srManager?.name || ""} ${
-                project?.data?.srManager?.lastName || ""
-              }`}
-            </Box>
-          </Grid>
-
-          <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            Team Members
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            :{" "}
-            <Box>
-              {project?.data?.members
-                ?.map(
-                  (member) => `${member.name || ""} ${member.lastName || ""}`
-                )
-                .filter(Boolean)
-                .join(", ")}
-            </Box>
-          </Grid>
-
-          <Grid
-            item
-            xs={4}
-            md={2}
-            sx={{
-              fontWeight: "600",
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            Total Members
-          </Grid>
-          <Grid
-            item
-            xs={8}
-            md={10}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-              "@media(max-width: 600px)": {
-                fontSize: "0.8rem",
-              },
-            }}
-          >
-            : <Box>{project?.data?.totalMembers}</Box>
-          </Grid>
+          </Grid> */}
         </Grid>
       </Box>
     </Box>
