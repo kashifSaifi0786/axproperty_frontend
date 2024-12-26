@@ -30,7 +30,7 @@ const LeadDetails = () => {
           <Tabs value={value} onChange={handleChange} centered>
             <Tab label="Lead Info" />
             <Tab label="User Info" />
-            <Tab label="Status Info" />
+            <Tab label="Logs Info" />
             {/* <Tab label="Meeting Info" /> */}
           </Tabs>
         </Box>

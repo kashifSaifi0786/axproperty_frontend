@@ -21,7 +21,7 @@ const StatusHistory = ({ id = "" }) => {
             my: 2,
           }}
         >
-          Status History
+          Logs
         </Grid>
         {items?.map((item, index) => (
           <>
@@ -34,8 +34,19 @@ const StatusHistory = ({ id = "" }) => {
               title="Name"
               value={`${item?.name} (${userTypes[item?.role]})`}
             />
-            <DetailsItem title="To" value={statusObj[item.to]} />
-            <DetailsItem title="From" value={statusObj[item.from]} />
+            {item.to && (
+              <DetailsItem title="Status To" value={statusObj[item.to]} />
+            )}
+            {item.from && (
+              <DetailsItem title="Status From" value={statusObj[item.from]} />
+            )}
+            {item.commentTo && (
+              <DetailsItem title="Comment To" value={item.commentTo} />
+            )}
+            {item.commentFrom && (
+              <DetailsItem title="Comment From" value={item.commentFrom} />
+            )}
+
             <DetailsItem
               title="Changed At"
               value={formatDate(item?.createdAt)}
