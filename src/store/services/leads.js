@@ -70,3 +70,20 @@ export const assignedHistory = createApi({
 });
 
 export const { useGetAssignedHistoryQuery } = assignedHistory;
+
+export const statusHistory = createApi({
+  reducerPath: "statusHistory",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Lead Status"],
+  endpoints: (builder) => ({
+    getStatusHistory: builder.query({
+      query: (id) => ({
+        url: `${Apis.statusHistoryById}/${id}`,
+      }),
+      providesTags: ["LeadDetail"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetStatusHistoryQuery } = statusHistory;

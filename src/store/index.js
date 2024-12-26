@@ -15,7 +15,7 @@ import { latestAuthApi } from "./services/authService";
 import { attendaceApi } from "./services/attendance";
 import { leaveApi } from "./services/leaves";
 import { userApi } from "./services/user";
-import { leadsApi } from "./services/leads";
+import { leadsApi, statusHistory } from "./services/leads";
 import { leadDetailsApi } from "./services/leadDetail";
 import { assignUsersAPi } from "./services/assigningUsers";
 import { meetingsApi } from "./services/meetings";
@@ -69,6 +69,8 @@ export const store = configureStore({
     [invoiceDetailsApi.reducerPath]: invoiceDetailsApi.reducer,
     [teamRoleExpense.reducerPath]: teamRoleExpense.reducer,
     [assignedHistory.reducerPath]: assignedHistory.reducer,
+    [statusHistory.reducerPath]: statusHistory.reducer,
+
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -110,6 +112,7 @@ export const store = configureStore({
       invoiceDetailsApi.middleware,
       // expenseCatList.middleware,
       teamRoleExpense.middleware,
-      assignedHistory.middleware
+      assignedHistory.middleware,
+      statusHistory.middleware
     ),
 });
