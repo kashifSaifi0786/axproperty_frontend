@@ -1,11 +1,9 @@
 import { Box, Divider, Grid } from "@mui/material";
 import React from "react";
-import { API_AXIOS } from "../../http/interceptor";
 import { useGetAssignedHistoryQuery } from "../../store/services/leads";
 import DetailsItem from "./DetailsItem";
 import { userTypes } from "../../utils/menuItems";
 import { formatDate } from "../../utils/commonMethods";
-import { useGetLeadDetailsByIdQuery } from "../../store/services/leadDetail";
 
 const AssignedUsers = ({ id = "" }) => {
   const { data = {} } = useGetAssignedHistoryQuery(id);
@@ -15,19 +13,6 @@ const AssignedUsers = ({ id = "" }) => {
 
   return (
     <Box sx={{ bgcolor: "#FCFAFA", p: { xs: "1rem", md: "1.8rem" } }}>
-      {/* <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          mb: 2,
-        }}
-      >
-        <Box sx={{ fontWeight: 700, fontSize: { xs: "1rem", md: "1.7rem" } }}>
-          Current Assigned User
-        </Box>
-      </Box> */}
-
       <Grid container spacing={2}>
         <Grid
           item
@@ -40,7 +25,12 @@ const AssignedUsers = ({ id = "" }) => {
         >
           Current Assigned User
         </Grid>
-        <DetailsItem title="Name" value={firstItem?.name} />
+        <DetailsItem
+          title="Name"
+          value={firstItem?.name}
+          additional={firstItem?.additional}
+        />
+        {/* <InfoOutlined /> */}
         <DetailsItem title="Role" value={userTypes[firstItem?.role]} />
         <DetailsItem
           title="Assigned At"
@@ -65,7 +55,11 @@ const AssignedUsers = ({ id = "" }) => {
                 <Divider />
               </Grid>
             )}
-            <DetailsItem title="Name" value={item?.name} />
+            <DetailsItem
+              title="Name"
+              value={item?.name}
+              additional={item?.additional}
+            />
             <DetailsItem title="Role" value={userTypes[item?.role]} />
             <DetailsItem
               title="Assigned At"

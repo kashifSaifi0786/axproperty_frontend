@@ -1,7 +1,8 @@
-import { Box, Grid } from "@mui/material";
+import { InfoOutlined } from "@mui/icons-material";
+import { Box, Grid, Tooltip } from "@mui/material";
 import React from "react";
 
-const DetailsItem = ({ title = "", value = "" }) => {
+const DetailsItem = ({ title = "", value = "", additional = "" }) => {
   return (
     <>
       <Grid
@@ -31,6 +32,11 @@ const DetailsItem = ({ title = "", value = "" }) => {
         }}
       >
         : <Box>{value}</Box>
+        {additional && (
+          <Tooltip title={additional} placement="right">
+            <InfoOutlined />
+          </Tooltip>
+        )}
       </Grid>
     </>
   );
