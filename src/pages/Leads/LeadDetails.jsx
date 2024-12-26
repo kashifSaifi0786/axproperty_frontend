@@ -10,6 +10,7 @@ import AssignedUsers from "../../components/Lead/AssignedUsers";
 import { isAdminSrmanager } from "../../utils/menuItems";
 import { useSelector } from "react-redux";
 import MeetingInfo from "../../components/Lead/MeetingInfo";
+import StatusHistory from "../../components/Lead/StatusHistory";
 dayjs.extend(duration);
 
 const LeadDetails = () => {
@@ -29,13 +30,15 @@ const LeadDetails = () => {
           <Tabs value={value} onChange={handleChange} centered>
             <Tab label="Lead Info" />
             <Tab label="User Info" />
+            <Tab label="Status Info" />
             {/* <Tab label="Meeting Info" /> */}
           </Tabs>
         </Box>
       )}
       {value === 0 && <LeadDetailsComp id={id} />}
       {value === 1 && <AssignedUsers id={id} />}
-      {/* {value === 2 && <MeetingInfo id={id} />} */}
+      {value === 2 && <StatusHistory id={id} />}
+      {/* {value === 3 && <MeetingInfo id={id} />} */}
     </>
   );
 };
