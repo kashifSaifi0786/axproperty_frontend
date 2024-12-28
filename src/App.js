@@ -108,6 +108,10 @@ const InvoiceList = Loadable(lazy(() => import("./pages/Invoice/InvoiceList")));
 const AddInvoice = Loadable(lazy(() => import("./pages/Invoice/AddInvoice")))
 const InvoiceDetails = Loadable(lazy(() => import("./pages/Invoice/InvoiceDetails")))
 
+//LeadPool List
+
+const LeadListPool = Loadable(lazy(() => import("./pages/LeadPool/LeadPoolList")))
+
 function App() {
   const router = createBrowserRouter([
     {
@@ -313,6 +317,10 @@ function App() {
         {
           path: "invoice/invoice-details/:id",
           element: <InvoiceDetails />,
+        },
+        {
+          path: "lead-pool",
+          element: <LeadListPool />,
         },
         
       ],

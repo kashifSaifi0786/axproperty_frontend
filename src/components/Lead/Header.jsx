@@ -1,6 +1,6 @@
 import { Box, Button } from "@mui/material";
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
 import LeadDrop from "./LeadDrop";
@@ -13,6 +13,10 @@ let style = {
 };
 
 const Header = ({ leadType, setLeadType }) => {
+  const location = useLocation();
+  const isLeadPool = location.pathname === "/lead-pool";
+  // console.log("url", url);
+
   return (
     <>
       <Box
@@ -24,23 +28,25 @@ const Header = ({ leadType, setLeadType }) => {
         }}
       >
         <Box sx={{ fontWeight: 900, fontSize: { xs: "1.5rem", md: "2rem" } }}>
-          Leads
+          {isLeadPool ? "Lead Pool" : "Lead"}
           <Breadcrumbs />
         </Box>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <LeadDrop value={leadType} setValue={setLeadType} />
-          <CloseAdvance />
-          <Link to={`/leads?leadpool=${true}`}>
-            <Button variant="contained" color="custom" sx={style}>
-              Lead Pool
-            </Button>
-          </Link>
-          <Link to={"/leads/addLead"}>
-            <Button variant="contained" color="custom" sx={style}>
-              Add Leads
-            </Button>
-          </Link>
-        </Box>
+        {!isLeadPool && (
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <LeadDrop value={leadType} setValue={setLeadType} />
+            <CloseAdvance />
+            <Link to={`/lead-pool`}>
+              <Button variant="contained" color="custom" sx={style}>
+                Lead Pool
+              </Button>
+            </Link>
+            <Link to={"/leads/addLead"}>
+              <Button variant="contained" color="custom" sx={style}>
+                Add Leads
+              </Button>
+            </Link>
+          </Box>
+        )}
       </Box>
     </>
   );
