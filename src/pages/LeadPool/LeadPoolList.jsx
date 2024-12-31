@@ -352,7 +352,7 @@ const LeadPoolList = () => {
       ></Box>
 
       <ServerTable
-        title={"Leed Pool"}
+        title={"Leadpool List"}
         columns={isAdminSrManager ? exportColumns : columns}
         rows={data?.data}
         getRowId={(row) => row._id}
@@ -377,7 +377,7 @@ const LeadPoolList = () => {
                 module={"Leads"}
               />
             )} */}
-            {isAdmin && (
+            {/* {isAdmin && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
@@ -390,7 +390,7 @@ const LeadPoolList = () => {
               >
                 <Assignment />
               </IconButton>
-            )}
+            )} */}
           </>
         }
         sx={{
