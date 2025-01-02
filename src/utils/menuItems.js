@@ -463,3 +463,24 @@ export const countryCodes = [
   { code: "971", country: "United Arab Emirates" },
   // Add more as needed for additional countries.
 ];
+
+//project source
+export const source = [
+  { value: "tiktok", label: "Tik Tok" },
+  { value: "facebook", label: "Facebook" },
+  { value: "whatsapp", label: "Whats App" },
+  { value: "snapchat", label: "Snapchat" },
+  { value: "google_ads", label: "Google Ads" },
+  { value: "bayut", label: "Bayut" },
+  { value: "dubizzle", label: "Dubizzle" },
+];
+
+export const sourceObj = {
+  tiktok: "Tik Tok",
+  facebook: "Facebook",
+  whatsapp: "Whats App",
+  snapchat: "Snapchat",
+  google_ads: "Google Ads",
+  bayut: "Bayut",
+  dubizzle: "Dubizzle",
+};

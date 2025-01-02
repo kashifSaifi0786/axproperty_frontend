@@ -53,3 +53,37 @@ export const leadsApi = createApi({
 });
 
 export const { useGetLeadsDataQuery } = leadsApi;
+
+export const assignedHistory = createApi({
+  reducerPath: "assignedHistory",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Assigned"],
+  endpoints: (builder) => ({
+    getAssignedHistory: builder.query({
+      query: (id) => ({
+        url: `${Apis.assignedHistoryById}/${id}`,
+      }),
+      providesTags: ["LeadDetail"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetAssignedHistoryQuery } = assignedHistory;
+
+export const statusHistory = createApi({
+  reducerPath: "statusHistory",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Lead Status"],
+  endpoints: (builder) => ({
+    getStatusHistory: builder.query({
+      query: (id) => ({
+        url: `${Apis.statusHistoryById}/${id}`,
+      }),
+      providesTags: ["LeadDetail"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetStatusHistoryQuery } = statusHistory;

@@ -1,7 +1,9 @@
-// export let baseUrl = process.env.REACT_APP_BASE_URL;
+
+export let baseUrl = process.env.REACT_APP_BASE_URL;
 // export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
-export let baseUrl = "http://localhost:5000/api/";
+// export let baseUrl = "http://192.168.0.162:9000/api/";
+
 // let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
 
 const Apis = {
@@ -28,6 +30,8 @@ const Apis = {
   statusUpdateById: baseUrl + "lead/statusUpdateById/",
   teamUpdatedById: baseUrl + "team/teamUpdateById/",
   leadAssignById: baseUrl + "lead/leadAssignById",
+  assignedHistoryById: baseUrl + "lead/getAssignedHistory",
+  statusHistoryById: baseUrl + "lead/getStatusHistory",
   updateMeetingById: baseUrl + "meeting/updateMeetingById/",
   deleteMeetingsById: baseUrl + "meeting/deleteMeetingsById",
   bookingApprovedById: baseUrl + "booking/bookingApprovedById",
@@ -74,6 +78,41 @@ const Apis = {
   // Attendance Dashboard api
   hrmsDashboard: baseUrl + "hrms/dashboard",
   hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",
+
+
+  updateProject: baseUrl + "Project/updateProject",
+  deleteProject: baseUrl + "project/deleteProjects",
+
+  //expense cat api
+  expanseList: baseUrl + "lead/get-all-category",
+  expenseCatList: baseUrl + "lead/getExpenses",
+  addExpenseCat: baseUrl + "lead/add-category",
+  deleteExpenseCat: baseUrl + "lead/delete-category",
+  expenseCatDetails: baseUrl + "lead/get-category",
+  expenseCatUpdate: baseUrl + "lead/update-category",
+
+  //expense list api
+  addExpenseList: baseUrl + "lead/add-expense",
+  deleteExpenseList: baseUrl + "lead/delete-expenses",
+  expenseListDetails: baseUrl + "lead/get-expenses",
+  updateExpense: baseUrl + "lead/update-expenses",
+
+  //invoice list api
+  invoiceList: baseUrl + "lead/getInvoices",
+  invoiceDelete: baseUrl + "lead/deleteInvoice",
+  invoiceDetails: baseUrl + "lead/getInvoiceById",
+  invoiceCreate: baseUrl + "lead/add-invoice",
+  invoiceBookingById: baseUrl + "lead/bookings",
+  invoiceReceivedById: baseUrl + "lead/uploadReceivedStatus",
+  invoiceUpdateById: baseUrl + "lead/updateInvoice",
+
+  //expense team role wise list
+  teamRoleExpense: baseUrl + "lead/getUserByRole",
+
+  //lead pool api
+  leadPool: baseUrl + "lead/leadPoolList",
+  leadPoolClaim: baseUrl + "lead/claimLead"
+
 };
 
 export default Apis;

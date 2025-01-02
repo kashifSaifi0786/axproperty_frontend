@@ -319,11 +319,11 @@ const LeadList = () => {
 
       <ServerTable
         title={
-          isLeadPool ? (
-            <SelectProject onChange={(value) => setProjectId(value)} />
-          ) : (
-            `All Leads`
-          )
+          // true ? (
+          //   <SelectProject onChange={(value) => setProjectId(value)} />
+          // ) : (
+          `All Leads`
+          // )
         }
         columns={isAdminSrManager ? exportColumns : columns}
         rows={data?.data}

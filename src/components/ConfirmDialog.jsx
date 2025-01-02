@@ -40,7 +40,15 @@ const ConfirmDialog = ({
         </Box>
       </Box> */}
       <Box sx={{ display: "flex", gap: 3 }}>
-        <Box sx={{ backgroundColor: "#dec4c4", color: "#e98484", p: 1, borderRadius: "50%", height: "fit-content"}}>
+        <Box
+          sx={{
+            backgroundColor: "#dec4c4",
+            color: "#e98484",
+            p: 1,
+            borderRadius: "50%",
+            height: "fit-content",
+          }}
+        >
           <WarningAmberIcon />
         </Box>
         <Box>

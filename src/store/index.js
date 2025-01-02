@@ -15,7 +15,7 @@ import { latestAuthApi } from "./services/authService";
 import { attendaceApi } from "./services/attendance";
 import { leaveApi } from "./services/leaves";
 import { userApi } from "./services/user";
-import { leadsApi } from "./services/leads";
+import { leadsApi, statusHistory } from "./services/leads";
 import { leadDetailsApi } from "./services/leadDetail";
 import { assignUsersAPi } from "./services/assigningUsers";
 import { meetingsApi } from "./services/meetings";
@@ -36,6 +36,8 @@ import { expenseListDetailsApi } from "./services/expenseListDetails";
 import { invoiceList } from "./services/Invoice";
 import { invoiceDetailsApi } from "./services/invoiceDetails";
 import { teamRoleExpense } from "./services/teamRoleExpense";
+import { assignedHistory } from "./services/leads";
+import { leadPoolApi } from "./services/leadPool";
 
 export const store = configureStore({
   reducer: {
@@ -58,7 +60,7 @@ export const store = configureStore({
     [dashboardMeetingApi.reducerPath]: dashboardMeetingApi.reducer,
     [dashboardBookingApi.reducerPath]: dashboardBookingApi.reducer,
     [commissionDataApi.reducerPath]: commissionDataApi.reducer,
-    [projectsList.reducerPath] : projectsList.reducer,
+    [projectsList.reducerPath]: projectsList.reducer,
     [projectDetailsApi.reducerPath]: projectDetailsApi.reducer,
     [expenseList.reducerPath]: expenseList.reducer,
     [expenseCatList.reducerPath]: expenseCatList.reducer,
@@ -67,6 +69,10 @@ export const store = configureStore({
     [invoiceList.reducerPath]: invoiceList.reducer,
     [invoiceDetailsApi.reducerPath]: invoiceDetailsApi.reducer,
     [teamRoleExpense.reducerPath]: teamRoleExpense.reducer,
+    [assignedHistory.reducerPath]: assignedHistory.reducer,
+    [statusHistory.reducerPath]: statusHistory.reducer,
+    [leadPoolApi.reducerPath]: leadPoolApi.reducer,
+
     auth: authReducer,
     users: userReducer,
     leads: leadReducer,
@@ -108,6 +114,8 @@ export const store = configureStore({
       invoiceDetailsApi.middleware,
       // expenseCatList.middleware,
       teamRoleExpense.middleware,
-
+      assignedHistory.middleware,
+      statusHistory.middleware,
+      leadPoolApi.middleware,
     ),
 });

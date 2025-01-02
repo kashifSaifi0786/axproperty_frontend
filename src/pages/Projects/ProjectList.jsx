@@ -15,6 +15,7 @@ import {
   projectsList,
   useGetProjectsDataQuery,
 } from "../../store/services/project";
+import { sourceObj } from "../../utils/menuItems";
 
 const ProjectList = () => {
   const dispatch = useDispatch();
@@ -114,6 +115,20 @@ const ProjectList = () => {
         params?.row?.projectName ? params?.row?.projectName : "N/A",
     },
     {
+      field: "source",
+      headerName: "Source",
+      minWidth: 120,
+      flex: 1,
+      valueGetter: (params) =>
+        params?.row?.source ? sourceObj[params?.row?.source] : "N/A",
+    },
+    {
+      field: "pageName",
+      headerName: "Page Name",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
       field: "creationDate",
       headerName: "Creation Date",
       valueGetter: (params) => {
@@ -192,13 +207,13 @@ const ProjectList = () => {
         loading={isFetching}
         customButtons={
           <>
-            {isAdmin && (
-              <DownloadExcel
-              // api={Apis.leads}
+            {/* {isAdmin && (
+              // <DownloadExcel
+              // api={Apis.leads}vn
               // params={params}
               // module={"Leads"}
-              />
-            )}
+              // />
+            // )} */}
             {isAdmin && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
