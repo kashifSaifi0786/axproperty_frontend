@@ -357,7 +357,7 @@ const LeadPoolList = () => {
       ></Box>
 
       <ServerTable
-        title={"Leadpool List"}
+        title={"Lead Pool"}
         columns={isAdminSrManager ? exportColumns : columns}
         rows={data?.data}
         getRowId={(row) => row._id}
