@@ -1,4 +1,3 @@
-
 export let baseUrl = process.env.REACT_APP_BASE_URL;
 // export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
@@ -27,6 +26,7 @@ const Apis = {
   developerUpdateById: baseUrl + "developer/developerUpdateById",
   userUpdateById: baseUrl + "user/userUpdateById",
   leadUpdateById: baseUrl + "lead/leadUpdateById/",
+  addNote: baseUrl + "lead/addNotes",
   statusUpdateById: baseUrl + "lead/statusUpdateById/",
   teamUpdatedById: baseUrl + "team/teamUpdateById/",
   leadAssignById: baseUrl + "lead/leadAssignById",
@@ -79,7 +79,6 @@ const Apis = {
   hrmsDashboard: baseUrl + "hrms/dashboard",
   hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",
 
-
   updateProject: baseUrl + "Project/updateProject",
   deleteProject: baseUrl + "project/deleteProjects",
 
@@ -111,8 +110,7 @@ const Apis = {
 
   //lead pool api
   leadPool: baseUrl + "lead/leadPoolList",
-  leadPoolClaim: baseUrl + "lead/claimLead"
-
+  leadPoolClaim: baseUrl + "lead/claimLead",
 };
 
 export default Apis;
