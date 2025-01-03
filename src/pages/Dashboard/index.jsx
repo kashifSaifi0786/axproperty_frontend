@@ -162,7 +162,7 @@ const Dashboard = () => {
         </Link>
       </Grid>
       <Grid item xs={6} md={3}>
-        <Card title={"Employes"} count={data?.users || 0} />
+        <Card title={"Employees"} count={data?.users || 0} />
       </Grid>
 
       <Grid item xs={12} md={6}>

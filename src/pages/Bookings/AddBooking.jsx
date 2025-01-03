@@ -130,6 +130,7 @@ const AddBooking = () => {
     errors,
     touched,
     setFieldValue,
+    setValues,
     handleChange,
     handleBlur,
     handleSubmit,
@@ -237,22 +238,20 @@ const AddBooking = () => {
       }));
       setImageFields(paymentProofInitialValue);
       setOtherDocs(otherDocsInitialValue);
-      // setValues({
-      //   ...rest,
-      //   meeting: meeting?._id,
-      //   date: dayjs(rest.date),
-      //   dateOfBirth: dayjs(rest.dateOfBirth),
+      setValues({
+        ...rest,
+        meeting: meeting?._id,
+        date: dayjs(rest.date),
+        dateOfBirth: dayjs(rest.dateOfBirth),
+        developer: rest?.developer?._id,
 
-      //   agents: booking.agents?.map((ag) => ({
-      //     _id: ag._id,
-      //     commission: ag.commission,
-      //     commissionPerc: calculateBookingPercentage(
-      //       ag.commission,
-      //       booking.commission
-      //     ),
-      //     // commissionPerc: (ag.commission / booking.commission) * 100,
-      //   })),
-      // });
+        agents: booking.agents?.map((ag) => ({
+          _id: ag._id,
+          commission: ag.commission,
+          commissionPerc: ag.commissionPerc,
+          // commissionPerc: (ag.commission / booking.commission) * 100,
+        })),
+      });
       setAgentCounts(booking.agents?.map((ag, index) => index + 1));
     }
   }, [booking]);
