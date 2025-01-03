@@ -28,7 +28,11 @@ import {
   statusObj,
   userTypes,
 } from "../../utils/menuItems";
-import { updateSearchParams } from "../../utils/commonMethods";
+import {
+  formatDate,
+  formatTime,
+  updateSearchParams,
+} from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
 import { leadsApi, useGetLeadsDataQuery } from "../../store/services/leads";
 import { useGetAssignUsersQuery } from "../../store/services/assigningUsers";
@@ -243,29 +247,7 @@ const LeadPoolList = () => {
     //   minWidth: 120,
     //   flex: 1,
     // },
-    {
-      field: "status",
-      headerName: "Status",
-      valueGetter: (params) => statusObj[params.row.status],
-      minWidth: 120,
-      flex: 1,
-    },
-    {
-      field: "assign",
-      headerName: "Assigned",
-      valueFormatter: ({ value }) =>
-        `${value?.name}(${userTypes[value?.role]})`,
-      renderCell: (params) => (
-        <Box>
-          {params.row.assign?.name}
-          <span style={{ fontSize: 12, color: "gray" }}>
-            ({userTypes[params.row.assign?.role]})
-          </span>
-        </Box>
-      ),
-      minWidth: 120,
-      flex: 1,
-    },
+
     {
       field: "claim",
       headerName: "Claim",
@@ -298,26 +280,49 @@ const LeadPoolList = () => {
 
   const exportColumns = [
     ...columns,
-    // {
-    //   field: "createdAt",
-    //   headerName: "Created At",
-    //   valueGetter: (params) =>
-    //     `${formatTime(params.row.createdAt)} ${formatDate(
-    //       params.row.createdAt
-    //     )}`,
-    //   minWidth: 170,
-    //   flex: 1,
-    // },
-    // {
-    //   field: "updatedAt",
-    //   headerName: "Last Update",
-    //   valueGetter: (params) =>
-    //     `${formatTime(params.row.updatedAt)} ${formatDate(
-    //       params.row.updatedAt
-    //     )}`,
-    //   minWidth: 170,
-    //   flex: 1,
-    // },
+    {
+      field: "status",
+      headerName: "Status",
+      valueGetter: (params) => statusObj[params.row.status],
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "assign",
+      headerName: "Assigned",
+      valueFormatter: ({ value }) =>
+        `${value?.name}(${userTypes[value?.role]})`,
+      renderCell: (params) => (
+        <Box>
+          {params.row.assign?.name}
+          <span style={{ fontSize: 12, color: "gray" }}>
+            ({userTypes[params.row.assign?.role]})
+          </span>
+        </Box>
+      ),
+      minWidth: 120,
+      flex: 1,
+    },
+    {
+      field: "createdAt",
+      headerName: "Created At",
+      valueGetter: (params) =>
+        `${formatTime(params.row.createdAt)} ${formatDate(
+          params.row.createdAt
+        )}`,
+      minWidth: 170,
+      flex: 1,
+    },
+    {
+      field: "updatedAt",
+      headerName: "Last Update",
+      valueGetter: (params) =>
+        `${formatTime(params.row.updatedAt)} ${formatDate(
+          params.row.updatedAt
+        )}`,
+      minWidth: 170,
+      flex: 1,
+    },
     // {
     //   field: "srManager",
     //   headerName: "Team",
@@ -352,7 +357,7 @@ const LeadPoolList = () => {
       ></Box>
 
       <ServerTable
-        title={"Leed Pool"}
+        title={"Lead Pool"}
         columns={isAdminSrManager ? exportColumns : columns}
         rows={data?.data}
         getRowId={(row) => row._id}
@@ -377,7 +382,7 @@ const LeadPoolList = () => {
                 module={"Leads"}
               />
             )} */}
-            {isAdmin && (
+            {/* {isAdmin && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
@@ -390,26 +395,26 @@ const LeadPoolList = () => {
               >
                 <Assignment />
               </IconButton>
-            )}
+            )} */}
           </>
         }
-        sx={{
-          "& .new": {
-            backgroundColor: "#b9d5ff91",
-            color: "#1a3e72",
-          },
-          "& .assign": {
-            backgroundColor: "#ff943975",
-            color: "#1a3e72",
-          },
-        }}
-        getRowClassName={(params) => {
-          if (params.row.status === "new") {
-            return "new";
-          } else if (params.row.status === "assign") {
-            return "assign";
-          }
-        }}
+        // sx={{
+        //   "& .new": {
+        //     backgroundColor: "#b9d5ff91",
+        //     color: "#1a3e72",
+        //   },
+        //   "& .assign": {
+        //     backgroundColor: "#ff943975",
+        //     color: "#1a3e72",
+        //   },
+        // }}
+        // getRowClassName={(params) => {
+        //   if (params.row.status === "new") {
+        //     return "new";
+        //   } else if (params.row.status === "assign") {
+        //     return "assign";
+        //   }
+        // }}
       />
 
       <ConfirmDialog
