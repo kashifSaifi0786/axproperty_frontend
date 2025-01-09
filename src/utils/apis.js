@@ -111,6 +111,10 @@ const Apis = {
   //lead pool api
   leadPool: baseUrl + "lead/leadPoolList",
   leadPoolClaim: baseUrl + "lead/claimLead",
+
+  //Incentive
+  incentive: baseUrl + 'incentive/getIncentives',
+  incentiveDetails: baseUrl + 'incentive/details',
 };
 
 export default Apis;

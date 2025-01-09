@@ -245,6 +245,14 @@ const Header = () => {
                     <MenuItem>Invoice</MenuItem>
                   </Box>
                 </Link>
+                <Link to={"/incentive"}>
+                  <Box sx={{ display: "flex" }}>
+                    <MenuItem>
+                      <Dashboard sx={{ color: "#FFC857" }} />
+                    </MenuItem>
+                    <MenuItem>Incentive</MenuItem>
+                  </Box>
+                </Link>
 
                 {/* <Link to={"/invoice/invoice-list"}>
                   <MenuItem>Invoice</MenuItem>
