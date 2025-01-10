@@ -87,6 +87,7 @@ const LeadList = () => {
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
   const isAdminSrManager = isAdmin || auth?.role === "sr_manager";
   const adminToManager = isAdminSrManager || auth?.role === "manager";
+  const assignPermission = auth?.role !== "agent";
 
   useEffect(() => {
     setPaginationModel((model) => ({
@@ -354,7 +355,7 @@ const LeadList = () => {
                 <Delete />
               </IconButton>
             )}
-            {adminToManager && (
+            {assignPermission && (
               <IconButton
                 sx={{ ml: { xs: "0px", md: 1 } }}
                 color="custom"
