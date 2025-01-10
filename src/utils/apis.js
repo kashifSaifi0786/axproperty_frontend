@@ -115,6 +115,7 @@ const Apis = {
   //Incentive
   incentive: baseUrl + 'incentive/getIncentives',
   incentiveDetails: baseUrl + 'incentive/details',
+  incentivePayout: baseUrl + 'incentive/payIncentive'
 };
 
 export default Apis;

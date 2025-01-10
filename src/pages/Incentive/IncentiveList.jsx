@@ -39,6 +39,21 @@ const InvoiceList = () => {
 
   // const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
 
+  const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+
   useEffect(() => {
     setPaginationModel((model) => ({
       ...model,
@@ -100,20 +115,21 @@ const InvoiceList = () => {
     {
       field: "user",
       headerName: "User Name",
-      valueGetter: (params) => params?.row?.user?.name,
+      valueGetter: (params) =>
+        params?.row?.user?.name ? params?.row?.user?.name : "N/A",
       minWidth: 200,
       flex: 1,
     },
     {
-      field: "team",
+      field: "month",
       headerName: "Months",
       valueGetter: (params) =>
-        params?.row?.month ? params?.row?.month : "N/A",
+        params?.row?.month ? months[params?.row?.month] : "N/A",
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "expenseCategory",
+      field: "year",
       headerName: "Year",
       valueGetter: (params) => (params?.row?.year ? params?.row?.year : "N/A"),
       minWidth: 150,
@@ -128,9 +144,10 @@ const InvoiceList = () => {
       flex: 1,
     },
     {
-      field: "type",
-      headerName: "Type",
-      valueGetter: (params) => (params?.row?.type ? params?.row?.type : "N/A"),
+      field: "status",
+      headerName: "Status",
+      valueGetter: (params) =>
+        params?.row?.status ? params?.row?.status : "N/A",
       minWidth: 100,
       flex: 1,
     },

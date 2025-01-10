@@ -1,16 +1,27 @@
 import { Box, Button, Grid, Typography } from "@mui/material";
-import React from "react";
-import { useDispatch } from "react-redux";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import IncentiveCard from "../../components/IncentiveCard";
 import { useGetIncentiveDetailsByIdQuery } from "../../store/services/incentiveDetails";
 import { userTypeArr } from "../../utils/menuItems";
+import { API_AXIOS } from "../../http/interceptor";
+import Apis from "../../utils/apis";
+import { toast } from "react-toastify";
+import { incentiveList } from "../../store/services/Incentive";
+import ConfirmDialog from "../../components/ConfirmDialog";
+import { formatDate, formatTime } from "../../utils/commonMethods";
 
 const IncentiveDetails = () => {
   const dispatch = useDispatch();
+  const { auth } = useSelector((state) => state.auth);
   const { id } = useParams();
   const { data: incentive } = useGetIncentiveDetailsByIdQuery(id);
+  const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
+  const [loading, setLoading] = useState(false);
+  const [openPayout, setOpenPayout] = useState(false);
+  // console.log("payoutId", id);
 
   // const incentiveData = {
   //   paidIncentive: 0,
@@ -75,6 +86,21 @@ const IncentiveDetails = () => {
   //   __v: 1,
   // };
 
+  const handlePayout = async () => {
+    setOpenPayout(true);
+    setLoading(true);
+    console.log("data", id);
+    try {
+      const { data } = await API_AXIOS.post(`${Apis.incentivePayout}/${id}`);
+      console.log("data", data);
+      dispatch(incentiveList.util.invalidateTags(["Incentives"]));
+      toast.success(data);
+      setOpenPayout(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    setLoading(false);
+  };
   return (
     <Box>
       <Box
@@ -98,27 +124,30 @@ const IncentiveDetails = () => {
             <Breadcrumbs />
           </Box>
         </Box>
-        <Button
-          variant="contained"
-          color="error"
-          sx={{
-            bgcolor: "#BFBFBF",
-            border: "1px solid #BFBFBF",
-            fontWeight: "bold",
-            py: "8px",
-            px: "45px",
-            color: "#000000",
-            "&:hover": {
+        {isAdmin && (
+          <Button
+            variant="contained"
+            color="error"
+            sx={{
               bgcolor: "#BFBFBF",
-            },
-            "@media(max-width: 600px)": {
-              py: "2px",
-              px: "20px",
-            },
-          }}
-        >
-          Payout
-        </Button>
+              border: "1px solid #BFBFBF",
+              fontWeight: "bold",
+              py: "8px",
+              px: "45px",
+              color: "#000000",
+              "&:hover": {
+                bgcolor: "#BFBFBF",
+              },
+              "@media(max-width: 600px)": {
+                py: "2px",
+                px: "20px",
+              },
+            }}
+            onClick={() => setOpenPayout(true)}
+          >
+            Payout
+          </Button>
+        )}
       </Box>
       <Grid
         container
@@ -178,6 +207,66 @@ const IncentiveDetails = () => {
                 fontSize: "16px",
               }}
             >
+              Role
+            </span>
+            <span>
+              <span style={{ marginLeft: "78px" }}>:</span>{" "}
+              {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>
+                {/* {userTypeArr[incentive?.userId?.role]} */}
+                {
+                  // Find the object with the role that matches the incentive's user role
+                  userTypeArr.find(
+                    (item) => item.value === incentive?.userId?.role
+                  )?.label || "Role not found"
+                }
+              </span>
+            </span>
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              //   fontWeight: 500,
+              //   fontSize: "16px",
+              display: "flex",
+              gap: 24,
+              width: "100%",
+              mb: "5px",
+            }}
+          >
+            <span
+              style={{
+                fontWeight: 600,
+                // fontSize: "16px",
+                ml: "10px",
+              }}
+            >
+              Status
+            </span>
+            <span style={{ marginLeft: "64px" }}>
+              <span>:</span> {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>
+                {incentive?.status?.toUpperCase()}
+              </span>
+            </span>
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              //   fontWeight: 500,
+              //   fontSize: "16px",
+              display: "flex",
+              gap: 24,
+              width: "100%",
+              mb: "5px",
+            }}
+          >
+            <span
+              style={{
+                fontWeight: 600,
+                fontSize: "16px",
+              }}
+            >
               Total Incentive
             </span>
             <span>
@@ -201,22 +290,72 @@ const IncentiveDetails = () => {
             <span
               style={{
                 fontWeight: 600,
-                fontSize: "16px",
+                // fontSize: "16px",
+                ml: "10px",
               }}
             >
-              Role
+              Paid Incentive
+            </span>
+            <span style={{ marginLeft: "3px" }}>
+              <span>:</span> {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>
+                {incentive?.paidIncentive}
+              </span>
+            </span>
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              //   fontWeight: 500,
+              //   fontSize: "16px",
+              display: "flex",
+              gap: 24,
+              width: "100%",
+              mb: "5px",
+            }}
+          >
+            <span
+              style={{
+                fontWeight: 600,
+                // fontSize: "16px",
+                ml: "10px",
+              }}
+            >
+              Total Revenue
+            </span>
+            <span style={{ marginLeft: "3px" }}>
+              <span>:</span> {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>
+                {incentive?.totalRevenue}
+              </span>
+            </span>
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              //   fontWeight: 500,
+              //   fontSize: "16px",
+              display: "flex",
+              gap: 21,
+              width: "100%",
+              mb: "5px",
+            }}
+          >
+            <span
+              style={{
+                fontWeight: 600,
+                // fontSize: "16px",
+                ml: "10px",
+              }}
+            >
+              Amount to be pay
             </span>
             <span>
-              <span style={{ marginLeft: "78px" }}>:</span>{" "}
-              {/* Colon with margin */}
+              <span>:</span> {/* Colon with margin */}
               <span style={{ marginLeft: "10px" }}>
-                {/* {userTypeArr[incentive?.userId?.role]} */}
-                {
-                  // Find the object with the role that matches the incentive's user role
-                  userTypeArr.find(
-                    (item) => item.value === incentive?.userId?.role
-                  )?.label || "Role not found"
-                }
+                {incentive?.totalIncentive && incentive?.paidIncentive
+                  ? incentive.totalIncentive - incentive.paidIncentive
+                  : "0"}
               </span>
             </span>
           </Typography>
@@ -273,6 +412,7 @@ const IncentiveDetails = () => {
                     <IncentiveCard
                       data={incentive}
                       title={"Calculated"}
+                      id={booking?.bookingId?._id}
                       revenue={booking?.revenue}
                       project={booking?.bookingId?.projectName}
                       lead={booking?.bookingId?.clientName}
@@ -361,24 +501,46 @@ const IncentiveDetails = () => {
           Pay Details
         </Typography>
         <Grid item xs={12}>
-          <Grid item xs={6} sm={6} mb={2}>
-            <IncentiveCard
-              revenue="1000"
-              project="Project A"
-              lead="Lead 1"
-              pay={true}
-            />
-          </Grid>
-          <Grid item xs={6} sm={6}>
-            <IncentiveCard
-              revenue="2000"
-              project="Project B"
-              lead="Lead 2"
-              pay={true}
-            />
-          </Grid>
+          {incentive?.distributions && incentive.distributions.length > 0 ? (
+            incentive.distributions.map((pay, index) => (
+              <Grid container spacing={2} key={index}>
+                <Grid item xs={12}>
+                  <Grid item xs={8} sm={8} mb={2}>
+                    <IncentiveCard
+                      revenue={pay?.amount}
+                      project={`${formatDate(pay?.createdAt)}, ${
+                        formatTime(pay?.createdAt) || "0"
+                      }`}
+                      lead={pay?.userId?.name}
+                      pay={true}
+                    />
+                  </Grid>
+                </Grid>
+              </Grid>
+            ))
+          ) : (
+            <Typography
+              variant="body2"
+              sx={{
+                color: "#888",
+                fontSize: "16px",
+                textAlign: "center",
+                marginTop: "25%",
+              }}
+            >
+              No data found
+            </Typography>
+          )}
         </Grid>
       </Grid>
+      <ConfirmDialog
+        open={openPayout}
+        title={`Are you sure, you want to Payout`}
+        actionButtonLabel={"Confirm"}
+        handleConfirm={handlePayout}
+        loading={loading}
+        handleClose={() => setOpenPayout(false)}
+      />
     </Box>
   );
 };

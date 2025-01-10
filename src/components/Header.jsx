@@ -11,8 +11,8 @@ import {
   Notifications,
   MiscellaneousServices,
   Engineering,
-  Dashboard,
 } from "@mui/icons-material";
+import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import LogoutIcon from "@mui/icons-material/Logout";
 import KeyIcon from "@mui/icons-material/Key";
 import BasicDialog from "../components/BasicDialog";
@@ -23,7 +23,7 @@ import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { useNavigate, useLocation } from "react-router-dom";
 import { logout } from "../store/reducers/auth";
-import { isAdminSrmanager, navItems } from "../utils/menuItems";
+import { navItems } from "../utils/menuItems";
 import { useSelector } from "react-redux";
 import Dialog from "@mui/material/Dialog";
 import AppBar from "@mui/material/AppBar";
@@ -33,9 +33,12 @@ import MenuIcon from "@mui/icons-material/Menu";
 import Slide from "@mui/material/Slide";
 import SearchIcon from "@mui/icons-material/Search";
 import AdvanceSearch from "./AdvanceSearch";
-import DashboardIcon from "@mui/icons-material/Dashboard";
 import DashboardCustomizeIcon from "@mui/icons-material/DashboardCustomize";
 import HrmsButton from "./Dashboard/HrmsButton";
+import CreditCardIcon from "@mui/icons-material/CreditCard";
+import DescriptionIcon from "@mui/icons-material/Description";
+
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return (
@@ -217,7 +220,7 @@ const Header = () => {
               <Link to={"/"}>
                 <Box sx={{ display: "flex" }}>
                   <MenuItem>
-                    <Dashboard sx={{ color: "#FFC857" }} />
+                    <AccountBalanceWalletIcon sx={{ color: "#FFC857" }} />
                   </MenuItem>
                   <MenuItem onClick={toggleAccountsMenu}>Accounts</MenuItem>
                 </Box>
@@ -232,7 +235,7 @@ const Header = () => {
                 <Link to={"/expense/expense-list"}>
                   <Box sx={{ display: "flex" }}>
                     <MenuItem>
-                      <Dashboard sx={{ color: "#FFC857" }} />
+                      <CreditCardIcon sx={{ color: "#FFC857" }} />
                     </MenuItem>
                     <MenuItem>Expenses</MenuItem>
                   </Box>
@@ -240,29 +243,32 @@ const Header = () => {
                 <Link to={"/invoice"}>
                   <Box sx={{ display: "flex" }}>
                     <MenuItem>
-                      <Dashboard sx={{ color: "#FFC857" }} />
+                      <DescriptionIcon sx={{ color: "#FFC857" }} />
                     </MenuItem>
                     <MenuItem>Invoice</MenuItem>
                   </Box>
                 </Link>
                 <Link to={"/incentive"}>
+                  {/* <Box sx={{ display: "flex" }}>
+                    <MenuItem>
+                      <img src="" alt="" />
+                    </MenuItem>
+                    <MenuItem>Incentive</MenuItem>
+                  </Box> */}
                   <Box sx={{ display: "flex" }}>
                     <MenuItem>
-                      <Dashboard sx={{ color: "#FFC857" }} />
+                      <AttachMoneyIcon sx={{ color: "#FFC857" }} />
                     </MenuItem>
                     <MenuItem>Incentive</MenuItem>
                   </Box>
                 </Link>
-
-                {/* <Link to={"/invoice/invoice-list"}>
-                  <MenuItem>Invoice</MenuItem>
-                </Link> */}
               </Box>
             )}
 
             <HrmsButton />
             <Box sx={{ display: "flex" }} onClick={handleLogout}>
               <MenuItem>
+                {/* <image src /> */}
                 <LogoutIcon sx={{ color: "#FFC857" }} />
               </MenuItem>
               <MenuItem>Logout</MenuItem>

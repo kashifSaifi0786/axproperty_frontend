@@ -78,7 +78,11 @@ const ConfirmDialog = ({
             </Button>
             <Button
               variant="contained"
-              color="error"
+              color={
+                actionButtonLabel.toLowerCase() === "confirm"
+                  ? "success"
+                  : "error"
+              }
               onClick={handleConfirm}
               disabled={loading}
             >
