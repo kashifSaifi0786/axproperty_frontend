@@ -120,7 +120,7 @@ const IncentiveDetails = () => {
               },
             }}
           >
-            Bookings
+            Incentive
             <Breadcrumbs />
           </Box>
         </Box>

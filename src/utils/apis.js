@@ -21,6 +21,7 @@ const Apis = {
   meetingDashboard: baseUrl + "dashboard/meetings",
   bookingDashboard: baseUrl + "dashboard/bookings",
   getBookingDetailsById: baseUrl + "booking/getBookingDetailsById",
+  bookingPayment: baseUrl + "booking/updatePayment",
   getMeetingForBooking: baseUrl + "meeting/getMeetingForBooking",
   assignUsers: baseUrl + "user/assigningUsers",
   developerUpdateById: baseUrl + "developer/developerUpdateById",

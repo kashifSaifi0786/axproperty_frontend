@@ -12,7 +12,7 @@ const IncentiveCard = ({ data, title, id, revenue, project, lead, pay }) => {
         // mx: "10px",
         // my: "5px",
         // width: "45%",
-        width: pay ? "70%" : "full",
+        width: pay ? "50%" : "full",
         height: pay ? "130px" : "169px",
         borderRadius: "10px",
         border: "1px solid #000000",
@@ -47,60 +47,121 @@ const IncentiveCard = ({ data, title, id, revenue, project, lead, pay }) => {
           {title || "Calculated"}
         </Typography>
       )}
+      {!pay && (
+        <>
+          <Typography
+            variant="body1"
+            sx={{
+              fontWeight: 500,
+              fontSize: "16px",
+              display: "flex",
+              gap: pay ? 18 : 24,
+              width: "100%",
+            }}
+          >
+            <span>Lead Name</span>
+            <span>
+              <span style={{ marginLeft: "22px" }}>:</span>{" "}
+              {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>{lead}</span>
+            </span>
+          </Typography>
 
-      <Typography
-        variant="body1"
-        sx={{
-          fontWeight: 500,
-          fontSize: "16px",
-          display: "flex",
-          gap: pay ? 18 : 24,
-          width: "100%",
-        }}
-      >
-        <span>Lead Name</span>
-        <span>
-          <span style={{ marginLeft: "22px" }}>:</span>{" "}
-          {/* Colon with margin */}
-          <span style={{ marginLeft: "10px" }}>{lead}</span>
-        </span>
-      </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              fontWeight: 500,
+              fontSize: "16px",
+              display: "flex",
+              gap: pay ? 18 : 24,
+              width: "100%",
+            }}
+          >
+            <span>{"Project name"}</span>
+            <span>
+              <span style={{ marginLeft: pay ? "18px" : "10px" }}>:</span>{" "}
+              {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>{project}</span>
+            </span>
+          </Typography>
 
-      <Typography
-        variant="body1"
-        sx={{
-          fontWeight: 500,
-          fontSize: "16px",
-          display: "flex",
-          gap: pay ? 18 : 24,
-          width: "100%",
-        }}
-      >
-        <span>{pay ? "Data & Time" : "Project name"}</span>
-        <span>
-          <span style={{ marginLeft: pay ? "18px" : "10px" }}>:</span>{" "}
-          {/* Colon with margin */}
-          <span style={{ marginLeft: "10px" }}>{project}</span>
-        </span>
-      </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              fontWeight: 500,
+              fontSize: "16px",
+              display: "flex",
+              gap: pay ? 18 : 24,
+              width: "100%",
+            }}
+          >
+            <span>Revenue</span>
+            <span>
+              <span style={{ marginLeft: "42px" }}>:</span>{" "}
+              {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>{revenue || "N/A"}</span>
+            </span>
+          </Typography>
+        </>
+      )}
 
-      <Typography
-        variant="body1"
-        sx={{
-          fontWeight: 500,
-          fontSize: "16px",
-          display: "flex",
-          gap: pay ? 18 : 24,
-          width: "100%",
-        }}
-      >
-        <span>Revenue</span>
-        <span>
-          <span style={{ marginLeft: "42px" }}>:</span>{" "}
-          {/* Colon with margin */}
-          <span style={{ marginLeft: "10px" }}>{revenue || "N/A"}</span>
-        </span>
-      </Typography>
+      {pay && (
+        <>
+          <Typography
+            variant="body1"
+            sx={{
+              fontWeight: 500,
+              fontSize: "16px",
+              display: "flex",
+              gap: 10,
+              width: "100%",
+            }}
+          >
+            <span>Amount</span>
+            <span>
+              <span style={{ marginLeft: "22px" }}>:</span>{" "}
+              {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>{revenue || "0"}</span>
+            </span>
+          </Typography>
+
+          <Typography
+            variant="body1"
+            sx={{
+              fontWeight: 500,
+              fontSize: "16px",
+              display: "flex",
+              gap: 8,
+              width: "100%",
+            }}
+          >
+            <span>Date & Time</span>
+            <span>
+              <span style={{ marginLeft: "4px" }}>:</span>{" "}
+              {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>{project}</span>
+            </span>
+          </Typography>
+
+          <Typography
+            variant="body1"
+            sx={{
+              fontWeight: 500,
+              fontSize: "16px",
+              display: "flex",
+              gap: 10,
+              width: "100%",
+            }}
+          >
+            <span>Paid By</span>
+            <span>
+              <span style={{ marginLeft: "22px" }}>:</span>{" "}
+              {/* Colon with margin */}
+              <span style={{ marginLeft: "10px" }}>{lead}</span>
+            </span>
+          </Typography>
+        </>
+      )}
       {!pay && (
         <Typography
           variant="body1"
