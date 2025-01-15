@@ -21,6 +21,7 @@ const Apis = {
   meetingDashboard: baseUrl + "dashboard/meetings",
   bookingDashboard: baseUrl + "dashboard/bookings",
   getBookingDetailsById: baseUrl + "booking/getBookingDetailsById",
+  bookingPayment: baseUrl + "booking/updatePayment",
   getMeetingForBooking: baseUrl + "meeting/getMeetingForBooking",
   assignUsers: baseUrl + "user/assigningUsers",
   developerUpdateById: baseUrl + "developer/developerUpdateById",
@@ -111,6 +112,11 @@ const Apis = {
   //lead pool api
   leadPool: baseUrl + "lead/leadPoolList",
   leadPoolClaim: baseUrl + "lead/claimLead",
+
+  //Incentive
+  incentive: baseUrl + 'incentive/getIncentives',
+  incentiveDetails: baseUrl + 'incentive/details',
+  incentivePayout: baseUrl + 'incentive/payIncentive'
 };
 
 export default Apis;

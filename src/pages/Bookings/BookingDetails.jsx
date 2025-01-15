@@ -1,5 +1,12 @@
 import { WhatsApp } from "@mui/icons-material";
-import { Box, Button, Grid, TextField } from "@mui/material";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  CircularProgress,
+  Grid,
+  TextField,
+} from "@mui/material";
 import React, { useCallback, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
@@ -8,6 +15,7 @@ import {
   // developers,
   leadTypeObj,
   paymentModeObj,
+  paymentStatus,
   paymentStatusObj,
 } from "../../utils/menuItems";
 import { toast } from "react-toastify";
@@ -22,6 +30,7 @@ import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetai
 import { bookingsApi } from "../../store/services/booking";
 import { useGetCommissionDataQuery } from "../../store/services/commissionData";
 import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
+import BasicSelect from "../../components/BasicSelect";
 
 // const developerObj = {};
 
@@ -38,6 +47,7 @@ const BookingDetails = () => {
   const [openImage, setOpenImage] = useState(false);
   const [url, setUrl] = useState("");
   const [openDialog, setOpenDialog] = useState("");
+  const [open, setOpen] = useState(false);
   const {
     data: booking,
     isFetching,
@@ -54,6 +64,9 @@ const BookingDetails = () => {
     type: booking?.type || booking?.lead?.type || "NA",
     whatsapp: booking?.whatsapp || booking?.lead?.whatsapp || "NA",
   };
+  const [isPayout, setIsPayout] = useState(false);
+
+  console.log("users", booking);
 
   const BORDER_COLOR = "#FFC857";
 
@@ -115,6 +128,14 @@ const BookingDetails = () => {
   const developerName = useMemo(() => {
     return developers?.find((dev) => dev._id === booking?.developer)?.name;
   }, [developers, booking]);
+
+  const handleClickOpen = (lead) => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
 
   return (
     <Box>
@@ -258,6 +279,7 @@ const BookingDetails = () => {
           py: "2rem",
           px: "1.8rem",
           borderRadius: 2,
+          position: "relative",
           "@media(max-width: 600px)": {
             py: "1rem",
             px: "1rem",
@@ -267,6 +289,42 @@ const BookingDetails = () => {
         <Grid item xs={12} md={6}>
           {/* Child grid */}
           <Grid container rowSpacing={3}>
+            {auth?.role === "sup_admin" &&
+              booking?.inputStatus === "executed" &&
+              booking?.status === "approved" && (
+                <Grid
+                  item
+                  xs={12}
+                  sx={{ display: "flex", justifyContent: "flex-end" }}
+                >
+                  <Button
+                    variant="contained"
+                    color="error"
+                    sx={{
+                      bgcolor: "#BFBFBF",
+                      border: "1px solid #BFBFBF",
+                      fontWeight: "bold",
+                      py: "8px",
+                      px: "45px",
+                      color: "#000000",
+                      "&:hover": {
+                        bgcolor: "#BFBFBF",
+                      },
+                      "@media(min-width: 601px)": {
+                        display: "none", // Hide this button on larger screens
+                      },
+                      "@media(max-width: 600px)": {
+                        display: "inline-block", // Hide this button on larger screens
+                      },
+                    }}
+                    disabled={isPayout}
+                    onClick={handleClickOpen}
+                  >
+                    Payout
+                  </Button>
+                </Grid>
+              )}
+
             <Grid
               item
               xs={12}
@@ -567,8 +625,44 @@ const BookingDetails = () => {
             </Grid>
           </Grid>
         </Grid>
+
         <Grid item xs={12} md={6}>
           {/* Child grid */}
+          {auth?.role === "sup_admin" &&
+            booking?.inputStatus === "executed" &&
+            booking?.status === "approved" && (
+              <Grid
+                item
+                xs={12}
+                sx={{ display: "flex", justifyContent: "flex-end" }}
+              >
+                <Button
+                  variant="contained"
+                  color="error"
+                  sx={{
+                    bgcolor: "#BFBFBF",
+                    border: "1px solid #BFBFBF",
+                    fontWeight: "bold",
+                    py: "8px",
+                    px: "45px",
+                    color: "#000000",
+                    "&:hover": {
+                      bgcolor: "#BFBFBF",
+                    },
+                    "@media(min-width: 601px)": {
+                      display: "inline-block", // Hide this button on larger screens
+                    },
+                    "@media(max-width: 600px)": {
+                      display: "none", // Hide this button on larger screens
+                    },
+                  }}
+                  onClick={handleClickOpen}
+                  disabled={isPayout}
+                >
+                  Payout
+                </Button>
+              </Grid>
+            )}
           <Grid container rowSpacing={3}>
             <Grid
               item
@@ -800,8 +894,34 @@ const BookingDetails = () => {
             >
               : <Box>{booking?.propertyDetails}</Box>
             </Grid>
+
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                // fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
+              Booking Date
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{formatDate(booking?.date)}</Box>
+            </Grid>
           </Grid>
         </Grid>
+
         {/* Image Dialog */}
         <BasicDialog
           open={openImage}
@@ -1686,6 +1806,14 @@ const BookingDetails = () => {
           </Grid>
         </Grid>
       </Grid>
+      <BasicDialog
+        open={open}
+        handleClose={handleClose}
+        title={"Payment Update"}
+        setIsPayout={setIsPayout}
+      >
+        <PaymentForm handleClose={handleClose} setIsPayout={setIsPayout} />
+      </BasicDialog>
     </Box>
   );
 };
@@ -1739,6 +1867,66 @@ const ApproveRejComponent = ({
         </LoadButton>
       </Box>
     </>
+  );
+};
+
+const PaymentForm = ({ handleClose, setIsPayout }) => {
+  const dispatch = useDispatch();
+  const { id } = useParams();
+  const { users } = useSelector((state) => state.users);
+  const { auth } = useSelector((state) => state.auth);
+  const [loading, setLoading] = useState(false);
+  const [payment, setPayment] = useState("");
+  // const { data } = useGetAssignUsersQuery(srManager);
+
+  const handleChange = (e) => {
+    setPayment(e.target.value);
+  };
+
+  const handleSubmit = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(`${Apis.bookingPayment}/${id}`, {
+        paymentStatus: payment,
+      });
+      // setRowSelectionModel([]);
+      // dispatch(getProjects());
+      // dispatch(projectsList.util.invalidateTags(["Projects"]));
+      toast.success(data);
+      handleClose(false);
+      setIsPayout(true);
+      // setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    setLoading(false);
+  };
+
+  return (
+    <Box
+      sx={{
+        minWidth: "20rem",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+        py: 1,
+      }}
+    >
+      {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
+        <BasicSelect
+          label={"Payment Status"}
+          items={paymentStatus}
+          name="inputStatus"
+          size="small"
+          value={payment}
+          handleChange={handleChange}
+        />
+      ) : null}
+
+      <Button disabled={loading} onClick={handleSubmit}>
+        {loading ? <CircularProgress size={24} /> : "Save"}
+      </Button>
+    </Box>
   );
 };
 

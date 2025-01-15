@@ -109,8 +109,14 @@ const AddInvoice = Loadable(lazy(() => import("./pages/Invoice/AddInvoice")))
 const InvoiceDetails = Loadable(lazy(() => import("./pages/Invoice/InvoiceDetails")))
 
 //LeadPool List
-
 const LeadListPool = Loadable(lazy(() => import("./pages/LeadPool/LeadPoolList")))
+
+//Incentive LIst
+const InventiveLIst = Loadable(lazy(() => import("./pages/Incentive/IncentiveList")));
+
+//Team Incentive List
+const TeamIncentiveList = Loadable(lazy(() => import("./pages/TeamIncentive/TeamIncentive")))
+const InventiveDetails = Loadable(lazy(() => import("./pages/Incentive/IncentiveDetails")))
 
 function App() {
   const router = createBrowserRouter([
@@ -321,6 +327,18 @@ function App() {
         {
           path: "lead-pool",
           element: <LeadListPool />,
+        },
+        {
+          path: "incentive",
+          element: <InventiveLIst />,
+        },
+        {
+          path: "incentive/details/:id",
+          element: <InventiveDetails />,
+        },
+        {
+          path: "team-incentive",
+          element: <TeamIncentiveList />,
         },
         
       ],
