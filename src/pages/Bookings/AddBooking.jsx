@@ -1085,6 +1085,21 @@ const AddBooking = () => {
             ) : null}
           </Grid>
 
+          <Grid item xs={12} sm={6} md={4}>
+            <DatePicker
+              value={values.date}
+              onChange={(newValue) => setFieldValue("date", newValue)}
+              label={"Booking Date"}
+              sx={{ width: "100%" }}
+              format="DD/MM/YYYY"
+              slotProps={{
+                field: {
+                  size: "small",
+                },
+              }}
+            />
+          </Grid>
+
           {/* Multiple other docs */}
           <Grid
             item
@@ -1183,7 +1198,7 @@ const AddBooking = () => {
             </Grid>
           )}
 
-          {values.inputStatus === "executed" &&
+          {/* {values.inputStatus === "executed" &&
             (auth?.role === "sup_admin" ||
               auth?.role === "sub_admin" ||
               auth?.role === "sr_manager") && (
@@ -1200,7 +1215,7 @@ const AddBooking = () => {
                   <Box sx={{ color: "red" }}>{errors.paymentStatus}</Box>
                 ) : null}
               </Grid>
-            )}
+            )} */}
 
           <>
             <Grid

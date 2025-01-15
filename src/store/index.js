@@ -38,6 +38,8 @@ import { invoiceDetailsApi } from "./services/invoiceDetails";
 import { teamRoleExpense } from "./services/teamRoleExpense";
 import { assignedHistory } from "./services/leads";
 import { leadPoolApi } from "./services/leadPool";
+import { incentiveList } from "./services/Incentive";
+import { incentiveDetailsApi } from "./services/incentiveDetails";
 
 export const store = configureStore({
   reducer: {
@@ -72,6 +74,8 @@ export const store = configureStore({
     [assignedHistory.reducerPath]: assignedHistory.reducer,
     [statusHistory.reducerPath]: statusHistory.reducer,
     [leadPoolApi.reducerPath]: leadPoolApi.reducer,
+    [incentiveList.reducerPath] : incentiveList.reducer,
+    [incentiveDetailsApi.reducerPath]: incentiveDetailsApi.reducer,
 
     auth: authReducer,
     users: userReducer,
@@ -117,5 +121,7 @@ export const store = configureStore({
       assignedHistory.middleware,
       statusHistory.middleware,
       leadPoolApi.middleware,
+      incentiveList.middleware,
+      incentiveDetailsApi.middleware,
     ),
 });
