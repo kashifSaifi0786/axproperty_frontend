@@ -461,6 +461,7 @@ const IncentiveDetails = () => {
                     <IncentiveCard
                       data={incentive}
                       title={"Calculated"}
+                      id={booking?.bookingId?._id}
                       revenue={booking?.revenue}
                       project={booking?.bookingId?.projectName}
                       lead={booking?.bookingId?.clientName}

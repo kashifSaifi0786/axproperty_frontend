@@ -124,7 +124,8 @@ const InvoiceList = () => {
       field: "month",
       headerName: "Months",
       valueGetter: (params) =>
-        params?.row?.month ? months[params?.row?.month] : "N/A",
+        params?.row ? months[params?.row?.month] : "N/A",
+      // params?.row?.month ? console.log(params?.row?.month) : "N/A",
       minWidth: 150,
       flex: 1,
     },
