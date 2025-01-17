@@ -571,7 +571,7 @@ const AddBooking = () => {
               value={values.unit}
               onChange={handleChange}
               onBlur={handleBlur}
-              type="number"
+              type="string"
               fullWidth
               size="small"
             />
@@ -597,7 +597,7 @@ const AddBooking = () => {
           {/* Total */}
           <Grid item xs={12} sm={6} md={4}>
             <TextField
-              label="Total"
+              label="Total Price"
               name="total"
               value={values.total}
               onChange={handleChange}

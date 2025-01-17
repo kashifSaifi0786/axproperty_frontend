@@ -307,7 +307,10 @@ const ExpenseListDetails = () => {
               },
             }}
           >
-            : <Box>{expenseList?.data?.team}</Box>
+            :{" "}
+            <Box>
+              {expenseList?.data?.team ? expenseList?.data?.team?.name : "N/A"}
+            </Box>
           </Grid>
         </Grid>
       </Box>
