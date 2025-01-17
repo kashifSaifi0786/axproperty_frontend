@@ -120,7 +120,8 @@ const ExpenseList = () => {
     {
       field: "team",
       headerName: "Team Name",
-      valueGetter: (params) => params?.row?.team,
+      valueGetter: (params) =>
+        params?.row?.team ? params?.row?.team?.name : "N/A",
       minWidth: 150,
       flex: 1,
     },
