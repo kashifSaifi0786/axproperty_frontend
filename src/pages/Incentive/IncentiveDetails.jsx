@@ -353,9 +353,11 @@ const IncentiveDetails = () => {
             <span>
               <span>:</span> {/* Colon with margin */}
               <span style={{ marginLeft: "10px" }}>
-                {incentive?.totalIncentive && incentive?.paidIncentive
-                  ? incentive.totalIncentive - incentive.paidIncentive
-                  : "0"}
+                {
+                  // incentive?.totalIncentive && incentive?.paidIncentive
+                  incentive?.totalIncentive - incentive?.paidIncentive || "0"
+                  // : "0"
+                }
               </span>
             </span>
           </Typography>
