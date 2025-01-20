@@ -1604,7 +1604,10 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.commission}</Box>
+              :{" "}
+              <Box>
+                {booking?.commission} ({booking?.commissionPerc} %)
+              </Box>
             </Grid>
             <Grid
               item
@@ -1706,7 +1709,10 @@ const BookingDetails = () => {
                       gap: 2,
                     }}
                   >
-                    : <Box>{agent?.commission}</Box>
+                    :{" "}
+                    <Box>
+                      {agent?.commission} ({agent?.commissionPerc} %)
+                    </Box>
                   </Grid>
                 </Grid>
               </Grid>
