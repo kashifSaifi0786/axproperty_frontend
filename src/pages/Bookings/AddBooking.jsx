@@ -571,7 +571,7 @@ const AddBooking = () => {
               value={values.unit}
               onChange={handleChange}
               onBlur={handleBlur}
-              type="string"
+              // type="string"
               fullWidth
               size="small"
             />
