@@ -46,7 +46,7 @@ export const BookingSchema = Yup.object().shape({
   relationshipManager: Yup.string(),
   meeting: Yup.string().required("Meeting is required"),
   projectName: Yup.string().required("Project Name is required"),
-  unit: Yup.number().required("Unit is required"),
+  unit: Yup.string().required("Unit is required"),
   areaSQFT: Yup.number()
     .min(100, "Area SQFT is required")
     .required("Area SQFT is required"),

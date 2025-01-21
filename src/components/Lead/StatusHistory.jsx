@@ -2,7 +2,7 @@ import { Box, Divider, Grid } from "@mui/material";
 import React from "react";
 import DetailsItem from "./DetailsItem";
 import { statusObj, userTypes } from "../../utils/menuItems";
-import { formatDate } from "../../utils/commonMethods";
+import { formatDate, formatTime } from "../../utils/commonMethods";
 import { useGetStatusHistoryQuery } from "../../store/services/leads";
 
 const StatusHistory = ({ id = "" }) => {
@@ -49,7 +49,9 @@ const StatusHistory = ({ id = "" }) => {
 
             <DetailsItem
               title="Changed At"
-              value={formatDate(item?.createdAt)}
+              value={`${formatDate(item?.createdAt)} ${formatTime(
+                item?.createdAt
+              )}`}
             />
           </>
         ))}
