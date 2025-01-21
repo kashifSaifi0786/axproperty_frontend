@@ -3,7 +3,7 @@ import React from "react";
 import { useGetAssignedHistoryQuery } from "../../store/services/leads";
 import DetailsItem from "./DetailsItem";
 import { userTypes } from "../../utils/menuItems";
-import { formatDate } from "../../utils/commonMethods";
+import { formatDate, formatTime } from "../../utils/commonMethods";
 
 const AssignedUsers = ({ id = "" }) => {
   const { data = {} } = useGetAssignedHistoryQuery(id);
@@ -27,14 +27,21 @@ const AssignedUsers = ({ id = "" }) => {
         </Grid>
         <DetailsItem
           title="Name"
-          value={firstItem?.name}
+          value={`${firstItem?.name} (${userTypes[firstItem?.role]})`}
           additional={firstItem?.additional}
         />
         {/* <InfoOutlined /> */}
-        <DetailsItem title="Role" value={userTypes[firstItem?.role]} />
+        <DetailsItem
+          title="Assigned By"
+          value={`${firstItem?.assignByName} (${
+            userTypes[firstItem?.assignByRole]
+          })`}
+        />
         <DetailsItem
           title="Assigned At"
-          value={formatDate(firstItem?.assignedAt)}
+          value={`${formatDate(firstItem?.assignedAt)} ${formatTime(
+            firstItem?.assignedAt
+          )}`}
         />
 
         <Grid
@@ -57,13 +64,20 @@ const AssignedUsers = ({ id = "" }) => {
             )}
             <DetailsItem
               title="Name"
-              value={item?.name}
+              value={`${item?.name} (${userTypes[item?.role]})`}
               additional={item?.additional}
             />
-            <DetailsItem title="Role" value={userTypes[item?.role]} />
+            <DetailsItem
+              title="Assigned By"
+              value={`${item?.assignByName || ""} (${
+                userTypes[item?.assignByRole] || ""
+              })`}
+            />
             <DetailsItem
               title="Assigned At"
-              value={formatDate(item?.assignedAt)}
+              value={`${formatDate(item?.assignedAt)} ${formatTime(
+                item?.assignedAt
+              )}`}
             />
           </>
         ))}
