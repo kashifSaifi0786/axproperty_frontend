@@ -33,8 +33,8 @@ const AssignedUsers = ({ id = "" }) => {
         {/* <InfoOutlined /> */}
         <DetailsItem
           title="Assigned By"
-          value={`${firstItem?.assignByName} (${
-            userTypes[firstItem?.assignByRole]
+          value={`${firstItem?.assignByName || ""} (${
+            userTypes[firstItem?.assignByRole] || ""
           })`}
         />
         <DetailsItem
