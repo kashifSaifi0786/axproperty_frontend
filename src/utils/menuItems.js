@@ -234,7 +234,18 @@ export const bookingEntryStatus = [
   { value: "buyer_confirmation", label: "Buyer Confirmation" },
   { value: "spa_signed", label: "SPA signed by both parties" },
   { value: "rejected", label: "Rejected" },
+  { value: "deal_cancelled", label: "Deal Cancelled" },
+  { value: "eoi_picked", label: "EOI Picked" },
+  { value: "partial_dp_complete", label: "Partial DP Complete" },
+  {
+    value: "204complete_spa_pending",
+    label: "20% + 4% Complete SPA Pending",
+  },
 ];
+
+/*
+20% + 4% Complete SPA Pending
+*/
 
 export const bookingEntryStatusObj = {
   reject_timeout: "Rejected Time Out",
@@ -244,6 +255,10 @@ export const bookingEntryStatusObj = {
   buyer_confirmation: "Buyer Confirmation",
   spa_signed: "SPA signed by both parties",
   rejected: "Rejected",
+  deal_cancelled: "Deal Cancelled",
+  eoi_picked: "EOI Picked",
+  partial_dp_complete: "Partial DP Completeted",
+  "204complete_spa_pending": "20% + 4% Complete SPA Pending",
 };
 
 export const HrmsStatusObj = {
