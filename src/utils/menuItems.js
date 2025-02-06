@@ -198,15 +198,29 @@ export const developers = [
   { value: "Sustainable_City", label: "Sustainable City" },
 ];
 
+// export const paymentMode = [
+//   { value: "cash", label: "Cash" },
+//   { value: "cheque", label: "Cheque" },
+//   { value: "bank_tranfer", label: "Bank Transfer" },
+// ];
+// export const paymentModeObj = {
+//   cash: "Cash",
+//   cheque: "Cheque",
+//   bank_tranfer: "Bank Transfer",
+// };
+
 export const paymentMode = [
   { value: "cash", label: "Cash" },
   { value: "cheque", label: "Cheque" },
   { value: "bank_tranfer", label: "Bank Transfer" },
+  { value: "online_transfer", label: "Online Transfer" },
 ];
 export const paymentModeObj = {
   cash: "Cash",
   cheque: "Cheque",
   bank_tranfer: "Bank Transfer",
+  online_transfer: "Online Transfer"
+
 };
 
 export const paymentStatus = [
