@@ -87,3 +87,21 @@ export const statusHistory = createApi({
 });
 
 export const { useGetStatusHistoryQuery } = statusHistory;
+
+export const meetingHistory = createApi({
+  reducerPath: "meetingHistory",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Meeting History"],
+  endpoints: (builder) => ({
+    getMeetingHistory: builder.query({
+      query: (id) => ({
+        url: `${Apis.meetingHistoryById}/${id}`,
+      }),
+      providesTags: ["MeetingHistory"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetMeetingHistoryQuery } = meetingHistory;
+

@@ -727,7 +727,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{developerName ?? "NA"}</Box>
+              : <Box>{booking?.developer?.name ?? "NA"}</Box>
             </Grid>
             <Grid
               item
@@ -1474,7 +1474,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.clientLoyalty}</Box>
+              : <Box>{booking?.clientLoyalty} ({booking?.clientLoyaltyPerc} %)</Box>
             </Grid>
             <Grid
               item
@@ -1498,7 +1498,7 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.brokerReferral}</Box>
+              : <Box>{booking?.brokerReferral} ({booking?.brokerReferralPerc} %)</Box>
             </Grid>
             <Grid
               item
@@ -1592,7 +1592,7 @@ const BookingDetails = () => {
                 p: { xs: "9px" },
               }}
             >
-              Total Commission
+              Gross Revenue
             </Grid>
             <Grid
               item
@@ -1620,7 +1620,7 @@ const BookingDetails = () => {
                 p: { xs: "9px" },
               }}
             >
-              Net Commission
+              Net Revenue
             </Grid>
             <Grid
               item
@@ -1669,7 +1669,7 @@ const BookingDetails = () => {
                   width: "fit-content",
                 }}
               >
-                Agent and Their Commission
+                Agents and Their Revenue
               </Box>
             </Grid>
             {booking?.agents?.map((agent) => (

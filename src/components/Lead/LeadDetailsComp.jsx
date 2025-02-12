@@ -209,6 +209,7 @@ const LeadDetailsComp = ({ id = "" }) => {
                   onChange={handleChange}
                   multiline
                   rows={4}
+                  disabled='true'
                 />
                 <Button
                   variant="contained"
