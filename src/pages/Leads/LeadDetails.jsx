@@ -31,14 +31,14 @@ const LeadDetails = () => {
             <Tab label="Lead Info" />
             <Tab label="User Info" />
             <Tab label="Logs Info" />
-            {/* <Tab label="Meeting Info" /> */}
+            <Tab label="Meeting Info" />
           </Tabs>
         </Box>
       )}
       {value === 0 && <LeadDetailsComp id={id} />}
       {value === 1 && <AssignedUsers id={id} />}
       {value === 2 && <StatusHistory id={id} />}
-      {/* {value === 3 && <MeetingInfo id={id} />} */}
+      {value === 3 && <MeetingInfo id={id} />}
     </>
   );
 };

@@ -52,6 +52,7 @@ const Apis = {
   meetingOtpVerify: baseUrl + "meeting/meetingOtpVerify",
   meetingOtpGenerate: baseUrl + "meeting/meetingOtpGenerate",
   caseFileUpload: baseUrl + "booking/caseFileUpload",
+  meetingHistoryById: baseUrl + "meeting/getLatestMeetings",
 
   /* Hr Management */
   hrmsUser: baseUrl + "hrms/user",
@@ -114,9 +115,9 @@ const Apis = {
   leadPoolClaim: baseUrl + "lead/claimLead",
 
   //Incentive
-  incentive: baseUrl + 'incentive/getIncentives',
-  incentiveDetails: baseUrl + 'incentive/details',
-  incentivePayout: baseUrl + 'incentive/payIncentive'
+  incentive: baseUrl + "incentive/getIncentives",
+  incentiveDetails: baseUrl + "incentive/details",
+  incentivePayout: baseUrl + "incentive/payIncentive",
 };
 
 export default Apis;
