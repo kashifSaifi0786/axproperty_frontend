@@ -189,7 +189,7 @@ const MainLayout = () => {
     dispatch(logout());
     navigate("/");
   }
-
+  console.log("live");
   return (
     <Box>
       <Header />
