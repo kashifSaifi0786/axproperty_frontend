@@ -5,16 +5,20 @@ import BasicTable from "../../components/BasicTable";
 import { formatDate } from "../../utils/commonMethods";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { meetingStatus, statusObj } from "../../utils/menuItems";
+import { meetingStatus, statusObj, userTypes } from "../../utils/menuItems";
 import BookingsProgress from "../DashboardGraph/BookingsProgress";
 import MeetingsProgress from "../DashboardGraph/MeetingsProgress";
 import CommissionGraph from "../DashboardGraph/CommissionGraph";
 import { useGetDashboardDataQuery } from "../../store/services/dashboardData";
 import ServerTable from "../../components/ServerTable";
-import { useGetLeadsDataQuery } from "../../store/services/leads";
+import {
+  useGetLeadsDataQuery,
+  useGetTopPerformanceQuery,
+} from "../../store/services/leads";
 import { useGetMeetingsDataQuery } from "../../store/services/meetings";
 import ApexChartWithMaterialUI from "../DashboardGraph/ConfirmBusinessChart";
 import ExperessionInterest from "../DashboardGraph/ExpressionInterest";
+import BasicSelect from "../../components/BasicSelect";
 
 const leadColumns = [
   {
@@ -41,50 +45,51 @@ const leadColumns = [
 ];
 const agentColumns = [
   {
-    field: "name",
+    field: "agentName",
     headerName: "Name",
+    valueGetter: (params) => params?.row?.agentName || "N/A",
     minWidth: 120,
     flex: 1,
   },
   {
-    field: "role",
+    field: "agentRole",
     headerName: "Role",
-    valueGetter: (params) => (params.row.self ? "yes" : "No"),
+    valueGetter: (params) => userTypes[params?.row?.agentRole] || "N/A",
     minWidth: 120,
     flex: 1,
   },
   {
-    field: "status",
+    field: "totalBookingValue",
     headerName: "Sum of value of Property",
-    valueGetter: (params) => statusObj[params.row.status],
+    valueGetter: (params) => params?.row?.totalBookingValue?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },
   {
-    field: "status",
+    field: "commission",
     headerName: "Sum of Gross Revenue",
-    valueGetter: (params) => statusObj[params.row.status],
+    valueGetter: (params) => params?.row?.commission?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },
   {
-    field: "status",
+    field: "clientLoyalty",
     headerName: "Sum of Client Loyalty",
-    valueGetter: (params) => statusObj[params.row.status],
+    valueGetter: (params) => params?.row?.clientLoyalty?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },
   {
-    field: "status",
+    field: "netCommission",
     headerName: "Sum of Net Revenue",
-    valueGetter: (params) => statusObj[params.row.status],
+    valueGetter: (params) => params?.row?.netCommission?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },
   {
-    field: "status",
+    field: "brokerReferral",
     headerName: "Sum of Broker",
-    valueGetter: (params) => statusObj[params.row.status],
+    valueGetter: (params) => params?.row?.brokerReferral?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },
@@ -131,6 +136,33 @@ const MeetingColumns = [
   },
 ];
 
+const booking = [
+  { value: "1", label: "January" },
+  { value: "2", label: "February" },
+  { value: "3", label: "March" },
+  { value: "4", label: "April" },
+  { value: "5", label: "May" },
+  { value: "6", label: "June" },
+  { value: "7", label: "July" },
+  { value: "8", label: "August" },
+  { value: "9", label: "September" },
+  { value: "10", label: "October" },
+  { value: "11", label: "November" },
+  { value: "12", label: "December" },
+];
+function getYears() {
+  const currentYear = new Date().getFullYear();
+  let years = [];
+
+  for (let i = 0; i < 11; i++) {
+    years.push(currentYear - i);
+  }
+
+  return years;
+}
+
+const reversedYears = getYears();
+
 const Dashboard = () => {
   const { data } = useGetDashboardDataQuery();
   const [leadPaginationModel, setLeadPaginationModel] = useState({
@@ -158,6 +190,23 @@ const Dashboard = () => {
     pagination: true,
     search: leadSearch,
     type: "lead",
+  });
+
+  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+
+  const handleMonthChange = (event) => {
+    setSelectedMonth(event.target.value);
+  };
+
+  const handleYearChange = (event) => {
+    setSelectedYear(event.target.value);
+  };
+
+  const { data: topPerformanceData } = useGetTopPerformanceQuery({
+    year: selectedYear,
+    month: selectedMonth,
+    count: 15,
   });
 
   useEffect(() => {
@@ -219,22 +268,53 @@ const Dashboard = () => {
       </Grid>
 
       <Grid item md={12}>
-        <ServerTable
-          title={`Top Agents`}
+        <BasicTable
+          title="Top Agents"
           columns={agentColumns}
-          rows={leads}
+          rows={topPerformanceData?.data || []}
           getRowId={(row) => row._id}
-          rowCountState={leadsData?.pagination?.totalItem}
-          paginationModel={leadPaginationModel}
+          exportHide
+          searchHide
           checkboxSelection={false}
-          setPaginationModel={(newModel) => {
-            setLeadPaginationModel(newModel);
-          }}
-          onSearchChange={(v) => {
-            setLeadSearchValue(v);
-            setLeadPaginationModel((model) => ({ ...model, page: 0 }));
-          }}
-          loading={isFetching}
+          customButtons={
+            <>
+              <BasicSelect
+                name="selectedMonth"
+                value={selectedMonth}
+                handleChange={handleMonthChange}
+                label="Monthly"
+                size="small"
+                items={booking}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      overflowY: "auto",
+                    },
+                  },
+                }}
+              />
+              <BasicSelect
+                name="selectedYear"
+                value={selectedYear}
+                handleChange={handleYearChange}
+                label="Yearly"
+                size="small"
+                items={reversedYears.map((year) => ({
+                  value: year,
+                  label: year.toString(),
+                }))}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      overflowY: "auto",
+                    },
+                  },
+                }}
+              />
+            </>
+          }
         />
       </Grid>
 

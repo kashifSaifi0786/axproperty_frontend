@@ -105,3 +105,24 @@ export const meetingHistory = createApi({
 
 export const { useGetMeetingHistoryQuery } = meetingHistory;
 
+export const topPerformance = createApi({
+  reducerPath: "topPerformance",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Top Performance"],
+  endpoints: (builder) => ({
+    getTopPerformance: builder.query({
+      query: ({ year, month, count }) => ({
+        url: `${Apis.topPerformance}`,
+        params: {
+          year,
+          month,
+          count,
+        },
+      }),
+      providesTags: ["TopPerformance"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetTopPerformanceQuery } = topPerformance;

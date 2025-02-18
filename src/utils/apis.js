@@ -1,5 +1,5 @@
-export let baseUrl = process.env.REACT_APP_BASE_URL;
-// export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
+// export let baseUrl = process.env.REACT_APP_BASE_URL;
+export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
 // export let baseUrl = "http://192.168.0.162:9000/api/";
 
@@ -53,6 +53,7 @@ const Apis = {
   meetingOtpGenerate: baseUrl + "meeting/meetingOtpGenerate",
   caseFileUpload: baseUrl + "booking/caseFileUpload",
   meetingHistoryById: baseUrl + "meeting/getLatestMeetings",
+  topPerformance: baseUrl + "booking/topPerformance",
 
   /* Hr Management */
   hrmsUser: baseUrl + "hrms/user",
