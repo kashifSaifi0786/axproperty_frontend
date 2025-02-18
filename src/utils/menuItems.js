@@ -196,18 +196,7 @@ export const developers = [
   { value: "EMIRATES_PROPERTIES", label: "EMIRATES PROPERTIES" },
   { value: "Symbolic", label: "Symbolic" },
   { value: "Sustainable_City", label: "Sustainable City" },
-];
-
-// export const paymentMode = [
-//   { value: "cash", label: "Cash" },
-//   { value: "cheque", label: "Cheque" },
-//   { value: "bank_tranfer", label: "Bank Transfer" },
-// ];
-// export const paymentModeObj = {
-//   cash: "Cash",
-//   cheque: "Cheque",
-//   bank_tranfer: "Bank Transfer",
-// };
+]; 
 
 export const paymentMode = [
   { value: "cash", label: "Cash" },
@@ -513,3 +502,12 @@ export const sourceObj = {
   bayut: "Bayut",
   dubizzle: "Dubizzle",
 };
+
+export const confirmedBusiness= [
+  { label: "Sum of Value of Property", value: "total" },
+  { label: "Sum of Gross Revenue", value: "commission" },
+  { label: "Sum of Client Loyalty", value: "clientLoyalty" },
+  { label: "Sum of Broker", value: "insideBookingReferralKey" },
+  { label: "Sum of Net Revenue", value: "netCommission" },
+
+];
