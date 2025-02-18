@@ -13,6 +13,8 @@ import { useGetDashboardDataQuery } from "../../store/services/dashboardData";
 import ServerTable from "../../components/ServerTable";
 import { useGetLeadsDataQuery } from "../../store/services/leads";
 import { useGetMeetingsDataQuery } from "../../store/services/meetings";
+import ApexChartWithMaterialUI from "../DashboardGraph/ConfirmBusinessChart";
+import ExperessionInterest from "../DashboardGraph/ExpressionInterest";
 
 const leadColumns = [
   {
@@ -32,6 +34,56 @@ const leadColumns = [
   {
     field: "status",
     headerName: "Status",
+    valueGetter: (params) => statusObj[params.row.status],
+    minWidth: 120,
+    flex: 1,
+  },
+];
+const agentColumns = [
+  {
+    field: "name",
+    headerName: "Name",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "role",
+    headerName: "Role",
+    valueGetter: (params) => (params.row.self ? "yes" : "No"),
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "status",
+    headerName: "Sum of value of Property",
+    valueGetter: (params) => statusObj[params.row.status],
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "status",
+    headerName: "Sum of Gross Revenue",
+    valueGetter: (params) => statusObj[params.row.status],
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "status",
+    headerName: "Sum of Client Loyalty",
+    valueGetter: (params) => statusObj[params.row.status],
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "status",
+    headerName: "Sum of Net Revenue",
+    valueGetter: (params) => statusObj[params.row.status],
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "status",
+    headerName: "Sum of Broker",
     valueGetter: (params) => statusObj[params.row.status],
     minWidth: 120,
     flex: 1,
@@ -134,6 +186,7 @@ const Dashboard = () => {
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
+      {/* Dashboard Header */}
       <Grid
         item
         xs={12}
@@ -144,6 +197,8 @@ const Dashboard = () => {
       >
         Dashboard
       </Grid>
+
+      {/* Cards for Leads, Meetings, Bookings, Employees */}
       <Grid item xs={6} md={3}>
         <Link to="/leads">
           <Card title={"Leads"} count={data?.leads || 0} />
@@ -151,13 +206,11 @@ const Dashboard = () => {
       </Grid>
       <Grid item xs={6} md={3}>
         <Link to="/meetings">
-          {" "}
           <Card title={"Meetings"} count={data?.meetings || 0} />
         </Link>
       </Grid>
       <Grid item xs={6} md={3}>
         <Link to="/bookings">
-          {" "}
           <Card title={"Bookings"} count={data?.bookings || 0} />
         </Link>
       </Grid>
@@ -165,6 +218,36 @@ const Dashboard = () => {
         <Card title={"Employees"} count={data?.users || 0} />
       </Grid>
 
+      <Grid item md={12}>
+        <ServerTable
+          title={`Top Agents`}
+          columns={agentColumns}
+          rows={leads}
+          getRowId={(row) => row._id}
+          rowCountState={leadsData?.pagination?.totalItem}
+          paginationModel={leadPaginationModel}
+          checkboxSelection={false}
+          setPaginationModel={(newModel) => {
+            setLeadPaginationModel(newModel);
+          }}
+          onSearchChange={(v) => {
+            setLeadSearchValue(v);
+            setLeadPaginationModel((model) => ({ ...model, page: 0 }));
+          }}
+          loading={isFetching}
+        />
+      </Grid>
+
+      {/* Charts Section - Displayed in Flex Row */}
+      <Grid item xs={12} md={6}>
+        <ApexChartWithMaterialUI />
+      </Grid>
+
+      <Grid item xs={12} md={6}>
+        <ExperessionInterest />
+      </Grid>
+
+      {/* Progress Sections */}
       <Grid item xs={12} md={6}>
         <Grid container rowSpacing={4} columnSpacing={2}>
           <Grid item xs={12} md={12}>
@@ -175,19 +258,14 @@ const Dashboard = () => {
           </Grid>
         </Grid>
       </Grid>
+
+      {/* Commission Graph */}
       <Grid item xs={12} md={6}>
         <CommissionGraph />
       </Grid>
 
+      {/* Leads Table */}
       <Grid item xs={12} md={6}>
-        {/* <BasicTable
-          title={"Leads"}
-          columns={leadColumns}
-          rows={leads}
-          exportHide={true}
-          checkboxSelection={false}
-          getRowId={(row) => row._id}
-        /> */}
         <ServerTable
           title={`Leads`}
           columns={leadColumns}
@@ -206,6 +284,8 @@ const Dashboard = () => {
           loading={isFetching}
         />
       </Grid>
+
+      {/* Meetings Table */}
       <Grid item xs={12} md={6}>
         <ServerTable
           title={`Meetings`}
