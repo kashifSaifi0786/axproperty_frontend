@@ -1,7 +1,25 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import ReactApexChart from "react-apexcharts";
-import { Container, Grid, Typography, Paper, Box } from "@mui/material";
+import {
+  Container,
+  Grid,
+  Typography,
+  Paper,
+  Box,
+  IconButton,
+  Menu,
+  MenuItem,
+  Divider,
+} from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
+import Apis from "../../utils/apis";
+import { API_AXIOS } from "../../http/interceptor";
+import { toast } from "react-toastify";
+import {
+  bookingEntryStatusObj,
+  confirmedBusiness,
+} from "../../utils/menuItems";
+import { MoreVert } from "@mui/icons-material";
 const categories = [
   "South Korea",
   "Canada",
@@ -11,10 +29,108 @@ const categories = [
 ];
 
 const ExperessionInterest = () => {
+  const [apiDatas, setApiDatas] = useState(null);
+
+  const monthName = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+
+  const [anchorEll, setAnchorEll] = useState(null);
+  const currentDate = new Date();
+  const defaultMonth = currentDate.getMonth() + 1;
+  const defaultYear = currentDate.getFullYear();
+  const [selectedMonth, setSelectedMonth] = useState(defaultMonth);
+  const [selectedYear, setSelectedYear] = useState(defaultYear);
+  const [selectedValue, setSelectedValue] = useState("total");
+  const currentYear = new Date().getFullYear();
+  const [totalSum, setTotalSum] = useState(0);
+
+  const years = Array.from(
+    { length: 11 },
+    (_, index) => currentYear - 5 + index
+  );
+
+  const MonthEnums = {
+    JANUARY: "January",
+    FEBRUARY: "February",
+    MARCH: "March",
+    APRIL: "April",
+    MAY: "May",
+    JUNE: "June",
+    JULY: "July",
+    AUGUST: "August",
+    SEPTEMBER: "September",
+    OCTOBER: "October",
+    NOVEMBER: "November",
+    DECEMBER: "December",
+  };
+  const handleMenuClick = (event) => {
+    setAnchorEll(event.currentTarget);
+  };
+
+  const handleMenuClose = () => {
+    setAnchorEll(null);
+  };
+
+  const handleMonthChange = (month) => {
+    const monthIndex = Object.values(MonthEnums).indexOf(month) + 1;
+    setSelectedMonth(monthIndex);
+    handleMenuClose();
+  };
+
+  const handleYearChange = (year) => {
+    setSelectedYear(year);
+    handleMenuClose();
+  };
+
+  const handleSelectChange = (event) => {
+    setSelectedValue(event.target.value);
+  };
+
+  const handleSubmit = async () => {
+    let sendData = {
+      year: selectedYear,
+      month: selectedMonth,
+      value: selectedValue,
+    };
+    // setLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(
+        `${Apis.expressionInterest}`,
+        sendData
+      );
+      setApiDatas(data);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    // setsubmitLoading(false);
+
+    console.log("sendData", sendData);
+  };
+
+  useEffect(() => {
+    handleSubmit();
+  }, [selectedMonth, selectedYear, selectedValue]);
+
+  const totalValue = useMemo(() => {
+    return apiDatas?.data?.reduce((acc, cur) => acc + cur.totalValue, 0);
+  }, [apiDatas?.data]);
+
   const [state, setState] = React.useState({
     series: [
       {
-        data: [400, 430, 448, 470, 540], // Only 5 bars data
+        data: [400, 430, 448, 470, 540],
       },
     ],
     options: {
@@ -32,9 +148,10 @@ const ExperessionInterest = () => {
           horizontal: true,
           columnWidth: "40%",
           barSpacing: 10,
+          barHeight: 35,
         },
         dataLabels: {
-          position: "bottom",
+          position: "top",
         },
       },
       colors: ["#FFD700", "#FFD700", "#FFD700", "#FFD700", "#FFD700"],
@@ -43,20 +160,17 @@ const ExperessionInterest = () => {
         style: {
           colors: ["#000"],
         },
-        position: "start",
+        position: "top",
         formatter: function (val, opt) {
-          return categories[opt.dataPointIndex] + ": " + val; // Display category inside bars
+          const categoryLabel =
+            opt.w.config.xaxis.categories[opt.dataPointIndex];
+
+          return `${categoryLabel}: ${val}`;
         },
         offsetX: 1,
       },
       xaxis: {
-        categories: [
-          "South Korea",
-          "Canada",
-          "United Kingdom",
-          "Netherlands",
-          "Italy",
-        ],
+        categories: [],
       },
       yaxis: {
         labels: {
@@ -65,6 +179,34 @@ const ExperessionInterest = () => {
       },
     },
   });
+
+  useEffect(() => {
+    if (apiDatas?.data) {
+      const data = apiDatas.data.map((item) => item.totalValue);
+      const categories = apiDatas.data.map(
+        (item) => bookingEntryStatusObj[item.status]
+      );
+      const count = apiDatas.data.map((item) => item.count);
+
+      setState((prevState) => ({
+        ...prevState,
+        series: [
+          {
+            data: data,
+          },
+        ],
+        options: {
+          ...prevState.options,
+          xaxis: {
+            categories: categories,
+          },
+          count: {
+            count: count,
+          },
+        },
+      }));
+    }
+  }, [apiDatas]);
 
   return (
     <Box style={{ padding: 0, width: "100%" }}>
@@ -78,8 +220,27 @@ const ExperessionInterest = () => {
         <Grid item xs={12} style={{ width: "100%" }}>
           <Paper
             elevation={3}
-            style={{ padding: "20px", width: "100%", borderRadius: "10px" }}
+            style={{
+              padding: "20px",
+              width: "100%",
+              borderRadius: "10px",
+              position: "relative",
+              minHeight: "600px",
+            }}
           >
+            <IconButton
+              aria-controls="menu"
+              aria-haspopup="true"
+              size="small"
+              onClick={handleMenuClick}
+              style={{
+                position: "absolute",
+                top: "10px",
+                right: "10px",
+              }}
+            >
+              <MoreVert />
+            </IconButton>
             <Typography
               variant="subtitle1"
               align="left"
@@ -97,8 +258,11 @@ const ExperessionInterest = () => {
               <Box sx={{ width: "50%" }}>
                 <BasicSelect
                   name={"selectedValue"}
-                  label={"Confirmed Business"}
+                  label={"Expression Of Interest"}
                   size="small"
+                  handleChange={handleSelectChange}
+                  value={selectedValue}
+                  items={confirmedBusiness}
                 />
               </Box>
 
@@ -108,11 +272,11 @@ const ExperessionInterest = () => {
                   align="right"
                   gutterBottom
                   sx={{
-                    fontWeight: 700,
-                    fontSize: "11.25px",
+                    fontWeight: 600,
+                    fontSize: "14px",
                   }}
                 >
-                  <span style={{ color: "green" }}>TOTAL</span> 557, 235.31 AED
+                  <span style={{ color: "green" }}>TOTAL</span> {totalValue} AED
                 </Typography>
                 <Typography
                   variant="subtitle1"
@@ -124,19 +288,32 @@ const ExperessionInterest = () => {
                     lineHeight: "11.72px",
                   }}
                 >
-                  February, 2025
+                  {monthName[selectedMonth - 1]}, {selectedYear}
                 </Typography>
               </Box>
             </Box>
-            <ReactApexChart
-              options={state.options}
-              series={state.series}
-              type="bar"
-              height={350}
-            />
+            {apiDatas?.data.length > 0 ? (
+              <ReactApexChart
+                options={state.options}
+                series={state.series}
+                type="bar"
+                height={350}
+              />
+            ) : (
+              <h1
+                style={{
+                  fontSize: "25px",
+                  textAlign: "center",
+                  marginTop: "70px",
+                  marginBottom: "250px",
+                }}
+              >
+                No Data Available
+              </h1>
+            )}
             <Box
               sx={{
-                height: "auto",
+                minHeight: "100px",
                 gap: "10px",
                 borderRadius: "5px",
                 borderWidth: "0.5px",
@@ -149,40 +326,184 @@ const ExperessionInterest = () => {
                 justifyContent: "space-between",
               }}
             >
+              {apiDatas?.data?.length > 0 ? (
+                <div>
+                  {/* Header Row */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: "3px",
+                      fontWeight: "bold",
+                      borderBottom: "1px solid #ccc",
+                      paddingBottom: "5px",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    <Typography
+                      variant="subtitle1"
+                      align="left"
+                      sx={{ fontSize: "12px", fontWeight: "bold" }}
+                    >
+                      Status
+                    </Typography>
+                    <Box display={"flex"} textAlign={"right"} gap={3}>
+                      <Typography
+                        variant="subtitle1"
+                        align="right"
+                        sx={{ fontSize: "12px", fontWeight: "bold" }}
+                      >
+                        Total Bookings
+                      </Typography>
+                      <Typography
+                        variant="subtitle1"
+                        align="right"
+                        sx={{ fontSize: "12px", fontWeight: "bold" }}
+                      >
+                        Total Value
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  {/* Data Rows */}
+                  {apiDatas.data.map((item) => (
+                    <div key={item.status}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          gap: "3px",
+                        }}
+                      >
+                        <Typography
+                          variant="subtitle1"
+                          align="left"
+                          sx={{
+                            fontWeight: 400,
+                            fontSize: "12px",
+                            lineHeight: "11.72px",
+                            minHeight: "80px",
+                          }}
+                        >
+                          {bookingEntryStatusObj[item.status]}
+                        </Typography>
+                        <Box display={"flex"} textAlign={"right"} gap={8}>
+                          <Typography
+                            variant="subtitle1"
+                            // align="right"
+                            sx={{
+                              fontWeight: 400,
+                              fontSize: "12px",
+                              // lineHeight: "11.72px",
+                            }}
+                          >
+                            {item.count}
+                          </Typography>
+                          <Typography
+                            variant="subtitle1"
+                            // align="right"
+                            sx={{
+                              fontWeight: 400,
+                              fontSize: "12px",
+                            }}
+                          >
+                            {item.totalValue}
+                          </Typography>
+                        </Box>
+                      </Box>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <Typography
+                  variant="subtitle1"
+                  align="center"
+                  sx={{ fontWeight: 400, fontSize: "12px" }}
+                >
+                  No data available
+                </Typography>
+              )}
+            </Box>
+
+            {/* <Menu
+              anchorEll={anchorEll}
+              open={Boolean(anchorEll)}
+              onClose={handleMenuClose}
+              style={{
+                position: "absolute",
+                top: "30px",
+                left: "70%",
+              }}
+              // ml="100px"
+              marginTop={"30%"}
+            > */}
+            <Menu
+              anchorEll={anchorEll}
+              open={Boolean(anchorEll)}
+              onClose={handleMenuClose}
+              anchorOrigin={{
+                vertical: "center",
+                horizontal: "right",
+              }}
+              transformOrigin={{
+                vertical: "center",
+                horizontal: "right",
+              }}
+            >
               <Box
                 sx={{
                   display: "flex",
-                  justifyContent: "space-between",
-                  gap: "3px",
+                  flexDirection: "row",
+                  width: "400px",
                 }}
               >
-                <Typography
-                  variant="subtitle1"
-                  align="left"
+                <Box
                   sx={{
-                    // fontFamily: "Roboto",
-                    fontWeight: 400,
-                    fontSize: "12px",
-                    lineHeight: "11.72px",
-                    minHeight: "80px",
+                    width: "50%",
+                    maxHeight: "200px",
+                    overflowY: "auto",
+                    padding: "5px",
+                    borderRight: "1px solid #ccc",
                   }}
                 >
-                  EOI Picked
-                </Typography>
-                <Typography
-                  variant="subtitle1"
-                  align="right"
+                  <Typography variant="subtitle2" sx={{ padding: "10px" }}>
+                    Select Month
+                  </Typography>
+                  {Object.keys(MonthEnums).map((key) => (
+                    <MenuItem
+                      key={key}
+                      onClick={() => handleMonthChange(MonthEnums[key])}
+                    >
+                      {MonthEnums[key]}
+                    </MenuItem>
+                  ))}
+                </Box>
+
+                <Divider
+                  orientation="vertical"
+                  flexItem
+                  sx={{ margin: "10px 0" }}
+                />
+
+                <Box
                   sx={{
-                    // fontFamily: "Roboto",
-                    fontWeight: 400,
-                    fontSize: "12px",
-                    lineHeight: "11.72px",
+                    width: "50%",
+                    maxHeight: "200px",
+                    overflowY: "auto",
+                    padding: "5px",
                   }}
                 >
-                  Value 1
-                </Typography>
+                  <Typography variant="subtitle2" sx={{ padding: "10px" }}>
+                    Select Year
+                  </Typography>
+                  {years.map((year) => (
+                    <MenuItem key={year} onClick={() => handleYearChange(year)}>
+                      {year}
+                    </MenuItem>
+                  ))}
+                </Box>
               </Box>
-            </Box>
+            </Menu>
           </Paper>
         </Grid>
       </Grid>

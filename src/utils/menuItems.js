@@ -196,7 +196,7 @@ export const developers = [
   { value: "EMIRATES_PROPERTIES", label: "EMIRATES PROPERTIES" },
   { value: "Symbolic", label: "Symbolic" },
   { value: "Sustainable_City", label: "Sustainable City" },
-]; 
+];
 
 export const paymentMode = [
   { value: "cash", label: "Cash" },
@@ -208,8 +208,7 @@ export const paymentModeObj = {
   cash: "Cash",
   cheque: "Cheque",
   bank_tranfer: "Bank Transfer",
-  online_transfer: "Online Transfer"
-
+  online_transfer: "Online Transfer",
 };
 
 export const paymentStatus = [
@@ -503,11 +502,10 @@ export const sourceObj = {
   dubizzle: "Dubizzle",
 };
 
-export const confirmedBusiness= [
+export const confirmedBusiness = [
   { label: "Sum of Value of Property", value: "total" },
   { label: "Sum of Gross Revenue", value: "commission" },
   { label: "Sum of Client Loyalty", value: "clientLoyalty" },
-  { label: "Sum of Broker", value: "insideBookingReferralKey" },
+  { label: "Sum of Broker", value: "brokerReferral" },
   { label: "Sum of Net Revenue", value: "netCommission" },
-
 ];

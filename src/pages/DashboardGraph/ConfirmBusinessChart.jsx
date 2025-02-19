@@ -152,6 +152,7 @@ const ApexChartWithMaterialUI = () => {
           horizontal: true,
           columnWidth: "40%",
           barSpacing: 10,
+          barHeight: 35,
         },
         dataLabels: {
           position: "top",
@@ -321,7 +322,6 @@ const ApexChartWithMaterialUI = () => {
             <Box
               sx={{
                 minHeight: "100px",
-                // gap: "10px",
                 borderRadius: "5px",
                 borderWidth: "0.5px",
                 padding: "10px",
@@ -334,46 +334,104 @@ const ApexChartWithMaterialUI = () => {
               }}
             >
               {apiData?.data?.length > 0 ? (
-                apiData.data.map((item) => (
-                  <div key={item.status}>
+                <div>
+                  {/* Header Row */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      borderBottom: "1px solid #ccc",
+                      paddingBottom: "5px",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    <Typography
+                      variant="subtitle1"
+                      align="left"
+                      sx={{ fontSize: "12px", flex: 1, fontWeight: "bold" }}
+                    >
+                      Status
+                    </Typography>
                     <Box
                       display="flex"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      flex={1}
+                      justifyContent="flex-end"
+                      gap={6}
+                    >
+                      <Typography
+                        variant="subtitle1"
+                        sx={{
+                          fontSize: "12px",
+                          textAlign: "right",
+                          fontWeight: "bold",
+                          minWidth: "100px",
+                        }}
+                      >
+                        Total Bookings
+                      </Typography>
+                      <Typography
+                        variant="subtitle1"
+                        sx={{
+                          fontSize: "12px",
+                          textAlign: "right",
+                          fontWeight: "bold",
+                          minWidth: "100px",
+                        }}
+                      >
+                        Total Value
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  {/* Data Rows */}
+                  {apiData.data.map((item) => (
+                    <Box
+                      key={item.status}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        padding: "5px 0",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
                         align="left"
-                        sx={{
-                          fontWeight: 400,
-                          fontSize: "12px",
-                        }}
+                        sx={{ fontWeight: 400, fontSize: "12px", flex: 1 }}
                       >
                         {bookingEntryStatusObj[item.status]}
                       </Typography>
-                      <Typography
-                        variant="subtitle1"
-                        align="right"
-                        sx={{
-                          fontWeight: 400,
-                          fontSize: "12px",
-                        }}
+                      <Box
+                        display="flex"
+                        flex={1}
+                        justifyContent="flex-end"
+                        gap={6}
                       >
-                        {item.count}
-                      </Typography>
-                      <Typography
-                        variant="subtitle1"
-                        align="right"
-                        sx={{
-                          fontWeight: 400,
-                          fontSize: "12px",
-                        }}
-                      >
-                        {item.totalValue}
-                      </Typography>
+                        <Typography
+                          variant="subtitle1"
+                          sx={{
+                            fontWeight: 400,
+                            fontSize: "12px",
+                            textAlign: "right",
+                            minWidth: "100px",
+                          }}
+                        >
+                          {item.count}
+                        </Typography>
+                        <Typography
+                          variant="subtitle1"
+                          sx={{
+                            fontWeight: 400,
+                            fontSize: "12px",
+                            textAlign: "right",
+                            minWidth: "100px",
+                          }}
+                        >
+                          {item.totalValue}
+                        </Typography>
+                      </Box>
                     </Box>
-                  </div>
-                ))
+                  ))}
+                </div>
               ) : (
                 <Typography
                   variant="subtitle1"
@@ -384,6 +442,7 @@ const ApexChartWithMaterialUI = () => {
                 </Typography>
               )}
             </Box>
+
             {/* </Box> */}
 
             <Menu
