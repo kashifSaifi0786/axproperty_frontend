@@ -5,14 +5,21 @@ import BasicTable from "../../components/BasicTable";
 import { formatDate } from "../../utils/commonMethods";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { meetingStatus, statusObj } from "../../utils/menuItems";
+import { meetingStatus, statusObj, userTypes } from "../../utils/menuItems";
 import BookingsProgress from "../DashboardGraph/BookingsProgress";
 import MeetingsProgress from "../DashboardGraph/MeetingsProgress";
 import CommissionGraph from "../DashboardGraph/CommissionGraph";
 import { useGetDashboardDataQuery } from "../../store/services/dashboardData";
 import ServerTable from "../../components/ServerTable";
-import { useGetLeadsDataQuery } from "../../store/services/leads";
+import {
+  useGetLeadsDataQuery,
+  useGetTopDeveloperQuery,
+  useGetTopPerformanceQuery,
+} from "../../store/services/leads";
 import { useGetMeetingsDataQuery } from "../../store/services/meetings";
+import ApexChartWithMaterialUI from "../DashboardGraph/ConfirmBusinessChart";
+import ExperessionInterest from "../DashboardGraph/ExpressionInterest";
+import BasicSelect from "../../components/BasicSelect";
 
 const leadColumns = [
   {
@@ -33,6 +40,123 @@ const leadColumns = [
     field: "status",
     headerName: "Status",
     valueGetter: (params) => statusObj[params.row.status],
+    minWidth: 120,
+    flex: 1,
+  },
+];
+const agentColumns = [
+  {
+    field: "agentName",
+    headerName: "Name",
+    valueGetter: (params) => params?.row?.agentName || "N/A",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "agentRole",
+    headerName: "Role",
+    valueGetter: (params) => userTypes[params?.row?.agentRole] || "N/A",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "totalBookings",
+    headerName: "Total Bookings",
+    valueGetter: (params) => params?.row?.totalBookings || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "totalBookingValue",
+    headerName: "Sum of value of Property",
+    valueGetter: (params) => params?.row?.totalBookingValue?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "commission",
+    headerName: "Sum of Gross Revenue",
+    valueGetter: (params) => params?.row?.commission?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "clientLoyalty",
+    headerName: "Sum of Client Loyalty",
+    valueGetter: (params) => params?.row?.clientLoyalty?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "netCommission",
+    headerName: "Sum of Net Revenue",
+    valueGetter: (params) => params?.row?.netCommission?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "brokerReferral",
+    headerName: "Sum of Broker",
+    valueGetter: (params) => params?.row?.brokerReferral?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+];
+
+const developerColumns = [
+  {
+    field: "developerName",
+    headerName: "Developer Name",
+    valueGetter: (params) => params?.row?.developerName || "N/A",
+    minWidth: 120,
+    flex: 1,
+  },
+  // {
+  //   field: "agentRole",
+  //   headerName: "Role",
+  //   valueGetter: (params) => userTypes[params?.row?.agentRole] || "N/A",
+  //   minWidth: 120,
+  //   flex: 1,
+  // },
+  {
+    field: "totalBookings",
+    headerName: "Total Bookings",
+    valueGetter: (params) => params?.row?.totalBookings || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "totalBookingValue",
+    headerName: "Sum of value of Property",
+    valueGetter: (params) => params?.row?.totalBookingValue?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "totalCommission",
+    headerName: "Sum of Gross Revenue",
+    valueGetter: (params) => params?.row?.totalCommission?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "clientLoyalty",
+    headerName: "Sum of Client Loyalty",
+    valueGetter: (params) => params?.row?.clientLoyalty?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "netCommission",
+    headerName: "Sum of Net Revenue",
+    valueGetter: (params) => params?.row?.netCommission?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "brokerReferral",
+    headerName: "Sum of Broker",
+    valueGetter: (params) => params?.row?.brokerReferral?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },
@@ -79,6 +203,66 @@ const MeetingColumns = [
   },
 ];
 
+const booking = [
+  { value: "1", label: "January" },
+  { value: "2", label: "February" },
+  { value: "3", label: "March" },
+  { value: "4", label: "April" },
+  { value: "5", label: "May" },
+  { value: "6", label: "June" },
+  { value: "7", label: "July" },
+  { value: "8", label: "August" },
+  { value: "9", label: "September" },
+  { value: "10", label: "October" },
+  { value: "11", label: "November" },
+  { value: "12", label: "December" },
+];
+function getYears() {
+  const currentYear = new Date().getFullYear();
+  let years = [];
+
+  for (let i = 0; i < 11; i++) {
+    years.push(currentYear - i);
+  }
+
+  return years;
+}
+
+const reversedYears = getYears();
+
+const staticTopDevelopers = [
+  {
+    _id: "1",
+    agentName: "John Doe",
+    totalBookings: 1,
+    totalBookingValue: 1200000,
+    commission: 50000,
+    clientLoyalty: 90,
+    netCommission: 45000,
+    brokerReferral: 5000,
+  },
+  {
+    _id: "2",
+    agentName: "Jane Smith",
+    totalBookings: 1,
+    totalBookingValue: 800000,
+    commission: 30000,
+    clientLoyalty: 80,
+    netCommission: 27000,
+    brokerReferral: 3000,
+  },
+  {
+    _id: "3",
+    agentName: "Michael Johnson",
+    totalBookings: 1,
+    totalBookingValue: 1000000,
+    commission: 40000,
+    clientLoyalty: 85,
+    netCommission: 36000,
+    brokerReferral: 4000,
+  },
+];
+
 const Dashboard = () => {
   const { data } = useGetDashboardDataQuery();
   const [leadPaginationModel, setLeadPaginationModel] = useState({
@@ -108,6 +292,61 @@ const Dashboard = () => {
     type: "lead",
   });
 
+  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+  const [selectedMonthDeveloper, setSelectedMonthDeveloper] = useState(
+    new Date().getMonth() + 1
+  );
+  const [selectedYearDeveloper, setSelectedYearDeveloper] = useState(
+    new Date().getFullYear()
+  );
+
+  const handleMonthChange = (event) => {
+    setSelectedMonth(event.target.value);
+  };
+
+  const handleYearChange = (event) => {
+    setSelectedYear(event.target.value);
+  };
+
+  const handleMonthChanges = (event) => {
+    setSelectedMonthDeveloper(event.target.value);
+  };
+
+  const handleYearChanges = (event) => {
+    setSelectedYearDeveloper(event.target.value);
+  };
+
+  const { data: topPerformanceData } = useGetTopPerformanceQuery({
+    year: selectedYear,
+    month: selectedMonth,
+    count: 15,
+  });
+  const handleSubmit = () => {
+    // console.log("Top Performance Data updated:", topPerformanceData);
+  };
+
+  useEffect(() => {
+    if (topPerformanceData) {
+      handleSubmit();
+    }
+  }, [topPerformanceData]);
+
+  const { data: topDeveloperData } = useGetTopDeveloperQuery({
+    year: selectedYearDeveloper,
+    month: selectedMonthDeveloper,
+    count: 15,
+  });
+  const handleSubmits = () => {
+    // console.log("Top Performance Data updated:", topPerformanceData);
+  };
+
+  useEffect(() => {
+    if (topDeveloperData) {
+      handleSubmits();
+    }
+  }, [topDeveloperData]);
+
   useEffect(() => {
     const debounceTime = setTimeout(() => {
       setLeadSearch(leadSearchValue);
@@ -134,6 +373,7 @@ const Dashboard = () => {
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
+      {/* Dashboard Header */}
       <Grid
         item
         xs={12}
@@ -144,6 +384,8 @@ const Dashboard = () => {
       >
         Dashboard
       </Grid>
+
+      {/* Cards for Leads, Meetings, Bookings, Employees */}
       <Grid item xs={6} md={3}>
         <Link to="/leads">
           <Card title={"Leads"} count={data?.leads || 0} />
@@ -151,13 +393,11 @@ const Dashboard = () => {
       </Grid>
       <Grid item xs={6} md={3}>
         <Link to="/meetings">
-          {" "}
           <Card title={"Meetings"} count={data?.meetings || 0} />
         </Link>
       </Grid>
       <Grid item xs={6} md={3}>
         <Link to="/bookings">
-          {" "}
           <Card title={"Bookings"} count={data?.bookings || 0} />
         </Link>
       </Grid>
@@ -165,6 +405,119 @@ const Dashboard = () => {
         <Card title={"Employees"} count={data?.users || 0} />
       </Grid>
 
+      {/* Charts Section - Displayed in Flex Row */}
+      <Grid item xs={12} md={6}>
+        <ApexChartWithMaterialUI />
+      </Grid>
+
+      <Grid item xs={12} md={6}>
+        <ExperessionInterest />
+      </Grid>
+
+      <Grid item md={12}>
+        <BasicTable
+          title="Top Performers"
+          columns={agentColumns}
+          rows={topPerformanceData?.data || []}
+          getRowId={(row) => row._id}
+          exportHide
+          searchHide
+          checkboxSelection={false}
+          customButtons={
+            <>
+              <BasicSelect
+                name="selectedMonth"
+                value={selectedMonth}
+                handleChange={handleMonthChange}
+                label="Monthly"
+                size="small"
+                items={booking}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      overflowY: "auto",
+                    },
+                  },
+                }}
+              />
+              <BasicSelect
+                name="selectedYear"
+                value={selectedYear}
+                handleChange={handleYearChange}
+                label="Yearly"
+                size="small"
+                items={reversedYears.map((year) => ({
+                  value: year,
+                  label: year.toString(),
+                }))}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      overflowY: "auto",
+                    },
+                  },
+                }}
+              />
+            </>
+          }
+        />
+      </Grid>
+
+      <Grid item md={12}>
+        <BasicTable
+          title="Top Developers"
+          columns={developerColumns}
+          // rows={topDeveloperData?.data || []}
+          rows={staticTopDevelopers}
+          getRowId={(row) => row._id}
+          exportHide
+          searchHide
+          checkboxSelection={false}
+          customButtons={
+            <>
+              <BasicSelect
+                name="selectedMonthDeveloper"
+                value={selectedMonthDeveloper}
+                handleChange={handleMonthChanges}
+                label="Monthly"
+                size="small"
+                items={booking}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      overflowY: "auto",
+                    },
+                  },
+                }}
+              />
+              <BasicSelect
+                name="selectedYearDeveloper"
+                value={selectedYearDeveloper}
+                handleChange={handleYearChanges}
+                label="Yearly"
+                size="small"
+                items={reversedYears.map((year) => ({
+                  value: year,
+                  label: year.toString(),
+                }))}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      overflowY: "auto",
+                    },
+                  },
+                }}
+              />
+            </>
+          }
+        />
+      </Grid>
+
+      {/* Progress Sections */}
       <Grid item xs={12} md={6}>
         <Grid container rowSpacing={4} columnSpacing={2}>
           <Grid item xs={12} md={12}>
@@ -175,19 +528,14 @@ const Dashboard = () => {
           </Grid>
         </Grid>
       </Grid>
+
+      {/* Commission Graph */}
       <Grid item xs={12} md={6}>
         <CommissionGraph />
       </Grid>
 
+      {/* Leads Table */}
       <Grid item xs={12} md={6}>
-        {/* <BasicTable
-          title={"Leads"}
-          columns={leadColumns}
-          rows={leads}
-          exportHide={true}
-          checkboxSelection={false}
-          getRowId={(row) => row._id}
-        /> */}
         <ServerTable
           title={`Leads`}
           columns={leadColumns}
@@ -206,6 +554,8 @@ const Dashboard = () => {
           loading={isFetching}
         />
       </Grid>
+
+      {/* Meetings Table */}
       <Grid item xs={12} md={6}>
         <ServerTable
           title={`Meetings`}

@@ -15,7 +15,13 @@ import { latestAuthApi } from "./services/authService";
 import { attendaceApi } from "./services/attendance";
 import { leaveApi } from "./services/leaves";
 import { userApi } from "./services/user";
-import { leadsApi, meetingHistory, statusHistory } from "./services/leads";
+import {
+  leadsApi,
+  meetingHistory,
+  statusHistory,
+  topDeveloper,
+  topPerformance,
+} from "./services/leads";
 import { leadDetailsApi } from "./services/leadDetail";
 import { assignUsersAPi } from "./services/assigningUsers";
 import { meetingsApi } from "./services/meetings";
@@ -75,8 +81,10 @@ export const store = configureStore({
     [statusHistory.reducerPath]: statusHistory.reducer,
     [meetingHistory.reducerPath]: meetingHistory.reducer,
     [leadPoolApi.reducerPath]: leadPoolApi.reducer,
-    [incentiveList.reducerPath] : incentiveList.reducer,
+    [incentiveList.reducerPath]: incentiveList.reducer,
     [incentiveDetailsApi.reducerPath]: incentiveDetailsApi.reducer,
+    [topPerformance.reducerPath]: topPerformance.reducer,
+    [topDeveloper.reducerPath]: topDeveloper.reducer,
 
     auth: authReducer,
     users: userReducer,
@@ -125,5 +133,7 @@ export const store = configureStore({
       leadPoolApi.middleware,
       incentiveList.middleware,
       incentiveDetailsApi.middleware,
+      topPerformance.middleware,
+      topDeveloper.middleware
     ),
 });

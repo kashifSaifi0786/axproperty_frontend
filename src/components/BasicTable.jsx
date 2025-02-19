@@ -15,6 +15,7 @@ const BasicTable = ({
   sx,
   title,
   exportHide,
+  searchHide,
   customButtons,
   ...props
 }) => {
@@ -25,7 +26,7 @@ const BasicTable = ({
         bgcolor: "#FCFAFA",
         boxShadow: 2,
         borderRadius: 2,
-        height: 800
+        height: 800,
       }}
     >
       <DataGrid
@@ -51,7 +52,7 @@ const BasicTable = ({
             },
           },
         }}
-        pageSizeOptions={[pageSize || 5,10, 20]}
+        pageSizeOptions={[pageSize || 5, 10, 20]}
         slotProps={{
           baseButton: {
             sx: {},
@@ -60,6 +61,7 @@ const BasicTable = ({
             title,
             customButtons,
             exportHide,
+            searchHide,
           },
         }}
         slots={{
@@ -70,7 +72,7 @@ const BasicTable = ({
   );
 };
 
-const CustomToolbar = ({ title, customButtons, exportHide }) => {
+const CustomToolbar = ({ title, customButtons, exportHide, searchHide }) => {
   const { auth } = useSelector((state) => state.auth);
 
   return (
@@ -100,7 +102,9 @@ const CustomToolbar = ({ title, customButtons, exportHide }) => {
           <GridToolbarExport />
         )}
         {customButtons}
-        <GridToolbarQuickFilter variant="outlined" size="small" />
+        {!searchHide && (
+          <GridToolbarQuickFilter variant="outlined" size="small" />
+        )}
       </Box>
     </GridToolbarContainer>
   );
