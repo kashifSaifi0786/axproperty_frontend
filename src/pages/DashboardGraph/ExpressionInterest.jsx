@@ -56,10 +56,11 @@ const ExperessionInterest = () => {
   const currentYear = new Date().getFullYear();
   const [totalSum, setTotalSum] = useState(0);
 
-  const years = Array.from(
-    { length: 11 },
-    (_, index) => currentYear - 5 + index
-  );
+  // const years = Array.from(
+  //   { length: 11 },
+  //   (_, index) => currentYear - 5 + index
+  // );
+  const years = Array.from({ length: 11 }, (_, i) => currentYear - i);
 
   const MonthEnums = {
     JANUARY: "January",
