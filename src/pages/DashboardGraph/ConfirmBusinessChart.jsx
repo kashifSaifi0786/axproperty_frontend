@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import ReactApexChart from "react-apexcharts";
 import {
   Grid,
@@ -12,7 +12,11 @@ import {
 } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import { MoreVert } from "@mui/icons-material";
-import { confirmedBusiness } from "../../utils/menuItems";
+import Apis from "../../utils/apis";
+import { API_AXIOS } from "../../http/interceptor";
+import { toast } from "react-toastify";
+import { bookingEntryStatusObj } from "../../utils/menuItems";
+// import { confirmedBusiness } from "../../utils/menuItems";
 const categories = [
   "South Korea",
   "Canada",
@@ -22,70 +26,39 @@ const categories = [
 ];
 
 const ApexChartWithMaterialUI = () => {
-  const [state, setState] = React.useState({
-    series: [
-      {
-        data: [400, 430, 448, 470, 540], // Only 5 bars data
-      },
-    ],
-    options: {
-      chart: {
-        type: "bar",
-        height: 350,
-        toolbar: {
-          show: false,
-        },
-      },
-      plotOptions: {
-        bar: {
-          borderRadius: 4,
-          borderRadiusApplication: "end",
-          horizontal: true,
-          columnWidth: "40%",
-          barSpacing: 10,
-        },
-        dataLabels: {
-          position: "bottom",
-        },
-      },
-      colors: ["#FFD700", "#FFD700", "#FFD700", "#FFD700", "#FFD700"],
-      dataLabels: {
-        enabled: true,
-        style: {
-          colors: ["#000"],
-        },
-        position: "start",
-        formatter: function (val, opt) {
-          return categories[opt.dataPointIndex] + ": " + val; // Display category inside bars
-        },
-        offsetX: 1,
-      },
-      xaxis: {
-        categories: [
-          "South Korea",
-          "Canada",
-          "United Kingdom",
-          "Netherlands",
-          "Italy",
-        ],
-      },
-      yaxis: {
-        labels: {
-          show: false,
-        },
-      },
-    },
-  });
+  const [apiData, setApiData] = useState(null);
 
+  const monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+  const confirmedBusiness = [
+    { label: "Sum of Value of Property", value: "total" },
+    { label: "Sum of Gross Revenue", value: "commission" },
+    { label: "Sum of Client Loyalty", value: "clientLoyalty" },
+    { label: "Sum of Broker", value: "brokerReferral" },
+    { label: "Sum of Net Revenue", value: "netCommission" },
+  ];
   const [anchorEl, setAnchorEl] = useState(null);
   const currentDate = new Date();
-  const defaultMonth = currentDate.getMonth() + 1; // getMonth() returns 0 for January, so add 1
+  const defaultMonth = currentDate.getMonth() + 1;
   const defaultYear = currentDate.getFullYear();
-
   const [selectedMonth, setSelectedMonth] = useState(defaultMonth);
   const [selectedYear, setSelectedYear] = useState(defaultYear);
-
+  const [selectedValue, setSelectedValue] = useState("total");
   const currentYear = new Date().getFullYear();
+  const [totalSum, setTotalSum] = useState(0);
+
   const years = Array.from(
     { length: 11 },
     (_, index) => currentYear - 5 + index
@@ -115,8 +88,8 @@ const ApexChartWithMaterialUI = () => {
   };
 
   const handleMonthChange = (month) => {
-    setSelectedMonth(month);
     const monthIndex = Object.values(MonthEnum).indexOf(month) + 1;
+    setSelectedMonth(monthIndex);
     console.log(`Selected Month: ${monthIndex}`);
     handleMenuClose();
   };
@@ -127,8 +100,119 @@ const ApexChartWithMaterialUI = () => {
     handleMenuClose();
   };
 
+  const handleSelectChange = (event) => {
+    console.log("sendData selectedValue:", event.target.value);
+    setSelectedValue(event.target.value);
+  };
+
+  const handleSubmit = async () => {
+    let sendData = {
+      year: selectedYear,
+      month: selectedMonth,
+      value: selectedValue,
+    };
+    // setLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(
+        `${Apis.confirmedBusiness}`,
+        sendData
+      );
+      setApiData(data);
+      console.log("sendData data", data);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    // setsubmitLoading(false);
+
+    console.log("sendData", sendData);
+  };
+
+  useEffect(() => {
+    handleSubmit();
+  }, [selectedMonth, selectedYear, selectedValue]);
+
+  const totalValue = useMemo(() => {
+    return apiData?.data?.reduce((acc, cur) => acc + cur.totalValue, 0);
+  }, [apiData?.data]);
+
+  const [state, setState] = useState({
+    series: [],
+    options: {
+      chart: {
+        type: "bar",
+        height: 350,
+        toolbar: {
+          show: false,
+        },
+      },
+      plotOptions: {
+        bar: {
+          borderRadius: 4,
+          borderRadiusApplication: "end",
+          horizontal: true,
+          columnWidth: "40%",
+          barSpacing: 10,
+        },
+        dataLabels: {
+          position: "top",
+        },
+      },
+      colors: "#FFD700",
+      dataLabels: {
+        enabled: true,
+        style: {
+          colors: ["#000"],
+        },
+        position: "top",
+        formatter: function (val, opt) {
+          const categoryLabel =
+            opt.w.config.xaxis.categories[opt.dataPointIndex];
+
+          return `${categoryLabel}: ${val}`;
+        },
+        offsetX: 10,
+      },
+      xaxis: {
+        categories: [],
+      },
+      yaxis: {
+        labels: {
+          show: false,
+        },
+      },
+    },
+  });
+
+  useEffect(() => {
+    if (apiData?.data) {
+      const data = apiData.data.map((item) => item.totalValue);
+      const categories = apiData.data.map(
+        (item) => bookingEntryStatusObj[item.status]
+      );
+      const count = apiData.data.map((item) => item.count);
+
+      setState((prevState) => ({
+        ...prevState,
+        series: [
+          {
+            data: data,
+          },
+        ],
+        options: {
+          ...prevState.options,
+          xaxis: {
+            categories: categories,
+          },
+          count: {
+            count: count,
+          },
+        },
+      }));
+    }
+  }, [apiData]);
+
   return (
-    <Box style={{ padding: 0, width: "100%" }}>
+    <Box style={{ padding: 0, width: "100%" }} minHeight={"600px"}>
       <Grid
         container
         spacing={3}
@@ -144,6 +228,7 @@ const ApexChartWithMaterialUI = () => {
               width: "100%",
               borderRadius: "10px",
               position: "relative",
+              minHeight: "600px",
             }}
           >
             <IconButton
@@ -180,7 +265,8 @@ const ApexChartWithMaterialUI = () => {
                   name={"selectedValue"}
                   label={"Confirmed Business"}
                   size="small"
-                  // value={sdsf}
+                  handleChange={handleSelectChange}
+                  value={selectedValue}
                   items={confirmedBusiness}
                 />
               </Box>
@@ -191,11 +277,11 @@ const ApexChartWithMaterialUI = () => {
                   align="right"
                   gutterBottom
                   sx={{
-                    fontWeight: 700,
-                    fontSize: "11.25px",
+                    fontWeight: 600,
+                    fontSize: "14px",
                   }}
                 >
-                  <span style={{ color: "green" }}>TOTAL</span> 557, 235.31 AED
+                  <span style={{ color: "green" }}>TOTAL</span> {totalValue} AED
                 </Typography>
                 <Typography
                   variant="subtitle1"
@@ -203,26 +289,39 @@ const ApexChartWithMaterialUI = () => {
                   gutterBottom
                   sx={{
                     fontWeight: 400,
-                    fontSize: "10px",
+                    fontSize: "12px",
                     lineHeight: "11.72px",
                   }}
                 >
-                  {selectedMonth}, {selectedYear}
+                  {monthNames[selectedMonth - 1]}, {selectedYear}
                 </Typography>
               </Box>
             </Box>
 
-            <ReactApexChart
-              options={state.options}
-              series={state.series}
-              type="bar"
-              height={350}
-            />
+            {apiData?.data.length > 0 ? (
+              <ReactApexChart
+                options={state.options}
+                series={state.series}
+                type="bar"
+                height={350}
+              />
+            ) : (
+              <h1
+                style={{
+                  fontSize: "25px",
+                  textAlign: "center",
+                  marginTop: "70px",
+                  marginBottom: "250px",
+                }}
+              >
+                No Data Available
+              </h1>
+            )}
 
             <Box
               sx={{
-                height: "auto",
-                gap: "10px",
+                minHeight: "100px",
+                // gap: "10px",
                 borderRadius: "5px",
                 borderWidth: "0.5px",
                 padding: "10px",
@@ -233,7 +332,59 @@ const ApexChartWithMaterialUI = () => {
                 flexDirection: "column",
                 justifyContent: "space-between",
               }}
-            ></Box>
+            >
+              {apiData?.data?.length > 0 ? (
+                apiData.data.map((item) => (
+                  <div key={item.status}>
+                    <Box
+                      display="flex"
+                      justifyContent="space-between"
+                      alignItems="center"
+                    >
+                      <Typography
+                        variant="subtitle1"
+                        align="left"
+                        sx={{
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        {bookingEntryStatusObj[item.status]}
+                      </Typography>
+                      <Typography
+                        variant="subtitle1"
+                        align="right"
+                        sx={{
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        {item.count}
+                      </Typography>
+                      <Typography
+                        variant="subtitle1"
+                        align="right"
+                        sx={{
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        {item.totalValue}
+                      </Typography>
+                    </Box>
+                  </div>
+                ))
+              ) : (
+                <Typography
+                  variant="subtitle1"
+                  align="center"
+                  sx={{ fontWeight: 400, fontSize: "12px" }}
+                >
+                  No data available
+                </Typography>
+              )}
+            </Box>
+            {/* </Box> */}
 
             <Menu
               anchorEl={anchorEl}
