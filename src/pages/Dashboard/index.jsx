@@ -273,6 +273,7 @@ const Dashboard = () => {
     page: 0,
     pageSize: 20,
   });
+
   const [leadSearch, setLeadSearch] = useState("");
   const [leadSearchValue, setLeadSearchValue] = useState("");
   const [meetSearch, setMeetSearch] = useState("");
@@ -291,7 +292,8 @@ const Dashboard = () => {
     search: leadSearch,
     type: "lead",
   });
-
+  const [performanceCount, setPerformanceCount] = useState(5);
+  const [developerCount, setDeveloperCount] = useState(5);
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [selectedMonthDeveloper, setSelectedMonthDeveloper] = useState(
@@ -320,32 +322,14 @@ const Dashboard = () => {
   const { data: topPerformanceData } = useGetTopPerformanceQuery({
     year: selectedYear,
     month: selectedMonth,
-    count: 15,
+    count: performanceCount,
   });
-  const handleSubmit = () => {
-    // console.log("Top Performance Data updated:", topPerformanceData);
-  };
-
-  useEffect(() => {
-    if (topPerformanceData) {
-      handleSubmit();
-    }
-  }, [topPerformanceData]);
 
   const { data: topDeveloperData } = useGetTopDeveloperQuery({
     year: selectedYearDeveloper,
     month: selectedMonthDeveloper,
-    count: 15,
+    count: developerCount,
   });
-  const handleSubmits = () => {
-    // console.log("Top Performance Data updated:", topPerformanceData);
-  };
-
-  useEffect(() => {
-    if (topDeveloperData) {
-      handleSubmits();
-    }
-  }, [topDeveloperData]);
 
   useEffect(() => {
     const debounceTime = setTimeout(() => {
@@ -423,8 +407,32 @@ const Dashboard = () => {
           exportHide
           searchHide
           checkboxSelection={false}
+          footer={false}
+          // paginationModel={topPerformersModel}
+          // setPaginationModel={setTopPerformersModel}
           customButtons={
             <>
+              <BasicSelect
+                name="count"
+                value={performanceCount}
+                label="Count"
+                size="small"
+                items={[
+                  { label: "5 ", value: 5 },
+                  { label: "10", value: 10 },
+                  { label: "15", value: 15 },
+                ]}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      overflowY: "auto",
+                    },
+                  },
+                }}
+                handleChange={(e) => setPerformanceCount(e.target.value)}
+              />
+
               <BasicSelect
                 name="selectedMonth"
                 value={selectedMonth}
@@ -469,14 +477,35 @@ const Dashboard = () => {
         <BasicTable
           title="Top Developers"
           columns={developerColumns}
-          // rows={topDeveloperData?.data || []}
-          rows={staticTopDevelopers}
+          rows={topDeveloperData?.data || []}
+          // rows={staticTopDevelopers}
+          footer={false}
           getRowId={(row) => row._id}
           exportHide
           searchHide
           checkboxSelection={false}
           customButtons={
             <>
+              <BasicSelect
+                name="count"
+                value={developerCount}
+                label="Count"
+                size="small"
+                items={[
+                  { label: "5 ", value: 5 },
+                  { label: "10", value: 10 },
+                  { label: "15", value: 15 },
+                ]}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      overflowY: "auto",
+                    },
+                  },
+                }}
+                handleChange={(e) => setDeveloperCount(e.target.value)}
+              />
               <BasicSelect
                 name="selectedMonthDeveloper"
                 value={selectedMonthDeveloper}
