@@ -240,6 +240,7 @@ const Dashboard = () => {
   const [performanceEndDate, setPerformanceEndDate] = useState(null);
   const [developerStartDate, setDeveloperStartDate] = useState(null);
   const [developerEndDate, setDeveloperEndDate] = useState(null);
+  // const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
     const firstDayOfMonth = dayjs().startOf("month");
@@ -249,8 +250,14 @@ const Dashboard = () => {
     setPerformanceEndDate(lastDayOfMonth);
     setDeveloperStartDate(firstDayOfMonth);
     setDeveloperEndDate(lastDayOfMonth);
+    // setIsInitialized(true);
   }, []);
 
+  // let sentData = {
+  //   startDate: performanceStartDate,
+  //   endDate: performanceEndDate,
+  //   count: performanceCount,
+  // };
   const { data: topPerformanceData } = useGetTopPerformanceQuery({
     startDate: performanceStartDate,
     endDate: performanceEndDate,

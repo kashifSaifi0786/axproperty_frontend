@@ -111,11 +111,11 @@ export const topPerformance = createApi({
   tagTypes: ["Top Performance"],
   endpoints: (builder) => ({
     getTopPerformance: builder.query({
-      query: ({ year, month, count }) => ({
+      query: ({ startDate, endDate, count }) => ({
         url: `${Apis.topPerformance}`,
         params: {
-          year,
-          month,
+          startDate,
+          endDate,
           count,
         },
       }),
@@ -133,12 +133,12 @@ export const topDeveloper = createApi({
   tagTypes: ["Top Developer"],
   endpoints: (builder) => ({
     getTopDeveloper: builder.query({
-      query: ({ year, month, count }) => ({
+      query: ({ count, endDate, startDate }) => ({
         url: `${Apis.topDeveloper}`,
         params: {
-          year,
-          month,
           count,
+          startDate,
+          endDate,
         },
       }),
       providesTags: ["TopDeveloper"],
