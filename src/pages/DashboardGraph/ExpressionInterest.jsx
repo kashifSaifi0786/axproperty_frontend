@@ -152,7 +152,7 @@ const ExperessionInterest = () => {
           const categoryLabel =
             opt.w.config.xaxis.categories[opt.dataPointIndex];
 
-          return `${categoryLabel}: ${val}`;
+          return `${categoryLabel}: ${val.toFixed(2)}`;
         },
         offsetX: 1,
       },
@@ -169,7 +169,7 @@ const ExperessionInterest = () => {
 
   useEffect(() => {
     if (apiDatas?.data) {
-      const data = apiDatas.data.map((item) => item.totalValue);
+      const data = apiDatas.data.map((item) => item.totalValue.toFixed(2));
       const categories = apiDatas.data.map(
         (item) => bookingEntryStatusObj[item.status]
       );
@@ -394,7 +394,7 @@ const ExperessionInterest = () => {
                               fontSize: "12px",
                             }}
                           >
-                            {item.totalValue}
+                            {item.totalValue.toFixed(2)}
                           </Typography>
                         </Box>
                       </Box>
