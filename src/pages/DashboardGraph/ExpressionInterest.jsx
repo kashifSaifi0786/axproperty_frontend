@@ -40,6 +40,7 @@ const ExperessionInterest = () => {
   const [selectedValue, setSelectedValue] = useState("total");
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
+  const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
     const firstDayOfMonth = dayjs().startOf("month");
@@ -47,6 +48,7 @@ const ExperessionInterest = () => {
 
     setStartDate(firstDayOfMonth);
     setEndDate(lastDayOfMonth);
+    setIsInitialized(true);
   }, []);
 
   const MonthEnums = {
@@ -103,8 +105,10 @@ const ExperessionInterest = () => {
   };
 
   useEffect(() => {
-    handleSubmit();
-  }, [selectedMonth, startDate, endDate]);
+    if (isInitialized) {
+      handleSubmit();
+    }
+  }, [selectedValue, startDate, endDate, isInitialized]);
 
   const totalValue = useMemo(() => {
     return apiDatas?.data?.reduce((acc, cur) => acc + cur.totalValue, 0);

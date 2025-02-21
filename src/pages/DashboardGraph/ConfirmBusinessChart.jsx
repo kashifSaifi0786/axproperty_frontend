@@ -53,12 +53,15 @@ const ApexChartWithMaterialUI = () => {
   const currentYear = new Date().getFullYear();
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
+
+  const [isInitialized, setIsInitialized] = useState(false);
   useEffect(() => {
     const firstDayOfMonth = dayjs().startOf("month");
     const lastDayOfMonth = dayjs().endOf("month");
 
     setStartDate(firstDayOfMonth);
     setEndDate(lastDayOfMonth);
+    setIsInitialized(true);
   }, []);
 
   const MonthEnum = {
@@ -111,8 +114,10 @@ const ApexChartWithMaterialUI = () => {
   };
 
   useEffect(() => {
-    handleSubmit();
-  }, [selectedMonth, startDate, endDate]);
+    if (isInitialized) {
+      handleSubmit();
+    }
+  }, [selectedValue, startDate, endDate, isInitialized]);
 
   const totalValue = useMemo(() => {
     return apiData?.data?.reduce((acc, cur) => acc + cur.totalValue, 0);
