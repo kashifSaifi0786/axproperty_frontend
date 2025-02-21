@@ -173,12 +173,10 @@ const BookingsList = () => {
       flex: 1,
     },
     {
-      field: "createdAt",
-      headerName: "Registration Date",
+      field: "date",
+      headerName: "Booking Date",
       valueGetter: (params) =>
-        `${formatTime(params.row.createdAt)} ${formatDate(
-          params.row.createdAt
-        )}`,
+        `${formatTime(params.row.date)} ${formatDate(params.row.date)}`,
       minWidth: 170,
       flex: 1,
     },
