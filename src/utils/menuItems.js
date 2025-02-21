@@ -202,11 +202,13 @@ export const paymentMode = [
   { value: "cash", label: "Cash" },
   { value: "cheque", label: "Cheque" },
   { value: "bank_tranfer", label: "Bank Transfer" },
+  { value: "online_transfer", label: "Online Transfer" },
 ];
 export const paymentModeObj = {
   cash: "Cash",
   cheque: "Cheque",
   bank_tranfer: "Bank Transfer",
+  online_transfer: "Online Transfer",
 };
 
 export const paymentStatus = [
@@ -499,3 +501,11 @@ export const sourceObj = {
   bayut: "Bayut",
   dubizzle: "Dubizzle",
 };
+
+export const confirmedBusiness = [
+  { label: "Sum of Value of Property", value: "total" },
+  { label: "Sum of Gross Revenue", value: "commission" },
+  { label: "Sum of Client Loyalty", value: "clientLoyalty" },
+  { label: "Sum of Broker", value: "brokerReferral" },
+  { label: "Sum of Net Revenue", value: "netCommission" },
+];

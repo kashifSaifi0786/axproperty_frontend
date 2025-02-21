@@ -12,6 +12,7 @@ export default function BasicSelect({
   handleBlur,
   items,
   name,
+  MenuProps,
   ...props
 }) {
   return (
@@ -26,6 +27,7 @@ export default function BasicSelect({
           label={label}
           onChange={handleChange}
           onBlur={handleBlur}
+          MenuProps={MenuProps}
         >
           {items?.map((item) => (
             <MenuItem value={item.value} key={item.value}>

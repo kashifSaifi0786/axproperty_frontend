@@ -1,18 +1,26 @@
-import { Grid } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import Card from "../../components/Dashboard/Card";
 import BasicTable from "../../components/BasicTable";
 import { formatDate } from "../../utils/commonMethods";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { meetingStatus, statusObj } from "../../utils/menuItems";
+import { meetingStatus, statusObj, userTypes } from "../../utils/menuItems";
 import BookingsProgress from "../DashboardGraph/BookingsProgress";
 import MeetingsProgress from "../DashboardGraph/MeetingsProgress";
 import CommissionGraph from "../DashboardGraph/CommissionGraph";
 import { useGetDashboardDataQuery } from "../../store/services/dashboardData";
 import ServerTable from "../../components/ServerTable";
-import { useGetLeadsDataQuery } from "../../store/services/leads";
+import {
+  useGetLeadsDataQuery,
+  useGetTopDeveloperQuery,
+  useGetTopPerformanceQuery,
+} from "../../store/services/leads";
 import { useGetMeetingsDataQuery } from "../../store/services/meetings";
+import ApexChartWithMaterialUI from "../DashboardGraph/ConfirmBusinessChart";
+import ExperessionInterest from "../DashboardGraph/ExpressionInterest";
+import BasicSelect from "../../components/BasicSelect";
+import { DatePicker } from "@mui/x-date-pickers";
+import dayjs from "dayjs";
 
 const leadColumns = [
   {
@@ -33,6 +41,123 @@ const leadColumns = [
     field: "status",
     headerName: "Status",
     valueGetter: (params) => statusObj[params.row.status],
+    minWidth: 120,
+    flex: 1,
+  },
+];
+const agentColumns = [
+  {
+    field: "agentName",
+    headerName: "Name",
+    valueGetter: (params) => params?.row?.agentName || "N/A",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "agentRole",
+    headerName: "Role",
+    valueGetter: (params) => userTypes[params?.row?.agentRole] || "N/A",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "totalBookings",
+    headerName: "Total Bookings",
+    valueGetter: (params) => params?.row?.totalBookings || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "totalBookingValue",
+    headerName: "Sum of value of Property",
+    valueGetter: (params) => params?.row?.totalBookingValue?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "commission",
+    headerName: "Sum of Gross Revenue",
+    valueGetter: (params) => params?.row?.commission?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "clientLoyalty",
+    headerName: "Sum of Client Loyalty",
+    valueGetter: (params) => params?.row?.clientLoyalty?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "netCommission",
+    headerName: "Sum of Net Revenue",
+    valueGetter: (params) => params?.row?.netCommission?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "brokerReferral",
+    headerName: "Sum of Broker",
+    valueGetter: (params) => params?.row?.brokerReferral?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+];
+
+const developerColumns = [
+  {
+    field: "developerName",
+    headerName: "Developer Name",
+    valueGetter: (params) => params?.row?.developerName || "N/A",
+    minWidth: 120,
+    flex: 1,
+  },
+  // {
+  //   field: "agentRole",
+  //   headerName: "Role",
+  //   valueGetter: (params) => userTypes[params?.row?.agentRole] || "N/A",
+  //   minWidth: 120,
+  //   flex: 1,
+  // },
+  {
+    field: "totalBookings",
+    headerName: "Total Bookings",
+    valueGetter: (params) => params?.row?.totalBookings || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "totalBookingValue",
+    headerName: "Sum of value of Property",
+    valueGetter: (params) => params?.row?.totalBookingValue?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "totalCommission",
+    headerName: "Sum of Gross Revenue",
+    valueGetter: (params) => params?.row?.totalCommission?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "clientLoyalty",
+    headerName: "Sum of Client Loyalty",
+    valueGetter: (params) => params?.row?.clientLoyalty?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "netCommission",
+    headerName: "Sum of Net Revenue",
+    valueGetter: (params) => params?.row?.netCommission?.toFixed(2) || "0",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "brokerReferral",
+    headerName: "Sum of Broker",
+    valueGetter: (params) => params?.row?.brokerReferral?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },
@@ -89,6 +214,7 @@ const Dashboard = () => {
     page: 0,
     pageSize: 20,
   });
+
   const [leadSearch, setLeadSearch] = useState("");
   const [leadSearchValue, setLeadSearchValue] = useState("");
   const [meetSearch, setMeetSearch] = useState("");
@@ -107,11 +233,46 @@ const Dashboard = () => {
     search: leadSearch,
     type: "lead",
   });
+  const [performanceCount, setPerformanceCount] = useState(5);
+  const [developerCount, setDeveloperCount] = useState(5);
+
+  const [performanceStartDate, setPerformanceStartDate] = useState(null);
+  const [performanceEndDate, setPerformanceEndDate] = useState(null);
+  const [developerStartDate, setDeveloperStartDate] = useState(null);
+  const [developerEndDate, setDeveloperEndDate] = useState(null);
+  // const [isInitialized, setIsInitialized] = useState(false);
+
+  useEffect(() => {
+    const firstDayOfMonth = dayjs().startOf("month");
+    const lastDayOfMonth = dayjs().endOf("month");
+
+    setPerformanceStartDate(firstDayOfMonth);
+    setPerformanceEndDate(lastDayOfMonth);
+    setDeveloperStartDate(firstDayOfMonth);
+    setDeveloperEndDate(lastDayOfMonth);
+    // setIsInitialized(true);
+  }, []);
+
+  // let sentData = {
+  //   startDate: performanceStartDate,
+  //   endDate: performanceEndDate,
+  //   count: performanceCount,
+  // };
+  const { data: topPerformanceData } = useGetTopPerformanceQuery({
+    startDate: performanceStartDate,
+    endDate: performanceEndDate,
+    count: performanceCount,
+  });
+
+  const { data: topDeveloperData } = useGetTopDeveloperQuery({
+    startDate: developerStartDate,
+    endDate: developerEndDate,
+    count: developerCount,
+  });
 
   useEffect(() => {
     const debounceTime = setTimeout(() => {
       setLeadSearch(leadSearchValue);
-      // setSearchParams({ page: 0 });
     }, 500);
 
     return () => {
@@ -121,7 +282,6 @@ const Dashboard = () => {
   useEffect(() => {
     const debounceTime = setTimeout(() => {
       setMeetSearch(meetSearchValue);
-      // setSearchParams({ page: 0 });
     }, 500);
 
     return () => {
@@ -134,6 +294,7 @@ const Dashboard = () => {
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
+      {/* Dashboard Header */}
       <Grid
         item
         xs={12}
@@ -144,6 +305,8 @@ const Dashboard = () => {
       >
         Dashboard
       </Grid>
+
+      {/* Cards for Leads, Meetings, Bookings, Employees */}
       <Grid item xs={6} md={3}>
         <Link to="/leads">
           <Card title={"Leads"} count={data?.leads || 0} />
@@ -151,13 +314,11 @@ const Dashboard = () => {
       </Grid>
       <Grid item xs={6} md={3}>
         <Link to="/meetings">
-          {" "}
           <Card title={"Meetings"} count={data?.meetings || 0} />
         </Link>
       </Grid>
       <Grid item xs={6} md={3}>
         <Link to="/bookings">
-          {" "}
           <Card title={"Bookings"} count={data?.bookings || 0} />
         </Link>
       </Grid>
@@ -165,6 +326,213 @@ const Dashboard = () => {
         <Card title={"Employees"} count={data?.users || 0} />
       </Grid>
 
+      {/* Charts Section - Displayed in Flex Row */}
+      <Grid item xs={12} md={6}>
+        <ApexChartWithMaterialUI />
+      </Grid>
+
+      <Grid item xs={12} md={6}>
+        <ExperessionInterest />
+      </Grid>
+
+      <Grid item xs={12} md={12}>
+        <BasicTable
+          title="Top Performers"
+          columns={agentColumns}
+          rows={topPerformanceData?.data || []}
+          getRowId={(row) => row._id}
+          exportHide
+          searchHide
+          checkboxSelection={false}
+          footer={false}
+          customButtons={
+            <>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  width: "100%",
+                }}
+                gap={1}
+              >
+                <BasicSelect
+                  name="count"
+                  value={performanceCount}
+                  label="Count"
+                  size="small"
+                  items={[
+                    { label: "5 ", value: 5 },
+                    { label: "10", value: 10 },
+                    { label: "15", value: 15 },
+                  ]}
+                  MenuProps={{
+                    PaperProps: {
+                      style: {
+                        maxHeight: 200,
+                        overflowY: "auto",
+                        // marginTop: "20px",
+                      },
+                    },
+                  }}
+                  handleChange={(e) => setPerformanceCount(e.target.value)}
+                />
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="Start Date"
+                    value={performanceStartDate}
+                    onChange={(newValue) => setPerformanceStartDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="End Date"
+                    value={performanceEndDate}
+                    onChange={(newValue) => setPerformanceEndDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="end"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+              </Box>
+            </>
+          }
+        />
+      </Grid>
+
+      <Grid item xs={12} md={12}>
+        <BasicTable
+          title="Top Developers"
+          columns={developerColumns}
+          rows={topDeveloperData?.data || []}
+          // rows={staticTopDevelopers}
+          footer={false}
+          getRowId={(row) => row._id}
+          exportHide
+          searchHide
+          checkboxSelection={false}
+          customButtons={
+            <>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  width: "100%",
+                }}
+                gap={1}
+              >
+                <BasicSelect
+                  name="count"
+                  value={developerCount}
+                  label="Count"
+                  size="small"
+                  items={[
+                    { label: "5 ", value: 5 },
+                    { label: "10", value: 10 },
+                    { label: "15", value: 15 },
+                  ]}
+                  MenuProps={{
+                    PaperProps: {
+                      style: {
+                        maxHeight: 200,
+                        overflowY: "auto",
+                        // marginTop: "20px",
+                      },
+                    },
+                  }}
+                  handleChange={(e) => setDeveloperCount(e.target.value)}
+                />
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="Start Date"
+                    value={developerStartDate}
+                    onChange={(newValue) => setDeveloperStartDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="End Date"
+                    value={developerEndDate}
+                    onChange={(newValue) => setDeveloperEndDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="end"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+              </Box>
+            </>
+          }
+        />
+      </Grid>
+
+      {/* Progress Sections */}
       <Grid item xs={12} md={6}>
         <Grid container rowSpacing={4} columnSpacing={2}>
           <Grid item xs={12} md={12}>
@@ -175,19 +543,14 @@ const Dashboard = () => {
           </Grid>
         </Grid>
       </Grid>
+
+      {/* Commission Graph */}
       <Grid item xs={12} md={6}>
         <CommissionGraph />
       </Grid>
 
+      {/* Leads Table */}
       <Grid item xs={12} md={6}>
-        {/* <BasicTable
-          title={"Leads"}
-          columns={leadColumns}
-          rows={leads}
-          exportHide={true}
-          checkboxSelection={false}
-          getRowId={(row) => row._id}
-        /> */}
         <ServerTable
           title={`Leads`}
           columns={leadColumns}
@@ -206,6 +569,8 @@ const Dashboard = () => {
           loading={isFetching}
         />
       </Grid>
+
+      {/* Meetings Table */}
       <Grid item xs={12} md={6}>
         <ServerTable
           title={`Meetings`}
