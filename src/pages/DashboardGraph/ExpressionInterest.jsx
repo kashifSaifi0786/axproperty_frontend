@@ -1,16 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import ReactApexChart from "react-apexcharts";
-import {
-  Container,
-  Grid,
-  Typography,
-  Paper,
-  Box,
-  IconButton,
-  Menu,
-  MenuItem,
-  Divider,
-} from "@mui/material";
+import { Grid, Typography, Paper, Box, IconButton, Menu } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import Apis from "../../utils/apis";
 import { API_AXIOS } from "../../http/interceptor";
@@ -20,13 +10,8 @@ import {
   confirmedBusiness,
 } from "../../utils/menuItems";
 import { MoreVert } from "@mui/icons-material";
-const categories = [
-  "South Korea",
-  "Canada",
-  "United Kingdom",
-  "Netherlands",
-  "Italy",
-];
+import { DatePicker } from "@mui/x-date-pickers";
+import dayjs from "dayjs";
 
 const ExperessionInterest = () => {
   const [apiDatas, setApiDatas] = useState(null);
@@ -53,14 +38,16 @@ const ExperessionInterest = () => {
   const [selectedMonth, setSelectedMonth] = useState(defaultMonth);
   const [selectedYear, setSelectedYear] = useState(defaultYear);
   const [selectedValue, setSelectedValue] = useState("total");
-  const currentYear = new Date().getFullYear();
-  const [totalSum, setTotalSum] = useState(0);
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
 
-  // const years = Array.from(
-  //   { length: 11 },
-  //   (_, index) => currentYear - 5 + index
-  // );
-  const years = Array.from({ length: 11 }, (_, i) => currentYear - i);
+  useEffect(() => {
+    const firstDayOfMonth = dayjs().startOf("month");
+    const lastDayOfMonth = dayjs().endOf("month");
+
+    setStartDate(firstDayOfMonth);
+    setEndDate(lastDayOfMonth);
+  }, []);
 
   const MonthEnums = {
     JANUARY: "January",
@@ -83,17 +70,15 @@ const ExperessionInterest = () => {
   const handleMenuClose = () => {
     setAnchorEll(null);
   };
+  //   const monthIndex = Object.values(MonthEnums).indexOf(month) + 1;
+  //   setSelectedMonth(monthIndex);
+  //   handleMenuClose();
+  // };
 
-  const handleMonthChange = (month) => {
-    const monthIndex = Object.values(MonthEnums).indexOf(month) + 1;
-    setSelectedMonth(monthIndex);
-    handleMenuClose();
-  };
-
-  const handleYearChange = (year) => {
-    setSelectedYear(year);
-    handleMenuClose();
-  };
+  // const handleYearChange = (year) => {
+  //   setSelectedYear(year);
+  //   handleMenuClose();
+  // };
 
   const handleSelectChange = (event) => {
     setSelectedValue(event.target.value);
@@ -101,8 +86,8 @@ const ExperessionInterest = () => {
 
   const handleSubmit = async () => {
     let sendData = {
-      year: selectedYear,
-      month: selectedMonth,
+      startDate: startDate,
+      endDate: endDate,
       value: selectedValue,
     };
     // setLoading(true);
@@ -115,14 +100,11 @@ const ExperessionInterest = () => {
     } catch (err) {
       toast.error(err?.response?.data || err);
     }
-    // setsubmitLoading(false);
-
-    console.log("sendData", sendData);
   };
 
   useEffect(() => {
     handleSubmit();
-  }, [selectedMonth, selectedYear, selectedValue]);
+  }, [selectedMonth, startDate, endDate]);
 
   const totalValue = useMemo(() => {
     return apiDatas?.data?.reduce((acc, cur) => acc + cur.totalValue, 0);
@@ -451,7 +433,7 @@ const ExperessionInterest = () => {
                 horizontal: "right",
               }}
             >
-              <Box
+              {/* <Box
                 sx={{
                   display: "flex",
                   flexDirection: "row",
@@ -503,6 +485,67 @@ const ExperessionInterest = () => {
                     </MenuItem>
                   ))}
                 </Box>
+              </Box> */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  width: "300px",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 1,
+                }}
+                margin="4px"
+              >
+                <Grid item>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    Start Date
+                  </Typography>
+                  <DatePicker
+                    value={startDate}
+                    onChange={(newValue) => setStartDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+
+                <Grid item>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    End Date
+                  </Typography>
+                  <DatePicker
+                    value={endDate}
+                    onChange={(newValue) => setEndDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
               </Box>
             </Menu>
           </Paper>

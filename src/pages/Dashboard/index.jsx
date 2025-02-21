@@ -1,10 +1,9 @@
-import { Grid } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import Card from "../../components/Dashboard/Card";
 import BasicTable from "../../components/BasicTable";
 import { formatDate } from "../../utils/commonMethods";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
 import { meetingStatus, statusObj, userTypes } from "../../utils/menuItems";
 import BookingsProgress from "../DashboardGraph/BookingsProgress";
 import MeetingsProgress from "../DashboardGraph/MeetingsProgress";
@@ -20,6 +19,8 @@ import { useGetMeetingsDataQuery } from "../../store/services/meetings";
 import ApexChartWithMaterialUI from "../DashboardGraph/ConfirmBusinessChart";
 import ExperessionInterest from "../DashboardGraph/ExpressionInterest";
 import BasicSelect from "../../components/BasicSelect";
+import { DatePicker } from "@mui/x-date-pickers";
+import dayjs from "dayjs";
 
 const leadColumns = [
   {
@@ -203,66 +204,6 @@ const MeetingColumns = [
   },
 ];
 
-const booking = [
-  { value: "1", label: "January" },
-  { value: "2", label: "February" },
-  { value: "3", label: "March" },
-  { value: "4", label: "April" },
-  { value: "5", label: "May" },
-  { value: "6", label: "June" },
-  { value: "7", label: "July" },
-  { value: "8", label: "August" },
-  { value: "9", label: "September" },
-  { value: "10", label: "October" },
-  { value: "11", label: "November" },
-  { value: "12", label: "December" },
-];
-function getYears() {
-  const currentYear = new Date().getFullYear();
-  let years = [];
-
-  for (let i = 0; i < 11; i++) {
-    years.push(currentYear - i);
-  }
-
-  return years;
-}
-
-const reversedYears = getYears();
-
-const staticTopDevelopers = [
-  {
-    _id: "1",
-    agentName: "John Doe",
-    totalBookings: 1,
-    totalBookingValue: 1200000,
-    commission: 50000,
-    clientLoyalty: 90,
-    netCommission: 45000,
-    brokerReferral: 5000,
-  },
-  {
-    _id: "2",
-    agentName: "Jane Smith",
-    totalBookings: 1,
-    totalBookingValue: 800000,
-    commission: 30000,
-    clientLoyalty: 80,
-    netCommission: 27000,
-    brokerReferral: 3000,
-  },
-  {
-    _id: "3",
-    agentName: "Michael Johnson",
-    totalBookings: 1,
-    totalBookingValue: 1000000,
-    commission: 40000,
-    clientLoyalty: 85,
-    netCommission: 36000,
-    brokerReferral: 4000,
-  },
-];
-
 const Dashboard = () => {
   const { data } = useGetDashboardDataQuery();
   const [leadPaginationModel, setLeadPaginationModel] = useState({
@@ -294,47 +235,37 @@ const Dashboard = () => {
   });
   const [performanceCount, setPerformanceCount] = useState(5);
   const [developerCount, setDeveloperCount] = useState(5);
-  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
-  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
-  const [selectedMonthDeveloper, setSelectedMonthDeveloper] = useState(
-    new Date().getMonth() + 1
-  );
-  const [selectedYearDeveloper, setSelectedYearDeveloper] = useState(
-    new Date().getFullYear()
-  );
 
-  const handleMonthChange = (event) => {
-    setSelectedMonth(event.target.value);
-  };
+  const [performanceStartDate, setPerformanceStartDate] = useState(null);
+  const [performanceEndDate, setPerformanceEndDate] = useState(null);
+  const [developerStartDate, setDeveloperStartDate] = useState(null);
+  const [developerEndDate, setDeveloperEndDate] = useState(null);
 
-  const handleYearChange = (event) => {
-    setSelectedYear(event.target.value);
-  };
+  useEffect(() => {
+    const firstDayOfMonth = dayjs().startOf("month");
+    const lastDayOfMonth = dayjs().endOf("month");
 
-  const handleMonthChanges = (event) => {
-    setSelectedMonthDeveloper(event.target.value);
-  };
-
-  const handleYearChanges = (event) => {
-    setSelectedYearDeveloper(event.target.value);
-  };
+    setPerformanceStartDate(firstDayOfMonth);
+    setPerformanceEndDate(lastDayOfMonth);
+    setDeveloperStartDate(firstDayOfMonth);
+    setDeveloperEndDate(lastDayOfMonth);
+  }, []);
 
   const { data: topPerformanceData } = useGetTopPerformanceQuery({
-    year: selectedYear,
-    month: selectedMonth,
+    startDate: performanceStartDate,
+    endDate: performanceEndDate,
     count: performanceCount,
   });
 
   const { data: topDeveloperData } = useGetTopDeveloperQuery({
-    year: selectedYearDeveloper,
-    month: selectedMonthDeveloper,
+    startDate: developerStartDate,
+    endDate: developerEndDate,
     count: developerCount,
   });
 
   useEffect(() => {
     const debounceTime = setTimeout(() => {
       setLeadSearch(leadSearchValue);
-      // setSearchParams({ page: 0 });
     }, 500);
 
     return () => {
@@ -344,7 +275,6 @@ const Dashboard = () => {
   useEffect(() => {
     const debounceTime = setTimeout(() => {
       setMeetSearch(meetSearchValue);
-      // setSearchParams({ page: 0 });
     }, 500);
 
     return () => {
@@ -398,7 +328,7 @@ const Dashboard = () => {
         <ExperessionInterest />
       </Grid>
 
-      <Grid item md={12}>
+      <Grid item xs={12} md={12}>
         <BasicTable
           title="Top Performers"
           columns={agentColumns}
@@ -408,72 +338,95 @@ const Dashboard = () => {
           searchHide
           checkboxSelection={false}
           footer={false}
-          // paginationModel={topPerformersModel}
-          // setPaginationModel={setTopPerformersModel}
           customButtons={
             <>
-              <BasicSelect
-                name="count"
-                value={performanceCount}
-                label="Count"
-                size="small"
-                items={[
-                  { label: "5 ", value: 5 },
-                  { label: "10", value: 10 },
-                  { label: "15", value: 15 },
-                ]}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 200,
-                      overflowY: "auto",
-                    },
-                  },
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  width: "100%",
                 }}
-                handleChange={(e) => setPerformanceCount(e.target.value)}
-              />
+                gap={1}
+              >
+                <BasicSelect
+                  name="count"
+                  value={performanceCount}
+                  label="Count"
+                  size="small"
+                  items={[
+                    { label: "5 ", value: 5 },
+                    { label: "10", value: 10 },
+                    { label: "15", value: 15 },
+                  ]}
+                  MenuProps={{
+                    PaperProps: {
+                      style: {
+                        maxHeight: 200,
+                        overflowY: "auto",
+                        // marginTop: "20px",
+                      },
+                    },
+                  }}
+                  handleChange={(e) => setPerformanceCount(e.target.value)}
+                />
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="Start Date"
+                    value={performanceStartDate}
+                    onChange={(newValue) => setPerformanceStartDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
 
-              <BasicSelect
-                name="selectedMonth"
-                value={selectedMonth}
-                handleChange={handleMonthChange}
-                label="Monthly"
-                size="small"
-                items={booking}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 200,
-                      overflowY: "auto",
-                    },
-                  },
-                }}
-              />
-              <BasicSelect
-                name="selectedYear"
-                value={selectedYear}
-                handleChange={handleYearChange}
-                label="Yearly"
-                size="small"
-                items={reversedYears.map((year) => ({
-                  value: year,
-                  label: year.toString(),
-                }))}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 200,
-                      overflowY: "auto",
-                    },
-                  },
-                }}
-              />
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="End Date"
+                    value={performanceEndDate}
+                    onChange={(newValue) => setPerformanceEndDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="end"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+              </Box>
             </>
           }
         />
       </Grid>
 
-      <Grid item md={12}>
+      <Grid item xs={12} md={12}>
         <BasicTable
           title="Top Developers"
           columns={developerColumns}
@@ -486,61 +439,87 @@ const Dashboard = () => {
           checkboxSelection={false}
           customButtons={
             <>
-              <BasicSelect
-                name="count"
-                value={developerCount}
-                label="Count"
-                size="small"
-                items={[
-                  { label: "5 ", value: 5 },
-                  { label: "10", value: 10 },
-                  { label: "15", value: 15 },
-                ]}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 200,
-                      overflowY: "auto",
-                    },
-                  },
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  width: "100%",
                 }}
-                handleChange={(e) => setDeveloperCount(e.target.value)}
-              />
-              <BasicSelect
-                name="selectedMonthDeveloper"
-                value={selectedMonthDeveloper}
-                handleChange={handleMonthChanges}
-                label="Monthly"
-                size="small"
-                items={booking}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 200,
-                      overflowY: "auto",
+                gap={1}
+              >
+                <BasicSelect
+                  name="count"
+                  value={developerCount}
+                  label="Count"
+                  size="small"
+                  items={[
+                    { label: "5 ", value: 5 },
+                    { label: "10", value: 10 },
+                    { label: "15", value: 15 },
+                  ]}
+                  MenuProps={{
+                    PaperProps: {
+                      style: {
+                        maxHeight: 200,
+                        overflowY: "auto",
+                        // marginTop: "20px",
+                      },
                     },
-                  },
-                }}
-              />
-              <BasicSelect
-                name="selectedYearDeveloper"
-                value={selectedYearDeveloper}
-                handleChange={handleYearChanges}
-                label="Yearly"
-                size="small"
-                items={reversedYears.map((year) => ({
-                  value: year,
-                  label: year.toString(),
-                }))}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 200,
-                      overflowY: "auto",
-                    },
-                  },
-                }}
-              />
+                  }}
+                  handleChange={(e) => setDeveloperCount(e.target.value)}
+                />
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="Start Date"
+                    value={developerStartDate}
+                    onChange={(newValue) => setDeveloperStartDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="End Date"
+                    value={developerEndDate}
+                    onChange={(newValue) => setDeveloperEndDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="end"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+              </Box>
             </>
           }
         />

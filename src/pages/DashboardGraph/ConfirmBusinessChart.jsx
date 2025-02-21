@@ -16,14 +16,8 @@ import Apis from "../../utils/apis";
 import { API_AXIOS } from "../../http/interceptor";
 import { toast } from "react-toastify";
 import { bookingEntryStatusObj } from "../../utils/menuItems";
-// import { confirmedBusiness } from "../../utils/menuItems";
-const categories = [
-  "South Korea",
-  "Canada",
-  "United Kingdom",
-  "Netherlands",
-  "Italy",
-];
+import { DatePicker } from "@mui/x-date-pickers";
+import dayjs from "dayjs";
 
 const ApexChartWithMaterialUI = () => {
   const [apiData, setApiData] = useState(null);
@@ -57,13 +51,15 @@ const ApexChartWithMaterialUI = () => {
   const [selectedYear, setSelectedYear] = useState(defaultYear);
   const [selectedValue, setSelectedValue] = useState("total");
   const currentYear = new Date().getFullYear();
-  const [totalSum, setTotalSum] = useState(0);
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
+  useEffect(() => {
+    const firstDayOfMonth = dayjs().startOf("month");
+    const lastDayOfMonth = dayjs().endOf("month");
 
-  // const years = Array.from(
-  //   { length: 11 },
-  //   (_, index) => currentYear - 5 + index
-  // );
-  const years = Array.from({ length: 11 }, (_, i) => currentYear - i);
+    setStartDate(firstDayOfMonth);
+    setEndDate(lastDayOfMonth);
+  }, []);
 
   const MonthEnum = {
     JANUARY: "January",
@@ -88,28 +84,14 @@ const ApexChartWithMaterialUI = () => {
     setAnchorEl(null);
   };
 
-  const handleMonthChange = (month) => {
-    const monthIndex = Object.values(MonthEnum).indexOf(month) + 1;
-    setSelectedMonth(monthIndex);
-    console.log(`Selected Month: ${monthIndex}`);
-    handleMenuClose();
-  };
-
-  const handleYearChange = (year) => {
-    setSelectedYear(year);
-    console.log(`Selected Year: ${year}`);
-    handleMenuClose();
-  };
-
   const handleSelectChange = (event) => {
-    console.log("sendData selectedValue:", event.target.value);
     setSelectedValue(event.target.value);
   };
 
   const handleSubmit = async () => {
     let sendData = {
-      year: selectedYear,
-      month: selectedMonth,
+      startDate: startDate,
+      endDate: endDate,
       value: selectedValue,
     };
     // setLoading(true);
@@ -130,7 +112,7 @@ const ApexChartWithMaterialUI = () => {
 
   useEffect(() => {
     handleSubmit();
-  }, [selectedMonth, selectedYear, selectedValue]);
+  }, [selectedMonth, startDate, endDate]);
 
   const totalValue = useMemo(() => {
     return apiData?.data?.reduce((acc, cur) => acc + cur.totalValue, 0);
@@ -451,10 +433,10 @@ const ApexChartWithMaterialUI = () => {
               open={Boolean(anchorEl)}
               onClose={handleMenuClose}
             >
-              <Box
+              {/* <Box
                 sx={{ display: "flex", flexDirection: "row", width: "400px" }}
-              >
-                <Box
+              > */}
+              {/* <Box
                   sx={{
                     width: "50%",
                     maxHeight: "200px",
@@ -498,7 +480,67 @@ const ApexChartWithMaterialUI = () => {
                       {year}
                     </MenuItem>
                   ))}
-                </Box>
+                </Box> */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  width: "300px",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 1,
+                }}
+                margin="4px"
+              >
+                <Grid item>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    Start Date
+                  </Typography>
+                  <DatePicker
+                    value={startDate}
+                    onChange={(newValue) => setStartDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+
+                <Grid item>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    End Date
+                  </Typography>
+                  <DatePicker
+                    value={endDate}
+                    onChange={(newValue) => setEndDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
               </Box>
             </Menu>
           </Paper>
