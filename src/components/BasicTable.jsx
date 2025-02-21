@@ -17,6 +17,7 @@ const BasicTable = ({
   exportHide,
   searchHide,
   customButtons,
+  footer = true,
   ...props
 }) => {
   return (
@@ -52,7 +53,8 @@ const BasicTable = ({
             },
           },
         }}
-        pageSizeOptions={[pageSize || 5, 10, 20]}
+        // pageSizeOptions={[pageSize || 5, 10, 20]}
+        pageSizeOptions={footer ? [pageSize || 5, 10, 20] : 0}
         slotProps={{
           baseButton: {
             sx: {},
