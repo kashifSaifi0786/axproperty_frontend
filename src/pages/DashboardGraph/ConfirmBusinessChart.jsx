@@ -157,7 +157,7 @@ const ApexChartWithMaterialUI = () => {
           const categoryLabel =
             opt.w.config.xaxis.categories[opt.dataPointIndex];
 
-          return `${categoryLabel}: ${val}`;
+          return `${categoryLabel}: ${val.toFixed(2)}`;
         },
         offsetX: 10,
       },
@@ -174,7 +174,7 @@ const ApexChartWithMaterialUI = () => {
 
   useEffect(() => {
     if (apiData?.data) {
-      const data = apiData.data.map((item) => item.totalValue);
+      const data = apiData.data.map((item) => item.totalValue.toFixed(2));
       const categories = apiData.data.map(
         (item) => bookingEntryStatusObj[item.status]
       );
@@ -414,7 +414,7 @@ const ApexChartWithMaterialUI = () => {
                             minWidth: "100px",
                           }}
                         >
-                          {item.totalValue}
+                          {item.totalValue.toFixed(2)}
                         </Typography>
                       </Box>
                     </Box>
