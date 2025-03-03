@@ -150,28 +150,94 @@ const BookingsList = () => {
     setOpenUploadFile(false);
   };
 
+  // const columns = [
+  //   {
+  //     field: "projectName",
+  //     headerName: "Project Name",
+  //     renderCell: (params) => (
+  //       <Link to={`/bookings/${params.row._id}`}>{params.row.projectName}</Link>
+  //     ),
+  //     minWidth: 100,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "unit",
+  //     headerName: "Unit Number",
+  //     minWidth: 100,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "areaSQFT",
+  //     headerName: "Area SQFT",
+  //     minWidth: 100,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "createdAt",
+  //     headerName: "Registration Date",
+  //     valueGetter: (params) =>
+  //       `${formatTime(params.row.createdAt)} ${formatDate(
+  //         params.row.createdAt
+  //       )}`,
+  //     minWidth: 170,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "token",
+  //     headerName: "Token",
+  //     valueGetter: (params) => (params.row.token ? "Paid" : "UnPaid"),
+  //     minWidth: 100,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "paymentMode",
+  //     headerName: "Mode of Payment",
+  //     valueGetter: (params) => paymentModeObj[params.row.paymentMode],
+  //     minWidth: 100,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "bookingAmount",
+  //     headerName: "Booking Amount",
+  //     minWidth: 100,
+  //     flex: 1,
+  //   },
+
+  //   {
+  //     field: "commission",
+  //     headerName: "Total Commission",
+  //     minWidth: 100,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "status",
+  //     headerName: "Status",
+  //     minWidth: 100,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "action",
+  //     headerName: "Action",
+  //     renderCell: (params) => (
+  //       <More {...params} handleOpenFile={handleOpenFile} />
+  //     ),
+  //     sortable: false,
+  //     minWidth: 80,
+  //     flex: 1,
+  //   },
+  //   {
+  //     field: "updatedAt",
+  //     headerName: "Last Update",
+  //     valueGetter: (params) =>
+  //       `${formatTime(params.row.updatedAt)} ${formatDate(
+  //         params.row.updatedAt
+  //       )}`,
+  //     minWidth: 170,
+  //     flex: 1,
+  //   },
+  // ];
+
   const columns = [
-    {
-      field: "projectName",
-      headerName: "Project Name",
-      renderCell: (params) => (
-        <Link to={`/bookings/${params.row._id}`}>{params.row.projectName}</Link>
-      ),
-      minWidth: 100,
-      flex: 1,
-    },
-    {
-      field: "unit",
-      headerName: "Unit Number",
-      minWidth: 100,
-      flex: 1,
-    },
-    {
-      field: "areaSQFT",
-      headerName: "Area SQFT",
-      minWidth: 100,
-      flex: 1,
-    },
     {
       field: "createdAt",
       headerName: "Registration Date",
@@ -180,158 +246,6 @@ const BookingsList = () => {
           params.row.createdAt
         )}`,
       minWidth: 170,
-      flex: 1,
-    },
-    {
-      field: "token",
-      headerName: "Token",
-      valueGetter: (params) => (params.row.token ? "Paid" : "UnPaid"),
-      minWidth: 100,
-      flex: 1,
-    },
-    {
-      field: "paymentMode",
-      headerName: "Mode of Payment",
-      valueGetter: (params) => paymentModeObj[params.row.paymentMode],
-      minWidth: 100,
-      flex: 1,
-    },
-    {
-      field: "bookingAmount",
-      headerName: "Booking Amount",
-      minWidth: 100,
-      flex: 1,
-    },
-
-    {
-      field: "commission",
-      headerName: "Total Commission",
-      minWidth: 100,
-      flex: 1,
-    },
-    {
-      field: "status",
-      headerName: "Status",
-      minWidth: 100,
-      flex: 1,
-    },
-    {
-      field: "action",
-      headerName: "Action",
-      renderCell: (params) => (
-        <More {...params} handleOpenFile={handleOpenFile} />
-      ),
-      sortable: false,
-      minWidth: 80,
-      flex: 1,
-    },
-    {
-      field: "updatedAt",
-      headerName: "Last Update",
-      valueGetter: (params) =>
-        `${formatTime(params.row.updatedAt)} ${formatDate(
-          params.row.updatedAt
-        )}`,
-      minWidth: 170,
-      flex: 1,
-    },
-  ];
-
-  const exportColumns = [
-    ...columns,
-    {
-      field: "leadInfo",
-      headerName: "Lead Information",
-      valueGetter: (params) => {
-        const lead = params.row.lead || {};
-
-        let text = "";
-        text += `Source: ${lead?.name}\n`;
-        text += `Client Name: ${lead?.clientName}\n`;
-        text += `Client Email: ${lead?.clientEmail}\n`;
-        text += `Client Mobile: ${lead?.clientMobile}\n`;
-        text += `Type: ${leadTypeObj[lead?.type]}\n`;
-        text += `Comments: ${lead?.comments}\n`;
-        text += `Status: ${statusObj[lead?.status]}\n`;
-        text += `Status Info: ${lead?.statusInfo}\n`;
-
-        return text;
-      },
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "followUps",
-      headerName: "Follow Ups",
-      valueGetter: (params) => {
-        const meetings = params.row.meeting?.meetings || [];
-        let text = "";
-        meetings?.forEach((meet, index) => {
-          text = text + `Meeting ${index + 1}\n\n`;
-          text =
-            text +
-            `Date: ${formatDate(meet?.scheduleDate)}, ${formatTime(
-              meet?.scheduleDate
-            )}\n`;
-          text = text + "Location: " + meet.location + "\n";
-          text = text + "Remarks: " + meet.remarks + "\n";
-          text = text + "Status: " + meetingStatus[meet?.status] + "\n\n";
-        });
-
-        return text;
-      },
-      minWidth: 120,
-      flex: 1,
-    },
-    {
-      field: "developer",
-      headerName: "Developer",
-      valueGetter: (params) => developerObj[params.row.developer],
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "relationshipManager",
-      headerName: "Relationship Manager",
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "total",
-      headerName: "Total Price",
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "propertyDetails",
-      headerName: "Booking Details",
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "inputStatus",
-      headerName: "Entry Status",
-      valueGetter: (params) => bookingEntryStatusObj[params.row.inputStatus],
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "remarks",
-      headerName: "Remarks",
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "paymentStatus",
-      headerName: "Payment Status",
-      valueGetter: (params) => paymentStatusObj[params.row.paymentStatus],
-      minWidth: 150,
-      flex: 1,
-    },
-    {
-      field: "paymentPlan",
-      headerName: "Payment Plan",
-      minWidth: 150,
       flex: 1,
     },
     {
@@ -345,21 +259,254 @@ const BookingsList = () => {
       flex: 1,
     },
     {
-      field: "agentCommissions",
-      headerName: "Agents and Commissions",
-      valueGetter: (params) => {
-        const agents = params.row.agents;
-        let text = "";
-        agents?.forEach((agent) => {
-          text += `${users?.find((user) => user._id === agent?._id)?.name}: ${
-            agent?.commission
-          }\n`;
-        });
-        return text;
-      },
+      field: "developer",
+      headerName: "Developer",
+      valueGetter: (params) => developerObj[params.row.developer],
       minWidth: 150,
       flex: 1,
     },
+    {
+      field: "projectName",
+      headerName: "Project Name",
+      renderCell: (params) => (
+        <Link to={`/bookings/${params.row._id}`}>{params.row.projectName}</Link>
+      ),
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "unit",
+      headerName: "Unit Number",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "leadInfo",
+      headerName: "Lead Information",
+      valueGetter: (params) => params?.row?.lead?.clientName,
+      //   {
+      //   const lead = params.row.lead || {};
+
+      //   let text = "";
+      //   text += `Source: ${lead?.name}\n`;
+      //   text += `Client Name: ${lead?.clientName}\n`;
+      //   text += `Client Email: ${lead?.clientEmail}\n`;
+      //   text += `Client Mobile: ${lead?.clientMobile}\n`;
+      //   text += `Type: ${leadTypeObj[lead?.type]}\n`;
+      //   text += `Comments: ${lead?.comments}\n`;
+      //   text += `Status: ${statusObj[lead?.status]}\n`;
+      //   text += `Status Info: ${lead?.statusInfo}\n`;
+
+      //   return text;
+      // },,
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "leadMobile",
+      headerName: "Lead Mobile No.",
+      valueGetter: (params) => params?.row?.lead?.clientMobile,
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "leadSource",
+      headerName: "Lead Source",
+      valueGetter: (params) => params?.row?.lead?.name,
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "bStatus",
+      headerName: "Business Status",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "self",
+      headerName: "Self(Yes/No)",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "inputStatus",
+      headerName: "Entry Status",
+      valueGetter: (params) => bookingEntryStatusObj[params.row.inputStatus],
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "paymentStatus",
+      headerName: "Payment Status",
+      valueGetter: (params) => paymentStatusObj[params.row.paymentStatus],
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "action",
+      headerName: "Action",
+      renderCell: (params) => (
+        <More {...params} handleOpenFile={handleOpenFile} />
+      ),
+      sortable: false,
+      minWidth: 80,
+      flex: 1,
+    },
+    // {
+    //   field: "areaSQFT",
+    //   headerName: "Area SQFT",
+    //   minWidth: 100,
+    //   flex: 1,
+    // },
+
+    // {
+    //   field: "token",
+    //   headerName: "Token",
+    //   valueGetter: (params) => (params.row.token ? "Paid" : "UnPaid"),
+    //   minWidth: 100,
+    //   flex: 1,
+    // },
+    // {
+    //   field: "paymentMode",
+    //   headerName: "Mode of Payment",
+    //   valueGetter: (params) => paymentModeObj[params.row.paymentMode],
+    //   minWidth: 100,
+    //   flex: 1,
+    // },
+    // {
+    //   field: "bookingAmount",
+    //   headerName: "Booking Amount",
+    //   minWidth: 100,
+    //   flex: 1,
+    // },
+
+    // {
+    //   field: "commission",
+    //   headerName: "Total Commission",
+    //   minWidth: 100,
+    //   flex: 1,
+    // },
+
+    // {
+    //   field: "updatedAt",
+    //   headerName: "Last Update",
+    //   valueGetter: (params) =>
+    //     `${formatTime(params.row.updatedAt)} ${formatDate(
+    //       params.row.updatedAt
+    //     )}`,
+    //   minWidth: 170,
+    //   flex: 1,
+    // },
+  ];
+
+  const exportColumns = [
+    ...columns,
+    // {
+    //   field: "leadInfo",
+    //   headerName: "Lead Information",
+    //   valueGetter: (params) => {
+    //     const lead = params.row.lead || {};
+
+    //     let text = "";
+    //     text += `Source: ${lead?.name}\n`;
+    //     text += `Client Name: ${lead?.clientName}\n`;
+    //     text += `Client Email: ${lead?.clientEmail}\n`;
+    //     text += `Client Mobile: ${lead?.clientMobile}\n`;
+    //     text += `Type: ${leadTypeObj[lead?.type]}\n`;
+    //     text += `Comments: ${lead?.comments}\n`;
+    //     text += `Status: ${statusObj[lead?.status]}\n`;
+    //     text += `Status Info: ${lead?.statusInfo}\n`;
+
+    //     return text;
+    //   },
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
+    // {
+    //   field: "followUps",
+    //   headerName: "Follow Ups",
+    //   valueGetter: (params) => {
+    //     const meetings = params.row.meeting?.meetings || [];
+    //     let text = "";
+    //     meetings?.forEach((meet, index) => {
+    //       text = text + `Meeting ${index + 1}\n\n`;
+    //       text =
+    //         text +
+    //         `Date: ${formatDate(meet?.scheduleDate)}, ${formatTime(
+    //           meet?.scheduleDate
+    //         )}\n`;
+    //       text = text + "Location: " + meet.location + "\n";
+    //       text = text + "Remarks: " + meet.remarks + "\n";
+    //       text = text + "Status: " + meetingStatus[meet?.status] + "\n\n";
+    //     });
+
+    //     return text;
+    //   },
+    //   minWidth: 120,
+    //   flex: 1,
+    // },
+
+    // {
+    //   field: "relationshipManager",
+    //   headerName: "Relationship Manager",
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
+    // {
+    //   field: "total",
+    //   headerName: "Total Price",
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
+    // {
+    //   field: "propertyDetails",
+    //   headerName: "Booking Details",
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
+    // {
+    //   field: "inputStatus",
+    //   headerName: "Entry Status",
+    //   valueGetter: (params) => bookingEntryStatusObj[params.row.inputStatus],
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
+    // {
+    //   field: "remarks",
+    //   headerName: "Remarks",
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
+
+    // {
+    //   field: "paymentPlan",
+    //   headerName: "Payment Plan",
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
+
+    // {
+    //   field: "agentCommissions",
+    //   headerName: "Agents and Commissions",
+    //   valueGetter: (params) => {
+    //     const agents = params.row.agents;
+    //     let text = "";
+    //     agents?.forEach((agent) => {
+    //       text += `${users?.find((user) => user._id === agent?._id)?.name}: ${
+    //         agent?.commission
+    //       }\n`;
+    //     });
+    //     return text;
+    //   },
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
   ];
 
   // const advanceSearchBooking = useMemo(() => {
