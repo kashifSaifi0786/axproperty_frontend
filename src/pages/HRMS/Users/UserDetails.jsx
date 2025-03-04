@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Box, Switch, Typography } from "@mui/material";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import DetailsHeader from "../../../components/HrManagements/DetailsHeader";
 import { Grid } from "@mui/material";
@@ -25,11 +25,12 @@ import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
 import { ArrowBack, DeleteOutline, Edit } from "@mui/icons-material";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import LeaveItem from "../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
 import CustomDialog from "../../../components/HrManagements/CustomDialog";
 import UserAdvanceLeave from "../../../components/HrManagements/User/UserAdvanceLeave";
 import BasicDialog from "../../../components/BasicDialog";
+import { updatePoolRestriction } from "../../../store/reducers/user";
 
 let displayFlex = {
   display: "flex",
@@ -48,6 +49,11 @@ const UserDetails = () => {
   const [url, setUrl] = useState("");
   const [openDelete, setOpenDelete] = useState(false);
   const [openAdvance, setOpenAdvance] = useState(false);
+
+  const dispatch = useDispatch();
+  const [isPoolRestricted, setIsPoolRestricted] = useState(
+    userDetails?.isPoolRestrict || false
+  );
 
   const handleGoBack = () => {
     window.history.back();
@@ -113,6 +119,25 @@ const UserDetails = () => {
       toast.error(err?.response?.data);
     }
     setDeleteLoading(false);
+  };
+
+  useEffect(() => {
+    setIsPoolRestricted(userDetails?.isPoolRestrict || false);
+  }, [userDetails]);
+
+  const handleSwitchChange = async () => {
+    const newValue = !isPoolRestricted;
+    setIsPoolRestricted(newValue);
+
+    try {
+      await dispatch(
+        updatePoolRestriction({ userId: id, isPoolRestrict: newValue })
+      );
+      toast.success("Updated successfully!");
+    } catch (error) {
+      toast.error("Failed to update");
+      setIsPoolRestricted(!newValue); // Revert state on failure
+    }
   };
 
   return (
@@ -247,6 +272,19 @@ const UserDetails = () => {
             </Box>
           )}
         </Box>
+        <Grid
+          item
+          xs={12}
+          md={12}
+          sx={{ display: "flex", alignItems: "center", gap: 1, mt: 2 }}
+        >
+          <DetailsSubTitle
+            title={"Lead Pool Restriction"}
+            sx={{ fontWeight: "bold" }}
+          />
+          <Switch checked={isPoolRestricted} onChange={handleSwitchChange} />
+        </Grid>
+
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
           <Grid
             item

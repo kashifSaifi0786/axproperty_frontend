@@ -18,6 +18,24 @@ export const getUsers = createAsyncThunk("usersList", async (thunkApi) => {
   }
 });
 
+export const updatePoolRestriction = createAsyncThunk(
+  "user/updatePoolRestriction",
+  async ({ userId, isPoolRestrict }, thunkApi) => {
+    try {
+      const { data } = await API_AXIOS.post(Apis.leadPoolRestriction, {
+        userId,
+        isPoolRestrict,
+      });
+      return { userId, isPoolRestrict };
+    } catch (err) {
+      console.error(err);
+      return thunkApi.rejectWithValue(
+        err.response?.data || "Error updating restriction"
+      );
+    }
+  }
+);
+
 export const userSlice = createSlice({
   name: "user",
   initialState,

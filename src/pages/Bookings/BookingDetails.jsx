@@ -623,6 +623,32 @@ const BookingDetails = () => {
                 {booking?.dateOfBirth ? formatDate(booking?.dateOfBirth) : "NA"}
               </Box>
             </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                // fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
+              Country
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.meeting?.clientCountry || "NA"}</Box>
+            </Grid>
           </Grid>
         </Grid>
 
@@ -1474,7 +1500,10 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.clientLoyalty} ({booking?.clientLoyaltyPerc} %)</Box>
+              :{" "}
+              <Box>
+                {booking?.clientLoyalty} ({booking?.clientLoyaltyPerc} %)
+              </Box>
             </Grid>
             <Grid
               item
@@ -1498,7 +1527,10 @@ const BookingDetails = () => {
                 gap: 2,
               }}
             >
-              : <Box>{booking?.brokerReferral} ({booking?.brokerReferralPerc} %)</Box>
+              :{" "}
+              <Box>
+                {booking?.brokerReferral} ({booking?.brokerReferralPerc} %)
+              </Box>
             </Grid>
             <Grid
               item

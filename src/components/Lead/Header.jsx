@@ -31,7 +31,7 @@ const Header = ({ leadType, setLeadType }) => {
           {isLeadPool ? "Lead Pool" : "Lead"}
           <Breadcrumbs />
         </Box>
-        {!isLeadPool && (
+        {!isLeadPool ? (
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <LeadDrop value={leadType} setValue={setLeadType} />
             <CloseAdvance />
@@ -43,6 +43,14 @@ const Header = ({ leadType, setLeadType }) => {
             <Link to={"/leads/addLead"}>
               <Button variant="contained" color="custom" sx={style}>
                 Add Leads
+              </Button>
+            </Link>
+          </Box>
+        ) : (
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <Link to={"/leads"}>
+              <Button variant="contained" color="custom" sx={style}>
+                View Leads
               </Button>
             </Link>
           </Box>
