@@ -1,5 +1,11 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Switch, Typography } from "@mui/material";
+import {
+  Box,
+  FormControlLabel,
+  styled,
+  Switch,
+  Typography,
+} from "@mui/material";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import DetailsHeader from "../../../components/HrManagements/DetailsHeader";
 import { Grid } from "@mui/material";
@@ -24,7 +30,7 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
-import { ArrowBack, DeleteOutline, Edit } from "@mui/icons-material";
+import { ArrowBack, DeleteOutline, Edit, Image } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 import LeaveItem from "../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
 import CustomDialog from "../../../components/HrManagements/CustomDialog";
@@ -133,7 +139,7 @@ const UserDetails = () => {
       await dispatch(
         updatePoolRestriction({ userId: id, isPoolRestrict: newValue })
       );
-      toast.success("Updated successfully!");
+      toast.success("Pool restriction updated successfully");
     } catch (error) {
       toast.error("Failed to update");
       setIsPoolRestricted(!newValue); // Revert state on failure
@@ -282,7 +288,26 @@ const UserDetails = () => {
             title={"Lead Pool Restriction"}
             sx={{ fontWeight: "bold" }}
           />
-          <Switch checked={isPoolRestricted} onChange={handleSwitchChange} />
+          {/* <Switch checked={isPoolRestricted} onChange={handleSwitchChange} /> */}
+          {isPoolRestricted ? (
+            <img
+              src="/on.svg"
+              alt="On Image"
+              width="50px"
+              height="50px"
+              style={{ cursor: "pointer" }} // Add cursor pointer here
+              onClick={handleSwitchChange} // Call handleSwitchChange on click
+            />
+          ) : (
+            <img
+              src="/off.svg"
+              alt="Off Image"
+              width="50px"
+              height="50px"
+              style={{ cursor: "pointer" }} // Add cursor pointer here
+              onClick={handleSwitchChange} // Call handleSwitchChange on click
+            />
+          )}
         </Grid>
 
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
