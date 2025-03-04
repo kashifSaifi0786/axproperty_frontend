@@ -1,10 +1,22 @@
-import { Box, Grid } from "@mui/material";
+import {
+  Box,
+  FormControl,
+  Grid,
+  InputLabel,
+  MenuItem,
+  Select,
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
 import Card from "../../components/Dashboard/Card";
 import BasicTable from "../../components/BasicTable";
 import { formatDate } from "../../utils/commonMethods";
 import { Link } from "react-router-dom";
-import { meetingStatus, statusObj, userTypes } from "../../utils/menuItems";
+import {
+  bookingEntryStatusObj,
+  meetingStatus,
+  statusObj,
+  userTypes,
+} from "../../utils/menuItems";
 import BookingsProgress from "../DashboardGraph/BookingsProgress";
 import MeetingsProgress from "../DashboardGraph/MeetingsProgress";
 import CommissionGraph from "../DashboardGraph/CommissionGraph";
@@ -21,6 +33,7 @@ import ExperessionInterest from "../DashboardGraph/ExpressionInterest";
 import BasicSelect from "../../components/BasicSelect";
 import { DatePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
+import { useGetInactiveDataQuery } from "../../store/services/user";
 
 const leadColumns = [
   {
@@ -204,6 +217,59 @@ const MeetingColumns = [
   },
 ];
 
+const InactiveColumns = [
+  {
+    field: "name",
+    headerName: "Name",
+    valueGetter: (params) => params.row?.name,
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "email",
+    headerName: "Email",
+    valueGetter: (params) => params.row.email,
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "role",
+    headerName: "Role",
+    valueGetter: (params) => userTypes[params?.row?.role] || "N/A",
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "revenue",
+    headerName: "Revenue",
+    valueGetter: (params) => params.row.revenue?.toFixed(2) || "0",
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "lastConfirmedBookingDate",
+    headerName: "Last Confirmed Booking Date",
+    valueGetter: (params) => formatDate(params.row.lastConfirmedBookingDate),
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "lastConfirmedBookingStatus",
+    headerName: "Last Confirmed Booking Status",
+    valueGetter: (params) =>
+      bookingEntryStatusObj[params?.row?.lastConfirmedBookingStatus],
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "daysSinceLastBooking",
+    headerName: "Last Booking Days",
+    valueGetter: (params) => params.row.daysSinceLastBooking,
+    minWidth: 100,
+    flex: 1,
+  },
+];
+
 const Dashboard = () => {
   const { data } = useGetDashboardDataQuery();
   const [leadPaginationModel, setLeadPaginationModel] = useState({
@@ -214,11 +280,22 @@ const Dashboard = () => {
     page: 0,
     pageSize: 20,
   });
+  const [inactivePaginationModel, setInactivePaginationModel] = useState({
+    page: 0,
+    pageSize: 20,
+  });
 
   const [leadSearch, setLeadSearch] = useState("");
   const [leadSearchValue, setLeadSearchValue] = useState("");
   const [meetSearch, setMeetSearch] = useState("");
   const [meetSearchValue, setMeetSearchValue] = useState("");
+  const [selectedUserType, setSelectedUserType] = useState("agent");
+  const [inactiveSearch, setInactiveSearch] = useState("");
+  const [inactiveSearchValue, setInactiveSearchValue] = useState("");
+
+  const handleChange = (event) => {
+    setSelectedUserType(event.target.value);
+  };
   const { data: meetingsData, isFetching: meetingFetch } =
     useGetMeetingsDataQuery({
       page: parseInt(meetingPaginationModel.page) + 1 || 1,
@@ -233,6 +310,15 @@ const Dashboard = () => {
     search: leadSearch,
     type: "lead",
   });
+
+  const { data: inactiveUsers, isFetching: inactiveFetch } =
+    useGetInactiveDataQuery({
+      page: parseInt(inactivePaginationModel.page) + 1 || 1,
+      limit: inactivePaginationModel.pageSize,
+      pagination: true,
+      role: selectedUserType,
+      search: inactiveSearch,
+    });
   const [performanceCount, setPerformanceCount] = useState(5);
   const [developerCount, setDeveloperCount] = useState(5);
 
@@ -289,8 +375,19 @@ const Dashboard = () => {
     };
   }, [meetSearchValue]);
 
+  useEffect(() => {
+    const debounceTime = setTimeout(() => {
+      setInactiveSearch(inactiveSearchValue);
+    }, 500);
+
+    return () => {
+      clearTimeout(debounceTime);
+    };
+  }, [inactiveSearchValue]);
+
   const leads = [...(leadsData?.data || [])];
   const meetings = [...(meetingsData?.data || [])];
+  const inactive = [...(inactiveUsers?.data || [])];
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
@@ -588,6 +685,44 @@ const Dashboard = () => {
             setMeetingPaginationModel((model) => ({ ...model, page: 0 }));
           }}
           loading={meetingFetch}
+        />
+      </Grid>
+      {/*user inactive table*/}
+      <Grid item xs={12} md={12}>
+        <ServerTable
+          title={`Inactive Users`}
+          columns={InactiveColumns}
+          rows={inactive}
+          getRowId={(row) => row.agentId}
+          rowCountState={inactiveUsers?.pagination?.totalItem}
+          paginationModel={inactivePaginationModel}
+          checkboxSelection={false}
+          setPaginationModel={(newModel) => {
+            setInactivePaginationModel(newModel);
+          }}
+          onSearchChange={(v) => {
+            setInactiveSearchValue(v);
+            setInactivePaginationModel((model) => ({ ...model, page: 0 }));
+          }}
+          loading={inactiveFetch}
+          customButtons={
+            <FormControl sx={{ m: 1, minWidth: 150 }} size="small">
+              <InputLabel id="user-type-label">Role</InputLabel>
+              <Select
+                labelId="user-type-label"
+                id="user-type-select"
+                value={selectedUserType}
+                label="Role"
+                onChange={handleChange}
+              >
+                {Object.entries(userTypes).map(([key, value]) => (
+                  <MenuItem key={key} value={key}>
+                    {value}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          }
         />
       </Grid>
     </Grid>

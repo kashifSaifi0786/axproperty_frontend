@@ -1,5 +1,5 @@
-// export let baseUrl = process.env.REACT_APP_BASE_URL;
-export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
+export let baseUrl = process.env.REACT_APP_BASE_URL;
+// export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/"
 // export let baseUrl = "http://192.168.0.162:9000/api/";
 // let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
@@ -55,6 +55,7 @@ const Apis = {
   topPerformance: baseUrl + "booking/topPerformance",
   topDeveloper: baseUrl + "booking/topDeveloper",
   leadPoolRestriction: baseUrl + "user/updatePoolRestriction",
+  inactiveUser: baseUrl + "booking/reportOfInActiveEmployee",
 
   /* Hr Management */
   hrmsUser: baseUrl + "hrms/user",

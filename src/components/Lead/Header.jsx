@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
 import LeadDrop from "./LeadDrop";
+import { useSelector } from "react-redux";
 
 let style = {
   "@media(max-width: 600px)": {
@@ -15,6 +16,7 @@ let style = {
 const Header = ({ leadType, setLeadType }) => {
   const location = useLocation();
   const isLeadPool = location.pathname === "/lead-pool";
+  const { auth } = useSelector((state) => state.auth);
   // console.log("url", url);
 
   return (
@@ -35,11 +37,15 @@ const Header = ({ leadType, setLeadType }) => {
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <LeadDrop value={leadType} setValue={setLeadType} />
             <CloseAdvance />
-            <Link to={`/lead-pool`}>
-              <Button variant="contained" color="custom" sx={style}>
-                Lead Pool
-              </Button>
-            </Link>
+            {(auth?.isPoolRestrict === false ||
+              auth?.role === "sup_admin" ||
+              auth?.role === "sub_admin") && (
+              <Link to={`/lead-pool`}>
+                <Button variant="contained" color="custom" sx={style}>
+                  Lead Pool
+                </Button>
+              </Link>
+            )}
             <Link to={"/leads/addLead"}>
               <Button variant="contained" color="custom" sx={style}>
                 Add Leads
