@@ -17,6 +17,7 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import {
   bookingEntryStatusObj,
+  businessStatus,
   isAdmin,
   leadTypeObj,
   meetingStatus,
@@ -323,10 +324,14 @@ const BookingsList = () => {
       flex: 1,
     },
     {
-      field: "bStatus",
+      field: "businessStatus",
       headerName: "Business Status",
       minWidth: 150,
       flex: 1,
+      valueGetter: (params) =>
+        businessStatus.find(
+          (item) => item.value === params?.row?.businessStatus
+        )?.label,
     },
     {
       field: "self",
