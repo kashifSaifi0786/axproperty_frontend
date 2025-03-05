@@ -14,7 +14,7 @@ import { creditLeavesApi } from "./services/creditLeavesData";
 import { latestAuthApi } from "./services/authService";
 import { attendaceApi } from "./services/attendance";
 import { leaveApi } from "./services/leaves";
-import { userApi } from "./services/user";
+import { inactiveApi, userApi } from "./services/user";
 import {
   leadsApi,
   meetingHistory,
@@ -85,6 +85,7 @@ export const store = configureStore({
     [incentiveDetailsApi.reducerPath]: incentiveDetailsApi.reducer,
     [topPerformance.reducerPath]: topPerformance.reducer,
     [topDeveloper.reducerPath]: topDeveloper.reducer,
+    [inactiveApi.reducerPath]: inactiveApi.reducer,
 
     auth: authReducer,
     users: userReducer,
@@ -134,6 +135,7 @@ export const store = configureStore({
       incentiveList.middleware,
       incentiveDetailsApi.middleware,
       topPerformance.middleware,
-      topDeveloper.middleware
+      topDeveloper.middleware,
+      inactiveApi.middleware
     ),
 });
