@@ -5,6 +5,7 @@ import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
 import LeadDrop from "./LeadDrop";
 import { useSelector } from "react-redux";
+import { useGetLatestAuthQuery } from "../../store/services/authService";
 
 let style = {
   "@media(max-width: 600px)": {
@@ -17,6 +18,7 @@ const Header = ({ leadType, setLeadType }) => {
   const location = useLocation();
   const isLeadPool = location.pathname === "/lead-pool";
   const { auth } = useSelector((state) => state.auth);
+  const { data: user } = useGetLatestAuthQuery(auth?._id);
   // console.log("url", url);
 
   return (
@@ -37,7 +39,7 @@ const Header = ({ leadType, setLeadType }) => {
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <LeadDrop value={leadType} setValue={setLeadType} />
             <CloseAdvance />
-            {(auth?.isPoolRestrict === false ||
+            {(user?.isPoolRestrict === false ||
               auth?.role === "sup_admin" ||
               auth?.role === "sub_admin") && (
               <Link to={`/lead-pool`}>
