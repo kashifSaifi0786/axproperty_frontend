@@ -21,6 +21,7 @@ import { countryCodes, leadType } from "../../utils/menuItems";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import CustomAutoCom from "../../components/CustomAutoCom";
 import { leadsApi } from "../../store/services/leads";
+import { useGetLeadDetailsByIdQuery } from "../../store/services/leadDetail";
 
 const AddLead = () => {
   const [searchParams] = useSearchParams();
@@ -32,6 +33,7 @@ const AddLead = () => {
   const { leads } = useSelector((state) => state.leads);
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
+  const { data: editLead = {} } = useGetLeadDetailsByIdQuery(id);
   const [values, setValues] = useState({
     source: "",
     name: "",
@@ -44,55 +46,77 @@ const AddLead = () => {
     srManager: "",
     assign: "",
   });
+  // const leadUpdate = leads.find((lead) => lead._id === id);
+  console.log("values", editLead?.clientMobile);
+
+  // useEffect(() => {
+  //   let srManager = "";
+  //   const lead = leads.find((lead) => lead._id === id);
+  //   if (lead) {
+  //     const whtsppSplit = lead.whatsapp?.split("/");
+  //     const whatsappNumber = whtsppSplit[whtsppSplit.length - 1];
+
+  //     const [code, mobile] = lead.clientMobile.split("-");
+
+  //     if (lead.self) {
+  //       teams?.forEach((team) => {
+  //         if (team.srManager?._id === lead.assign?._id) {
+  //           srManager = team.srManager?._id;
+  //           return;
+  //         } else if (team.manager?._id === lead.assign?._id) {
+  //           srManager = team.srManager?._id;
+  //           return;
+  //         } else if (team.assigntantManager?._id === lead.assign?._id) {
+  //           srManager = team.srManager?._id;
+  //           return;
+  //         } else if (team.teamLead?._id === lead.assign?._id) {
+  //           srManager = team.srManager?._id;
+  //           return;
+  //         } else if (team.agents && team.agents.length > 0) {
+  //           team.agents.forEach((ag) => {
+  //             if (ag._id === lead.assign?._id) {
+  //               srManager = team.srManager?._id;
+  //               return;
+  //             }
+  //           });
+  //         }
+  //       });
+  //     }
+
+  //     setValues({
+  //       source: editLead.source,
+  //       name: lead.name,
+  //       clientName: lead.clientName,
+  //       clientEmail: lead.clientEmail,
+  //       code,
+  //       mobile,
+  //       type: lead.type,
+  //       srManager: lead.team ? lead.team?.srManager : srManager,
+  //       whatsapp: whatsappNumber,
+  //       assign: lead.assign?._id,
+  //     });
+  //   }
+  // }, [id, leads]);
 
   useEffect(() => {
-    let srManager = "";
-    const lead = leads.find((lead) => lead._id === id);
-    if (lead) {
-      const whtsppSplit = lead.whatsapp?.split("/");
-      const whatsappNumber = whtsppSplit[whtsppSplit.length - 1];
-
-      const [code, mobile] = lead.clientMobile.split("-");
-
-      if (lead.self) {
-        teams?.forEach((team) => {
-          if (team.srManager?._id === lead.assign?._id) {
-            srManager = team.srManager?._id;
-            return;
-          } else if (team.manager?._id === lead.assign?._id) {
-            srManager = team.srManager?._id;
-            return;
-          } else if (team.assigntantManager?._id === lead.assign?._id) {
-            srManager = team.srManager?._id;
-            return;
-          } else if (team.teamLead?._id === lead.assign?._id) {
-            srManager = team.srManager?._id;
-            return;
-          } else if (team.agents && team.agents.length > 0) {
-            team.agents.forEach((ag) => {
-              if (ag._id === lead.assign?._id) {
-                srManager = team.srManager?._id;
-                return;
-              }
-            });
-          }
-        });
-      }
-
+    if (editLead) {
+      const editCode = editLead?.clientMobile?.split("-")[0]; // Default to "971" if no code
+      const editMobile = editLead?.clientMobile?.split("-")[1];
+      // console.log("values", editCode, editMobile);
       setValues({
-        source: lead.source,
-        name: lead.name,
-        clientName: lead.clientName,
-        clientEmail: lead.clientEmail,
-        code,
-        mobile,
-        type: lead.type,
-        srManager: lead.team ? lead.team?.srManager : srManager,
-        whatsapp: whatsappNumber,
-        assign: lead.assign?._id,
+        source: editLead?.source || "",
+        name: editLead?.name || "",
+        clientName: editLead?.clientName || "",
+        clientEmail: editLead?.clientEmail || "",
+        code: editCode,
+        mobile: editMobile,
+        type: editLead?.type || "",
+        srManager: editLead?.team ? editLead.team.srManager : "",
+        whatsapp: editLead?.whatsapp || "",
+        assign: editLead?.assign?._id || "",
       });
     }
-  }, [id, leads]);
+  }, [id, editLead]);
 
   const filterUsers = (value) => {
     return users

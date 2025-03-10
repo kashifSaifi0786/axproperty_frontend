@@ -191,7 +191,9 @@ const LeadDetailsComp = ({ id = "" }) => {
             }}
           >
             :
-            {auth?.role === "sup_admin" || lead?.assign?._id === auth?._id ? (
+            {auth?.role === "sup_admin" ||
+            auth?.role === "sub_admin" ||
+            lead?.assign?._id === auth?._id ? (
               <Box
                 sx={{
                   width: "100%",
@@ -209,7 +211,7 @@ const LeadDetailsComp = ({ id = "" }) => {
                   onChange={handleChange}
                   multiline
                   rows={4}
-                  disabled='true'
+                  disabled="true"
                 />
                 <Button
                   variant="contained"
@@ -260,29 +262,31 @@ const LeadDetailsComp = ({ id = "" }) => {
           })}
           {/* Notes */}
 
-          <Grid
-            item
-            xs={12}
-            sx={{
-              fontWeight: 300,
-              fontSize: "1.3rem",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 2,
-            }}
-          >
-            <Box>Notes</Box>
-            <Button
-              variant="contained"
-              color="custom"
-              onClick={() => {
-                setOpenNote(true);
+          {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
+            <Grid
+              item
+              xs={12}
+              sx={{
+                fontWeight: 300,
+                fontSize: "1.3rem",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 2,
               }}
             >
-              Add Note
-            </Button>
-          </Grid>
+              <Box>Notes</Box>
+              <Button
+                variant="contained"
+                color="custom"
+                onClick={() => {
+                  setOpenNote(true);
+                }}
+              >
+                Add Note
+              </Button>
+            </Grid>
+          ) : null}
 
           {lead?.notes?.map((note) => (
             <Grid item xs={12} key={note.createdAt}>

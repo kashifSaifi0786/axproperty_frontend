@@ -94,6 +94,7 @@ export const status = [
   { value: "not_interested", label: "Not Interested" },
   { value: "deal_booked", label: "Deal Booked" },
   { value: "deal_cancelled", label: "Deal Cancelled" },
+  { value: "nr_event", label: "NR Event" },
 ];
 export const statusObj = {
   new: "New",
@@ -112,6 +113,7 @@ export const statusObj = {
   not_interested: "Not Interested",
   deal_booked: "Deal Booked",
   deal_cancelled: "Deal Cancelled",
+  nr_event: "NR Event",
 };
 
 export const meetingStatus = {
@@ -238,6 +240,7 @@ export const bookingEntryStatus = [
   { value: "rejected", label: "Rejected" },
   { value: "deal_cancelled", label: "Deal Cancelled" },
   { value: "eoi_picked", label: "EOI Picked" },
+  { value: "eoi_canceled", label: "EOI Cancelled" },
   { value: "partial_dp_complete", label: "Partial DP Complete" },
   {
     value: "204complete_spa_pending",
@@ -259,6 +262,7 @@ export const bookingEntryStatusObj = {
   rejected: "Rejected",
   deal_cancelled: "Deal Cancelled",
   eoi_picked: "EOI Picked",
+  eoi_canceled: "EOI Cancelled",
   partial_dp_complete: "Partial DP Completeted",
   "204complete_spa_pending": "20% + 4% Complete SPA Pending",
 };
@@ -508,4 +512,11 @@ export const confirmedBusiness = [
   { label: "Sum of Client Loyalty", value: "clientLoyalty" },
   { label: "Sum of Broker", value: "brokerReferral" },
   { label: "Sum of Net Revenue", value: "netCommission" },
+];
+
+export const businessStatus = [
+  { value: "confirm_business", label: "Confirm Business" },
+  { value: "eoi", label: "EOI" },
+  { value: "canceled", label: "Canceled" },
+  { value: "eoi_canceled", label: "EOI Canceled" },
 ];

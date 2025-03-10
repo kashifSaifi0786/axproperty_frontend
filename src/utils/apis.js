@@ -54,6 +54,8 @@ const Apis = {
   meetingHistoryById: baseUrl + "meeting/getLatestMeetings",
   topPerformance: baseUrl + "booking/topPerformance",
   topDeveloper: baseUrl + "booking/topDeveloper",
+  leadPoolRestriction: baseUrl + "user/updatePoolRestriction",
+  inactiveUser: baseUrl + "booking/reportOfInActiveEmployee",
 
   /* Hr Management */
   hrmsUser: baseUrl + "hrms/user",

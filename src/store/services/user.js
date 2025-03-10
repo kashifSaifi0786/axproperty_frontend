@@ -16,10 +16,32 @@ export const userApi = createApi({
         },
       }),
       providesTags: ["User"],
-    //   transformResponse: (res) => res,
+      //   transformResponse: (res) => res,
       keepUnusedDataFor: 180,
     }),
   }),
 });
 
 export const { useGetUserDataQuery } = userApi;
+
+export const inactiveApi = createApi({
+  reducerPath: "inactiveuser",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Inactive"],
+  endpoints: (builder) => ({
+    getInactiveData: builder.query({
+      query: ({ page = 1, role, search }) => ({
+        url: Apis.inactiveUser,
+        params: {
+          page,
+          role,
+          search,
+        },
+      }),
+      providesTags: ["Inactive"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetInactiveDataQuery } = inactiveApi;
