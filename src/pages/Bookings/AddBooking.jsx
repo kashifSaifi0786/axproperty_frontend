@@ -88,6 +88,7 @@ const AddBooking = () => {
   const [visa2, setVisa2] = useState([]);
   //files error;
   const [err, setErr] = useState({});
+  const [bookingForm, setBookingForm] = useState([]);
   const [initialValues, setInitialValues] = useState({
     developer: "",
     relationshipManager: "",
@@ -122,6 +123,7 @@ const AddBooking = () => {
     emiratesID2: "",
     visa: "",
     visa2: "",
+    bookingForm: "",
 
     agents: [],
   });
@@ -150,6 +152,7 @@ const AddBooking = () => {
       formData.append("emiratesID2", emiratesID2);
       formData.append("visa", visa);
       formData.append("visa2", visa2);
+      formData.append("bookingForm", bookingForm);
 
       imageFields?.forEach((item, index) => {
         let images = item.images;
@@ -197,6 +200,7 @@ const AddBooking = () => {
   //multi images start
   const [imageFields, setImageFields] = useState([{ images: [] }]);
   const [otherDocs, setOtherDocs] = useState([{ images: [] }]);
+  console.log("bookingForm", bookingForm);
 
   useEffect(() => {
     if (data?.data?.length > 0) {
@@ -1142,12 +1146,33 @@ const AddBooking = () => {
                   handleImageChange(index, e, otherDocs, setOtherDocs)
                 }
                 type="file"
-                accept=".png, .jpg, .jpeg"
+                accept=".png, .jpg, .jpeg, .gif, .bmp, .webp, .svg, .pdf"
+                inputProps={{ multiple: true }}
                 fullWidth
                 size="small"
               />
             </Grid>
           ))}
+
+          <Grid item xs={12} sm={6} md={4}>
+            <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+              Booking Form
+            </Box>
+            <TextField
+              onChange={(e) => {
+                setErr((err) => ({ ...err, bookingForm: "" }));
+                setBookingForm(e.target.files[0]);
+              }}
+              type="file"
+              accept="image/*,application/pdf"
+              fullWidth
+              size="small"
+              inputProps={{ multiple: true }}
+            />
+            {err.bookingForm ? (
+              <Box sx={{ color: "red" }}>{err.bookingForm}</Box>
+            ) : null}
+          </Grid>
 
           <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
             <Box
