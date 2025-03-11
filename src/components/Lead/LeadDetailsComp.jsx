@@ -33,6 +33,12 @@ const LeadDetailsComp = ({ id = "" }) => {
   const { additionalQuestions = "{}" } = lead;
   const parsedAdditional = JSON.parse(additionalQuestions);
 
+  //condition for changes access
+  const isAccess =
+    auth?.role === "sup_admin" ||
+    auth?.role === "sub_admin" ||
+    lead?.assign?._id === auth?._id;
+
   const [values, setValues] = useState({
     status: lead?.status || "",
     statusInfo: lead?.statusInfo || "",
@@ -149,7 +155,7 @@ const LeadDetailsComp = ({ id = "" }) => {
           <DetailsItem
             title="Status"
             value={
-              auth?.role === "sup_admin" || lead?.assign?._id === auth?._id ? (
+              isAccess ? (
                 <BasicSelect
                   name={"status"}
                   value={values.status}
@@ -191,9 +197,7 @@ const LeadDetailsComp = ({ id = "" }) => {
             }}
           >
             :
-            {auth?.role === "sup_admin" ||
-            auth?.role === "sub_admin" ||
-            lead?.assign?._id === auth?._id ? (
+            {isAccess ? (
               <Box
                 sx={{
                   width: "100%",
@@ -262,7 +266,7 @@ const LeadDetailsComp = ({ id = "" }) => {
           })}
           {/* Notes */}
 
-          {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
+          {isAccess ? (
             <Grid
               item
               xs={12}
