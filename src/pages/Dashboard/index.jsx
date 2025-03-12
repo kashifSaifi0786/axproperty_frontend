@@ -26,6 +26,7 @@ import {
   useGetLeadsDataQuery,
   useGetTopDeveloperQuery,
   useGetTopPerformanceQuery,
+  useGetSummaryOfBusinessQuery,
 } from "../../store/services/leads";
 import { useGetMeetingsDataQuery } from "../../store/services/meetings";
 import ApexChartWithMaterialUI from "../DashboardGraph/ConfirmBusinessChart";
@@ -117,61 +118,45 @@ const agentColumns = [
   },
 ];
 
-const hardcodedPerformanceData = [
+const summaryColumns = [
   {
-    _id: "1",
-    agentName: "John Doe",
-    agentRole: "Sales Manager",
-    totalBookings: 12,
-    totalBookingValue: 1500000,
-    commission: 50000,
-    clientLoyalty: 8000,
-    netCommission: 42000,
-    brokerReferral: 5000,
+    field: "total",
+    headerName: "Sum of Value of Property",
+    valueGetter: (params) => params?.row?.total?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
   },
   {
-    _id: "2",
-    agentName: "Jane Smith",
-    agentRole: "Senior Agent",
-    totalBookings: 8,
-    totalBookingValue: 1100000,
-    commission: 40000,
-    clientLoyalty: 7000,
-    netCommission: 33000,
-    brokerReferral: 4000,
+    field: "commission",
+    headerName: "Sum of Gross Revenue",
+    valueGetter: (params) =>
+      params?.row?.commission?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
   },
   {
-    _id: "3",
-    agentName: "Michael Brown",
-    agentRole: "Agent",
-    totalBookings: 15,
-    totalBookingValue: 1800000,
-    commission: 60000,
-    clientLoyalty: 10000,
-    netCommission: 50000,
-    brokerReferral: 6000,
+    field: "clientLoyalty",
+    headerName: "Sum of Client Loyalty",
+    valueGetter: (params) =>
+      params?.row?.clientLoyalty?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
   },
   {
-    _id: "4",
-    agentName: "Emily Johnson",
-    agentRole: "Junior Agent",
-    totalBookings: 5,
-    totalBookingValue: 600000,
-    commission: 20000,
-    clientLoyalty: 3000,
-    netCommission: 17000,
-    brokerReferral: 2000,
+    field: "netCommission",
+    headerName: "Sum of Net Revenue",
+    valueGetter: (params) =>
+      params?.row?.netCommission?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
   },
   {
-    _id: "5",
-    agentName: "David Wilson",
-    agentRole: "Sales Executive",
-    totalBookings: 10,
-    totalBookingValue: 1300000,
-    commission: 45000,
-    clientLoyalty: 7500,
-    netCommission: 38000,
-    brokerReferral: 4500,
+    field: "brokerReferral",
+    headerName: "Sum of Broker",
+    valueGetter: (params) =>
+      params?.row?.brokerReferral?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
   },
 ];
 
@@ -183,13 +168,6 @@ const developerColumns = [
     minWidth: 120,
     flex: 1,
   },
-  // {
-  //   field: "agentRole",
-  //   headerName: "Role",
-  //   valueGetter: (params) => userTypes[params?.row?.agentRole] || "N/A",
-  //   minWidth: 120,
-  //   flex: 1,
-  // },
   {
     field: "totalBookings",
     headerName: "Total Bookings",
@@ -377,31 +355,34 @@ const Dashboard = () => {
       role: selectedUserType,
       search: inactiveSearch,
     });
+
   const [performanceCount, setPerformanceCount] = useState(5);
   const [developerCount, setDeveloperCount] = useState(5);
 
-  const [performanceStartDate, setPerformanceStartDate] = useState(null);
-  const [performanceEndDate, setPerformanceEndDate] = useState(null);
-  const [developerStartDate, setDeveloperStartDate] = useState(null);
-  const [developerEndDate, setDeveloperEndDate] = useState(null);
-  // const [isInitialized, setIsInitialized] = useState(false);
+  const [performanceStartDate, setPerformanceStartDate] = useState(
+    dayjs().startOf("month")
+  );
+  const [performanceEndDate, setPerformanceEndDate] = useState(
+    dayjs().endOf("month")
+  );
+  const [developerStartDate, setDeveloperStartDate] = useState(
+    dayjs().startOf("month")
+  );
+  const [developerEndDate, setDeveloperEndDate] = useState(
+    dayjs().endOf("month")
+  );
+  const [summaryStartDate, setSummaryStartDate] = useState(
+    dayjs().startOf("month")
+  );
+  const [summaryEndDate, setSummaryEndDate] = useState(dayjs().endOf("month"));
+  const [summaryValue, setSummaryValue] = useState("confirm_business");
 
-  useEffect(() => {
-    const firstDayOfMonth = dayjs().startOf("month");
-    const lastDayOfMonth = dayjs().endOf("month");
+  const { data: summaryData } = useGetSummaryOfBusinessQuery({
+    startDate: summaryStartDate,
+    endDate: summaryEndDate,
+    value: summaryValue,
+  });
 
-    setPerformanceStartDate(firstDayOfMonth);
-    setPerformanceEndDate(lastDayOfMonth);
-    setDeveloperStartDate(firstDayOfMonth);
-    setDeveloperEndDate(lastDayOfMonth);
-    // setIsInitialized(true);
-  }, []);
-
-  // let sentData = {
-  //   startDate: performanceStartDate,
-  //   endDate: performanceEndDate,
-  //   count: performanceCount,
-  // };
   const { data: topPerformanceData } = useGetTopPerformanceQuery({
     startDate: performanceStartDate,
     endDate: performanceEndDate,
@@ -446,6 +427,7 @@ const Dashboard = () => {
   const leads = [...(leadsData?.data || [])];
   const meetings = [...(meetingsData?.data || [])];
   const inactive = [...(inactiveUsers?.data || [])];
+  console.log("Summary Data:", summaryData);
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
@@ -493,8 +475,8 @@ const Dashboard = () => {
       <Grid item xs={12} md={12}>
         <BasicTable
           title="Summary"
-          columns={agentColumns}
-          rows={hardcodedPerformanceData}
+          columns={summaryColumns}
+          rows={summaryData || []}
           getRowId={(row) => row._id}
           exportHide
           searchHide
@@ -511,14 +493,15 @@ const Dashboard = () => {
                 gap={1}
               >
                 <BasicSelect
-                  name="count"
-                  value={performanceCount}
-                  label="Count"
+                  name="value"
+                  value={summaryValue}
+                  label="Value"
                   size="small"
                   items={[
-                    { label: "5 ", value: 5 },
-                    { label: "10", value: 10 },
-                    { label: "15", value: 15 },
+                    { label: "Confirm Business ", value: "confirm_business" },
+                    // { label: "EOI Cancelled", value: "eoi_canceled" },
+                    { label: "Expression of Interest", value: "eoi" },
+                    // { label: "Cancel Business", value: "cancel_business" },
                   ]}
                   MenuProps={{
                     PaperProps: {
@@ -529,7 +512,7 @@ const Dashboard = () => {
                       },
                     },
                   }}
-                  handleChange={(e) => setPerformanceCount(e.target.value)}
+                  handleChange={(e) => setSummaryValue(e.target.value)}
                 />
                 <Grid
                   item
@@ -544,8 +527,8 @@ const Dashboard = () => {
                 >
                   <DatePicker
                     label="Start Date"
-                    value={performanceStartDate}
-                    onChange={(newValue) => setPerformanceStartDate(newValue)}
+                    value={summaryStartDate}
+                    onChange={(newValue) => setSummaryStartDate(newValue)}
                     sx={{ width: "100%" }}
                     placeholder="start"
                     format="DD/MM/YYYY"
@@ -570,8 +553,8 @@ const Dashboard = () => {
                 >
                   <DatePicker
                     label="End Date"
-                    value={performanceEndDate}
-                    onChange={(newValue) => setPerformanceEndDate(newValue)}
+                    value={summaryEndDate}
+                    onChange={(newValue) => setSummaryEndDate(newValue)}
                     sx={{ width: "100%" }}
                     placeholder="end"
                     format="DD/MM/YYYY"
