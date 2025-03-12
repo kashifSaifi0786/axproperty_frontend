@@ -133,8 +133,9 @@ const BookingsList = () => {
   const exportColumns = [
     {
       field: "date",
-      headerName: "Registration Date",
-      valueGetter: (params) => `${formatDate(params.row.date)}`,
+      headerName: "Booking Date",
+      valueGetter: (params) =>
+        `${formatTime(params.row.date)} ${formatDate(params.row.date)}`,
       minWidth: 170,
       flex: 1,
     },
