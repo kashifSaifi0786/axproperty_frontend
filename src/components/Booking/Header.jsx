@@ -3,8 +3,9 @@ import { Box, Button } from "@mui/material";
 import { Link } from "react-router-dom";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
+import BookingDrop from "./BookingDrop";
 
-const Header = () => {
+const Header = ({ bookingType, setBookingType }) => {
   return (
     <Box
       sx={{
@@ -19,6 +20,7 @@ const Header = () => {
         <Breadcrumbs />
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <BookingDrop value={bookingType} setValue={setBookingType} />
         <CloseAdvance />
 
         <Link to={"/bookings/addBooking"}>

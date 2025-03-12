@@ -46,6 +46,9 @@ const BookingsList = () => {
   const [searchValue, setSearchValue] = useState("");
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
+  const [bookingType, setBookingType] = useState(
+    localStorage.getItem("bookingType") || "confirm_business"
+  );
 
   const [paginationModel, setPaginationModel] = useState({
     page: searchParams.get("page") || 0,
@@ -57,6 +60,7 @@ const BookingsList = () => {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
+    businessStatus: bookingType,
     ...(checkQuery && query),
   };
 
@@ -135,15 +139,30 @@ const BookingsList = () => {
       minWidth: 170,
       flex: 1,
     },
+    // {
+    //   field: "createdBy",
+    //   headerName: "Created By",
+    //   valueGetter: (params) => {
+    //     const user = users.find((user) => user._id === params.row.createdBy);
+    //     return user ? `${user.name} (${userTypes[user.role]})` : "";
+    //   },
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
     {
-      field: "createdBy",
-      headerName: "Created By",
+      field: "agentCommissions",
+      headerName: "Agents",
       valueGetter: (params) => {
-        const user = users.find((user) => user._id === params.row.createdBy);
-        return user ? `${user.name} (${userTypes[user.role]})` : "";
+        const agents = params.row.agents;
+        let text = "";
+        agents?.forEach((agent) => {
+          text += `${users?.find((user) => user._id === agent?._id)?.name}: ${
+            agent?.commissionPerc
+          } %\n`;
+        });
+        return text;
       },
       minWidth: 150,
-      flex: 1,
     },
     {
       field: "developer",
@@ -219,9 +238,16 @@ const BookingsList = () => {
           (item) => item.value === params?.row?.businessStatus
         )?.label,
     },
+    // {
+    //   field: "self",
+    //   headerName: "Self(Yes/No)",
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
     {
       field: "self",
-      headerName: "Self(Yes/No)",
+      headerName: "Self",
+      valueGetter: (params) => (params?.row?.lead?.self ? "Yes" : "No"),
       minWidth: 150,
       flex: 1,
     },
@@ -296,9 +322,10 @@ const BookingsList = () => {
     // },
   ];
 
+  console.log(bookingType);
   return (
     <Box>
-      <Header />
+      <Header bookingType={bookingType} setBookingType={setBookingType} />
       <ServerTable
         title={`All Bookings`}
         columns={exportColumns}

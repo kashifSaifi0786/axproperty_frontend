@@ -61,7 +61,6 @@ const BookingAdForm = ({ handleClose }) => {
     projectName: query?.projectName ? query?.projectName : "",
     unit: query?.unit ? query?.unit : "",
     inputStatus: query?.inputStatus ? query?.inputStatus : [],
-    buisnessStatus: query?.buisnessStatus ? query?.buisnessStatus : [],
     paymentStatus: query?.paymentStatus ? query?.paymentStatus : [],
     paymentMode: query?.paymentMode ? query?.paymentMode : [],
     token: query?.token ? query?.token : "",
@@ -410,25 +409,6 @@ const BookingAdForm = ({ handleClose }) => {
                 value={values.inputStatus}
                 handleChange={setFieldValue}
                 items={bookingEntryStatus}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={4}>
-              <Typography
-                sx={{
-                  fontSize: 18,
-                  mb: 1,
-                  fontWeight: 500,
-                  color: "#000000",
-                }}
-              >
-                Buisness Status
-              </Typography>
-              <MultiSelect
-                name="buisnessStatus"
-                size="small"
-                value={values.buisnessStatus}
-                handleChange={setFieldValue}
-                items={businessStatus}
               />
             </Grid>
 

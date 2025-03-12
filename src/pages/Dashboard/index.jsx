@@ -26,6 +26,7 @@ import {
   useGetLeadsDataQuery,
   useGetTopDeveloperQuery,
   useGetTopPerformanceQuery,
+  useGetSummaryOfBusinessQuery,
 } from "../../store/services/leads";
 import { useGetMeetingsDataQuery } from "../../store/services/meetings";
 import ApexChartWithMaterialUI from "../DashboardGraph/ConfirmBusinessChart";
@@ -117,6 +118,48 @@ const agentColumns = [
   },
 ];
 
+const summaryColumns = [
+  {
+    field: "total",
+    headerName: "Sum of Value of Property",
+    valueGetter: (params) => params?.row?.total?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "commission",
+    headerName: "Sum of Gross Revenue",
+    valueGetter: (params) =>
+      params?.row?.commission?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "clientLoyalty",
+    headerName: "Sum of Client Loyalty",
+    valueGetter: (params) =>
+      params?.row?.clientLoyalty?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "netCommission",
+    headerName: "Sum of Net Revenue",
+    valueGetter: (params) =>
+      params?.row?.netCommission?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
+  },
+  {
+    field: "brokerReferral",
+    headerName: "Sum of Broker",
+    valueGetter: (params) =>
+      params?.row?.brokerReferral?.total?.toFixed(2) || "0.00",
+    minWidth: 120,
+    flex: 1,
+  },
+];
+
 const developerColumns = [
   {
     field: "developerName",
@@ -125,13 +168,6 @@ const developerColumns = [
     minWidth: 120,
     flex: 1,
   },
-  // {
-  //   field: "agentRole",
-  //   headerName: "Role",
-  //   valueGetter: (params) => userTypes[params?.row?.agentRole] || "N/A",
-  //   minWidth: 120,
-  //   flex: 1,
-  // },
   {
     field: "totalBookings",
     headerName: "Total Bookings",
@@ -319,31 +355,34 @@ const Dashboard = () => {
       role: selectedUserType,
       search: inactiveSearch,
     });
+
   const [performanceCount, setPerformanceCount] = useState(5);
   const [developerCount, setDeveloperCount] = useState(5);
 
-  const [performanceStartDate, setPerformanceStartDate] = useState(null);
-  const [performanceEndDate, setPerformanceEndDate] = useState(null);
-  const [developerStartDate, setDeveloperStartDate] = useState(null);
-  const [developerEndDate, setDeveloperEndDate] = useState(null);
-  // const [isInitialized, setIsInitialized] = useState(false);
+  const [performanceStartDate, setPerformanceStartDate] = useState(
+    dayjs().startOf("month")
+  );
+  const [performanceEndDate, setPerformanceEndDate] = useState(
+    dayjs().endOf("month")
+  );
+  const [developerStartDate, setDeveloperStartDate] = useState(
+    dayjs().startOf("month")
+  );
+  const [developerEndDate, setDeveloperEndDate] = useState(
+    dayjs().endOf("month")
+  );
+  const [summaryStartDate, setSummaryStartDate] = useState(
+    dayjs().startOf("month")
+  );
+  const [summaryEndDate, setSummaryEndDate] = useState(dayjs().endOf("month"));
+  const [summaryValue, setSummaryValue] = useState("confirm_business");
 
-  useEffect(() => {
-    const firstDayOfMonth = dayjs().startOf("month");
-    const lastDayOfMonth = dayjs().endOf("month");
+  const { data: summaryData } = useGetSummaryOfBusinessQuery({
+    startDate: summaryStartDate,
+    endDate: summaryEndDate,
+    value: summaryValue,
+  });
 
-    setPerformanceStartDate(firstDayOfMonth);
-    setPerformanceEndDate(lastDayOfMonth);
-    setDeveloperStartDate(firstDayOfMonth);
-    setDeveloperEndDate(lastDayOfMonth);
-    // setIsInitialized(true);
-  }, []);
-
-  // let sentData = {
-  //   startDate: performanceStartDate,
-  //   endDate: performanceEndDate,
-  //   count: performanceCount,
-  // };
   const { data: topPerformanceData } = useGetTopPerformanceQuery({
     startDate: performanceStartDate,
     endDate: performanceEndDate,
@@ -388,6 +427,7 @@ const Dashboard = () => {
   const leads = [...(leadsData?.data || [])];
   const meetings = [...(meetingsData?.data || [])];
   const inactive = [...(inactiveUsers?.data || [])];
+  console.log("Summary Data:", summaryData);
 
   return (
     <Grid container rowSpacing={4} columnSpacing={2}>
@@ -430,6 +470,105 @@ const Dashboard = () => {
 
       <Grid item xs={12} md={6}>
         <ExperessionInterest />
+      </Grid>
+
+      <Grid item xs={12} md={12}>
+        <BasicTable
+          title="Summary"
+          columns={summaryColumns}
+          rows={summaryData || []}
+          getRowId={(row) => row._id}
+          exportHide
+          searchHide
+          checkboxSelection={false}
+          footer={false}
+          customButtons={
+            <>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  width: "100%",
+                }}
+                gap={1}
+              >
+                <BasicSelect
+                  name="value"
+                  value={summaryValue}
+                  label="Value"
+                  size="small"
+                  items={[
+                    { label: "Confirm Business ", value: "confirm_business" },
+                    // { label: "EOI Cancelled", value: "eoi_canceled" },
+                    { label: "Expression of Interest", value: "eoi" },
+                    // { label: "Cancel Business", value: "cancel_business" },
+                  ]}
+                  MenuProps={{
+                    PaperProps: {
+                      style: {
+                        maxHeight: 200,
+                        overflowY: "auto",
+                        // marginTop: "20px",
+                      },
+                    },
+                  }}
+                  handleChange={(e) => setSummaryValue(e.target.value)}
+                />
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="Start Date"
+                    value={summaryStartDate}
+                    onChange={(newValue) => setSummaryStartDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="End Date"
+                    value={summaryEndDate}
+                    onChange={(newValue) => setSummaryEndDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="end"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+              </Box>
+            </>
+          }
+        />
       </Grid>
 
       <Grid item xs={12} md={12}>
