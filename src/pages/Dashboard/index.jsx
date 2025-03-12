@@ -117,6 +117,64 @@ const agentColumns = [
   },
 ];
 
+const hardcodedPerformanceData = [
+  {
+    _id: "1",
+    agentName: "John Doe",
+    agentRole: "Sales Manager",
+    totalBookings: 12,
+    totalBookingValue: 1500000,
+    commission: 50000,
+    clientLoyalty: 8000,
+    netCommission: 42000,
+    brokerReferral: 5000,
+  },
+  {
+    _id: "2",
+    agentName: "Jane Smith",
+    agentRole: "Senior Agent",
+    totalBookings: 8,
+    totalBookingValue: 1100000,
+    commission: 40000,
+    clientLoyalty: 7000,
+    netCommission: 33000,
+    brokerReferral: 4000,
+  },
+  {
+    _id: "3",
+    agentName: "Michael Brown",
+    agentRole: "Agent",
+    totalBookings: 15,
+    totalBookingValue: 1800000,
+    commission: 60000,
+    clientLoyalty: 10000,
+    netCommission: 50000,
+    brokerReferral: 6000,
+  },
+  {
+    _id: "4",
+    agentName: "Emily Johnson",
+    agentRole: "Junior Agent",
+    totalBookings: 5,
+    totalBookingValue: 600000,
+    commission: 20000,
+    clientLoyalty: 3000,
+    netCommission: 17000,
+    brokerReferral: 2000,
+  },
+  {
+    _id: "5",
+    agentName: "David Wilson",
+    agentRole: "Sales Executive",
+    totalBookings: 10,
+    totalBookingValue: 1300000,
+    commission: 45000,
+    clientLoyalty: 7500,
+    netCommission: 38000,
+    brokerReferral: 4500,
+  },
+];
+
 const developerColumns = [
   {
     field: "developerName",
@@ -430,6 +488,104 @@ const Dashboard = () => {
 
       <Grid item xs={12} md={6}>
         <ExperessionInterest />
+      </Grid>
+
+      <Grid item xs={12} md={12}>
+        <BasicTable
+          title="Summary"
+          columns={agentColumns}
+          rows={hardcodedPerformanceData}
+          getRowId={(row) => row._id}
+          exportHide
+          searchHide
+          checkboxSelection={false}
+          footer={false}
+          customButtons={
+            <>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  width: "100%",
+                }}
+                gap={1}
+              >
+                <BasicSelect
+                  name="count"
+                  value={performanceCount}
+                  label="Count"
+                  size="small"
+                  items={[
+                    { label: "5 ", value: 5 },
+                    { label: "10", value: 10 },
+                    { label: "15", value: 15 },
+                  ]}
+                  MenuProps={{
+                    PaperProps: {
+                      style: {
+                        maxHeight: 200,
+                        overflowY: "auto",
+                        // marginTop: "20px",
+                      },
+                    },
+                  }}
+                  handleChange={(e) => setPerformanceCount(e.target.value)}
+                />
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="Start Date"
+                    value={performanceStartDate}
+                    onChange={(newValue) => setPerformanceStartDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="start"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                  }}
+                >
+                  <DatePicker
+                    label="End Date"
+                    value={performanceEndDate}
+                    onChange={(newValue) => setPerformanceEndDate(newValue)}
+                    sx={{ width: "100%" }}
+                    placeholder="end"
+                    format="DD/MM/YYYY"
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                  />
+                </Grid>
+              </Box>
+            </>
+          }
+        />
       </Grid>
 
       <Grid item xs={12} md={12}>

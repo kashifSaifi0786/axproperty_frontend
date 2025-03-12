@@ -517,6 +517,13 @@ export const confirmedBusiness = [
 export const businessStatus = [
   { value: "confirm_business", label: "Confirm Business" },
   { value: "eoi", label: "EOI" },
-  { value: "canceled", label: "Canceled" },
-  { value: "eoi_canceled", label: "EOI Canceled" },
+  { value: "canceled", label: "Cancelled" },
+  { value: "eoi_canceled", label: "EOI Cancelled" },
 ];
+
+export const buisnessObj = {
+  confirm_business: "Confirm Business",
+  eoi: "EOI",
+  canceled: "Cancelled",
+  eoi_canceled: "EOI Cancelled",
+};
