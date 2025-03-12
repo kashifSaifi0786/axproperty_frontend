@@ -1,6 +1,8 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithAuth } from "./hrmsNotifications";
 import Apis from "../../utils/apis";
+import { API_AXIOS } from "../../http/interceptor";
+import { createAsyncThunk } from "@reduxjs/toolkit";
 
 export const leadsApi = createApi({
   reducerPath: "leadList",
@@ -148,3 +150,32 @@ export const topDeveloper = createApi({
 });
 
 export const { useGetTopDeveloperQuery } = topDeveloper;
+
+export const summaryApi = createApi({
+  reducerPath: "summary",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Summary"],
+  endpoints: (builder) => ({
+    getSummaryOfBusiness: builder.query({
+      queryFn: async ({ startDate, endDate, value }) => {
+        try {
+          const { data } = await API_AXIOS.post(Apis.summaryOfEOI, {
+            startDate,
+            endDate,
+            value,
+          });
+
+          return { data: data?.data };
+        } catch (error) {
+          return {
+            error: error.response ? error.response.data : error.message,
+          };
+        }
+      },
+      providesTags: ["Summary"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetSummaryOfBusinessQuery } = summaryApi;

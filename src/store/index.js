@@ -19,6 +19,8 @@ import {
   leadsApi,
   meetingHistory,
   statusHistory,
+  summaryApi,
+  summaryOfEOI,
   topDeveloper,
   topPerformance,
 } from "./services/leads";
@@ -86,6 +88,8 @@ export const store = configureStore({
     [topPerformance.reducerPath]: topPerformance.reducer,
     [topDeveloper.reducerPath]: topDeveloper.reducer,
     [inactiveApi.reducerPath]: inactiveApi.reducer,
+    [summaryApi.reducerPath]: summaryApi.reducer,
+    // [summaryOfEOI.reducerPath]: summaryOfEOI.reducer,
 
     auth: authReducer,
     users: userReducer,
@@ -136,6 +140,8 @@ export const store = configureStore({
       incentiveDetailsApi.middleware,
       topPerformance.middleware,
       topDeveloper.middleware,
-      inactiveApi.middleware
+      inactiveApi.middleware,
+      summaryApi.middleware
+      // summaryOfEOI.middleware
     ),
 });
