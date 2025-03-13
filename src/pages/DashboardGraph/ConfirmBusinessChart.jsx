@@ -192,6 +192,16 @@ const ApexChartWithMaterialUI = () => {
           xaxis: {
             categories: categories,
           },
+          tooltip: {
+            y: {
+              formatter: function (val) {
+                return val.toFixed(2);
+              },
+              title: {
+                formatter: () => "",
+              },
+            },
+          },
           count: {
             count: count,
           },
@@ -270,7 +280,8 @@ const ApexChartWithMaterialUI = () => {
                     fontSize: "14px",
                   }}
                 >
-                  <span style={{ color: "green" }}>TOTAL</span> {totalValue} AED
+                  <span style={{ color: "green" }}>TOTAL</span>{" "}
+                  {totalValue?.toFixed(2)} AED
                 </Typography>
                 <Typography
                   variant="subtitle1"
