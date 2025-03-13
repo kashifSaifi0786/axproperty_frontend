@@ -463,15 +463,6 @@ const Dashboard = () => {
         <Card title={"Employees"} count={data?.users || 0} />
       </Grid>
 
-      {/* Charts Section - Displayed in Flex Row */}
-      <Grid item xs={12} md={6}>
-        <ApexChartWithMaterialUI />
-      </Grid>
-
-      <Grid item xs={12} md={6}>
-        <ExperessionInterest />
-      </Grid>
-
       <Grid item xs={12} md={12}>
         <BasicTable
           title="Summary"
@@ -482,8 +473,9 @@ const Dashboard = () => {
           searchHide
           checkboxSelection={false}
           footer={false}
-          height="300px"
+          height="235px"
           footerBorder={false}
+          showFooter={false}
           customButtons={
             <>
               <Box
@@ -501,9 +493,9 @@ const Dashboard = () => {
                   size="small"
                   items={[
                     { label: "Confirm Business ", value: "confirm_business" },
-                    // { label: "EOI Cancelled", value: "eoi_canceled" },
+                    { label: "EOI Cancelled", value: "eoi_canceled" },
                     { label: "Expression of Interest", value: "eoi" },
-                    // { label: "Cancel Business", value: "cancel_business" },
+                    { label: "Cancel Business", value: "cancel_business" },
                   ]}
                   MenuProps={{
                     PaperProps: {
@@ -571,6 +563,15 @@ const Dashboard = () => {
             </>
           }
         />
+      </Grid>
+
+      {/* Charts Section - Displayed in Flex Row */}
+      <Grid item xs={12} md={6}>
+        <ApexChartWithMaterialUI />
+      </Grid>
+
+      <Grid item xs={12} md={6}>
+        <ExperessionInterest />
       </Grid>
 
       <Grid item xs={12} md={12}>

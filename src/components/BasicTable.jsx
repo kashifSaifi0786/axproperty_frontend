@@ -17,7 +17,7 @@ const BasicTable = ({
   exportHide,
   searchHide,
   customButtons,
-  footer = true,
+  showFooter = true, // Prop to toggle footer (pagination)
   footerBorder = true,
   height = "800px",
   ...props
@@ -35,7 +35,6 @@ const BasicTable = ({
       <DataGrid
         checkboxSelection
         {...props}
-        // autoHeight
         rows={rows}
         columns={columns}
         sx={{
@@ -45,15 +44,17 @@ const BasicTable = ({
             fontWeight: "700",
           },
           "& .MuiDataGrid-footerContainer": {
+            display: showFooter ? "flex" : "none", // Hide footer if showFooter is false
             borderTop: footerBorder ? "1px solid #ccc" : "none",
           },
           "& .MuiTablePagination-root": {
-            borderTop: footerBorder ? "1px solid transparent" : "none",
+            display: showFooter ? "block" : "none", // Hide pagination if showFooter is false
           },
           ...sx,
         }}
         disableColumnMenu
         disableRowSelectionOnClick
+        pagination={showFooter} // Enable pagination only if showFooter is true
         initialState={{
           pagination: {
             paginationModel: {
@@ -61,8 +62,7 @@ const BasicTable = ({
             },
           },
         }}
-        // pageSizeOptions={[pageSize || 5, 10, 20]}
-        pageSizeOptions={footer ? [pageSize || 5, 10, 20] : 0}
+        pageSizeOptions={showFooter ? [pageSize || 5, 10, 20] : []} // Hide options if footer is hidden
         slotProps={{
           baseButton: {
             sx: {},
