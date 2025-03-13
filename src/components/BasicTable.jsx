@@ -18,6 +18,8 @@ const BasicTable = ({
   searchHide,
   customButtons,
   footer = true,
+  footerBorder = true,
+  height = "800px",
   ...props
 }) => {
   return (
@@ -27,8 +29,8 @@ const BasicTable = ({
         bgcolor: "#FCFAFA",
         boxShadow: 2,
         borderRadius: 2,
-        height: 800,
       }}
+      height={height}
     >
       <DataGrid
         checkboxSelection
@@ -41,6 +43,12 @@ const BasicTable = ({
           "& .MuiDataGrid-columnHeaderTitle": {
             color: "black",
             fontWeight: "700",
+          },
+          "& .MuiDataGrid-footerContainer": {
+            borderTop: footerBorder ? "1px solid #ccc" : "none",
+          },
+          "& .MuiTablePagination-root": {
+            borderTop: footerBorder ? "1px solid transparent" : "none",
           },
           ...sx,
         }}

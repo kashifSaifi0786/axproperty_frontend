@@ -482,6 +482,8 @@ const Dashboard = () => {
           searchHide
           checkboxSelection={false}
           footer={false}
+          height="300px"
+          footerBorder={false}
           customButtons={
             <>
               <Box
