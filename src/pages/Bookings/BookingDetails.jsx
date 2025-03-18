@@ -1226,6 +1226,39 @@ const BookingDetails = () => {
                   : null}
               </Box>
             </Grid>
+
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
+              Booking Form
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              :{" "}
+              {booking?.bookingForm ? (
+                <img
+                  src={ImageReviewIcon}
+                  alt="imagereview"
+                  style={{ height: 30, width: 30, cursor: "pointer" }}
+                  onClick={() => handleReviewOpen(booking?.bookingForm)}
+                />
+              ) : null}
+            </Grid>
           </Grid>
         </Grid>
         <Grid item xs={12} md={6} sx={{ my: 6 }}>
