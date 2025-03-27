@@ -134,21 +134,17 @@ const BookingsList = () => {
     {
       field: "date",
       headerName: "Booking Date",
-      valueGetter: (params) =>
-        `${formatTime(params.row.date)} ${formatDate(params.row.date)}`,
+      valueGetter: (params) => `  ${formatDate(params.row.date)}`,
       minWidth: 170,
       flex: 1,
     },
-    // {
-    //   field: "createdBy",
-    //   headerName: "Created By",
-    //   valueGetter: (params) => {
-    //     const user = users.find((user) => user._id === params.row.createdBy);
-    //     return user ? `${user.name} (${userTypes[user.role]})` : "";
-    //   },
-    //   minWidth: 150,
-    //   flex: 1,
-    // },
+    {
+      field: "typeOfProperty",
+      headerName: "Type of Property",
+      valueGetter: (params) => params.row.typeOfProperty,
+      minWidth: 150,
+      flex: 1,
+    },
     {
       field: "agentCommissions",
       headerName: "Agents",
@@ -322,7 +318,6 @@ const BookingsList = () => {
     // },
   ];
 
-  console.log(bookingType);
   return (
     <Box>
       <Header bookingType={bookingType} setBookingType={setBookingType} />
