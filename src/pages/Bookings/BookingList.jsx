@@ -138,13 +138,13 @@ const BookingsList = () => {
       minWidth: 170,
       flex: 1,
     },
-    {
-      field: "typeOfProperty",
-      headerName: "Type of Property",
-      valueGetter: (params) => params.row.typeOfProperty,
-      minWidth: 150,
-      flex: 1,
-    },
+    // {
+    //   field: "typeOfProperty",
+    //   headerName: "Type of Property",
+    //   valueGetter: (params) => params.row.typeOfProperty,
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
     {
       field: "agentCommissions",
       headerName: "Agents",
