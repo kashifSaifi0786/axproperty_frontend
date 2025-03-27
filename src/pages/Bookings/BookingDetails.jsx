@@ -906,6 +906,30 @@ const BookingDetails = () => {
                 fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
               }}
             >
+              Type of Booking
+            </Grid>
+            <Grid
+              item
+              xs={6}
+              sx={{
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              : <Box>{booking?.typeOfProperty}</Box>
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sm={4}
+              md={6}
+              sx={{
+                // fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+              }}
+            >
               Booking Details
             </Grid>
             <Grid
@@ -1272,6 +1296,7 @@ const BookingDetails = () => {
                 mt: 2,
               }}
             >
+              a
               <Box
                 sx={{
                   borderBottom: {
