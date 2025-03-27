@@ -1,13 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import BasicDialog from "../BasicDialog";
-import { Box, Button, TextField } from "@mui/material";
-import ConfirmDialog from "../ConfirmDialog";
+import { Box, TextField } from "@mui/material";
 import LoadButton from "../LoadButton";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 
-const AddNotes = ({ isOpen, handleClose, refetch, id }) => {
+const AddNotes = ({
+  isOpen,
+  handleClose,
+  refetch,
+  id,
+  selectedNote,
+  editNote,
+}) => {
   const [note, setNote] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -15,22 +21,41 @@ const AddNotes = ({ isOpen, handleClose, refetch, id }) => {
     setLoading(true);
     try {
       if (note) {
-        // Add note logic here
-        const { data } = await API_AXIOS.post(`${Apis.addNote}/${id}`, {
-          note,
-        });
+        if (editNote) {
+          const { data } = await API_AXIOS.put(
+            `${Apis.editNote}/${id}/${selectedNote._id}`,
+            {
+              note,
+            }
+          );
+          toast.success(data?.message || "Note updated successfully");
+          setNote("");
+        } else {
+          const { data } = await API_AXIOS.post(`${Apis.addNote}/${id}`, {
+            note,
+          });
+          toast.success(data?.message || "Note added successfully");
+          setNote("");
+        }
 
-        toast.success(data.message || "Note added");
         refetch();
         handleClose();
       } else {
         alert("Note cannot be empty!");
       }
     } catch (err) {
-      toast.error(err.message || err.response.message);
+      toast.error(err.message || err.response?.message || "An error occurred");
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (editNote) {
+      setNote(selectedNote?.note);
+    } else {
+      setNote("");
+    }
+  }, [editNote]);
 
   return (
     <BasicDialog open={isOpen} title={"Add Note"} handleClose={handleClose}>
@@ -50,7 +75,7 @@ const AddNotes = ({ isOpen, handleClose, refetch, id }) => {
             onClick={handleSubmit}
             loading={loading}
           >
-            Add
+            {editNote ? "Update" : "Add"}
           </LoadButton>
         </Box>
       </Box>

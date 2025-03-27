@@ -126,6 +126,14 @@ const Apis = {
   // Confirmed Business
   confirmedBusiness: baseUrl + "booking/confirmedBusinessBooking",
   expressionInterest: baseUrl + "booking/executedBusinessBooking",
+
+  //Lead Note edit and delete
+  editNote: baseUrl + "notes",
+  deleteNote: baseUrl + "notes",
+
+  //HRMS User Devices delete
+  deleteDevices: baseUrl + "hrms/user/update-devices"
+
 };
 
 export default Apis;
