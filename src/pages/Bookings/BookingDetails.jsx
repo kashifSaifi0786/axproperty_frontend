@@ -906,7 +906,7 @@ const BookingDetails = () => {
                 fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
               }}
             >
-              Type of Booking
+              Type of Property
             </Grid>
             <Grid
               item
