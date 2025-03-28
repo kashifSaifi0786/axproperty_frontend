@@ -297,6 +297,40 @@ const LeadList = () => {
       },
       flex: 1,
     },
+    // {
+    //   field: "notes",
+    //   headerName: "Note",
+    //   minWidth: 120,
+    //   valueGetter: (params) => {
+    //     const assign = params.row.notes.;
+    //     const team = checkInTeam(teams, assign);
+
+    //     return `Sr Manager: ${team?.srManager?.name}\n Manager: ${team?.manager?.name}\n Team Lead: ${team?.teamLead?.name}`;
+    //   },
+    //   flex: 1,
+    // },
+    {
+      field: "notes",
+      headerName: "Notes",
+      minWidth: 120,
+      valueGetter: (params) => {
+        const notes = params.row.notes;
+        if (!notes || notes.length === 0) return "No notes available";
+
+        const formattedNotes = notes.map((note, index) => {
+          const noteContent = note.note || "No content";
+          const createdByName = note.createdByName || "Unknown";
+          const createdAt =
+            `${formatDate(note.createdAt)} ${formatTime(note.createdAt)}` ||
+            "No date available";
+          return `Note ${
+            index + 1
+          }:- ${" "}${noteContent}\nCreated by: ${createdByName}\nDate: ${createdAt}\n`;
+        });
+        return formattedNotes.join("\n");
+      },
+      flex: 1,
+    },
     {
       field: "comments",
       headerName: "Comments",

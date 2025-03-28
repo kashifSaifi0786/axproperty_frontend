@@ -1,4 +1,11 @@
-import { Box, Button, Grid, TextField, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Grid,
+  IconButton,
+  TextField,
+  Typography,
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Header from "./Header";
@@ -13,7 +20,7 @@ import {
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
-import { WhatsApp } from "@mui/icons-material";
+import { Delete, Edit, WhatsApp } from "@mui/icons-material";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
 import dayjs from "dayjs";
 import duration from "dayjs/plugin/duration";
@@ -22,6 +29,7 @@ import { useGetLeadDetailsByIdQuery } from "../../store/services/leadDetail";
 import { leadsApi } from "../../store/services/leads";
 import DetailsItem from "./DetailsItem";
 import AddNotes from "./AddNotes";
+import ConfirmDialog from "../ConfirmDialog";
 dayjs.extend(duration);
 
 const LeadDetailsComp = ({ id = "" }) => {
@@ -32,7 +40,12 @@ const LeadDetailsComp = ({ id = "" }) => {
   const { data: lead = {}, refetch } = useGetLeadDetailsByIdQuery(id);
   const { additionalQuestions = "{}" } = lead;
   const parsedAdditional = JSON.parse(additionalQuestions);
-
+  const [open, setOpen] = useState(false);
+  const [openDelete, setOpenDelete] = useState(false);
+  const [noteIdToDelete, setNoteIdToDelete] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [selectedNote, setSelectedNote] = useState(null);
+  const [editNote, setEditNote] = useState(false);
   //condition for changes access
   const isAccess =
     auth?.role === "sup_admin" ||
@@ -70,6 +83,37 @@ const LeadDetailsComp = ({ id = "" }) => {
     } catch (err) {
       console.log(err?.response?.data || err);
     }
+  };
+
+  const handleOpenDelete = (noteId) => {
+    setNoteIdToDelete(noteId);
+    setOpenDelete(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleDelete = async () => {
+    const leadId = lead?._id;
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.delete(
+        `${Apis.deleteNote}/${leadId}/${noteIdToDelete}`
+      );
+      refetch();
+      toast.success(data?.message);
+      setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    setLoading(false);
+  };
+
+  const handleOpenEdit = (noteData) => {
+    setSelectedNote(noteData);
+    setEditNote(true);
+    setOpenNote(true);
   };
 
   return (
@@ -293,48 +337,80 @@ const LeadDetailsComp = ({ id = "" }) => {
           ) : null}
 
           {lead?.notes?.map((note) => (
-            <Grid item xs={12} key={note.createdAt}>
+            <Grid
+              item
+              xs={12}
+              key={note.createdAt}
+              display="flex"
+              justifyContent="space-between"
+              alignItems="center"
+            >
+              {/* Note Box with 75% width */}
               <Box
                 sx={{
                   border: "1px solid black",
                   borderRadius: 2,
                   py: 1,
                   px: 2,
+                  mr: 1,
+                  width: "80%", // Set the width to 75%
                 }}
               >
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Typography>{note.createdByName}</Typography>
-                  <Typography>
-                    {formatDate(note.createdAt)} {formatTime(note.createdAt)}
+                <Box sx={{ flex: 1 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <Typography>{note.createdByName}</Typography>
+                    <Typography>
+                      {formatDate(note.createdAt)} {formatTime(note.createdAt)}
+                    </Typography>
+                  </Box>
+                  <Typography fontSize={12} mt={1}>
+                    {note.note}
                   </Typography>
                 </Box>
-                <Typography fontSize={12} mt={1}>
-                  {note.note}
-                </Typography>
+              </Box>
+
+              {/* Icon buttons with rounded border and gap between them */}
+              <Box sx={{ display: "flex", gap: "10px" }}>
+                <IconButton
+                  sx={{
+                    width: "35px",
+                    height: "35px",
+                    border: "1px solid black",
+                  }} // Rounded icon button
+                  onClick={() => handleOpenEdit(note)}
+                >
+                  <Edit />
+                </IconButton>
+                <IconButton
+                  sx={{
+                    width: "35px",
+                    height: "35px",
+                    border: "1px solid black",
+                  }} // Rounded icon button
+                  onClick={() => handleOpenDelete(note?._id)}
+                >
+                  <Delete />
+                </IconButton>
               </Box>
             </Grid>
           ))}
 
-          {/* <>
-                  <DetailsItem title={"Note"} value={note.note} />
-                  <DetailsItem
-                    title={"Note Date"}
-                    value={formatDate(note.createdAt)}
-                  />
-                  <DetailsItem title={"Note By"} value={note.createdByName} />
-                </> */}
-
           <AddNotes
             isOpen={openNote}
-            handleClose={() => setOpenNote(false)}
+            handleClose={() => {
+              setOpenNote(false);
+              setEditNote(false);
+            }}
             id={id}
             refetch={refetch}
+            selectedNote={selectedNote}
+            editNote={editNote}
           />
 
           {/* Call logs */}
@@ -363,6 +439,17 @@ const LeadDetailsComp = ({ id = "" }) => {
           ))}
         </Grid>
       </Box>
+      <ConfirmDialog
+        open={openDelete}
+        title={`Are you sure, you want to delete`}
+        actionButtonLabel={"Delete"}
+        handleConfirm={handleDelete}
+        loading={loading}
+        handleClose={() => {
+          handleClose();
+          setOpenDelete(false);
+        }}
+      />
     </Box>
   );
 };
