@@ -59,6 +59,10 @@ const PaymentDetails = () => {
             value={sourceObj[project?.data?.source]}
           />
           <ProjectDetailItem
+            title={"Road Show"}
+            value={project?.data?.isRoadShow === true ? "Yes" : "No" || ""}
+          />
+          <ProjectDetailItem
             title={"Creation Date"}
             value={
               project?.data?.createdAt
