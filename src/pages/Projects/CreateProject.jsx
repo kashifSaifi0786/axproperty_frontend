@@ -119,9 +119,9 @@ const CreateProject = () => {
 
   useEffect(() => {
     if (id && project) {
-      const selectedSource = source.find(
-        (item) => item.label === project?.data?.pageName
-      );
+      // const selectedSource = source.find(
+      //   (item) => item.label === project?.data?.pageName
+      // );
 
       setValues({
         projectName: project?.data?.projectName || "",
@@ -130,7 +130,7 @@ const CreateProject = () => {
         members: project?.data?.members || [],
         isRoadShow: project?.data?.isRoadShow || false,
         pageName: project?.data?.pageName || "",
-        source: selectedSource?.value || "",
+        source: project?.data?.source || "",
       });
     }
   }, [id, project]);
