@@ -164,6 +164,14 @@ const ProjectList = () => {
       flex: 1,
     },
     {
+      field: "isRoadShow",
+      headerName: "Road Show",
+      valueGetter: (params) =>
+        params?.row?.isRoadShow === true ? "Yes" : "No",
+      minWidth: 120,
+      flex: 1,
+    },
+    {
       field: "action",
       headerName: "Action",
       renderCell: (params) => <More {...params} />,

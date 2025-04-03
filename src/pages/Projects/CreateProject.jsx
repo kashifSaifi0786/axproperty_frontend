@@ -1,4 +1,14 @@
-import { Box, debounce, Grid, TextField, Typography } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  debounce,
+  FormControlLabel,
+  Grid,
+  IconButton,
+  TextField,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import BasicSelect from "../../components/BasicSelect";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -12,6 +22,7 @@ import DropDown from "../../components/DropDown";
 import { toast } from "react-toastify";
 import { getProjects } from "../../store/reducers/project";
 import { projectsList } from "../../store/services/project";
+import InfoIcon from "@mui/icons-material/Info";
 import * as Yup from "yup";
 import { useGetProjectDetailsByIdQuery } from "../../store/services/projectDetails";
 import { source } from "../../utils/menuItems";
@@ -33,7 +44,6 @@ const CreateProject = () => {
   const { data: project, refetch } = useGetProjectDetailsByIdQuery(id, {
     skip: !id,
   });
-  console.log("updateProject", project);
   const [values, setValues] = useState({
     projectName: "",
     srManager: "",
@@ -41,6 +51,7 @@ const CreateProject = () => {
     source: "",
     pageName: "",
     members: [],
+    isRoadShow: false,
   });
 
   useEffect(() => {
@@ -113,6 +124,7 @@ const CreateProject = () => {
         srManager: project?.data?.srManager?._id,
         formId: project?.data?.formId || "",
         members: project?.data?.members || [],
+        isRoadShow: project?.data?.isRoadShow || false,
       });
     }
   }, [id, project]);
@@ -249,6 +261,43 @@ const CreateProject = () => {
                     handleChange={handleChange}
                     onBlur={handleBlur}
                     items={source}
+                  />
+                  {errors.source && touched.source ? (
+                    <Box sx={{ color: "red" }}>{errors.source}</Box>
+                  ) : null}
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        checked={values.isRoadShow}
+                        onChange={handleChange}
+                        name="isRoadShow"
+                      />
+                    }
+                    label={
+                      <Box sx={{ display: "flex", alignItems: "center" }}>
+                        <span>Road Show Project</span>
+                        <Tooltip
+                          title={
+                            "If enabled, international leads will not be assigned to senior manager."
+                          }
+                          arrow
+                        >
+                          <IconButton
+                            sx={{
+                              marginLeft: 1,
+                              color: "grey.500",
+                              width: "30px",
+                              height: "30px",
+                            }}
+                            size="small"
+                          >
+                            <InfoIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      </Box>
+                    }
                   />
                   {errors.source && touched.source ? (
                     <Box sx={{ color: "red" }}>{errors.source}</Box>
