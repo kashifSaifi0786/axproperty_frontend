@@ -119,9 +119,9 @@ const CreateProject = () => {
 
   useEffect(() => {
     if (id && project) {
-      const selectedSource =
-        source.find((item) => item.label === project?.data?.pageName) ||
-        source[0]; // Default to the first source if no match
+      const selectedSource = source.find(
+        (item) => item.label === project?.data?.pageName
+      );
 
       setValues({
         projectName: project?.data?.projectName || "",
