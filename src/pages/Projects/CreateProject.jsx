@@ -119,12 +119,18 @@ const CreateProject = () => {
 
   useEffect(() => {
     if (id && project) {
+      const selectedSource =
+        source.find((item) => item.label === project?.data?.pageName) ||
+        source[0]; // Default to the first source if no match
+
       setValues({
         projectName: project?.data?.projectName || "",
         srManager: project?.data?.srManager?._id,
         formId: project?.data?.formId || "",
         members: project?.data?.members || [],
         isRoadShow: project?.data?.isRoadShow || false,
+        pageName: project?.data?.pageName || "",
+        source: selectedSource?.value || "",
       });
     }
   }, [id, project]);
@@ -299,9 +305,6 @@ const CreateProject = () => {
                       </Box>
                     }
                   />
-                  {errors.source && touched.source ? (
-                    <Box sx={{ color: "red" }}>{errors.source}</Box>
-                  ) : null}
                 </Grid>
                 <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
                   Add Members
