@@ -47,7 +47,7 @@ const BookingsList = () => {
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
   const [bookingType, setBookingType] = useState(
-    localStorage.getItem("bookingType") || "confirm_business"
+    localStorage.getItem("bookingType") || ""
   );
 
   const [paginationModel, setPaginationModel] = useState({
