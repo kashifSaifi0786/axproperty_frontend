@@ -152,9 +152,11 @@ const BookingsList = () => {
         const agents = params.row.agents;
         let text = "";
         agents?.forEach((agent) => {
-          text += `${users?.find((user) => user._id === agent?._id)?.name}: ${
-            agent?.commissionPerc
-          } %\n`;
+          const agentName = users?.find(
+            (user) => user._id === agent?._id
+          )?.name;
+          const commissionPerc = agent?.commissionPerc ?? 0;
+          text += `${agentName}: ${commissionPerc} %\n`;
         });
         return text;
       },

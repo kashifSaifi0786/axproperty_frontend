@@ -6,10 +6,14 @@ import {
   TextField,
   Typography,
   Autocomplete,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
 } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
 import {
+  bookingCategory,
   bookingEntryStatus,
   paymentMode,
   paymentStatus,
@@ -89,6 +93,8 @@ const AddBooking = () => {
   //files error;
   const [err, setErr] = useState({});
   const [bookingForm, setBookingForm] = useState([]);
+  const [clientFormsCount, setClientFormsCount] = useState(1);
+  const [ownershipType, setOwnershipType] = useState("single");
   const [initialValues, setInitialValues] = useState({
     developer: "",
     relationshipManager: "",
@@ -111,6 +117,7 @@ const AddBooking = () => {
     netCommission: 0,
     date: dayjs(Date.now()),
     inputStatus: "",
+    category: "",
     paymentStatus: "",
     remarks: "",
     passportNumber: "",
@@ -124,7 +131,9 @@ const AddBooking = () => {
     visa: "",
     visa2: "",
     bookingForm: "",
-
+    clientName: "",
+    clientEmail: "",
+    clientMobile: "",
     agents: [],
   });
   const {
@@ -392,6 +401,27 @@ const AddBooking = () => {
     setFieldValue,
   ]);
 
+  const handleOwnershipChange = (event) => {
+    setOwnershipType(event.target.value);
+    if (event.target.value === "joined") {
+      setClientFormsCount(2); // Two forms for joined
+    } else if (event.target.value === "grouped") {
+      setClientFormsCount(1); // One form for grouped
+    } else {
+      setClientFormsCount(1); // One form for single
+    }
+  };
+
+  const addClientForm = () => {
+    setClientFormsCount((prev) => prev + 1); // Increment the count for additional forms
+  };
+
+  const removeClientForm = () => {
+    if (clientFormsCount > 1) {
+      setClientFormsCount((prev) => prev - 1); // Decrement the count to remove a form
+    }
+  };
+
   //multi images end
 
   // const modifiedMeetings = useMemo(() => {
@@ -563,6 +593,7 @@ const AddBooking = () => {
               onBlur={handleBlur}
               fullWidth
               size="small"
+              type="text"
             />
             {errors.projectName && touched.projectName ? (
               <Box sx={{ color: "red" }}>{errors.projectName}</Box>
@@ -578,6 +609,7 @@ const AddBooking = () => {
               // type="string"
               fullWidth
               size="small"
+              type="number"
             />
             {errors.unit && touched.unit ? (
               <Box sx={{ color: "red" }}>{errors.unit}</Box>
@@ -624,9 +656,27 @@ const AddBooking = () => {
               onBlur={handleBlur}
               fullWidth
               size="small"
+              type="text"
             />
             {errors.paymentPlan && touched.paymentPlan ? (
               <Box sx={{ color: "red" }}>{errors.paymentPlan}</Box>
+            ) : null}
+          </Grid>
+
+          <Grid item xs={12} sm={6} md={4}>
+            <BasicSelect
+              value={values.category}
+              name={"category"}
+              label={"Select Category"}
+              size="small"
+              handleChange={(e) => {
+                setFieldValue("category", "");
+                handleChange(e);
+              }}
+              items={bookingCategory}
+            />
+            {errors.category && touched.category ? (
+              <Box sx={{ color: "red" }}>{errors.category}</Box>
             ) : null}
           </Grid>
 
@@ -639,6 +689,7 @@ const AddBooking = () => {
               onBlur={handleBlur}
               fullWidth
               size="small"
+              type="text"
             />
             {errors.typeOfProperty && touched.typeOfProperty ? (
               <Box sx={{ color: "red" }}>{errors.typeOfProperty}</Box>
@@ -817,22 +868,6 @@ const AddBooking = () => {
                   md={4}
                   sx={{ display: { xs: "none", md: "grid" } }}
                 /> */}
-          <Grid item xs={12} sm={6} md={4}>
-            <TextField
-              label="Booking Details"
-              name="propertyDetails"
-              value={values.propertyDetails}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              multiline
-              rows={4}
-              fullWidth
-              size="small"
-            />
-            {errors.propertyDetails && touched.propertyDetails ? (
-              <Box sx={{ color: "red" }}>{errors.propertyDetails}</Box>
-            ) : null}
-          </Grid>
           {values.token && (
             <Grid item xs={12} sm={6} md={4}>
               <TextField
@@ -865,6 +900,37 @@ const AddBooking = () => {
               />
             </Grid>
           )}
+          <Grid item xs={12} sm={6} md={4}>
+            <DatePicker
+              value={values.date}
+              onChange={(newValue) => setFieldValue("date", newValue)}
+              label={"Booking Date"}
+              sx={{ width: "100%" }}
+              format="DD/MM/YYYY"
+              slotProps={{
+                field: {
+                  size: "small",
+                },
+              }}
+            />
+          </Grid>
+
+          <Grid item xs={12}>
+            <TextField
+              label="Booking Details"
+              name="propertyDetails"
+              value={values.propertyDetails}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              multiline
+              rows={4}
+              fullWidth
+              size="small"
+            />
+            {errors.propertyDetails && touched.propertyDetails ? (
+              <Box sx={{ color: "red" }}>{errors.propertyDetails}</Box>
+            ) : null}
+          </Grid>
 
           <Grid
             item
@@ -916,7 +982,6 @@ const AddBooking = () => {
             </Grid>
           ))}
 
-          {/* files */}
           <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
             <Box
               sx={{
@@ -927,13 +992,484 @@ const AddBooking = () => {
                 width: "fit-content",
               }}
             >
-              Client Information
+              Ownership
             </Box>
+            <RadioGroup
+              row
+              name="ownership"
+              defaultValue="single"
+              sx={{ display: "flex", gap: 6, mt: "1rem" }}
+              value={ownershipType}
+              onChange={handleOwnershipChange}
+            >
+              <FormControlLabel
+                value="single"
+                control={<Radio />}
+                label="Single"
+              />
+              <FormControlLabel
+                value="joined"
+                control={<Radio />}
+                label="Joined"
+              />
+              <FormControlLabel
+                value="grouped"
+                control={<Radio />}
+                label="Grouped"
+              />
+            </RadioGroup>
           </Grid>
 
-          <Grid item xs={12} sm={6} md={4}>
-            <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Passport 1</Box>
-            <TextField
+          {/* files */}
+
+          {[...Array(clientFormsCount)].map((_, index) => (
+            <>
+              <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                <Box
+                  sx={{
+                    borderBottom: {
+                      xs: `1px solid ${BORDER_COLOR}`,
+                      md: `2px solid ${BORDER_COLOR}`,
+                    },
+                    width: "fit-content",
+                  }}
+                >
+                  {`Client Information ${index + 1}`}
+                </Box>
+              </Grid>
+              <Grid item xs={12} sm={6} md={4} key={index}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Client Name
+                </Box>
+                <TextField
+                  placeholder="Client Name"
+                  name={`clientName${index + 1}`}
+                  value={values[`clientName${index + 1}`] || ""}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+
+                {errors[`clientName${index + 1}`] &&
+                touched[`clientName${index + 1}`] ? (
+                  <Box sx={{ color: "red" }}>
+                    {errors[`clientName${index + 1}`]}
+                  </Box>
+                ) : null}
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Client Email
+                </Box>
+                <TextField
+                  placeholder="Client Email"
+                  name={`clientEmail${index + 1}`}
+                  value={values[`clientEmail${index + 1}`] || ""}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+
+                {errors[`clientEmail${index + 1}`] &&
+                touched[`clientEmail${index + 1}`] ? (
+                  <Box sx={{ color: "red" }}>
+                    {errors[`clientEmail${index + 1}`]}
+                  </Box>
+                ) : null}
+              </Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Mobile Number
+                </Box>
+                <TextField
+                  placeholder="Mobile Number"
+                  name={`clientMobile${index + 1}`} // Unique name for each client
+                  value={values[`clientMobile${index + 1}`] || ""}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+
+                {errors[`clientMobile${index + 1}`] &&
+                touched[`clientMobile${index + 1}`] ? (
+                  <Box sx={{ color: "red" }}>
+                    {errors[`clientMobile${index + 1}`]}
+                  </Box>
+                ) : null}
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Passport Number
+                </Box>
+                <TextField
+                  placeholder="Passport Number"
+                  name={`passportNumber${index + 1}`} // Unique name for each client
+                  value={values[`passportNumber${index + 1}`] || ""}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+
+                {errors[`passportNumber${index + 1}`] &&
+                touched[`passportNumber${index + 1}`] ? (
+                  <Box sx={{ color: "red" }}>
+                    {errors[`passportNumber${index + 1}`]}
+                  </Box>
+                ) : null}
+              </Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Date Of Birth
+                </Box>
+                <DatePicker
+                  value={values[`dateOfBirth${index + 1}`] || null}
+                  onChange={(newValue) =>
+                    setFieldValue(`dateOfBirth${index + 1}`, newValue)
+                  }
+                  sx={{ width: "100%" }}
+                  format="DD/MM/YYYY"
+                  slotProps={{
+                    field: {
+                      size: "small",
+                    },
+                  }}
+                />
+              </Grid>
+
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+              <Grid item xs={12} sm={8}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Address</Box>
+                <TextField
+                  multiline
+                  rows={2}
+                  placeholder="Address"
+                  name={`address${index + 1}`}
+                  value={values[`address${index + 1}`] || ""}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+
+                {errors[`address${index + 1}`] &&
+                touched[`address${index + 1}`] ? (
+                  <Box sx={{ color: "red" }}>
+                    {errors[`address${index + 1}`]}
+                  </Box>
+                ) : null}
+              </Grid>
+
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Passport 1
+                </Box>
+
+                <TextField
+                  onChange={(e) => {
+                    setFieldValue(`passport${index + 1}`, e.target.files[0]);
+                    setErr((err) => ({ ...err, [`passport${index + 1}`]: "" }));
+                  }}
+                  onBlur={handleBlur}
+                  type="file"
+                  accept=".png, .jpg, .jpeg"
+                  fullWidth
+                  size="small"
+                />
+
+                {err[`passport${index + 1}`] ? (
+                  <Box sx={{ color: "red" }}>{err[`passport${index + 1}`]}</Box>
+                ) : null}
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Passport 2
+                </Box>
+                <TextField
+                  onChange={(e) => {
+                    setErr((err) => ({ ...err, passport: "" }));
+                    setPassport2(e.target.files[0]);
+                  }}
+                  onBlur={handleBlur}
+                  type="file"
+                  accept=".png, .jpg, .jpeg"
+                  fullWidth
+                  size="small"
+                />
+                {/* <TextField
+                  onChange={(e) => {
+                    setFieldValue(`passport2${index + 1}`, e.target.files[0]);
+                  }}
+                  onBlur={handleBlur}
+                  type="file"
+                  accept=".png, .jpg, .jpeg"
+                  fullWidth
+                  size="small"
+                /> */}
+                {/* {err.passport ? (
+              <Box sx={{ color: "red" }}>{err.passport2}</Box>
+            ) : null} */}
+              </Grid>
+
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Emirates ID 1
+                </Box>
+
+                <TextField
+                  onChange={(e) => {
+                    setFieldValue(`emiratesID${index + 1}`, e.target.files[0]);
+                  }}
+                  onBlur={handleBlur}
+                  type="file"
+                  fullWidth
+                  size="small"
+                />
+
+                {/* {err.emiratesID ? (
+              <Box sx={{ color: "red" }}>{err.emiratesID}</Box>
+            ) : null} */}
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Emirates ID 2
+                </Box>
+
+                <TextField
+                  onChange={(e) => {
+                    setFieldValue(`emiratesID2${index + 1}`, e.target.files[0]);
+                  }}
+                  onBlur={handleBlur}
+                  type="file"
+                  fullWidth
+                  size="small"
+                />
+                {/* {err.emiratesID2 ? (
+              <Box sx={{ color: "red" }}>{err.emiratesID2}</Box>
+            ) : null} */}
+              </Grid>
+
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Visa 1</Box>
+
+                <TextField
+                  onChange={(e) => {
+                    setFieldValue(`visa${index + 1}`, e.target.files[0]);
+                  }}
+                  onBlur={handleBlur}
+                  type="file"
+                  fullWidth
+                  size="small"
+                />
+                {/* {err.visa ? <Box sx={{ color: "red" }}>{err.visa}</Box> : null} */}
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Visa 2</Box>
+                <TextField
+                  onChange={(e) => {
+                    setFieldValue(`visa2${index + 1}`, e.target.files[0]);
+                  }}
+                  onBlur={handleBlur}
+                  type="file"
+                  fullWidth
+                  size="small"
+                />
+                {/* {err.visa2 ? <Box sx={{ color: "red" }}>{err.visa2}</Box> : null} */}
+              </Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+            </>
+          ))}
+
+          {ownershipType === "grouped" && (
+            <Grid item xs={12}>
+              <Button variant="contained" onClick={addClientForm}>
+                Add More
+              </Button>
+              {clientFormsCount > 1 && (
+                <Button
+                  variant="outlined"
+                  color="error"
+                  onClick={removeClientForm}
+                  style={{ marginLeft: "1.5rem" }}
+                >
+                  Delete
+                </Button>
+              )}
+            </Grid>
+          )}
+
+          {/*           
+              <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
+                <Box
+                  sx={{
+                    borderBottom: {
+                      xs: `1px solid ${BORDER_COLOR}`,
+                      md: `2px solid ${BORDER_COLOR}`,
+                    },
+                    width: "fit-content",
+                  }}
+                >
+                  {`Client Information ${index + 1}`}
+                </Box>
+              </Grid>
+              <Grid item xs={12} sm={6} md={4} key={index}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Client Name
+                </Box>
+                <TextField
+                  // label="Client Name"
+                  placeholder="Client Name"
+                  name="clientName"
+                  value={values.clientName}
+                  
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+                {errors.clientName && touched.clientName ? (
+              <Box sx={{ color: "red" }}>{errors.clientName}</Box>
+            ) : null}
+                
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Client Email
+                </Box>
+                <TextField
+                  // label="Client Email"
+                  placeholder="Client Email"
+                  name="clientEmail"
+                  value={values.clientEmail}
+                  
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+                {errors.clientEmail && touched.clientEmail ? (
+              <Box sx={{ color: "red" }}>{errors.clientEmail}</Box>
+            ) : null}
+               
+              </Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Mobile Number
+                </Box>
+                <TextField
+                  // label="Phone Number"
+                  placeholder="Mobile Number"
+                  name="clientMobile"
+                  value={values.clientMobile}
+                  
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+                {errors.clientMobile && touched.clientMobile ? (
+              <Box sx={{ color: "red" }}>{errors.clientMobile}</Box>
+            ) : null}
+               
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Passport Number
+                </Box>
+                <TextField
+                  // label="Passport Number"
+                  placeholder="Passport Number"
+                  name="passportNumber"
+                  value={values.passportNumber}
+              
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+                {errors.passportNumber && touched.passportNumber ? (
+              <Box sx={{ color: "red" }}>{errors.passportNumber}</Box>
+            ) : null}
+               
+              </Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Date Of Birth
+                </Box>
+                <DatePicker
+              value={values.dateOfBirth}
+              onChange={(newValue) => setFieldValue("dateOfBirth", newValue)}
+              // label={"Date of Birth"}
+              sx={{ width: "100%" }}
+              format="DD/MM/YYYY"
+              slotProps={{
+                field: {
+                  size: "small",
+                },
+              }}
+            />
+                
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Booking Date
+                </Box>
+                <DatePicker
+                  value={values.date}
+                  onChange={(newValue) => setFieldValue("date", newValue)}
+                  // label={"Booking Date"}
+                  sx={{ width: "100%" }}
+                  format="DD/MM/YYYY"
+                  slotProps={{
+                    field: {
+                      size: "small",
+                    },
+                  }}
+                />
+               
+              </Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+              <Grid item xs={12} sm={8}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Address</Box>
+                <TextField
+                  multiline
+                  rows={2}
+                  // label="Address"
+                  placeholder="Address"
+                  name="address"
+                  value={values.address}
+                 
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  fullWidth
+                  size="small"
+                />
+                {errors.address && touched.address ? (
+              <Box sx={{ color: "red" }}>{errors.address}</Box>
+            ) : null}
+               
+              </Grid>
+
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Passport 1
+                </Box>
+                <TextField
               onChange={(e) => {
                 setErr((err) => ({ ...err, passport: "" }));
                 setPassport(e.target.files[0]);
@@ -944,35 +1480,40 @@ const AddBooking = () => {
               fullWidth
               size="small"
             />
-            {err.passport ? (
+                
+                {err.passport ? (
               <Box sx={{ color: "red" }}>{err.passport}</Box>
             ) : null}
-          </Grid>
-          <Grid item xs={12} sm={6} md={4}>
-            <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Passport 2</Box>
-            <TextField
-              onChange={(e) => {
-                setErr((err) => ({ ...err, passport: "" }));
-                setPassport2(e.target.files[0]);
-              }}
-              onBlur={handleBlur}
-              type="file"
-              accept=".png, .jpg, .jpeg"
-              fullWidth
-              size="small"
-            />
-            {err.passport ? (
+               
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Passport 2
+                </Box>
+                <TextField
+                  onChange={(e) => {
+                    setErr((err) => ({ ...err, passport: "" }));
+                    setPassport2(e.target.files[0]);
+                  }}
+                  onBlur={handleBlur}
+                  type="file"
+                  accept=".png, .jpg, .jpeg"
+                  fullWidth
+                  size="small"
+                />
+                
+                {err.passport ? (
               <Box sx={{ color: "red" }}>{err.passport2}</Box>
             ) : null}
-          </Grid>
+              </Grid>
 
-          <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
 
-          <Grid item xs={12} sm={6} md={4}>
-            <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-              Emirates ID 1
-            </Box>
-            <TextField
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Emirates ID 1
+                </Box>
+                <TextField
               onChange={(e) => {
                 setErr((err) => ({ ...err, emiratesID: "" }));
                 setEmiratesID(e.target.files[0]);
@@ -983,15 +1524,17 @@ const AddBooking = () => {
               fullWidth
               size="small"
             />
-            {err.emiratesID ? (
+                
+
+                {err.emiratesID ? (
               <Box sx={{ color: "red" }}>{err.emiratesID}</Box>
             ) : null}
-          </Grid>
-          <Grid item xs={12} sm={6} md={4}>
-            <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-              Emirates ID 2
-            </Box>
-            <TextField
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
+                  Emirates ID 2
+                </Box>
+                <TextField
               onChange={(e) => {
                 setErr((err) => ({ ...err, emiratesID2: "" }));
                 setEmiratesID2(e.target.files[0]);
@@ -1001,16 +1544,17 @@ const AddBooking = () => {
               fullWidth
               size="small"
             />
-            {err.emiratesID2 ? (
+               
+                {err.emiratesID2 ? (
               <Box sx={{ color: "red" }}>{err.emiratesID2}</Box>
             ) : null}
-          </Grid>
+              </Grid>
 
-          <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
 
-          <Grid item xs={12} sm={6} md={4}>
-            <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Visa 1</Box>
-            <TextField
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Visa 1</Box>
+                <TextField
               // value={values.remarks}
               onChange={(e) => {
                 setErr((err) => ({ ...err, visa: "" }));
@@ -1021,11 +1565,12 @@ const AddBooking = () => {
               fullWidth
               size="small"
             />
-            {err.visa ? <Box sx={{ color: "red" }}>{err.visa}</Box> : null}
-          </Grid>
-          <Grid item xs={12} sm={6} md={4}>
-            <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Visa 2</Box>
-            <TextField
+               
+                {err.visa ? <Box sx={{ color: "red" }}>{err.visa}</Box> : null}
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Visa 2</Box>
+                <TextField
               // value={values.remarks}
               onChange={(e) => {
                 setErr((err) => ({ ...err, visa2: "" }));
@@ -1036,73 +1581,12 @@ const AddBooking = () => {
               fullWidth
               size="small"
             />
-            {err.visa2 ? <Box sx={{ color: "red" }}>{err.visa2}</Box> : null}
-          </Grid>
+                
+                {err.visa2 ? <Box sx={{ color: "red" }}>{err.visa2}</Box> : null}
+              </Grid>
+              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid> */}
 
-          <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-
-          <Grid item xs={12} sm={6} md={4}>
-            <TextField
-              label="Passport Number"
-              name="passportNumber"
-              value={values.passportNumber}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              fullWidth
-              size="small"
-            />
-            {errors.passportNumber && touched.passportNumber ? (
-              <Box sx={{ color: "red" }}>{errors.passportNumber}</Box>
-            ) : null}
-          </Grid>
-
-          <Grid item xs={12} sm={6} md={4}>
-            <DatePicker
-              value={values.dateOfBirth}
-              onChange={(newValue) => setFieldValue("dateOfBirth", newValue)}
-              label={"Date of Birth"}
-              sx={{ width: "100%" }}
-              format="DD/MM/YYYY"
-              slotProps={{
-                field: {
-                  size: "small",
-                },
-              }}
-            />
-          </Grid>
-          <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-
-          <Grid item xs={12} sm={6} md={4}>
-            <TextField
-              multiline
-              rows={2}
-              label="Address"
-              name="address"
-              value={values.address}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              fullWidth
-              size="small"
-            />
-            {errors.address && touched.address ? (
-              <Box sx={{ color: "red" }}>{errors.address}</Box>
-            ) : null}
-          </Grid>
-
-          <Grid item xs={12} sm={6} md={4}>
-            <DatePicker
-              value={values.date}
-              onChange={(newValue) => setFieldValue("date", newValue)}
-              label={"Booking Date"}
-              sx={{ width: "100%" }}
-              format="DD/MM/YYYY"
-              slotProps={{
-                field: {
-                  size: "small",
-                },
-              }}
-            />
-          </Grid>
+          {/* </Grid> */}
 
           {/* Multiple other docs */}
           <Grid

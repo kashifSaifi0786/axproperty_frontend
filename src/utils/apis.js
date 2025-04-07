@@ -132,8 +132,7 @@ const Apis = {
   deleteNote: baseUrl + "notes",
 
   //HRMS User Devices delete
-  deleteDevices: baseUrl + "hrms/user/update-devices"
-
+  deleteDevices: baseUrl + "hrms/user/update-devices",
 };
 
 export default Apis;

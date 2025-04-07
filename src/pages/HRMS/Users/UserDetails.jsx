@@ -416,44 +416,45 @@ const UserDetails = () => {
               name={activeStatusObj[userDetails?.activeStatus] || "NA"}
             />
           </Grid>
-          {userDetails?.devices?.length > 0 && (
-            <>
-              <Grid item xs={5} md={4}>
-                <DetailsSubTitle title={"Devices ID"} />
-              </Grid>
-              <Grid
-                item
-                xs={7}
-                md={8}
-                container
-                alignItems="center"
-                spacing={1}
-              >
-                <Grid item>
-                  <DetailsSubTitleName name={userDetails?.devices || "NA"} />
+          {(auth?.role === "sup_admin" || auth?.role === "sub_admin") &&
+            userDetails?.devices?.length > 0 && (
+              <>
+                <Grid item xs={5} md={4}>
+                  <DetailsSubTitle title={"Devices ID"} />
                 </Grid>
-                <Grid item>
-                  <IconButton
-                    sx={{
-                      width: "25px",
-                      height: "25px",
-                      ml: "4px",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                    onClick={handleDeviceDelete}
-                  >
-                    {deleteLoading ? (
-                      <CircularProgress size={"2rem"} />
-                    ) : (
-                      <Delete />
-                    )}
-                  </IconButton>
+                <Grid
+                  item
+                  xs={7}
+                  md={8}
+                  container
+                  alignItems="center"
+                  spacing={1}
+                >
+                  <Grid item>
+                    <DetailsSubTitleName name={userDetails?.devices || "NA"} />
+                  </Grid>
+                  <Grid item>
+                    <IconButton
+                      sx={{
+                        width: "25px",
+                        height: "25px",
+                        ml: "4px",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                      onClick={handleDeviceDelete}
+                    >
+                      {deleteLoading ? (
+                        <CircularProgress size={"2rem"} />
+                      ) : (
+                        <Delete />
+                      )}
+                    </IconButton>
+                  </Grid>
                 </Grid>
-              </Grid>
-            </>
-          )}
+              </>
+            )}
         </Grid>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
           <Grid
