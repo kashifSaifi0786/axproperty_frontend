@@ -73,54 +73,44 @@ const FileUpload = ({
   label,
   name = "files",
   acceptedFormats,
-  onChange, // We just need this to log the response
+  onChange,
   error,
 }) => {
   const [file, setFile] = useState(null);
   const [fileError, setFileError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Handle file change and API upload
   const handleFileChange = async (e) => {
     const selectedFile = e.target.files[0];
     console.log("selectedFile", selectedFile);
 
     if (selectedFile) {
       setFile(selectedFile);
-      setFileError(""); // Clear previous errors
+      setFileError("");
 
       try {
         setLoading(true);
         const formData = new FormData();
         formData.append(name, selectedFile);
 
-        // API call to upload the file
         const { data } = await API_AXIOS_MULTIPART.post(
-          `${Apis.uploadFile}`, // Ensure this points to your API endpoint
+          `${Apis.uploadFile}`,
           formData
         );
         console.log("data", data);
 
-        // Trigger onChange to return the API response
-        onChange(data); // Pass the API response to the parent via onChange
-        setLoading(false); // Stop loading spinner
+        onChange(data);
+        setLoading(false);
       } catch (error) {
         console.error("File upload failed", error);
-        setFileError("Upload failed. Please try again."); // Set error message
-        setLoading(false); // Stop loading spinner
+        setFileError("Upload failed. Please try again.");
+        setLoading(false);
       }
     }
   };
 
-  // Handle blur event for validation
-  //   const handleBlur = () => {
-  //     if (!file) {
-  //       setFileError(`Please upload a valid ${label}.`);
-  //     }
-  //   };
-
   return (
-    <Box sx={{ mb: 2 }}>
+    <Box sx={{ mb: 1 }}>
       <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>{label}</Box>
       <TextField
         type="file"
@@ -130,7 +120,7 @@ const FileUpload = ({
         size="small"
         onChange={handleFileChange}
         // onBlur={handleBlur}
-        disabled={loading} // Disable file input when uploading
+        disabled={loading}
       />
       {loading && <CircularProgress sx={{ mt: 1 }} size={24} />}
       {fileError && <Box sx={{ color: "red", mt: 1 }}>{fileError}</Box>}
