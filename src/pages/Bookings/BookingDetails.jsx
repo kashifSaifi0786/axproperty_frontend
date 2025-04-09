@@ -1296,7 +1296,6 @@ const BookingDetails = () => {
                 mt: 2,
               }}
             >
-              a
               <Box
                 sx={{
                   borderBottom: {

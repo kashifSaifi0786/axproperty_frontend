@@ -248,6 +248,11 @@ export const bookingEntryStatus = [
   },
 ];
 
+export const bookingCategory = [
+  { value: "primary", label: "Primary" },
+  { value: "secondary", label: "Secondary" },
+];
+
 /*
 20% + 4% Complete SPA Pending
 */
