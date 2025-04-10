@@ -1,11 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Box,
   Button,
   Grid,
   TextField,
   Typography,
-  Autocomplete,
   RadioGroup,
   FormControlLabel,
   Radio,
@@ -17,18 +16,16 @@ import {
   bookingCategory,
   bookingEntryStatus,
   paymentMode,
-  paymentStatus,
   token,
 } from "../../utils/menuItems";
-import { Formik, useFormik } from "formik";
+import { useFormik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { DatePicker } from "@mui/x-date-pickers";
-import { API_AXIOS, API_AXIOS_MULTIPART } from "../../http/interceptor";
-import { getBookigs } from "../../store/reducers/booking";
+import { API_AXIOS } from "../../http/interceptor";
 import { BookingSchema } from "../../utils/validation";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import { useGetMeetsDataQuery } from "../../store/services/meetingsForBooking";
@@ -37,7 +34,6 @@ import { bookingsApi } from "../../store/services/booking";
 import {
   calculateBookingPercentage,
   calculateBookingValues,
-  calculateNetCommission,
 } from "../../utils/commonMethods";
 import { useGetMeetingDetailsByIdQuery } from "../../store/services/meetingDetail";
 import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
@@ -88,12 +84,12 @@ const AddBooking = () => {
   const [err, setErr] = useState({});
   const [bookingForm, setBookingForm] = useState("");
   const [clientFormsCount, setClientFormsCount] = useState(
-    booking?.data?.ownerShipDetails?.length || 1
+    booking?.ownerShipDetails?.length || 1
   );
   const [imageFields, setImageFields] = useState([{ images: [] }]);
   const [otherDocs, setOtherDocs] = useState([{ images: [] }]);
   const [ownershipType, setOwnershipType] = useState(
-    booking?.data?.ownership || "single"
+    booking?.ownership || "single"
   );
   const [initialValues, setInitialValues] = useState({
     developer: "",
@@ -171,15 +167,12 @@ const AddBooking = () => {
       }));
       let sendData = {
         ...values,
-        /////////////////////
         ownership: ownershipType,
         ownerShipDetails:
           clientFormsCount > 1 ? ownershipDetails : ownershipDetails[0],
         otherDocs: otherDocs[0].images.map((item) => item.url) || "",
         paymentProofArr: imageFields[0].images.map((item) => item.url) || "",
       };
-
-      // console.log("sendData", sendData);
 
       try {
         if (type === "booking" && id) {
@@ -237,14 +230,6 @@ const AddBooking = () => {
         label: `${booking?.lead?.clientName} (${meet.clientAddress})`,
       });
 
-      // let paymentProofInitialValue = rest.paymentProofArr?.map((item) => ({
-      //   images: [],
-      // }));
-      // let otherDocsInitialValue = rest.otherDocs?.map((item) => ({
-      //   images: [],
-      // }));
-      // setImageFields(paymentProofInitialValue);
-      // setOtherDocs(otherDocsInitialValue);
       setValues({
         ...rest,
         meeting: meeting?._id,
@@ -347,14 +332,6 @@ const AddBooking = () => {
     });
   };
 
-  // const handlePaymentProf = (urls) => {
-  //   setImageFields((prevDocs) => {
-  //     const paymentProf = [...prevDocs];
-  //     const newUrlsObjects = urls.map((url) => ({ url }));
-  //     paymentProf[0].images = [...paymentProf[0].images, ...newUrlsObjects];
-  //     return paymentProf;
-  //   });
-  // };
   const handlePaymentProf = (urls, index) => {
     setImageFields((prevDocs) => {
       const updated = [...prevDocs];
@@ -381,35 +358,33 @@ const AddBooking = () => {
   };
 
   useEffect(() => {
-    if (booking?.data?.ownerShipDetails?.length > 0) {
-      const updatedClientInfo = booking?.data?.ownerShipDetails.map(
-        (client) => ({
-          clientName: client.clientName || "",
-          clientEmail: client.clientEmail || "",
-          clientMobile: client.clientMobile || "",
-          passport: client.passport || "",
-          passport2: client.passport2 || "",
-          emiratesID: client.emiratesID || "",
-          emiratesID2: client.emiratesID2 || "",
-          visa: client.visa || "",
-          visa2: client.visa2 || "",
-          passportNumber: client.passportNumber || "",
-          dateOfBirth: client.dateOfBirth || null,
-          address: client.address || "",
-          primary: client.primary || false,
-        })
-      );
+    if (booking?.ownerShipDetails?.length > 0) {
+      const updatedClientInfo = booking?.ownerShipDetails.map((client) => ({
+        clientName: client.clientName || "",
+        clientEmail: client.clientEmail || "",
+        clientMobile: client.clientMobile || "",
+        passport: client.passport || "",
+        passport2: client.passport2 || "",
+        emiratesID: client.emiratesID || "",
+        emiratesID2: client.emiratesID2 || "",
+        visa: client.visa || "",
+        visa2: client.visa2 || "",
+        passportNumber: client.passportNumber || "",
+        dateOfBirth: client.dateOfBirth || null,
+        address: client.address || "",
+        primary: client.primary || false,
+      }));
 
       setClientInfo(updatedClientInfo);
-      setClientFormsCount(updatedClientInfo.length); // make sure the form count updates!
+      setClientFormsCount(updatedClientInfo.length);
     }
   }, [booking]);
 
-  // useEffect(() => {
-  //   if (booking && booking?.paymentProofArr.length > 0) {
-  //     setImageFields(booking?.paymentProofArr?.map(() => ({ images: [] })));
-  //   }
-  // }, [booking]);
+  useEffect(() => {
+    if (booking && booking?.paymentProofArr.length > 0) {
+      setImageFields(booking?.paymentProofArr?.map(() => ({ images: [] })));
+    }
+  }, [booking]);
 
   return (
     <>
@@ -966,15 +941,14 @@ const AddBooking = () => {
                     }}
                   >
                     <Checkbox
-                      checked={clientInfo[index]?.primary || false} // Bind checkbox to 'primary'
+                      checked={clientInfo[index]?.primary || false}
                       onChange={(e) =>
                         handleClientInfoChange(
                           index,
                           "primary",
                           e.target.checked
                         )
-                      } // Update 'primary' value
-                      // sx={{ ml: 2 }} // Add left margin to separate label from checkbox
+                      }
                     />
                     <span>Primary</span>
                   </Box>
@@ -1084,10 +1058,9 @@ const AddBooking = () => {
                   Date Of Birth
                 </Box>
                 <DatePicker
-                  value={clientInfo[index]?.dateOfBirth || null} // Bind to the client's dateOfBirth
-                  onChange={
-                    (newValue) =>
-                      handleClientInfoChange(index, "dateOfBirth", newValue) // Update the dateOfBirth field
+                  value={clientInfo[index]?.dateOfBirth || null}
+                  onChange={(newValue) =>
+                    handleClientInfoChange(index, "dateOfBirth", newValue)
                   }
                   sx={{ width: "100%" }}
                   format="DD/MM/YYYY"
