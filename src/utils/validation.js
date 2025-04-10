@@ -72,7 +72,7 @@ export const MeetingSchema = Yup.object().shape({
 // });
 
 export const BookingSchema = Yup.object().shape({
-  developer: Yup.string(),
+  developer: Yup.string().required("Developer is required"),
   relationshipManager: Yup.string(),
   meeting: Yup.string().required("Meeting is required"),
   projectName: Yup.string()
