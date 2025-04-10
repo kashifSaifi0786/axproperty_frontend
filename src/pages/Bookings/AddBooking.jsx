@@ -117,13 +117,7 @@ const AddBooking = () => {
     category: "",
     paymentStatus: "",
     remarks: "",
-    // passportNumber: "",
-    // dateOfBirth: dayjs(Date.now()),
     typeOfProperty: "",
-    // address: "",
-    // clientName: "",
-    // clientEmail: "",
-    // clientMobile: "",
     agents: [],
   });
   const [clientInfo, setClientInfo] = useState([
@@ -178,49 +172,20 @@ const AddBooking = () => {
         ownership: ownershipType,
         ownerShipDetails:
           clientFormsCount > 1 ? ownershipDetails : ownershipDetails[0],
-        // otherDocs: otherDocs[0].images,
-        // paymentProofArr: imageFields[0].images,
+        otherDocs: otherDocs[0].images.map((item) => item.url) || "",
+        paymentProofArr: imageFields[0].images.map((item) => item.url) || "",
       };
 
-      console.log("sendData", sendData);
-      // let imageIndex = [];
-      // let otherDocsIndex = [];
-      // setLoading(true);
+      // console.log("sendData", sendData);
 
-      // const formData = new FormData();
-      // formData.append("data", JSON.stringify(values));
-      // formData.append("passport", passport);
-      // formData.append("passport2", passport2);
-      // formData.append("emiratesID", emiratesID);
-      // formData.append("emiratesID2", emiratesID2);
-      // formData.append("visa", visa);
-      // formData.append("visa2", visa2);
-      // formData.append("bookingForm", bookingForm);
-
-      // imageFields?.forEach((item, index) => {
-      //   let images = item.images;
-      //   if (images && images.length > 0) {
-      //     formData.append("paymentProofArr", images[0]);
-      //     imageIndex.push(index);
-      //   }
-      // });
-      // otherDocs?.forEach((item, index) => {
-      //   let images = item.images;
-      //   if (images && images.length > 0) {
-      //     formData.append("otherDocs", images[0]);
-      //     otherDocsIndex.push(index);
-      //   }
-      // });
-      // formData.append("imageIndex", JSON.stringify(imageIndex));
-      // formData.append("otherDocsIndex", JSON.stringify(otherDocsIndex));
       try {
         if (type === "booking" && id) {
-          // const { data } = await API_AXIOS_MULTIPART.post(
-          //   `${Apis.booking}/updateBookingById/${values._id}`
-          //   // formData
-          // );
-          // toast.success(data);
-          // refetch();
+          const { data } = await API_AXIOS_MULTIPART.post(
+            `${Apis.booking}/updateBookingByIdV2/${values._id}`,
+            sendData
+          );
+          toast.success(data);
+          refetch();
         } else {
           const { data } = await API_AXIOS.post(Apis.bookingAdd, sendData);
           toast.success(data);
@@ -341,21 +306,21 @@ const AddBooking = () => {
   const handleOwnershipChange = (event) => {
     setOwnershipType(event.target.value);
     if (event.target.value === "joined") {
-      setClientFormsCount(2); // Two forms for joined
+      setClientFormsCount(2);
     } else if (event.target.value === "grouped") {
-      setClientFormsCount(1); // One form for grouped
+      setClientFormsCount(1);
     } else {
-      setClientFormsCount(1); // One form for single
+      setClientFormsCount(1);
     }
   };
 
   const addClientForm = () => {
-    setClientFormsCount((prev) => prev + 1); // Increment the count for additional forms
+    setClientFormsCount((prev) => prev + 1);
   };
 
   const removeClientForm = () => {
     if (clientFormsCount > 1) {
-      setClientFormsCount((prev) => prev - 1); // Decrement the count to remove a form
+      setClientFormsCount((prev) => prev - 1);
     }
   };
 
@@ -371,38 +336,63 @@ const AddBooking = () => {
   }, [developers]);
 
   const handleOtherDocs = (urls) => {
-    // Update the first object in the otherDocs array by appending URLs to its 'images' array
     setOtherDocs((prevDocs) => {
-      const updatedDocs = [...prevDocs]; // Make a shallow copy of the previous state
-      updatedDocs[0].images = [...updatedDocs[0].images, ...urls]; // Add the new URLs to the images array
-      return updatedDocs; // Return the updated state
+      const updatedDocs = [...prevDocs];
+      const newUrlsObjects = urls.map((url) => ({ url }));
+      updatedDocs[0].images = [...updatedDocs[0].images, ...newUrlsObjects];
+      return updatedDocs;
     });
+    console.log("setOtherDocs", otherDocs);
   };
 
   const handlePaymentProf = (urls) => {
-    // Update the first object in the otherDocs array by appending URLs to its 'images' array
     setImageFields((prevDocs) => {
-      const paymentProf = [...prevDocs]; // Make a shallow copy of the previous state
-      paymentProf[0].images = [...paymentProf[0].images, ...urls]; // Add the new URLs to the images array
-      return paymentProf; // Return the updated state
+      const paymentProf = [...prevDocs];
+      const newUrlsObjects = urls.map((url) => ({ url }));
+      paymentProf[0].images = [...paymentProf[0].images, ...newUrlsObjects];
+      return paymentProf;
     });
   };
 
   const handleClientInfoChange = (index, field, value) => {
-    // Make sure the clientInfo[index] exists before updating it
     const updatedClientInfo = [...clientInfo];
 
-    // Initialize the client info object if it doesn't exist
     if (!updatedClientInfo[index]) {
       updatedClientInfo[index] = {};
     }
-
-    // Update the client info field at the correct index
     updatedClientInfo[index][field] = value;
 
-    // Set the updated client info to the state
     setClientInfo(updatedClientInfo);
   };
+
+  useEffect(() => {
+    if (
+      booking &&
+      booking?.data?.ownerShipDetails &&
+      booking?.data?.ownerShipDetails?.length > 0
+    ) {
+      const updatedClientInfo = booking?.data?.ownerShipDetails.map(
+        (client) => ({
+          clientName: client.clientName || "",
+          clientEmail: client.clientEmail || "",
+          clientMobile: client.clientMobile || "",
+          passport: client.passport || "",
+          passport2: client.passport2 || "",
+          emiratesID: client.emiratesID || "",
+          emiratesID2: client.emiratesID2 || "",
+          visa: client.visa || "",
+          visa2: client.visa2 || "",
+          passportNumber: client.passportNumber || "",
+          dateOfBirth: client.dateOfBirth || null,
+          address: client.address || "",
+          primary: client.primary || false,
+        })
+      );
+
+      setClientInfo(updatedClientInfo);
+    }
+  }, [booking]);
+
   return (
     <>
       <Typography
@@ -581,7 +571,7 @@ const AddBooking = () => {
 
           <Grid item xs={12} sm={6} md={4}>
             <BasicSelect
-              value={values.category}
+              value={values.category || ""}
               name={"category"}
               label={"Select Category"}
               size="small"
@@ -883,18 +873,6 @@ const AddBooking = () => {
           {/* payment mutlpile */}
           {imageFields.map((field, index) => (
             <Grid key={index} item xs={12} sm={6} md={4}>
-              {/* <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-                Payment Proof
-              </Box>
-              <TextField
-                onChange={(e) =>
-                  handleImageChange(index, e, imageFields, setImageFields)
-                }
-                type="file"
-                accept=".png, .jpg, .jpeg"
-                fullWidth
-                size="small"
-              /> */}
               <FileUpload
                 label="Payment Proof"
                 acceptedFormats=".png, .jpg, .jpeg, .pdf"
@@ -941,216 +919,6 @@ const AddBooking = () => {
             </RadioGroup>
           </Grid>
 
-          {/* files */}
-
-          {/* {[...Array(clientFormsCount)].map((_, index) => (
-            <>
-              <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
-                <Box
-                  sx={{
-                    borderBottom: {
-                      xs: `1px solid ${BORDER_COLOR}`,
-                      md: `2px solid ${BORDER_COLOR}`,
-                    },
-                    width: "fit-content",
-                  }}
-                >
-                  {`Client Information ${index + 1}`}
-                </Box>
-              </Grid>
-              <Grid item xs={12} sm={6} md={4} key={index}>
-                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-                  Client Name
-                </Box>
-                <TextField
-                  placeholder="Client Name"
-                  name={`clientName${index + 1}`}
-                  value={values[`clientName${index + 1}`] || ""}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  fullWidth
-                  size="small"
-                />
-
-                {errors[`clientName${index + 1}`] &&
-                touched[`clientName${index + 1}`] ? (
-                  <Box sx={{ color: "red" }}>
-                    {errors[`clientName${index + 1}`]}
-                  </Box>
-                ) : null}
-              </Grid>
-              <Grid item xs={12} sm={6} md={4}>
-                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-                  Client Email
-                </Box>
-                <TextField
-                  placeholder="Client Email"
-                  name={`clientEmail${index + 1}`}
-                  value={values[`clientEmail${index + 1}`] || ""}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  fullWidth
-                  size="small"
-                />
-
-                {errors[`clientEmail${index + 1}`] &&
-                touched[`clientEmail${index + 1}`] ? (
-                  <Box sx={{ color: "red" }}>
-                    {errors[`clientEmail${index + 1}`]}
-                  </Box>
-                ) : null}
-              </Grid>
-              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-              <Grid item xs={12} sm={6} md={4}>
-                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-                  Mobile Number
-                </Box>
-                <TextField
-                  placeholder="Mobile Number"
-                  name={`clientMobile${index + 1}`}
-                  value={values[`clientMobile${index + 1}`] || ""}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  fullWidth
-                  size="small"
-                />
-
-                {errors[`clientMobile${index + 1}`] &&
-                touched[`clientMobile${index + 1}`] ? (
-                  <Box sx={{ color: "red" }}>
-                    {errors[`clientMobile${index + 1}`]}
-                  </Box>
-                ) : null}
-              </Grid>
-              <Grid item xs={12} sm={6} md={4}>
-                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-                  Passport Number
-                </Box>
-                <TextField
-                  placeholder="Passport Number"
-                  name={`passportNumber${index + 1}`} // Unique name for each client
-                  value={values[`passportNumber${index + 1}`] || ""}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  fullWidth
-                  size="small"
-                />
-
-                {errors[`passportNumber${index + 1}`] &&
-                touched[`passportNumber${index + 1}`] ? (
-                  <Box sx={{ color: "red" }}>
-                    {errors[`passportNumber${index + 1}`]}
-                  </Box>
-                ) : null}
-              </Grid>
-              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-              <Grid item xs={12} sm={6} md={4}>
-                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-                  Date Of Birth
-                </Box>
-                <DatePicker
-                  value={values[`dateOfBirth${index + 1}`] || null}
-                  onChange={(newValue) =>
-                    setFieldValue(`dateOfBirth${index + 1}`, newValue)
-                  }
-                  sx={{ width: "100%" }}
-                  format="DD/MM/YYYY"
-                  slotProps={{
-                    field: {
-                      size: "small",
-                    },
-                  }}
-                />
-              </Grid>
-
-              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-              <Grid item xs={12} sm={8}>
-                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Address</Box>
-                <TextField
-                  multiline
-                  rows={2}
-                  placeholder="Address"
-                  name={`address${index + 1}`}
-                  value={values[`address${index + 1}`] || ""}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  fullWidth
-                  size="small"
-                />
-
-                {errors[`address${index + 1}`] &&
-                touched[`address${index + 1}`] ? (
-                  <Box sx={{ color: "red" }}>
-                    {errors[`address${index + 1}`]}
-                  </Box>
-                ) : null}
-              </Grid>
-
-              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-
-              <Grid item xs={12} sm={6} md={4}>
-                <FileUpload
-                  label="Passport 1"
-                  acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                  onChange={(data) =>
-                    handleClientInfoChange(index, "setPassport", data.urls)
-                  }
-                />
-              </Grid>
-              <Grid item xs={12} sm={6} md={4}>
-                <FileUpload
-                  label="Passport 2"
-                  acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                  onChange={(data) =>
-                    handleClientInfoChange(index, "setPassport2", data.urls)
-                  }
-                />
-              </Grid>
-
-              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-
-              <Grid item xs={12} sm={6} md={4}>
-                <FileUpload
-                  label="Emirates ID 1"
-                  acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                  onChange={(data) =>
-                    handleClientInfoChange(index, "setEmiratesID", data.urls)
-                  }
-                />
-              </Grid>
-              <Grid item xs={12} sm={6} md={4}>
-                <FileUpload
-                  label="Emirates ID 2"
-                  acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                  onChange={(data) =>
-                    handleClientInfoChange(index, "setEmiratesID2", data.urls)
-                  }
-                />
-              </Grid>
-
-              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-
-              <Grid item xs={12} sm={6} md={4}>
-                <FileUpload
-                  label="Visa 1"
-                  acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                  onChange={(data) =>
-                    handleClientInfoChange(index, "visa", data.urls)
-                  }
-                />
-              </Grid>
-              <Grid item xs={12} sm={6} md={4}>
-                <FileUpload
-                  label="Visa 2"
-                  acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                  onChange={(data) =>
-                    handleClientInfoChange(index, "visa2", data.urls)
-                  }
-                />
-              </Grid>
-              <Grid item sx={{ display: { xs: "none", md: "block" } }}></Grid>
-            </>
-          ))} */}
           {[...Array(clientFormsCount)].map((_, index) => (
             <>
               <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
@@ -1166,6 +934,33 @@ const AddBooking = () => {
                   {`Client Information ${index + 1}`}
                 </Box>
               </Grid>
+
+              {clientFormsCount > 1 && (
+                <Grid item xs={12} sm={6} md={4}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      fontSize: 18,
+                      // mb: 1,
+                      fontWeight: 500,
+                    }}
+                  >
+                    <Checkbox
+                      checked={clientInfo[index]?.primary || false} // Bind checkbox to 'primary'
+                      onChange={(e) =>
+                        handleClientInfoChange(
+                          index,
+                          "primary",
+                          e.target.checked
+                        )
+                      } // Update 'primary' value
+                      // sx={{ ml: 2 }} // Add left margin to separate label from checkbox
+                    />
+                    <span>Primary</span>
+                  </Box>
+                </Grid>
+              )}
 
               {/* Client Name */}
               <Grid item xs={12} sm={6} md={4} key={index}>
@@ -1218,7 +1013,7 @@ const AddBooking = () => {
                   Mobile Number
                 </Box>
                 <TextField
-                  placeholder="Client Email"
+                  placeholder="Mobile Number"
                   value={clientInfo[index]?.clientMobile || ""}
                   onChange={(e) =>
                     handleClientInfoChange(
@@ -1284,26 +1079,6 @@ const AddBooking = () => {
                   }}
                 />
               </Grid>
-
-              {/* <Grid item xs={12} sm={6} md={4}>
-                <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>Address</Box>
-                <TextField
-                  placeholder="Address"
-                  value={clientInfo[index]?.address || ""}
-                  onChange={(e) =>
-                    handleClientInfoChange(index, "address", e.target.value)
-                  }
-                  onBlur={handleBlur}
-                  fullWidth
-                  size="small"
-                />
-                {errors[`address${index + 1}`] &&
-                  touched[`address${index + 1}`] && (
-                    <Box sx={{ color: "red" }}>
-                      {errors[`address${index + 1}`]}
-                    </Box>
-                  )}
-              </Grid> */}
 
               {/* Passport Upload */}
               <Grid item xs={12} sm={6} md={4}>
@@ -1387,35 +1162,6 @@ const AddBooking = () => {
                     </Box>
                   )}
               </Grid>
-              {clientFormsCount > 1 && (
-                <Grid item xs={12} sm={6} md={4}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      fontSize: 18,
-                      mb: 1,
-                      fontWeight: 500,
-                    }}
-                  >
-                    <span>Primary</span>
-                    <Checkbox
-                      checked={clientInfo[index]?.primary || false} // Bind checkbox to 'primary'
-                      onChange={(e) =>
-                        handleClientInfoChange(
-                          index,
-                          "primary",
-                          e.target.checked
-                        )
-                      } // Update 'primary' value
-                      sx={{ ml: 2 }} // Add left margin to separate label from checkbox
-                    />
-                  </Box>
-                </Grid>
-              )}
-
-              {/* Repeat for other File Uploads like Passport 2, Emirates ID, etc. */}
-              {/* Add similar fields for passport2, emiratesID, etc. */}
             </>
           ))}
 
@@ -1482,23 +1228,6 @@ const AddBooking = () => {
           ))}
 
           <Grid item xs={12} sm={6} md={4}>
-            {/* <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
-              Booking Form
-            </Box>
-            <TextField
-              onChange={(e) => {
-                setErr((err) => ({ ...err, bookingForm: "" }));
-                setBookingForm(e.target.files[0]);
-              }}
-              type="file"
-              accept="image/*,application/pdf"
-              fullWidth
-              size="small"
-              inputProps={{ multiple: true }}
-            />
-            {err.bookingForm ? (
-              <Box sx={{ color: "red" }}>{err.bookingForm}</Box>
-            ) : null} */}
             <FileUpload
               label="Booking Form"
               acceptedFormats=".png, .jpg, .jpeg, .pdf"
@@ -1554,25 +1283,6 @@ const AddBooking = () => {
               ) : null}
             </Grid>
           )}
-
-          {/* {values.inputStatus === "executed" &&
-            (auth?.role === "sup_admin" ||
-              auth?.role === "sub_admin" ||
-              auth?.role === "sr_manager") && (
-              <Grid item xs={12} sm={6} md={4}>
-                <BasicSelect
-                  value={values.paymentStatus}
-                  name={"paymentStatus"}
-                  label={"Payment Status"}
-                  size="small"
-                  handleChange={handleChange}
-                  items={paymentStatus}
-                />
-                {errors.paymentStatus && touched.paymentStatus ? (
-                  <Box sx={{ color: "red" }}>{errors.paymentStatus}</Box>
-                ) : null}
-              </Grid>
-            )} */}
 
           <>
             <Grid
@@ -1663,11 +1373,6 @@ const AddBooking = () => {
                       fullWidth
                       size="small"
                     />
-                    {/* {errors.commission && touched.commission ? (
-                          <Box sx={{ color: "red" }}>
-                            {errors.clientCountry}
-                          </Box>
-                        ) : null} */}
                   </Grid>
                   <Grid item xs={12} sm={6} md={3}>
                     <TextField
@@ -1690,9 +1395,6 @@ const AddBooking = () => {
                       fullWidth
                       size="small"
                     />
-                    {/* {errors.commission && touched.commission ? (
-                          <Box sx={{ color: "red" }}>{errors.commission}</Box>
-                        ) : null} */}
                   </Grid>
 
                   {/* Remove button */}
@@ -1731,11 +1433,6 @@ const AddBooking = () => {
             </LoadButton>
           </Grid>
         </Grid>
-        {/* <FileUpload
-          label="Passport Documents"
-          acceptedFormats=".png, .jpg, .jpeg, .pdf"
-          onChange={(data) => setVisa(data.urls)}
-        /> */}
       </Box>
     </>
   );
