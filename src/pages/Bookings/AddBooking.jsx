@@ -87,11 +87,14 @@ const AddBooking = () => {
 
   const [err, setErr] = useState({});
   const [bookingForm, setBookingForm] = useState("");
-  const [clientFormsCount, setClientFormsCount] = useState(1);
-  //multi images start
+  const [clientFormsCount, setClientFormsCount] = useState(
+    booking?.data?.ownerShipDetails?.length || 1
+  );
   const [imageFields, setImageFields] = useState([{ images: [] }]);
   const [otherDocs, setOtherDocs] = useState([{ images: [] }]);
-  const [ownershipType, setOwnershipType] = useState("single");
+  const [ownershipType, setOwnershipType] = useState(
+    booking?.data?.ownership || "single"
+  );
   const [initialValues, setInitialValues] = useState({
     developer: "",
     relationshipManager: "",
@@ -180,7 +183,7 @@ const AddBooking = () => {
 
       try {
         if (type === "booking" && id) {
-          const { data } = await API_AXIOS_MULTIPART.post(
+          const { data } = await API_AXIOS.post(
             `${Apis.booking}/updateBookingByIdV2/${values._id}`,
             sendData
           );
@@ -234,14 +237,14 @@ const AddBooking = () => {
         label: `${booking?.lead?.clientName} (${meet.clientAddress})`,
       });
 
-      let paymentProofInitialValue = rest.paymentProofArr?.map((item) => ({
-        images: [],
-      }));
-      let otherDocsInitialValue = rest.otherDocs?.map((item) => ({
-        images: [],
-      }));
-      setImageFields(paymentProofInitialValue);
-      setOtherDocs(otherDocsInitialValue);
+      // let paymentProofInitialValue = rest.paymentProofArr?.map((item) => ({
+      //   images: [],
+      // }));
+      // let otherDocsInitialValue = rest.otherDocs?.map((item) => ({
+      //   images: [],
+      // }));
+      // setImageFields(paymentProofInitialValue);
+      // setOtherDocs(otherDocsInitialValue);
       setValues({
         ...rest,
         meeting: meeting?._id,
@@ -342,15 +345,27 @@ const AddBooking = () => {
       updatedDocs[0].images = [...updatedDocs[0].images, ...newUrlsObjects];
       return updatedDocs;
     });
-    console.log("setOtherDocs", otherDocs);
   };
 
-  const handlePaymentProf = (urls) => {
+  // const handlePaymentProf = (urls) => {
+  //   setImageFields((prevDocs) => {
+  //     const paymentProf = [...prevDocs];
+  //     const newUrlsObjects = urls.map((url) => ({ url }));
+  //     paymentProf[0].images = [...paymentProf[0].images, ...newUrlsObjects];
+  //     return paymentProf;
+  //   });
+  // };
+  const handlePaymentProf = (urls, index) => {
     setImageFields((prevDocs) => {
-      const paymentProf = [...prevDocs];
+      const updated = [...prevDocs];
       const newUrlsObjects = urls.map((url) => ({ url }));
-      paymentProf[0].images = [...paymentProf[0].images, ...newUrlsObjects];
-      return paymentProf;
+
+      const existingImages = updated[index]?.images || [];
+      updated[index] = {
+        images: [...existingImages, ...newUrlsObjects],
+      };
+
+      return updated;
     });
   };
 
@@ -366,11 +381,7 @@ const AddBooking = () => {
   };
 
   useEffect(() => {
-    if (
-      booking &&
-      booking?.data?.ownerShipDetails &&
-      booking?.data?.ownerShipDetails?.length > 0
-    ) {
+    if (booking?.data?.ownerShipDetails?.length > 0) {
       const updatedClientInfo = booking?.data?.ownerShipDetails.map(
         (client) => ({
           clientName: client.clientName || "",
@@ -390,8 +401,15 @@ const AddBooking = () => {
       );
 
       setClientInfo(updatedClientInfo);
+      setClientFormsCount(updatedClientInfo.length); // make sure the form count updates!
     }
   }, [booking]);
+
+  // useEffect(() => {
+  //   if (booking && booking?.paymentProofArr.length > 0) {
+  //     setImageFields(booking?.paymentProofArr?.map(() => ({ images: [] })));
+  //   }
+  // }, [booking]);
 
   return (
     <>
@@ -876,7 +894,8 @@ const AddBooking = () => {
               <FileUpload
                 label="Payment Proof"
                 acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                onChange={(data) => handlePaymentProf(data.urls)}
+                onChange={(data) => handlePaymentProf(data.urls, index)}
+                // value={field.images}
               />
             </Grid>
           ))}
