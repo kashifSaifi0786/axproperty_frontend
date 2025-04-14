@@ -1900,6 +1900,385 @@ const BookingDetails = () => {
             ))}
           </Grid>
         </Grid>
+
+        <Grid item xs={12} md={4} sx={{ mt: "0.8rem" }}>
+          {/* Child grid */}
+          <Grid
+            container
+            columnSpacing={1}
+            rowSpacing={3}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <Grid
+              item
+              xs={12}
+              sx={{
+                fontWeight: 600,
+                fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+              }}
+            >
+              <Box
+                sx={{
+                  borderBottom: {
+                    xs: `1px solid ${BORDER_COLOR}`,
+                    md: `2px solid ${BORDER_COLOR}`,
+                  },
+                  width: "fit-content",
+                }}
+              >
+                Ownership Details
+              </Box>
+            </Grid>
+
+            {booking?.ownerShipDetails?.length > 0 &&
+              booking.ownerShipDetails.map((owner, index) => (
+                <React.Fragment key={index}>
+                  <Grid item xs={12}>
+                    <Box
+                      sx={{
+                        fontWeight: 600,
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+                      }}
+                    >
+                      Owner {index + 1}
+                    </Box>
+                  </Grid>
+
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      // fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      p: { xs: "9px" },
+                    }}
+                  >
+                    Client Name
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    : <Box>{owner.clientName || "-"}</Box>
+                  </Grid>
+
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      // fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      p: { xs: "9px" },
+                    }}
+                  >
+                    Client Email
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    : <Box>{owner.clientEmail}</Box>
+                  </Grid>
+
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      // fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      p: { xs: "9px" },
+                    }}
+                  >
+                    Client Mobile
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    : <Box>{owner.clientMobile}</Box>
+                  </Grid>
+
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      // fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      p: { xs: "9px" },
+                    }}
+                  >
+                    Address
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    : <Box>{owner.address}</Box>
+                  </Grid>
+
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      // fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      p: { xs: "9px" },
+                    }}
+                  >
+                    Passport Number
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    : <Box>{owner.passportNumber}</Box>
+                  </Grid>
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    Passport
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    :{" "}
+                    <Box>
+                      {owner?.passport ? (
+                        <img
+                          src={ImageReviewIcon}
+                          alt="imagereview"
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(booking?.passport)}
+                        />
+                      ) : null}
+                    </Box>
+                  </Grid>
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    Passport 2
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    :{" "}
+                    <Box>
+                      {owner?.passport2 ? (
+                        <img
+                          src={ImageReviewIcon}
+                          alt="imagereview"
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(booking?.passport2)}
+                        />
+                      ) : null}
+                    </Box>
+                  </Grid>
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    Emirates ID
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    :{" "}
+                    <Box>
+                      {owner?.emiratesID ? (
+                        <img
+                          src={ImageReviewIcon}
+                          alt="imagereview"
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(booking?.emiratesID)}
+                        />
+                      ) : null}
+                    </Box>
+                  </Grid>
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    Emirates ID 2
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    :{" "}
+                    <Box>
+                      {owner?.emiratesID2 ? (
+                        <img
+                          src={ImageReviewIcon}
+                          alt="imagereview"
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(booking?.emiratesID2)}
+                        />
+                      ) : null}
+                    </Box>
+                  </Grid>
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    Visa
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    :{" "}
+                    <Box>
+                      {owner?.visa ? (
+                        <img
+                          src={ImageReviewIcon}
+                          alt="imagereview"
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(booking?.visa)}
+                        />
+                      ) : null}
+                    </Box>
+                  </Grid>
+                  <Grid
+                    item
+                    xs={4}
+                    sm={4}
+                    md={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    Visa 2
+                  </Grid>
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    :{" "}
+                    <Box>
+                      {owner?.visa2 ? (
+                        <img
+                          src={ImageReviewIcon}
+                          alt="imagereview"
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(booking?.visa2)}
+                        />
+                      ) : null}
+                    </Box>
+                  </Grid>
+                </React.Fragment>
+              ))}
+          </Grid>
+        </Grid>
       </Grid>
       <BasicDialog
         open={open}
