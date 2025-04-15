@@ -53,6 +53,8 @@ const BookingDetails = () => {
   const [url, setUrl] = useState("");
   const [openDialog, setOpenDialog] = useState("");
   const [open, setOpen] = useState(false);
+
+  const [expandedAccordion, setExpandedAccordion] = useState(null);
   const {
     data: booking,
     isFetching,
@@ -149,133 +151,154 @@ const BookingDetails = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          flexWrap: "wrap",
+          rowGap: 2,
+          mb: 3,
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "baseline", gap: 2 }}>
-          <Box
-            sx={{
-              fontWeight: 900,
-              fontSize: "2.1rem",
-              "@media(max-width: 600px)": {
-                fontSize: "1.5rem",
-              },
-            }}
-          >
-            Bookings
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 2,
+          }}
+        >
+          <Box>
+            <Typography
+              variant="h4"
+              sx={{
+                fontWeight: 900,
+                fontSize: "2.1rem",
+                "@media(max-width: 600px)": {
+                  fontSize: "1.5rem",
+                },
+              }}
+            >
+              Bookings
+            </Typography>
             <Breadcrumbs />
           </Box>
 
-          {/* Status indicator for low level users */}
-          {auth?.role !== "sup_admin" && auth?.role !== "sr_manager" ? (
-            booking?.status === "pending" ? (
-              <Box sx={{ color: "blue" }}>pending</Box>
-            ) : booking?.status === "approved" ? (
-              <Box sx={{ color: "green" }}>Approved</Box>
-            ) : booking?.status === "rejected" ? (
-              <Box sx={{ color: "red" }}>Rejected</Box>
-            ) : null
-          ) : null}
+          {auth?.role !== "sup_admin" &&
+            auth?.role !== "sr_manager" &&
+            booking?.status && (
+              <Box
+                sx={{
+                  fontWeight: 600,
+                  textTransform: "capitalize",
+                  color:
+                    booking.status === "pending"
+                      ? "blue"
+                      : booking.status === "approved"
+                      ? "green"
+                      : booking.status === "rejected"
+                      ? "red"
+                      : "text.secondary",
+                }}
+              >
+                {booking.status}
+              </Box>
+            )}
         </Box>
 
-        {/* Approve buttons for higher level users */}
         {!isFetching &&
-        booking &&
-        (auth?.role === "sup_admin" || auth?.role === "sr_manager") ? (
-          booking?.status === "rejected" ? (
-            <Button
-              variant="contained"
-              color="error"
-              sx={{
-                bgcolor: "#F2D5D5",
-                border: "1px solid #AA0101",
-                py: "8px",
-                px: "45px",
-                color: "#AA0101",
-                "&:hover": {
-                  bgcolor: "#F2D5D5",
-                },
-                "@media(max-width: 600px)": {
-                  py: "2px",
-                  px: "20px",
-                },
-              }}
-            >
-              Rejected
-            </Button>
-          ) : booking?.status === "approved" ? (
-            <Button
-              variant="contained"
-              color="success"
-              sx={{
-                bgcolor: "#D5F2D6",
-                border: "1px solid #04CD18",
-                py: "8px",
-                px: "45px",
-                color: "#04CD18",
-                ml: 2,
-                "&:hover": {
-                  bgcolor: "#D5F2D6",
-                },
-                "@media(max-width: 600px)": {
-                  py: "2px",
-                  px: "20px",
-                },
-              }}
-            >
-              Approved
-            </Button>
-          ) : (
-            <Box>
-              <Button
-                onClick={() => handleDialogOpen("reject")}
-                variant="contained"
-                color="error"
-                sx={{
-                  bgcolor: "#F2D5D5",
-                  border: "1px solid #AA0101",
-                  py: "8px",
-                  px: "45px",
-                  color: "#AA0101",
-                  "&:hover": {
+          booking &&
+          (auth?.role === "sup_admin" || auth?.role === "sr_manager") && (
+            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2 }}>
+              {booking.status === "rejected" && (
+                <Button
+                  variant="contained"
+                  sx={{
                     bgcolor: "#F2D5D5",
-                  },
-                  "@media(max-width: 600px)": {
-                    py: "2px",
-                    px: "20px",
-                  },
-                }}
-              >
-                Reject
-              </Button>
-              <Button
-                onClick={() => handleDialogOpen("approve")}
-                variant="contained"
-                color="success"
-                sx={{
-                  bgcolor: "#D5F2D6",
-                  border: "1px solid #04CD18",
-                  py: "8px",
-                  px: "45px",
-                  color: "#04CD18",
-                  ml: 2,
-                  "&:hover": {
+                    border: "1px solid #AA0101",
+                    py: "8px",
+                    px: "45px",
+                    color: "#AA0101",
+                    "&:hover": {
+                      bgcolor: "#F2D5D5",
+                    },
+                    "@media(max-width: 600px)": {
+                      py: "2px",
+                      px: "20px",
+                    },
+                  }}
+                >
+                  Rejected
+                </Button>
+              )}
+
+              {booking.status === "approved" && (
+                <Button
+                  variant="contained"
+                  sx={{
                     bgcolor: "#D5F2D6",
-                  },
-                  "@media(max-width: 600px)": {
-                    py: "2px",
-                    px: "20px",
-                  },
-                }}
-              >
-                Approve
-              </Button>
+                    border: "1px solid #04CD18",
+                    py: "8px",
+                    px: "45px",
+                    color: "#04CD18",
+                    "&:hover": {
+                      bgcolor: "#D5F2D6",
+                    },
+                    "@media(max-width: 600px)": {
+                      py: "2px",
+                      px: "20px",
+                    },
+                  }}
+                >
+                  Approved
+                </Button>
+              )}
+
+              {booking.status !== "approved" &&
+                booking.status !== "rejected" && (
+                  <>
+                    <Button
+                      onClick={() => handleDialogOpen("reject")}
+                      variant="contained"
+                      sx={{
+                        bgcolor: "#F2D5D5",
+                        border: "1px solid #AA0101",
+                        py: "8px",
+                        px: "45px",
+                        color: "#AA0101",
+                        "&:hover": {
+                          bgcolor: "#F2D5D5",
+                        },
+                        "@media(max-width: 600px)": {
+                          py: "2px",
+                          px: "20px",
+                        },
+                      }}
+                    >
+                      Reject
+                    </Button>
+
+                    <Button
+                      onClick={() => handleDialogOpen("approve")}
+                      variant="contained"
+                      sx={{
+                        bgcolor: "#D5F2D6",
+                        border: "1px solid #04CD18",
+                        py: "8px",
+                        px: "45px",
+                        color: "#04CD18",
+                        "&:hover": {
+                          bgcolor: "#D5F2D6",
+                        },
+                        "@media(max-width: 600px)": {
+                          py: "2px",
+                          px: "20px",
+                        },
+                      }}
+                    >
+                      Approve
+                    </Button>
+                  </>
+                )}
             </Box>
-          )
-        ) : null}
+          )}
       </Box>
-      {/* Main */}
-      {/* Nested grid */}
-      {/* Parent grid */}
       <Grid
         container
         sx={{
@@ -291,8 +314,7 @@ const BookingDetails = () => {
           },
         }}
       >
-        <Grid item xs={12} md={6}>
-          {/* Child grid */}
+        <Grid item xs={12} md={12}>
           <Grid container rowSpacing={3}>
             {auth?.role === "sup_admin" &&
               booking?.inputStatus === "executed" &&
@@ -316,10 +338,10 @@ const BookingDetails = () => {
                         bgcolor: "#BFBFBF",
                       },
                       "@media(min-width: 601px)": {
-                        display: "none", // Hide this button on larger screens
+                        display: "none",
                       },
                       "@media(max-width: 600px)": {
-                        display: "inline-block", // Hide this button on larger screens
+                        display: "inline-block",
                       },
                     }}
                     disabled={isPayout}
@@ -330,379 +352,186 @@ const BookingDetails = () => {
                 </Grid>
               )}
 
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 700,
-                // my: { xs: "0.5rem", md: "inherit" },
-                fontSize: { xs: "1rem", sm: "1rem", md: "1.6rem" },
-              }}
-            >
-              <Box
-                sx={{
-                  borderBottom: {
-                    xs: `1px solid ${BORDER_COLOR}`,
-                    md: `2px solid ${BORDER_COLOR}`,
-                  },
-                  width: "fit-content",
-                }}
-              >
-                Client Details
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 400,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-              }}
-            >
-              <Box
-                sx={{
-                  fontWeight: 600,
-                  borderBottom: {
-                    xs: `1px solid ${BORDER_COLOR}`,
-                    md: `2px solid ${BORDER_COLOR}`,
-                  },
-                  width: "fit-content",
-                }}
-              >
-                Client Information
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Source
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{lead.name}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Client Name
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{lead.clientName}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Mobile Number
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              {lead?.clientMobile ? (
-                <Link to={`tel:+${lead?.clientMobile}`}>
-                  {lead?.clientMobile}
-                </Link>
-              ) : (
-                <Box>NA</Box>
-              )}
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Email Address
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              {lead?.clientEmail ? (
-                <Link to={`mailto:${lead?.clientEmail}`}>
-                  {lead?.clientEmail}{" "}
-                </Link>
-              ) : null}
-            </Grid>
-
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Type
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{leadTypeObj[lead?.type] || "NA"}</Box>
-            </Grid>
-
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Whatsapp Link
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :
-              {lead?.whatsapp ? (
-                <Box>
-                  <Link target="_blank" to={lead?.whatsapp}>
-                    <WhatsApp
-                      sx={{
-                        color: "#25d366",
-                        cursor: "pointer",
-                        fontSize: "1.3rem",
-                      }}
-                    />
-                  </Link>
-                </Box>
-              ) : (
-                <Box>NA</Box>
-              )}
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Comments
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{lead?.comments}</Box>
-            </Grid>
-
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Address
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.address || "NA"}</Box>
-            </Grid>
-
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Date of Birth
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.dateOfBirth ? formatDate(booking?.dateOfBirth) : "NA"}
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Country
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.meeting?.clientCountry || "NA"}</Box>
-            </Grid>
-          </Grid>
-        </Grid>
-
-        <Grid item xs={12} md={6}>
-          {/* Child grid */}
-          {auth?.role === "sup_admin" &&
-            booking?.inputStatus === "executed" &&
-            booking?.status === "approved" && (
+            <Grid item xs={12} md={12} sx={{ mt: "0.8rem" }}>
               <Grid
-                item
-                xs={12}
-                sx={{ display: "flex", justifyContent: "flex-end" }}
+                container
+                columnSpacing={2}
+                rowSpacing={3}
+                sx={{
+                  alignItems: "flex-start",
+                }}
               >
-                <Button
-                  variant="contained"
-                  color="error"
-                  sx={{
-                    bgcolor: "#BFBFBF",
-                    border: "1px solid #BFBFBF",
-                    fontWeight: "bold",
-                    py: "8px",
-                    px: "45px",
-                    color: "#000000",
-                    "&:hover": {
-                      bgcolor: "#BFBFBF",
-                    },
-                    "@media(min-width: 601px)": {
-                      display: "inline-block", // Hide this button on larger screens
-                    },
-                    "@media(max-width: 600px)": {
-                      display: "none", // Hide this button on larger screens
-                    },
-                  }}
-                  onClick={handleClickOpen}
-                  disabled={isPayout}
-                >
-                  Payout
-                </Button>
+                {booking?.ownerShipDetails?.length > 0 && (
+                  <Grid
+                    item
+                    xs={12}
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        borderBottom: {
+                          xs: `1px solid ${BORDER_COLOR}`,
+                          md: `2px solid ${BORDER_COLOR}`,
+                        },
+                        width: "fit-content",
+                      }}
+                    >
+                      Ownership Details
+                    </Box>
+                  </Grid>
+                )}
+
+                {booking?.ownerShipDetails?.map((owner, index) => (
+                  <Grid item xs={12} md={6} key={index}>
+                    <Accordion>
+                      {/* <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                        <Typography
+                          sx={{
+                            fontWeight: 500,
+                            fontSize: { xs: "14px", sm: "1.4rem" },
+                          }}
+                        >
+                          Client Info {index + 1}
+                        </Typography>
+                      </AccordionSummary> */}
+                      <AccordionSummary
+                        expandIcon={<ExpandMoreIcon />}
+                        sx={{
+                          minHeight: 56, // ✅ consistent height
+                          "& .MuiAccordionSummary-content": {
+                            margin: 0, // remove vertical spacing
+                            display: "flex",
+                            alignItems: "center",
+                          },
+                        }}
+                      >
+                        <Typography
+                          noWrap // ✅ prevent wrapping
+                          sx={{
+                            fontWeight: 600,
+                            fontSize: { xs: "14px", sm: "1.3rem" },
+                            width: "100%", // makes the text space predictable
+                          }}
+                        >
+                          Client Info {index + 1}
+                        </Typography>
+                      </AccordionSummary>
+
+                      <AccordionDetails>
+                        <Grid container spacing={2}>
+                          {/* Basic Info */}
+                          {[
+                            { label: "Client Name", value: owner.clientName },
+                            { label: "Client Email", value: owner.clientEmail },
+                            {
+                              label: "Client Mobile",
+                              value: owner.clientMobile,
+                            },
+                            { label: "Address", value: owner.address },
+                            {
+                              label: "Passport Number",
+                              value: owner.passportNumber,
+                            },
+                          ].map((field, idx) => (
+                            <React.Fragment key={idx}>
+                              <Grid item xs={6}>
+                                <Typography
+                                  fontSize={{
+                                    xs: "12px",
+                                    sm: "1rem",
+                                    md: "1.2rem",
+                                  }}
+                                >
+                                  {field.label}
+                                </Typography>
+                              </Grid>
+                              <Grid item xs={6}>
+                                <Typography
+                                  fontSize={{
+                                    xs: "12px",
+                                    sm: "1rem",
+                                    md: "1.2rem",
+                                  }}
+                                >
+                                  :&nbsp;
+                                  <Box component="span">
+                                    {field.value || "N/A"}
+                                  </Box>
+                                </Typography>
+                              </Grid>
+                            </React.Fragment>
+                          ))}
+
+                          {/* Document Links */}
+                          {[
+                            { label: "Passport", value: owner.passport },
+                            { label: "Passport 2", value: owner.passport2 },
+                            { label: "Emirates ID", value: owner.emiratesID },
+                            {
+                              label: "Emirates ID 2",
+                              value: owner.emiratesID2,
+                            },
+                            { label: "Visa", value: owner.visa },
+                            { label: "Visa 2", value: owner.visa2 },
+                          ].map((doc, idx) => (
+                            <React.Fragment key={idx}>
+                              <Grid item xs={6}>
+                                <Typography
+                                  fontSize={{
+                                    xs: "12px",
+                                    sm: "1rem",
+                                    md: "1.2rem",
+                                  }}
+                                >
+                                  {doc.label}
+                                </Typography>
+                              </Grid>
+                              <Grid item xs={6}>
+                                {doc.value ? (
+                                  <>
+                                    :&nbsp;
+                                    <img
+                                      src={ImageReviewIcon}
+                                      alt="imagereview"
+                                      style={{
+                                        height: 30,
+                                        width: 30,
+                                        cursor: "pointer",
+                                      }}
+                                      onClick={() =>
+                                        handleReviewOpen(doc.value)
+                                      }
+                                    />
+                                  </>
+                                ) : (
+                                  <Typography
+                                    fontSize={{
+                                      xs: "12px",
+                                      sm: "1rem",
+                                      md: "1.2rem",
+                                    }}
+                                  >
+                                    :&nbsp;N/A
+                                  </Typography>
+                                )}
+                              </Grid>
+                            </React.Fragment>
+                          ))}
+                        </Grid>
+                      </AccordionDetails>
+                    </Accordion>
+                  </Grid>
+                ))}
               </Grid>
-            )}
-          <Grid container rowSpacing={3}>
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 700,
-                fontSize: { xs: "1rem", sm: "1rem", md: "1.6rem" },
-              }}
-            >
+            </Grid>
+
+            {/* ///////////////////////unit details/////////////////// */}
+            <Grid item xs={12}>
               <Box
                 sx={{
                   borderBottom: {
@@ -710,713 +539,418 @@ const BookingDetails = () => {
                     md: `2px solid ${BORDER_COLOR}`,
                   },
                   width: "fit-content",
-                  py: { xs: "0.5rem", md: "0rem" },
+                  // py: { xs: "0rem", md: "0rem" },
+                  fontWeight: 500,
+                  fontSize: { xs: "1rem", sm: "1rem", md: "1.6rem" },
                 }}
               >
                 Unit Details
               </Box>
-            </Grid>
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-              }}
-            >
-              <Box
-                sx={{
-                  borderBottom: {
-                    xs: `1px solid ${BORDER_COLOR}`,
-                    md: `2px solid ${BORDER_COLOR}`,
-                  },
-                  width: "fit-content",
-                }}
-              >
-                Developers Information
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Developer Name
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.developer?.name ?? "NA"}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Relationship Manager
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.relationshipManager}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-                mt: 2,
-              }}
-            >
-              <Box
-                sx={{
-                  borderBottom: {
-                    xs: `1px solid ${BORDER_COLOR}`,
-                    md: `2px solid ${BORDER_COLOR}`,
-                  },
-                  width: "fit-content",
-                }}
-              >
-                Project Information
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Project Name
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.projectName}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Unit Number
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.unit}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Area SQFT
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.areaSQFT}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Total Price
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.total}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Type of Property
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.typeOfProperty}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Booking Details
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.propertyDetails}</Box>
+
+              <Grid container spacing={2} sx={{ mt: 0 }}>
+                <Grid item xs={12} md={6}>
+                  <Grid container spacing={2}>
+                    <Grid
+                      item
+                      xs={12}
+                      sx={{
+                        fontWeight: 600,
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          borderBottom: {
+                            xs: `1px solid ${BORDER_COLOR}`,
+                            md: `2px solid ${BORDER_COLOR}`,
+                          },
+                          width: "fit-content",
+                        }}
+                      >
+                        Developers Information
+                      </Box>
+                    </Grid>
+
+                    <Grid
+                      item
+                      xs={5}
+                      sx={{
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      }}
+                    >
+                      Developer Name
+                    </Grid>
+                    <Grid
+                      item
+                      xs={7}
+                      sx={{
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 2,
+                      }}
+                    >
+                      : <Box>{booking?.developer?.name ?? "NA"}</Box>
+                    </Grid>
+
+                    <Grid
+                      item
+                      xs={5}
+                      sx={{
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      }}
+                    >
+                      Relationship Manager
+                    </Grid>
+                    <Grid
+                      item
+                      xs={7}
+                      sx={{
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 2,
+                      }}
+                    >
+                      : <Box>{booking?.relationshipManager ?? "NA"}</Box>
+                    </Grid>
+                  </Grid>
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+                  <Grid container rowSpacing={3}>
+                    <Grid
+                      item
+                      xs={12}
+                      sx={{
+                        fontWeight: 600,
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+                        mt: 0,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          borderBottom: {
+                            xs: `1px solid ${BORDER_COLOR}`,
+                            md: `2px solid ${BORDER_COLOR}`,
+                          },
+                          width: "fit-content",
+                        }}
+                      >
+                        Entry Status
+                      </Box>
+                    </Grid>
+
+                    <Grid
+                      item
+                      xs={5}
+                      sx={{
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      }}
+                    >
+                      Status
+                    </Grid>
+                    <Grid
+                      item
+                      xs={7}
+                      sx={{
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 2,
+                      }}
+                    >
+                      :{" "}
+                      <Box>
+                        {bookingEntryStatusObj[booking?.inputStatus] || "NA"}
+                      </Box>
+                    </Grid>
+
+                    {booking?.paymentStatus && (
+                      <>
+                        <Grid
+                          item
+                          xs={5}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                          }}
+                        >
+                          Payment Status
+                        </Grid>
+                        <Grid
+                          item
+                          xs={7}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                          }}
+                        >
+                          :{" "}
+                          <Box>
+                            {paymentStatusObj[booking?.paymentStatus] || "NA"}
+                          </Box>
+                        </Grid>
+                      </>
+                    )}
+
+                    {booking?.remarks && (
+                      <>
+                        <Grid
+                          item
+                          xs={5}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                          }}
+                        >
+                          Remarks
+                        </Grid>
+                        <Grid
+                          item
+                          xs={7}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                          }}
+                        >
+                          : <Box>{booking?.remarks || "NA"}</Box>
+                        </Grid>
+                      </>
+                    )}
+                  </Grid>
+                </Grid>
+              </Grid>
             </Grid>
 
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Booking Date
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{formatDate(booking?.date)}</Box>
+            <Grid container spacing={4} sx={{ mt: 2 }}>
+              <Grid item xs={12} md={6}>
+                <Grid container rowSpacing={2}>
+                  <Grid
+                    item
+                    xs={12}
+                    sx={{
+                      fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        borderBottom: {
+                          xs: `1px solid ${BORDER_COLOR}`,
+                          md: `2px solid ${BORDER_COLOR}`,
+                        },
+                        width: "fit-content",
+                      }}
+                    >
+                      Project Information
+                    </Box>
+                  </Grid>
+
+                  {[
+                    ["Project Name", booking?.projectName],
+                    ["Unit Number", booking?.unit],
+                    ["Area SQFT", booking?.areaSQFT],
+                    ["Total Price", booking?.total],
+                    ["Type of Property", booking?.typeOfProperty],
+                    ["Booking Details", booking?.propertyDetails],
+                    ["Booking Date", formatDate(booking?.date)],
+                  ].map(([label, value]) => (
+                    <React.Fragment key={label}>
+                      <Grid
+                        item
+                        xs={5}
+                        sx={{
+                          fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                        }}
+                      >
+                        {label}
+                      </Grid>
+                      <Grid
+                        item
+                        xs={7}
+                        sx={{
+                          fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 1,
+                        }}
+                      >
+                        : <Box>{value || "NA"}</Box>
+                      </Grid>
+                    </React.Fragment>
+                  ))}
+                </Grid>
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <Grid container rowSpacing={2}>
+                  <Grid
+                    item
+                    xs={12}
+                    sx={{
+                      fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        borderBottom: {
+                          xs: `1px solid ${BORDER_COLOR}`,
+                          md: `2px solid ${BORDER_COLOR}`,
+                        },
+                        width: "fit-content",
+                      }}
+                    >
+                      Other Details
+                    </Box>
+                  </Grid>
+
+                  {/* Fields */}
+                  {[
+                    ["Source", lead?.name],
+
+                    ["Type", leadTypeObj[lead?.type] || "NA"],
+                    [
+                      "Whatsapp Link",
+                      lead?.whatsapp ? (
+                        <Link target="_blank" to={lead?.whatsapp}>
+                          <WhatsApp
+                            sx={{ color: "#25d366", fontSize: "1.3rem" }}
+                          />
+                        </Link>
+                      ) : (
+                        "NA"
+                      ),
+                    ],
+
+                    ["Country", booking?.meeting?.clientCountry || "NA"],
+                  ].map(([label, value]) => (
+                    <React.Fragment key={label}>
+                      <Grid
+                        item
+                        xs={5}
+                        sx={{
+                          fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                        }}
+                      >
+                        {label}
+                      </Grid>
+                      <Grid
+                        item
+                        xs={7}
+                        sx={{
+                          fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 1,
+                        }}
+                      >
+                        : <Box>{value}</Box>
+                      </Grid>
+                    </React.Fragment>
+                  ))}
+                </Grid>
+              </Grid>
             </Grid>
           </Grid>
-        </Grid>
 
-        {/* Image Dialog */}
-        <BasicDialog
-          open={openImage}
-          title={"Image Preview"}
-          handleClose={handleReviewClose}
-        >
-          <img src={url} alt="img" style={{ width: 300, height: 300 }} />
-          <Button
-            size="small"
-            variant="contained"
-            sx={{ display: "block", ml: "auto" }}
-            onClick={() => downloadFile(url)}
+          <Grid item xs={12} md={6}>
+            {/* Child grid */}
+            {auth?.role === "sup_admin" &&
+              booking?.inputStatus === "executed" &&
+              booking?.status === "approved" && (
+                <Grid
+                  item
+                  xs={12}
+                  sx={{ display: "flex", justifyContent: "flex-end" }}
+                >
+                  <Button
+                    variant="contained"
+                    color="error"
+                    sx={{
+                      bgcolor: "#BFBFBF",
+                      border: "1px solid #BFBFBF",
+                      fontWeight: "bold",
+                      py: "8px",
+                      px: "45px",
+                      color: "#000000",
+                      "&:hover": {
+                        bgcolor: "#BFBFBF",
+                      },
+                      "@media(min-width: 601px)": {
+                        display: "inline-block",
+                      },
+                      "@media(max-width: 600px)": {
+                        display: "none",
+                      },
+                    }}
+                    onClick={handleClickOpen}
+                    disabled={isPayout}
+                  >
+                    Payout
+                  </Button>
+                </Grid>
+              )}
+          </Grid>
+
+          <BasicDialog
+            open={openImage}
+            title={"Image Preview"}
+            handleClose={handleReviewClose}
           >
-            Download
-          </Button>
-          {/* </Box> */}
-        </BasicDialog>
-        {/* Confirm dialogs */}
-        <BasicDialog
-          title={
-            openDialog === "reject"
-              ? "Reject Booking"
-              : openDialog === "approve"
-              ? "Approve Booking"
-              : null
-          }
-          open={Boolean(openDialog)}
-          handleClose={handleDialogClose}
-        >
-          {openDialog === "reject" ? (
-            <ApproveRejComponent
-              buttonColor={"error"}
-              confirmLabel={"Reject"}
-              handleSubmit={handleReject}
-              handleClose={handleDialogClose}
-            />
-          ) : openDialog === "approve" ? (
-            <ApproveRejComponent
-              buttonColor={"success"}
-              confirmLabel={"Approve"}
-              handleSubmit={handleApprove}
-              handleClose={handleDialogClose}
-            />
-          ) : null}
-        </BasicDialog>
-        {/* <Grid item xs={12} md={6} sx={{ my: 6 }}>
-          <Grid container rowSpacing={3}>
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-                mt: 2,
-              }}
+            <img src={url} alt="img" style={{ width: 300, height: 300 }} />
+            <Button
+              size="small"
+              variant="contained"
+              sx={{ display: "block", ml: "auto" }}
+              onClick={() => downloadFile(url)}
             >
-              <Box
-                sx={{
-                  borderBottom: {
-                    xs: `1px solid ${BORDER_COLOR}`,
-                    md: `2px solid ${BORDER_COLOR}`,
-                  },
-                  width: "fit-content",
-                }}
-              >
-                Client Documents
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Passport Number
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.passportNumber || "NA"}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Client Passport
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.passport ? (
-                  <>
-                    <img
-                      src={ImageReviewIcon}
-                      alt="imagereview"
-                      style={{ height: 30, width: 30, cursor: "pointer" }}
-                      onClick={() => handleReviewOpen(booking?.passport)}
-                    /> 
-                  </>
-                ) : null}
-              </Box>
-              <Box>
-                {booking?.passport2 ? (
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{ height: 30, width: 30, cursor: "pointer" }}
-                    onClick={() => handleReviewOpen(booking?.passport2)}
-                  />
-                ) : null}
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Client ID
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.emiratesID ? (
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{ height: 30, width: 30, cursor: "pointer" }}
-                    onClick={() => handleReviewOpen(booking?.emiratesID)}
-                  />
-                ) : null}
-              </Box>
-              <Box>
-                {booking?.emiratesID2 ? (
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{ height: 30, width: 30, cursor: "pointer" }}
-                    onClick={() => handleReviewOpen(booking?.emiratesID2)}
-                  />
-                ) : null}
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Client Visa
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.visa ? (
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{ height: 30, width: 30, cursor: "pointer" }}
-                    onClick={() => handleReviewOpen(booking?.visa)}
-                  />
-                ) : null}
-              </Box>
-              <Box>
-                {booking?.visa2 ? (
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{ height: 30, width: 30, cursor: "pointer" }}
-                    onClick={() => handleReviewOpen(booking?.visa2)}
-                  />
-                ) : null}
-              </Box>
-            </Grid> 
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Other Documnents
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.otherDocs?.length > 0
-                  ? booking.otherDocs?.map((item) => (
-                      <img
-                        src={ImageReviewIcon}
-                        key={item}
-                        alt="imagereview"
-                        style={{ height: 30, width: 30, cursor: "pointer" }}
-                        onClick={() => handleReviewOpen(item)}
-                      />
-                    ))
-                  : null}
-              </Box>
-            </Grid>
+              Download
+            </Button>
+            {/* </Box> */}
+          </BasicDialog>
 
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Booking Form
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              {booking?.bookingForm ? (
-                <img
-                  src={ImageReviewIcon}
-                  alt="imagereview"
-                  style={{ height: 30, width: 30, cursor: "pointer" }}
-                  onClick={() => handleReviewOpen(booking?.bookingForm)}
-                />
-              ) : null}
-            </Grid>
-          </Grid>
-        </Grid> */}
-        <Grid item xs={12} md={6} sx={{ my: 6 }}>
-          <Grid container rowSpacing={3}>
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-                mt: 2,
-              }}
-            >
-              <Box
-                sx={{
-                  borderBottom: {
-                    xs: `1px solid ${BORDER_COLOR}`,
-                    md: `2px solid ${BORDER_COLOR}`,
-                  },
-                  width: "fit-content",
-                }}
-              >
-                Entry Status
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Status
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{bookingEntryStatusObj[booking?.inputStatus] || "NA"}</Box>
-            </Grid>
-
-            {booking?.paymentStatus && (
-              <>
-                <Grid
-                  item
-                  xs={4}
-                  sm={4}
-                  md={6}
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                  }}
-                >
-                  Payment Status
-                </Grid>
-                <Grid
-                  item
-                  xs={6}
-                  sx={{
-                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 2,
-                  }}
-                >
-                  :{" "}
-                  <Box>{paymentStatusObj[booking?.paymentStatus] || "NA"}</Box>
-                </Grid>
-              </>
-            )}
-
-            {booking?.remarks && (
-              <>
-                <Grid
-                  item
-                  xs={4}
-                  sm={4}
-                  md={6}
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                  }}
-                >
-                  Remarks
-                </Grid>
-                <Grid
-                  item
-                  xs={6}
-                  sx={{
-                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 2,
-                  }}
-                >
-                  : <Box>{booking?.remarks || "NA"}</Box>
-                </Grid>
-              </>
-            )}
-          </Grid>
-        </Grid>
-        <Grid
-          item
-          xs={12}
-          sx={{
-            fontWeight: 700,
-            fontSize: { xs: "1rem", sm: "1rem", md: "1.6rem" },
-            my: { xs: 2, md: 3 },
-            display: "flex",
-            justifyContent: { xs: "inherit", md: "center" },
-          }}
-        >
-          <Box
-            sx={{
-              borderBottom: {
-                xs: `1px solid ${BORDER_COLOR}`,
-                md: `2px solid ${BORDER_COLOR}`,
-              },
-              width: "fit-content",
-            }}
+          <BasicDialog
+            title={
+              openDialog === "reject"
+                ? "Reject Booking"
+                : openDialog === "approve"
+                ? "Approve Booking"
+                : null
+            }
+            open={Boolean(openDialog)}
+            handleClose={handleDialogClose}
           >
-            Payment Details
-          </Box>
-        </Grid>
-        <Grid item xs={12} md={4} sx={{ mt: "0.8rem" }}>
-          {/* Child grid */}
-          <Grid container rowSpacing={3} columnSpacing={1}>
+            {openDialog === "reject" ? (
+              <ApproveRejComponent
+                buttonColor={"error"}
+                confirmLabel={"Reject"}
+                handleSubmit={handleReject}
+                handleClose={handleDialogClose}
+              />
+            ) : openDialog === "approve" ? (
+              <ApproveRejComponent
+                buttonColor={"success"}
+                confirmLabel={"Approve"}
+                handleSubmit={handleApprove}
+                handleClose={handleDialogClose}
+              />
+            ) : null}
+          </BasicDialog>
+
+          <Grid container spacing={2} sx={{ mt: 4 }}>
             <Grid
               item
               xs={12}
               sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
+                fontWeight: 700,
+                fontSize: { xs: "1rem", sm: "1.2rem", md: "1.6rem" },
+                my: { xs: 2, md: 3 },
+                display: "flex",
+                justifyContent: "center",
               }}
             >
               <Box
@@ -1428,226 +962,227 @@ const BookingDetails = () => {
                   width: "fit-content",
                 }}
               >
-                Payment Plans
+                Payment Details
               </Box>
             </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Payment Plan
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.paymentPlan}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Mode of Payment
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{paymentModeObj[booking?.paymentMode]}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Token Paid
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.token ? "Paid" : "UnPaid"}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Booking Amount
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              : <Box>{booking?.bookingAmount}</Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Client Loyalty
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.clientLoyalty} ({booking?.clientLoyaltyPerc} %)
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Broker Referral
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.brokerReferral} ({booking?.brokerReferralPerc} %)
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-              }}
-            >
-              Proof of Payment
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.paymentProof ? (
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{ height: 30, width: 30, cursor: "pointer" }}
-                    onClick={() => handleReviewOpen(booking?.paymentProof)}
-                  />
-                ) : null}
-                {booking?.paymentProofArr?.length > 0
-                  ? booking.paymentProofArr?.map((item) => (
-                      <img
-                        src={ImageReviewIcon}
-                        key={item}
-                        alt="imagereview"
-                        style={{ height: 30, width: 30, cursor: "pointer" }}
-                        onClick={() => handleReviewOpen(item)}
-                      />
-                    ))
-                  : null}
-              </Box>
-              <Box>
-                {booking?.paymentProof2 ? (
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{ height: 30, width: 30, cursor: "pointer" }}
-                    onClick={() => handleReviewOpen(booking?.paymentProof2)}
-                  />
-                ) : null}
-              </Box>
+
+            <Grid item xs={12}>
+              <Grid container spacing={2}>
+                <Grid item xs={12} md={4}>
+                  <Grid container spacing={2}>
+                    <Grid
+                      item
+                      xs={12}
+                      sx={{ fontWeight: 600, fontSize: "1.3rem" }}
+                    >
+                      <Box
+                        sx={{
+                          borderBottom: `2px solid ${BORDER_COLOR}`,
+                          width: "fit-content",
+                        }}
+                      >
+                        Payment Plans
+                      </Box>
+                    </Grid>
+
+                    {[
+                      ["Payment Plan", booking?.paymentPlan],
+                      ["Mode of Payment", paymentModeObj[booking?.paymentMode]],
+                      ["Token Paid", booking?.token ? "Paid" : "UnPaid"],
+                      ["Booking Amount", booking?.bookingAmount],
+                      [
+                        "Client Loyalty",
+                        `${booking?.clientLoyalty} (${booking?.clientLoyaltyPerc}%)`,
+                      ],
+                      [
+                        "Broker Referral",
+                        `${booking?.brokerReferral} (${booking?.brokerReferralPerc}%)`,
+                      ],
+                    ].map(([label, value]) => (
+                      <React.Fragment key={label}>
+                        <Grid
+                          item
+                          xs={5}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                          }}
+                        >
+                          {label}
+                        </Grid>
+                        <Grid
+                          item
+                          xs={7}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1,
+                          }}
+                        >
+                          : <Box>{value}</Box>
+                        </Grid>
+                      </React.Fragment>
+                    ))}
+
+                    <Grid
+                      item
+                      xs={5}
+                      sx={{
+                        fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      }}
+                    >
+                      Proof of Payment
+                    </Grid>
+                    <Grid item xs={7}>
+                      <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+                        {booking?.paymentProof && (
+                          <img
+                            src={ImageReviewIcon}
+                            alt="proof1"
+                            style={{ height: 30, width: 30, cursor: "pointer" }}
+                            onClick={() =>
+                              handleReviewOpen(booking?.paymentProof)
+                            }
+                          />
+                        )}
+                        {booking?.paymentProof2 && (
+                          <img
+                            src={ImageReviewIcon}
+                            alt="proof2"
+                            style={{ height: 30, width: 30, cursor: "pointer" }}
+                            onClick={() =>
+                              handleReviewOpen(booking?.paymentProof2)
+                            }
+                          />
+                        )}
+                        {booking?.paymentProofArr?.map((img, i) => (
+                          <img
+                            key={i}
+                            src={ImageReviewIcon}
+                            alt={`proof-${i}`}
+                            style={{ height: 30, width: 30, cursor: "pointer" }}
+                            onClick={() => handleReviewOpen(img)}
+                          />
+                        ))}
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Grid>
+
+                <Grid item xs={12} md={4}>
+                  <Grid container spacing={2}>
+                    <Grid
+                      item
+                      xs={12}
+                      sx={{ fontWeight: 600, fontSize: "1.3rem" }}
+                    >
+                      <Box
+                        sx={{
+                          borderBottom: `2px solid ${BORDER_COLOR}`,
+                          width: "fit-content",
+                        }}
+                      >
+                        Commission Information
+                      </Box>
+                    </Grid>
+
+                    {[
+                      [
+                        "Gross Revenue",
+                        `${booking?.commission} (${booking?.commissionPerc}%)`,
+                      ],
+                      [
+                        "Net Revenue",
+                        booking?.commission -
+                          (booking?.clientLoyalty + booking?.brokerReferral),
+                      ],
+                    ].map(([label, value]) => (
+                      <React.Fragment key={label}>
+                        <Grid
+                          item
+                          xs={5}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                          }}
+                        >
+                          {label}
+                        </Grid>
+                        <Grid
+                          item
+                          xs={7}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1,
+                          }}
+                        >
+                          : <Box>{value}</Box>
+                        </Grid>
+                      </React.Fragment>
+                    ))}
+                  </Grid>
+                </Grid>
+
+                <Grid item xs={12} md={4}>
+                  <Grid container spacing={2}>
+                    <Grid
+                      item
+                      xs={12}
+                      sx={{ fontWeight: 600, fontSize: "1.3rem" }}
+                    >
+                      <Box
+                        sx={{
+                          borderBottom: `2px solid ${BORDER_COLOR}`,
+                          width: "fit-content",
+                        }}
+                      >
+                        Agents and Their Revenue
+                      </Box>
+                    </Grid>
+
+                    {booking?.agents?.map((agent) => (
+                      <React.Fragment key={agent?._id}>
+                        <Grid
+                          item
+                          xs={6}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                          }}
+                        >
+                          {agent?.name}
+                        </Grid>
+                        <Grid
+                          item
+                          xs={6}
+                          sx={{
+                            fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1,
+                          }}
+                        >
+                          :{" "}
+                          <Box>
+                            {agent?.commission} ({agent?.commissionPerc}%)
+                          </Box>
+                        </Grid>
+                      </React.Fragment>
+                    ))}
+                  </Grid>
+                </Grid>
+              </Grid>
             </Grid>
           </Grid>
-        </Grid>
-        <Grid item xs={12} md={4} sx={{ mt: "0.8rem" }}>
-          {/* Child grid */}
-          <Grid container columnSpacing={1} rowSpacing={3}>
+
+          {booking?.updateCase?.length > 0 && (
             <Grid
               item
               xs={12}
               sx={{
                 fontWeight: 600,
                 fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-                // marginTop: { xs: "0.8rem" },
+                my: 4,
               }}
             >
               <Box
@@ -1659,130 +1194,53 @@ const BookingDetails = () => {
                   width: "fit-content",
                 }}
               >
-                Commission Information
+                Update Case
               </Box>
             </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                p: { xs: "9px" },
-              }}
-            >
-              Gross Revenue
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.commission} ({booking?.commissionPerc} %)
-              </Box>
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={6}
-              sx={{
-                // fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                p: { xs: "9px" },
-              }}
-            >
-              Net Revenue
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              :{" "}
-              <Box>
-                {booking?.commission -
-                  (booking?.clientLoyalty + booking?.brokerReferral)}
-              </Box>
-            </Grid>
-          </Grid>
-        </Grid>
-        <Grid item xs={12} md={4} sx={{ mt: "0.8rem" }}>
-          {/* Child grid */}
-          <Grid
-            container
-            columnSpacing={1}
-            rowSpacing={3}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 600,
-                fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-              }}
-            >
-              <Box
-                sx={{
-                  borderBottom: {
-                    xs: `1px solid ${BORDER_COLOR}`,
-                    md: `2px solid ${BORDER_COLOR}`,
-                  },
-                  width: "fit-content",
-                }}
-              >
-                Agents and Their Revenue
-              </Box>
-            </Grid>
-            {booking?.agents?.map((agent) => (
-              <Grid
-                item
-                xs={12}
-                key={agent?._id}
-                // sx={{
-                //   display: "flex",
-                //   alignItems: "center",
-                //   justifyContent: "space-between",
-                // }}
-              >
-                <Grid container spacing={1}>
+          )}
+          <Grid item xs={12}>
+            <Grid container rowSpacing={2}>
+              {booking?.updateCase?.map((item) => (
+                <>
                   <Grid
                     item
                     xs={4}
-                    sm={4}
-                    md={6}
+                    md={2}
                     sx={{
                       // fontWeight: 600,
                       fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
                     }}
                   >
-                    {agent?.name}
-                    {/* {users?.find((user) => user._id === agent?._id)?.name} */}
+                    Remarks
+                  </Grid>
+                  <Grid
+                    item
+                    xs={8}
+                    md={10}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    : <Box>{item?.remarks}</Box>
                   </Grid>
                   <Grid
                     item
                     xs={4}
-                    sm={4}
-                    md={6}
+                    md={2}
+                    sx={{
+                      // fontWeight: 600,
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    File
+                  </Grid>
+                  <Grid
+                    item
+                    xs={8}
+                    md={10}
                     sx={{
                       fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
                       display: "flex",
@@ -1792,248 +1250,19 @@ const BookingDetails = () => {
                   >
                     :{" "}
                     <Box>
-                      {agent?.commission} ({agent?.commissionPerc} %)
+                      {item?.file ? (
+                        <img
+                          src={ImageReviewIcon}
+                          alt="imagereview"
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(item?.file)}
+                        />
+                      ) : null}
                     </Box>
                   </Grid>
-                </Grid>
-              </Grid>
-            ))}
-          </Grid>
-        </Grid>
-        {/* Update Case section */}
-        {booking?.updateCase?.length > 0 && (
-          <Grid
-            item
-            xs={12}
-            sx={{
-              fontWeight: 600,
-              fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-              my: 4,
-            }}
-          >
-            <Box
-              sx={{
-                borderBottom: {
-                  xs: `1px solid ${BORDER_COLOR}`,
-                  md: `2px solid ${BORDER_COLOR}`,
-                },
-                width: "fit-content",
-              }}
-            >
-              Update Case
-            </Box>
-          </Grid>
-        )}
-        <Grid item xs={12}>
-          <Grid container rowSpacing={2}>
-            {booking?.updateCase?.map((item) => (
-              <>
-                <Grid
-                  item
-                  xs={4}
-                  md={2}
-                  sx={{
-                    // fontWeight: 600,
-                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                  }}
-                >
-                  Remarks
-                </Grid>
-                <Grid
-                  item
-                  xs={8}
-                  md={10}
-                  sx={{
-                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 2,
-                  }}
-                >
-                  : <Box>{item?.remarks}</Box>
-                </Grid>
-                <Grid
-                  item
-                  xs={4}
-                  md={2}
-                  sx={{
-                    // fontWeight: 600,
-                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                  }}
-                >
-                  File
-                </Grid>
-                <Grid
-                  item
-                  xs={8}
-                  md={10}
-                  sx={{
-                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 2,
-                  }}
-                >
-                  :{" "}
-                  <Box>
-                    {item?.file ? (
-                      <img
-                        src={ImageReviewIcon}
-                        alt="imagereview"
-                        style={{ height: 30, width: 30, cursor: "pointer" }}
-                        onClick={() => handleReviewOpen(item?.file)}
-                      />
-                    ) : null}
-                  </Box>
-                </Grid>
-              </>
-            ))}
-          </Grid>
-        </Grid>
-
-        <Grid item xs={12} md={12} sx={{ mt: "0.8rem" }}>
-          <Grid
-            container
-            columnSpacing={2}
-            rowSpacing={3}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            {booking?.ownerShipDetails?.length > 0 && (
-              <Grid
-                item
-                xs={12}
-                sx={{
-                  display: "flex",
-                  justifyContent: "center",
-                  fontWeight: 600,
-                  fontSize: { xs: "12px", sm: "1rem", md: "1.5rem" },
-                }}
-              >
-                <Box
-                  sx={{
-                    borderBottom: {
-                      xs: `1px solid ${BORDER_COLOR}`,
-                      md: `2px solid ${BORDER_COLOR}`,
-                    },
-                    width: "fit-content",
-                  }}
-                >
-                  Ownership Details
-                </Box>
-              </Grid>
-            )}
-
-            {booking?.ownerShipDetails?.map((owner, index) => (
-              <Grid item xs={12} md={6} key={index}>
-                <Accordion>
-                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                    <Typography
-                      sx={{
-                        fontWeight: 600,
-                        fontSize: { xs: "14px", sm: "1rem" },
-                      }}
-                    >
-                      Client Info {index + 1}
-                    </Typography>
-                  </AccordionSummary>
-
-                  <AccordionDetails>
-                    <Grid container spacing={2}>
-                      {[
-                        { label: "Client Name", value: owner.clientName },
-                        { label: "Client Email", value: owner.clientEmail },
-                        { label: "Client Mobile", value: owner.clientMobile },
-                        { label: "Address", value: owner.address },
-                        {
-                          label: "Passport Number",
-                          value: owner.passportNumber,
-                        },
-                      ].map((field, idx) => (
-                        <React.Fragment key={idx}>
-                          <Grid item xs={6}>
-                            <Typography
-                              fontSize={{
-                                xs: "12px",
-                                sm: "1rem",
-                                md: "1.2rem",
-                              }}
-                            >
-                              {field.label}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={6}>
-                            <Typography
-                              fontSize={{
-                                xs: "12px",
-                                sm: "1rem",
-                                md: "1.2rem",
-                              }}
-                            >
-                              :&nbsp;
-                              <Box component="span">{field.value || "N/A"}</Box>
-                            </Typography>
-                          </Grid>
-                        </React.Fragment>
-                      ))}
-
-                      {[
-                        { label: "Passport", value: owner.passport },
-                        { label: "Passport 2", value: owner.passport2 },
-                        { label: "Emirates ID", value: owner.emiratesID },
-                        { label: "Emirates ID 2", value: owner.emiratesID2 },
-                        { label: "Visa", value: owner.visa },
-                        { label: "Visa 2", value: owner.visa2 },
-                      ].map((doc, idx) => (
-                        <React.Fragment key={idx}>
-                          <Grid item xs={6}>
-                            <Typography
-                              fontSize={{
-                                xs: "12px",
-                                sm: "1rem",
-                                md: "1.2rem",
-                              }}
-                            >
-                              {doc.label}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={6}>
-                            {doc.value ? (
-                              <>
-                                :&nbsp;
-                                <img
-                                  src={ImageReviewIcon}
-                                  alt="imagereview"
-                                  style={{
-                                    height: 30,
-                                    width: 30,
-                                    cursor: "pointer",
-                                  }}
-                                  onClick={() => handleReviewOpen(doc.value)}
-                                />
-                              </>
-                            ) : (
-                              <Typography
-                                fontSize={{
-                                  xs: "12px",
-                                  sm: "1rem",
-                                  md: "1.2rem",
-                                }}
-                              >
-                                :&nbsp;N/A
-                              </Typography>
-                            )}
-                          </Grid>
-                        </React.Fragment>
-                      ))}
-                    </Grid>
-                  </AccordionDetails>
-                </Accordion>
-              </Grid>
-            ))}
+                </>
+              ))}
+            </Grid>
           </Grid>
         </Grid>
       </Grid>
