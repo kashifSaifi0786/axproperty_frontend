@@ -9,6 +9,7 @@ import {
   FormControlLabel,
   Radio,
   Checkbox,
+  IconButton,
 } from "@mui/material";
 import BasicSelect from "../../components/BasicSelect";
 import LoadButton from "../../components/LoadButton";
@@ -34,12 +35,13 @@ import { bookingsApi } from "../../store/services/booking";
 import {
   calculateBookingPercentage,
   calculateBookingValues,
+  formatDate,
 } from "../../utils/commonMethods";
 import { useGetMeetingDetailsByIdQuery } from "../../store/services/meetingDetail";
 import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
 import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
 import FileUpload from "../../components/FileUpload";
-
+import CloseIcon from "@mui/icons-material/Close";
 const BORDER_COLOR = "#FFC857";
 
 const AddBooking = () => {
@@ -176,15 +178,19 @@ const AddBooking = () => {
 
       try {
         if (type === "booking" && id) {
+          setLoading(true);
           const { data } = await API_AXIOS.post(
             `${Apis.booking}/updateBookingByIdV2/${values._id}`,
             sendData
           );
+          setLoading(false);
           toast.success(data);
           refetch();
         } else {
+          setLoading(true);
           const { data } = await API_AXIOS.post(Apis.bookingAdd, sendData);
           toast.success(data);
+          setLoading(false);
         }
         dispatch(bookingsApi.util.invalidateTags(["Bookings"]));
         dashBookRefetch();
@@ -276,6 +282,10 @@ const AddBooking = () => {
     if (fields.length < limit) {
       setField([...fields, { images: [] }]);
     }
+  };
+
+  const removeImageField = (index) => {
+    setImageFields((prevFields) => prevFields.filter((_, i) => i !== index));
   };
 
   // Calculate netCommission
@@ -370,7 +380,7 @@ const AddBooking = () => {
         visa: client.visa || "",
         visa2: client.visa2 || "",
         passportNumber: client.passportNumber || "",
-        dateOfBirth: client.dateOfBirth || null,
+        dateOfBirth: dayjs(client.dateOfBirth) || null,
         address: client.address || "",
         primary: client.primary || false,
       }));
@@ -863,15 +873,38 @@ const AddBooking = () => {
             </Button>
           </Grid>
 
-          {/* payment mutlpile */}
           {imageFields.map((field, index) => (
             <Grid key={index} item xs={12} sm={6} md={4}>
-              <FileUpload
-                label="Payment Proof"
-                acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                onChange={(data) => handlePaymentProf(data.urls, index)}
-                // value={field.images}
-              />
+              <Box
+                sx={{
+                  position: "relative",
+                  border: "1px solid #e0e0e0",
+                  borderRadius: 2,
+                  padding: 2,
+                  backgroundColor: "#fafafa",
+                }}
+              >
+                {imageFields.length > 1 && (
+                  <IconButton
+                    size="small"
+                    color="error"
+                    onClick={() => removeImageField(index)}
+                    sx={{
+                      position: "absolute",
+                      top: 4,
+                      right: 4,
+                    }}
+                  >
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
+                )}
+
+                <FileUpload
+                  label="Payment Proof"
+                  acceptedFormats=".png, .jpg, .jpeg, .pdf"
+                  onChange={(data) => handlePaymentProf(data.urls, index)}
+                />
+              </Box>
             </Grid>
           ))}
 
@@ -955,7 +988,6 @@ const AddBooking = () => {
                 </Grid>
               )}
 
-              {/* Client Name */}
               <Grid item xs={12} sm={6} md={4} key={index}>
                 <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
                   Client Name
@@ -978,7 +1010,6 @@ const AddBooking = () => {
                   )}
               </Grid>
 
-              {/* Client Email */}
               <Grid item xs={12} sm={6} md={4}>
                 <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>
                   Client Email
@@ -1064,6 +1095,7 @@ const AddBooking = () => {
                   }
                   sx={{ width: "100%" }}
                   format="DD/MM/YYYY"
+                  maxDate={dayjs()}
                   slotProps={{
                     field: {
                       size: "small",
@@ -1072,7 +1104,6 @@ const AddBooking = () => {
                 />
               </Grid>
 
-              {/* Passport Upload */}
               <Grid item xs={12} sm={6} md={4}>
                 <FileUpload
                   label="Passport 1"
