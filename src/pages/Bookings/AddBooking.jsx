@@ -518,7 +518,6 @@ const AddBooking = () => {
               // type="string"
               fullWidth
               size="small"
-              type="number"
             />
             {errors.unit && touched.unit ? (
               <Box sx={{ color: "red" }}>{errors.unit}</Box>
