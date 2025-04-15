@@ -78,7 +78,7 @@ export const BookingSchema = Yup.object().shape({
   projectName: Yup.string()
     .matches(/^[A-Za-z\s]+$/, "Project Name can only contain letters")
     .required("Project Name is required"),
-  unit: Yup.number().required("Unit is required"),
+  unit: Yup.string().required("Unit is required"),
   areaSQFT: Yup.number()
     .min(100, "Area SQFT is required")
     .required("Area SQFT is required"),
@@ -87,7 +87,7 @@ export const BookingSchema = Yup.object().shape({
     .required("Total is required"),
   propertyDetails: Yup.string().required("Booking Details is required"),
   paymentPlan: Yup.string()
-    .matches(/^[A-Za-z\s]+$/, "Payment Plan can only contain letters")
+    // .matches(/^[A-Za-z\s]+$/, "Payment Plan can only contain letters")
     .required("Payment Plan is required"),
   paymentMode: Yup.string().required("Payment Mode is required"),
   token: Yup.boolean().required("Token is required"),
