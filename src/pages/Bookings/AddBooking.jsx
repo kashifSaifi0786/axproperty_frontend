@@ -120,6 +120,7 @@ const AddBooking = () => {
     remarks: "",
     typeOfProperty: "",
     agents: [],
+    bookingForm: "",
   });
   const [clientInfo, setClientInfo] = useState([
     {
@@ -174,6 +175,7 @@ const AddBooking = () => {
           clientFormsCount > 1 ? ownershipDetails : ownershipDetails[0],
         otherDocs: otherDocs[0].images.map((item) => item.url) || "",
         paymentProofArr: imageFields[0].images.map((item) => item.url) || "",
+        bookingForm: bookingForm[0],
       };
 
       try {

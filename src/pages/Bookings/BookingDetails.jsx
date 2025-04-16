@@ -827,6 +827,52 @@ const BookingDetails = () => {
                     ],
 
                     ["Country", booking?.meeting?.clientCountry || "NA"],
+                    [
+                      "Other Documents",
+                      booking?.otherDocs?.length > 0 ? (
+                        <Box sx={{ display: "flex", gap: 1 }}>
+                          {booking.otherDocs.map((item) => (
+                            <img
+                              src={ImageReviewIcon}
+                              key={item}
+                              alt="imagereview"
+                              style={{
+                                height: 30,
+                                width: 30,
+                                cursor: "pointer",
+                              }}
+                              onClick={() => handleReviewOpen(item)}
+                            />
+                          ))}
+                        </Box>
+                      ) : (
+                        "NA"
+                      ),
+                    ],
+                    [
+                      "Booking Form",
+                      booking?.bookingForm ? (
+                        <Box sx={{ display: "flex", gap: 1 }}>
+                          {/* {booking.otherDocs.map((item) => ( */}
+                          <img
+                            src={ImageReviewIcon}
+                            key={booking?.bookingForm}
+                            alt="imagereview"
+                            style={{
+                              height: 30,
+                              width: 30,
+                              cursor: "pointer",
+                            }}
+                            onClick={() =>
+                              handleReviewOpen(booking?.bookingForm)
+                            }
+                          />
+                          {/* ))} */}
+                        </Box>
+                      ) : (
+                        "NA"
+                      ),
+                    ],
                   ].map(([label, value]) => (
                     <React.Fragment key={label}>
                       <Grid
@@ -853,6 +899,43 @@ const BookingDetails = () => {
                     </React.Fragment>
                   ))}
                 </Grid>
+                {/* <Grid
+                  item
+                  xs={5}
+                  sx={{
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                  }}
+                >
+                  Other Documnents
+                </Grid>
+                <Grid
+                  item
+                  xs={6}
+                  sx={{
+                    fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                   
+                    gap: 2,
+                  }}
+                >
+                  :{" "}
+                  <Box>
+                    {booking?.otherDocs?.length > 0
+                      ? booking.otherDocs?.map((item) => (
+                          <img
+                            src={ImageReviewIcon}
+                            key={item}
+                            alt="imagereview"
+                            style={{
+                              height: 30,
+                              width: 30,
+                              cursor: "pointer",
+                            }}
+                            onClick={() => handleReviewOpen(item)}
+                          />
+                        ))
+                      : null}
+                  </Box>
+                </Grid> */}
               </Grid>
             </Grid>
           </Grid>
