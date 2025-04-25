@@ -30,6 +30,7 @@ import { leadsApi } from "../../store/services/leads";
 import DetailsItem from "./DetailsItem";
 import AddNotes from "./AddNotes";
 import ConfirmDialog from "../ConfirmDialog";
+import { DateTimePicker } from "@mui/x-date-pickers";
 dayjs.extend(duration);
 
 const LeadDetailsComp = ({ id = "" }) => {
@@ -56,6 +57,7 @@ const LeadDetailsComp = ({ id = "" }) => {
     status: lead?.status || "",
     statusInfo: lead?.statusInfo || "",
     comments: lead?.comments || "",
+    followUpTime: dayjs(dayjs().add(10, "m")),
   });
 
   useEffect(() => {
@@ -63,6 +65,7 @@ const LeadDetailsComp = ({ id = "" }) => {
       status: lead?.status,
       statusInfo: lead?.statusInfo,
       comments: lead?.comments,
+      followUpTime: dayjs(dayjs().add(10, "m")),
     });
   }, [lead]);
   const handleChange = (e) => {
@@ -213,6 +216,28 @@ const LeadDetailsComp = ({ id = "" }) => {
               )
             }
           />
+
+          {values.status === "followUp_required" && (
+            <DetailsItem
+              title="Follow Up Time"
+              value={
+                isAccess ? (
+                  <DateTimePicker
+                    name={"followUpTime"}
+                    value={values.followUpTime}
+                    handleChange={handleChange}
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                    sx={{ minWidth: "250px" }}
+                    minDateTime={dayjs(new Date())}
+                  />
+                ) : null
+              }
+            />
+          )}
 
           <Grid
             item
