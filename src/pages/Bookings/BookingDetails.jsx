@@ -757,6 +757,7 @@ const BookingDetails = () => {
                     ["Type of Property", booking?.typeOfProperty],
                     ["Booking Details", booking?.propertyDetails],
                     ["Booking Date", formatDate(booking?.date)],
+                    ["Booking Form", booking?.bookingForm],
                   ].map(([label, value]) => (
                     <React.Fragment key={label}>
                       <Grid
