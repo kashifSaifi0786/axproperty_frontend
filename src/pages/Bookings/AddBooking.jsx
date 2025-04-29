@@ -84,12 +84,13 @@ const AddBooking = () => {
   const [inputValue, setInputValue] = React.useState("");
 
   const [err, setErr] = useState({});
-  const [bookingForm, setBookingForm] = useState("");
+  // const [bookingForm, setBookingForm] = useState("");
   const [clientFormsCount, setClientFormsCount] = useState(
     booking?.ownerShipDetails?.length || 1
   );
   const [imageFields, setImageFields] = useState([{ images: [] }]);
-  const [otherDocs, setOtherDocs] = useState([{ images: [] }]);
+  // const [otherDocs, setOtherDocs] = useState([{ images: [] }]);
+  const [otherDocsLength, setOtherDocsCount] = useState([""]);
   const [ownershipType, setOwnershipType] = useState(
     booking?.ownership || "single"
   );
@@ -119,7 +120,9 @@ const AddBooking = () => {
     paymentStatus: "",
     remarks: "",
     typeOfProperty: "",
+    bookingForm: "",
     agents: [],
+    otherDocs: [],
   });
   const [clientInfo, setClientInfo] = useState([
     {
@@ -172,7 +175,6 @@ const AddBooking = () => {
         ownership: ownershipType,
         ownerShipDetails:
           clientFormsCount > 1 ? ownershipDetails : ownershipDetails[0],
-        otherDocs: otherDocs[0].images.map((item) => item.url) || "",
         paymentProofArr: imageFields[0].images.map((item) => item.url) || "",
       };
 
@@ -236,6 +238,7 @@ const AddBooking = () => {
         label: `${booking?.lead?.clientName} (${meet.clientAddress})`,
       });
 
+      console.log("rest", rest);
       setValues({
         ...rest,
         meeting: meeting?._id,
@@ -251,8 +254,11 @@ const AddBooking = () => {
         })),
       });
       setAgentCounts(booking.agents?.map((ag, index) => index + 1));
+      setOtherDocsCount(booking.otherDocs?.map((ag, index) => ag));
     }
   }, [booking]);
+
+  console.log(values);
 
   useEffect(() => {
     const debounceTime = setTimeout(() => {
@@ -332,15 +338,6 @@ const AddBooking = () => {
       label: dev.name,
     }));
   }, [developers]);
-
-  const handleOtherDocs = (urls) => {
-    setOtherDocs((prevDocs) => {
-      const updatedDocs = [...prevDocs];
-      const newUrlsObjects = urls.map((url) => ({ url }));
-      updatedDocs[0].images = [...updatedDocs[0].images, ...newUrlsObjects];
-      return updatedDocs;
-    });
-  };
 
   const handlePaymentProf = (urls, index) => {
     setImageFields((prevDocs) => {
@@ -1232,19 +1229,23 @@ const AddBooking = () => {
               variant="contained"
               size="small"
               color="custom"
-              onClick={() => addImageField(otherDocs, setOtherDocs)}
+              // onClick={() => addImageField(otherDocs, setOtherDocs)}
+              onClick={() => setOtherDocsCount((state) => [...state, ""])}
             >
               Add More
             </Button>
           </Grid>
 
           {/* payment mutlpile */}
-          {otherDocs.map((field, index) => (
+          {otherDocsLength.map((field, index) => (
             <Grid key={index} item xs={12} sm={6} md={4}>
               <FileUpload
                 label="Other Doc"
                 acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                onChange={(data) => handleOtherDocs(data.urls)}
+                // onChange={(data) => handleOtherDocs(data.urls)}
+                onChange={(data) =>
+                  setFieldValue(`otherDocs[${index}]`, data.urls[0])
+                }
               />
             </Grid>
           ))}
@@ -1253,7 +1254,7 @@ const AddBooking = () => {
             <FileUpload
               label="Booking Form"
               acceptedFormats=".png, .jpg, .jpeg, .pdf"
-              onChange={(data) => setBookingForm(data.urls)}
+              onChange={(data) => setFieldValue("bookingForm", data.urls[0])}
             />
           </Grid>
 
