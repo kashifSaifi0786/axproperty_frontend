@@ -35,7 +35,6 @@ import { bookingsApi } from "../../store/services/booking";
 import {
   calculateBookingPercentage,
   calculateBookingValues,
-  formatDate,
 } from "../../utils/commonMethods";
 import { useGetMeetingDetailsByIdQuery } from "../../store/services/meetingDetail";
 import { useGetBookingDetailsByIdQuery } from "../../store/services/bookingDetail";
@@ -88,9 +87,10 @@ const AddBooking = () => {
   const [clientFormsCount, setClientFormsCount] = useState(
     booking?.ownerShipDetails?.length || 1
   );
-  const [imageFields, setImageFields] = useState([{ images: [] }]);
+  // const [imageFields, setImageFields] = useState([{ images: [] }]);
   // const [otherDocs, setOtherDocs] = useState([{ images: [] }]);
   const [otherDocsLength, setOtherDocsCount] = useState([""]);
+  const [paymentProofLength, setPaymentProofCount] = useState([""]);
   const [ownershipType, setOwnershipType] = useState(
     booking?.ownership || "single"
   );
@@ -123,6 +123,7 @@ const AddBooking = () => {
     bookingForm: "",
     agents: [],
     otherDocs: [],
+    paymentProofArr: [],
   });
   const [clientInfo, setClientInfo] = useState([
     {
@@ -175,7 +176,6 @@ const AddBooking = () => {
         ownership: ownershipType,
         ownerShipDetails:
           clientFormsCount > 1 ? ownershipDetails : ownershipDetails[0],
-        paymentProofArr: imageFields[0].images.map((item) => item.url) || "",
       };
 
       try {
@@ -255,6 +255,7 @@ const AddBooking = () => {
       });
       setAgentCounts(booking.agents?.map((ag, index) => index + 1));
       setOtherDocsCount(booking.otherDocs?.map((ag, index) => ag));
+      setPaymentProofCount(booking.paymentProofArr?.map((ag, index) => ag));
     }
   }, [booking]);
 
@@ -290,9 +291,9 @@ const AddBooking = () => {
     }
   };
 
-  const removeImageField = (index) => {
-    setImageFields((prevFields) => prevFields.filter((_, i) => i !== index));
-  };
+  // const removeImageField = (index) => {
+  //   setImageFields((prevFields) => prevFields.filter((_, i) => i !== index));
+  // };
 
   // Calculate netCommission
   useEffect(() => {
@@ -339,19 +340,19 @@ const AddBooking = () => {
     }));
   }, [developers]);
 
-  const handlePaymentProf = (urls, index) => {
-    setImageFields((prevDocs) => {
-      const updated = [...prevDocs];
-      const newUrlsObjects = urls.map((url) => ({ url }));
+  // const handlePaymentProf = (urls, index) => {
+  //   setImageFields((prevDocs) => {
+  //     const updated = [...prevDocs];
+  //     const newUrlsObjects = urls.map((url) => ({ url }));
 
-      const existingImages = updated[index]?.images || [];
-      updated[index] = {
-        images: [...existingImages, ...newUrlsObjects],
-      };
+  //     const existingImages = updated[index]?.images || [];
+  //     updated[index] = {
+  //       images: [...existingImages, ...newUrlsObjects],
+  //     };
 
-      return updated;
-    });
-  };
+  //     return updated;
+  //   });
+  // };
 
   const handleClientInfoChange = (index, field, value) => {
     const updatedClientInfo = [...clientInfo];
@@ -387,11 +388,11 @@ const AddBooking = () => {
     }
   }, [booking]);
 
-  useEffect(() => {
-    if (booking && booking?.paymentProofArr.length > 0) {
-      setImageFields(booking?.paymentProofArr?.map(() => ({ images: [] })));
-    }
-  }, [booking]);
+  // useEffect(() => {
+  //   if (booking && booking?.paymentProofArr.length > 0) {
+  //     setImageFields(booking?.paymentProofArr?.map(() => ({ images: [] })));
+  //   }
+  // }, [booking]);
 
   return (
     <>
@@ -863,13 +864,25 @@ const AddBooking = () => {
               variant="contained"
               size="small"
               color="custom"
-              onClick={() => addImageField(imageFields, setImageFields, 9)}
+              onClick={() => setPaymentProofCount((state) => [...state, ""])}
             >
               Add More
             </Button>
           </Grid>
 
-          {imageFields.map((field, index) => (
+          {paymentProofLength.map((field, index) => (
+            <Grid key={index} item xs={12} sm={6} md={4}>
+              <FileUpload
+                label="Payment Proof"
+                acceptedFormats=".png, .jpg, .jpeg, .pdf"
+                onChange={(data) =>
+                  setFieldValue(`paymentProofArr[${index}]`, data.urls[0])
+                }
+              />
+            </Grid>
+          ))}
+
+          {/* {imageFields.map((field, index) => (
             <Grid key={index} item xs={12} sm={6} md={4}>
               <Box
                 sx={{
@@ -902,7 +915,7 @@ const AddBooking = () => {
                 />
               </Box>
             </Grid>
-          ))}
+          ))} */}
 
           <Grid item xs={12} sx={{ fontSize: "1.5rem", fontWeight: 700 }}>
             <Box
