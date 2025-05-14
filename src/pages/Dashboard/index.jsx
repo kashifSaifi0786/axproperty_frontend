@@ -789,7 +789,7 @@ const Dashboard = () => {
       </Grid>
 
       {/* Leads Table */}
-      <Grid item xs={12} md={6}>
+      {/* <Grid item xs={12} md={6}>
         <ServerTable
           title={`Leads`}
           columns={leadColumns}
@@ -807,10 +807,10 @@ const Dashboard = () => {
           }}
           loading={isFetching}
         />
-      </Grid>
+      </Grid> */}
 
       {/* Meetings Table */}
-      <Grid item xs={12} md={6}>
+      {/* <Grid item xs={12} md={6}>
         <ServerTable
           title={`Meetings`}
           columns={MeetingColumns}
@@ -828,7 +828,7 @@ const Dashboard = () => {
           }}
           loading={meetingFetch}
         />
-      </Grid>
+      </Grid> */}
       {/*user inactive table*/}
       <Grid item xs={12} md={12}>
         <ServerTable
