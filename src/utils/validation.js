@@ -71,6 +71,47 @@ export const BookingSchema = Yup.object().shape({
   agents: Yup.array(),
 });
 
+// export const BookingSchema = Yup.object().shape({
+//   developer: Yup.string().required("Developer is required"),
+//   relationshipManager: Yup.string(),
+//   meeting: Yup.string().required("Meeting is required"),
+//   projectName: Yup.string()
+//     .matches(/^[A-Za-z\s]+$/, "Project Name can only contain letters")
+//     .required("Project Name is required"),
+//   unit: Yup.string().required("Unit is required"),
+//   areaSQFT: Yup.number()
+//     .min(100, "Area SQFT is required")
+//     .required("Area SQFT is required"),
+//   total: Yup.number()
+//     .min(1000, "Total must be greater than or equals to 1000")
+//     .required("Total is required"),
+//   propertyDetails: Yup.string().required("Booking Details is required"),
+//   paymentPlan: Yup.string()
+//     // .matches(/^[A-Za-z\s]+$/, "Payment Plan can only contain letters")
+//     .required("Payment Plan is required"),
+//   paymentMode: Yup.string().required("Payment Mode is required"),
+//   token: Yup.boolean().required("Token is required"),
+//   bookingAmount: Yup.number()
+//     .required("Booking Amount is required")
+//     .test(
+//       "is-less-than-total",
+//       "Booking Amount must be less than Total",
+//       function (value) {
+//         const { total } = this.parent;
+//         return value < total;
+//       }
+//     ),
+//   clientLoyalty: Yup.number().required("Client Loyalty is required"),
+//   clientLoyaltyPerc: Yup.number().required("Client Loyalty % is required"),
+//   brokerReferral: Yup.number().required("Broker Referral is required"),
+//   brokerReferralPerc: Yup.number().required("Client Loyalty % is required"),
+//   commission: Yup.number().required("Commission is required"),
+//   commissionPerc: Yup.number(),
+//   date: Yup.date(),
+//   inputStatus: Yup.string(),
+//   agents: Yup.array(),
+// });
+
 export const UserSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
   email: Yup.string().email("Invalid Email").required("Email is required"),

@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from "react";
 import {
   Box,
+  CircularProgress,
   FormControlLabel,
+  IconButton,
   styled,
   Switch,
   Typography,
@@ -30,7 +32,13 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
-import { ArrowBack, DeleteOutline, Edit, Image } from "@mui/icons-material";
+import {
+  ArrowBack,
+  Delete,
+  DeleteOutline,
+  Edit,
+  Image,
+} from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 import LeaveItem from "../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
 import CustomDialog from "../../../components/HrManagements/CustomDialog";
@@ -144,6 +152,20 @@ const UserDetails = () => {
       toast.error("Failed to update");
       setIsPoolRestricted(!newValue); // Revert state on failure
     }
+  };
+
+  const handleDeviceDelete = async () => {
+    setDeleteLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(`${Apis.deleteDevices}/${id}`, {
+        devices: [],
+      });
+      toast.success(data?.message);
+      window.location.reload();
+    } catch (err) {
+      toast.error(err?.response?.data);
+    }
+    setDeleteLoading(false);
   };
 
   return (
@@ -394,6 +416,45 @@ const UserDetails = () => {
               name={activeStatusObj[userDetails?.activeStatus] || "NA"}
             />
           </Grid>
+          {(auth?.role === "sup_admin" || auth?.role === "sub_admin") &&
+            userDetails?.devices?.length > 0 && (
+              <>
+                <Grid item xs={5} md={4}>
+                  <DetailsSubTitle title={"Devices ID"} />
+                </Grid>
+                <Grid
+                  item
+                  xs={7}
+                  md={8}
+                  container
+                  alignItems="center"
+                  spacing={1}
+                >
+                  <Grid item>
+                    <DetailsSubTitleName name={userDetails?.devices || "NA"} />
+                  </Grid>
+                  <Grid item>
+                    <IconButton
+                      sx={{
+                        width: "25px",
+                        height: "25px",
+                        ml: "4px",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                      onClick={handleDeviceDelete}
+                    >
+                      {deleteLoading ? (
+                        <CircularProgress size={"2rem"} />
+                      ) : (
+                        <Delete />
+                      )}
+                    </IconButton>
+                  </Grid>
+                </Grid>
+              </>
+            )}
         </Grid>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
           <Grid

@@ -14,6 +14,7 @@ const BookingDrop = ({ value, setValue }) => {
       handleChange={handleChange}
       size="small"
       items={[
+        { value: "", label: "All" },
         { value: "confirm_business", label: "Confirm Business" },
         { value: "eoi", label: "EOI" },
         { value: "canceled", label: "Cancelled" },

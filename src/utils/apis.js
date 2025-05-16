@@ -12,6 +12,7 @@ const Apis = {
   meeting: baseUrl + "meeting",
   team: baseUrl + "team",
   booking: baseUrl + "booking",
+  bookingAdd: baseUrl + "booking/V2",
   developer: baseUrl + "developer",
   project: baseUrl + "project",
   getLeadById: baseUrl + "lead/getLeadById",
@@ -126,6 +127,14 @@ const Apis = {
   // Confirmed Business
   confirmedBusiness: baseUrl + "booking/confirmedBusinessBooking",
   expressionInterest: baseUrl + "booking/executedBusinessBooking",
+
+  //Lead Note edit and delete
+  editNote: baseUrl + "notes",
+  deleteNote: baseUrl + "notes",
+
+  //HRMS User Devices delete
+  deleteDevices: baseUrl + "hrms/user/update-devices",
+  uploadFile : baseUrl + "media/upload",
 };
 
 export default Apis;

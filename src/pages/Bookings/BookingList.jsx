@@ -1,4 +1,11 @@
-import { Box, IconButton, Menu, MenuItem } from "@mui/material";
+import {
+  Box,
+  IconButton,
+  Menu,
+  MenuItem,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import React, { useState, useMemo, useEffect } from "react";
 import Header from "../../components/Booking/Header";
 import ConfirmDialog from "../../components/ConfirmDialog";
@@ -47,7 +54,7 @@ const BookingsList = () => {
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const { refetch: dashBookRefetch } = useGetDashboardBookingQuery();
   const [bookingType, setBookingType] = useState(
-    localStorage.getItem("bookingType") || "confirm_business"
+    localStorage.getItem("bookingType") || ""
   );
 
   const [paginationModel, setPaginationModel] = useState({
@@ -133,18 +140,15 @@ const BookingsList = () => {
   const exportColumns = [
     {
       field: "date",
-      headerName: "Registration Date",
-      valueGetter: (params) => `${formatDate(params.row.date)}`,
+      headerName: "Booking Date",
+      valueGetter: (params) => `  ${formatDate(params.row.date)}`,
       minWidth: 170,
       flex: 1,
     },
     // {
-    //   field: "createdBy",
-    //   headerName: "Created By",
-    //   valueGetter: (params) => {
-    //     const user = users.find((user) => user._id === params.row.createdBy);
-    //     return user ? `${user.name} (${userTypes[user.role]})` : "";
-    //   },
+    //   field: "typeOfProperty",
+    //   headerName: "Type of Property",
+    //   valueGetter: (params) => params.row.typeOfProperty,
     //   minWidth: 150,
     //   flex: 1,
     // },
@@ -155,9 +159,11 @@ const BookingsList = () => {
         const agents = params.row.agents;
         let text = "";
         agents?.forEach((agent) => {
-          text += `${users?.find((user) => user._id === agent?._id)?.name}: ${
-            agent?.commissionPerc
-          } %\n`;
+          const agentName = users?.find(
+            (user) => user._id === agent?._id
+          )?.name;
+          const commissionPerc = agent?.commissionPerc ?? 0;
+          text += `${agentName}: ${commissionPerc} %\n`;
         });
         return text;
       },
@@ -180,33 +186,45 @@ const BookingsList = () => {
       flex: 1,
     },
     {
-      field: "unit",
-      headerName: "Unit Number",
+      field: "ownership",
+      headerName: "Ownership",
       minWidth: 150,
       flex: 1,
-    },
-    {
-      field: "leadInfo",
-      headerName: "Lead Information",
-      valueGetter: (params) => params?.row?.lead?.clientName,
-      //   {
-      //   const lead = params.row.lead || {};
+      renderCell: (params) => {
+        const details = params.row.ownerShipDetails;
 
-      //   let text = "";
-      //   text += `Source: ${lead?.name}\n`;
-      //   text += `Client Name: ${lead?.clientName}\n`;
-      //   text += `Client Email: ${lead?.clientEmail}\n`;
-      //   text += `Client Mobile: ${lead?.clientMobile}\n`;
-      //   text += `Type: ${leadTypeObj[lead?.type]}\n`;
-      //   text += `Comments: ${lead?.comments}\n`;
-      //   text += `Status: ${statusObj[lead?.status]}\n`;
-      //   text += `Status Info: ${lead?.statusInfo}\n`;
+        if (!details || !Array.isArray(details) || details?.length === 0) {
+          return "N/A";
+        }
+        let tooltipText = "";
+        details.forEach((item) => {
+          tooltipText += `Client Name: ${item?.clientName}<br>`;
+          tooltipText += `Client Email: ${item?.clientEmail}<br>`;
+          tooltipText += `Client Mobile: ${item?.clientMobile}<br><br>`;
+        });
+        const displayText = details
+          .map((d) => d?.clientName)
+          .filter(Boolean)
+          .join(", ");
 
-      //   return text;
-      // },,
-      minWidth: 150,
-      flex: 1,
+        return (
+          <Tooltip
+            title={<div dangerouslySetInnerHTML={{ __html: tooltipText }} />}
+          >
+            <Typography
+              noWrap
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {displayText}
+            </Typography>
+          </Tooltip>
+        );
+      },
     },
+
     {
       field: "leadMobile",
       headerName: "Lead Mobile No.",
@@ -321,7 +339,6 @@ const BookingsList = () => {
     // },
   ];
 
-  console.log(bookingType);
   return (
     <Box>
       <Header bookingType={bookingType} setBookingType={setBookingType} />

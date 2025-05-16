@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { useGetLatestAuthQuery } from "../../store/services/authService";
 import { isAdminSrmanager } from "../../utils/menuItems";
 
+
 const HrmsButton = () => {
   const { auth } = useSelector((state) => state.auth);
   const { data: user } = useGetLatestAuthQuery(auth?._id);
