@@ -91,7 +91,8 @@ const agentColumns = [
   {
     field: "commission",
     headerName: "Sum of Gross Revenue",
-    valueGetter: (params) => params?.row?.commission?.toFixed(2) || "0",
+    // valueGetter: (params) => params?.row?.commission?.toFixed(2) || "0",
+    valueGetter: (params) => params?.row?.totalCommission?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },
@@ -285,7 +286,7 @@ const InactiveColumns = [
   {
     field: "lastConfirmedBookingDate",
     headerName: "Last Confirmed Booking Date",
-    valueGetter: (params) => formatDate(params.row.lastConfirmedBookingDate),
+    valueGetter: (params) => formatDate(params.row.lastConfirmedBookingDate) ?? "N/A",
     minWidth: 120,
     flex: 1,
   },
@@ -293,7 +294,7 @@ const InactiveColumns = [
     field: "lastConfirmedBookingStatus",
     headerName: "Last Confirmed Booking Status",
     valueGetter: (params) =>
-      bookingEntryStatusObj[params?.row?.lastConfirmedBookingStatus],
+      bookingEntryStatusObj[params?.row?.lastConfirmedBookingStatus] ?? "N/A",
     minWidth: 100,
     flex: 1,
   },
@@ -305,6 +306,8 @@ const InactiveColumns = [
     flex: 1,
   },
 ];
+
+
 
 const Dashboard = () => {
   const { data } = useGetDashboardDataQuery();
@@ -836,7 +839,7 @@ const Dashboard = () => {
           columns={InactiveColumns}
           rows={inactive}
           getRowId={(row) => row.agentId}
-          rowCountState={inactiveUsers?.pagination?.totalItem}
+          rowCountState={inactiveUsers?.total}
           paginationModel={inactivePaginationModel}
           checkboxSelection={false}
           setPaginationModel={(newModel) => {

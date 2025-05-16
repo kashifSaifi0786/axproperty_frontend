@@ -139,10 +139,13 @@ const BookingsGraph = () => {
             p: { xs: "2rem 0rem", sm: "2rem 1rem" },
             display: "flex",
             justifyContent: "space-between",
+            flexWrap: "wrap"
           }}
         >
           {data && data[selectedValue]?.data?.length > 0
-            ? data[selectedValue]?.data?.map((item) => (
+            ? data[selectedValue]?.data?.map((item) => {
+              if(!HrmsStatusObj[item?.status]) return <></>
+              return (
                 <Box key={item.status}>
                   <Box position="relative" display="inline-flex">
                     <CircularProgress
@@ -182,7 +185,7 @@ const BookingsGraph = () => {
                     {HrmsStatusObj[item.status]}
                   </Typography>
                 </Box>
-              ))
+              )})
             : defaultData?.map((item) => (
                 <Box key={item.status}>
                   <Box position="relative" display="inline-flex">
