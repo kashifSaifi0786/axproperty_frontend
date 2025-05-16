@@ -200,6 +200,37 @@ const LeadDetailsComp = ({ id = "" }) => {
           )}
 
           <DetailsItem title="Type" value={leadTypeObj[lead?.type]} />
+          {Object.keys(parsedAdditional)?.length > 0 && (
+            <Grid
+              item
+              xs={12}
+              sx={{
+                fontWeight: 300,
+                fontSize: "1.3rem",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 2,
+              }}
+            >
+              Additional Meta Questions
+            </Grid>
+          )}
+
+          {Object.keys(parsedAdditional)?.map((key) => {
+            // Transform the key
+            const transformedKey = key
+              .replace(/_/g, " ") // Replace underscores with spaces
+              .replace(/^\w/, (char) => char.toUpperCase()); // Capitalize the first letter of the first word
+
+            return (
+              <DetailsItem
+                key={key}
+                title={transformedKey}
+                value={parsedAdditional[key]}
+              />
+            );
+          })}
           <DetailsItem
             title="Status"
             value={
@@ -303,37 +334,6 @@ const LeadDetailsComp = ({ id = "" }) => {
           <DetailsItem title="Assigned To" value={lead?.assign?.name} />
           <DetailsItem title="Role" value={userTypes[lead?.assign?.role]} />
 
-          {Object.keys(parsedAdditional)?.length > 0 && (
-            <Grid
-              item
-              xs={12}
-              sx={{
-                fontWeight: 300,
-                fontSize: "1.3rem",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 2,
-              }}
-            >
-              Additional Meta Questions
-            </Grid>
-          )}
-
-          {Object.keys(parsedAdditional)?.map((key) => {
-            // Transform the key
-            const transformedKey = key
-              .replace(/_/g, " ") // Replace underscores with spaces
-              .replace(/^\w/, (char) => char.toUpperCase()); // Capitalize the first letter of the first word
-
-            return (
-              <DetailsItem
-                key={key}
-                title={transformedKey}
-                value={parsedAdditional[key]}
-              />
-            );
-          })}
           {/* Notes */}
 
           {isAccess ? (
@@ -408,28 +408,30 @@ const LeadDetailsComp = ({ id = "" }) => {
                 </Box>
 
                 {/* Icon buttons with rounded border and gap between them */}
-                <Box sx={{ display: "flex", gap: "10px" }}>
-                  <IconButton
-                    sx={{
-                      width: "35px",
-                      height: "35px",
-                      border: "1px solid black",
-                    }} // Rounded icon button
-                    onClick={() => handleOpenEdit(note)}
-                  >
-                    <Edit />
-                  </IconButton>
-                  <IconButton
-                    sx={{
-                      width: "35px",
-                      height: "35px",
-                      border: "1px solid black",
-                    }} // Rounded icon button
-                    onClick={() => handleOpenDelete(note?._id)}
-                  >
-                    <Delete />
-                  </IconButton>
-                </Box>
+                {(auth.role === "sup_admin" || auth.role === "sub_admin") && (
+                  <Box sx={{ display: "flex", gap: "10px" }}>
+                    <IconButton
+                      sx={{
+                        width: "35px",
+                        height: "35px",
+                        border: "1px solid black",
+                      }} // Rounded icon button
+                      onClick={() => handleOpenEdit(note)}
+                    >
+                      <Edit />
+                    </IconButton>
+                    <IconButton
+                      sx={{
+                        width: "35px",
+                        height: "35px",
+                        border: "1px solid black",
+                      }} // Rounded icon button
+                      onClick={() => handleOpenDelete(note?._id)}
+                    >
+                      <Delete />
+                    </IconButton>
+                  </Box>
+                )}
               </Grid>
             ))}
 
