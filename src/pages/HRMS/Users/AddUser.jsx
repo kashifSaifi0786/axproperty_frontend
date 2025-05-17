@@ -33,6 +33,7 @@ const HrAddUser = () => {
         mobile: "",
         teamName: "",
         dateOfJoining: "",
+        exitDate: "",
         empCode: "",
         salary: "",
         activeStatus: "onboard",
@@ -277,6 +278,16 @@ const HrAddUser = () => {
                 items={activeStatus}
               />
             </Grid>
+
+            {id && (
+              <Grid item xs={12} sm={6} md={6}>
+                <SimpleDatePicker
+                  label={"Exit Date"}
+                  value={values.exitDate}
+                  onChange={(newValue) => setFieldValue("exitDate", newValue)}
+                />
+              </Grid>
+            )}
 
             {!id && (
               <>
