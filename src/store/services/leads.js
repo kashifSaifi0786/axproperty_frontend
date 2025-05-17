@@ -179,3 +179,89 @@ export const summaryApi = createApi({
 });
 
 export const { useGetSummaryOfBusinessQuery } = summaryApi;
+
+
+
+
+
+
+export const leadQualityDashboard = createApi({
+  reducerPath: "leadQuality",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Lead Quality"],
+  endpoints: (builder) => ({
+    leadQuality: builder.query({
+      queryFn: async ({ }) => {
+        try {
+          const { data } = await API_AXIOS.get(Apis.leadQualityDashboard);
+          return {data: data ?? {}};
+        } catch (error) {
+          return {
+            error: error.response ? error.response.data : error.message,
+          };
+        }
+      },
+      providesTags: ["Lead Quality"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+export const { useLeadQualityQuery } = leadQualityDashboard;
+
+
+
+export const leadProjectWiseDashboard = createApi({
+  reducerPath: "leadProjectWise",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Lead Project Wise"],
+  endpoints: (builder) => ({
+    leadProjectWise: builder.query({
+      queryFn: async ({ startDate, endDate }) => {
+        try {
+          const { data } = await API_AXIOS.get(Apis.leadProjectWiseDashboard, {
+            startDate,
+            endDate,
+          });
+          return {data: data ?? {}};
+        } catch (error) {
+          return {
+            error: error.response ? error.response.data : error.message,
+          };
+        }
+      },
+      providesTags: ["Lead Project Wise"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+export const { useLeadProjectWiseQuery } = leadProjectWiseDashboard;
+
+
+
+export const closingLeadProjectWiseDashboard = createApi({
+  reducerPath: "closingLeadProjectWise",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["Closing Lead Project Wise"],
+  endpoints: (builder) => ({
+    closingLeadProjectWise: builder.query({
+      queryFn: async ({ startDate, endDate }) => {
+        try {
+          const { data } = await API_AXIOS.get(Apis.closingLeadProjectWiseDashboard, {
+            startDate,
+            endDate,
+          });
+
+          return {data: data ?? {}};
+        } catch (error) {
+          return {
+            error: error.response ? error.response.data : error.message,
+          };
+        }
+      },
+      providesTags: ["Closing Lead Project Wise"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+export const { useClosingLeadProjectWiseQuery } = closingLeadProjectWiseDashboard;
+
