@@ -141,6 +141,7 @@ const ApexChartWithMaterialUI = () => {
           columnWidth: "40%",
           barSpacing: 10,
           barHeight: 35,
+          // distributed: true,
         },
         dataLabels: {
           position: "top",
@@ -149,6 +150,7 @@ const ApexChartWithMaterialUI = () => {
       colors: "#FFD700",
       dataLabels: {
         enabled: true,
+        textAnchor: "start",
         style: {
           colors: ["#000"],
         },
@@ -159,10 +161,21 @@ const ApexChartWithMaterialUI = () => {
 
           return `${categoryLabel}: ${val.toFixed(2)}`;
         },
-        offsetX: 10,
+        // offsetX: 10,
+        offsetX: 0,
+        verticalAlign: "middle",
       },
       xaxis: {
         categories: [],
+        labels: {
+          rotate: -45,
+          style: {
+            fontSize: "10px",
+          },
+          show: true,
+        },
+        tickPlacement: "on",
+        tickAmount: 5,
       },
       yaxis: {
         labels: {
@@ -191,6 +204,15 @@ const ApexChartWithMaterialUI = () => {
           ...prevState.options,
           xaxis: {
             categories: categories,
+            labels: {
+              rotate: -45,
+              style: {
+                fontSize: "10px",
+              },
+              show: true,
+            },
+            tickPlacement: "on",
+            tickAmount: 5,
           },
           tooltip: {
             y: {

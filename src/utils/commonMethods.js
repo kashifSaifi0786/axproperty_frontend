@@ -5,7 +5,8 @@ import { saveAs } from "file-saver";
 import * as XLSX from "xlsx";
 
 export const formatDate = (date) => {
-  return dayjs(date).format("DD/MM/YYYY");
+  const parsed = dayjs(date);
+  return parsed.isValid() ? parsed.format("DD/MM/YYYY") : date;
 };
 export const formatTime = (date) => {
   return dayjs(date).format("hh:mm A");
