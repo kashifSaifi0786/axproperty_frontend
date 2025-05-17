@@ -30,7 +30,42 @@ export const attendaceApi = createApi({
       transformResponse: (res) => res,
       keepUnusedDataFor: 180,
     }),
+    // un-approved attendance
+    getUnApprovedAttendaceData: builder.query({
+      query: ({
+        page = 1,
+        search,
+        startDate = "",
+        endDate = "",
+        issue = false,
+        userId = "",
+      }) => ({
+        url: Apis.hrmsGetNotApprovedAtt,
+        params: {
+          page,
+          search,
+          startDate,
+          endDate,
+          ...(issue && { issue }),
+          ...(userId && { userId }),
+        },
+      }),
+      providesTags: ["UnApprovedAttendance"],
+      transformResponse: (res) => res,
+      keepUnusedDataFor: 180,
+    }),
+    approveAttendance: builder.mutation({
+      query: (id) => ({
+        url: `${Apis.hrmsAttApprove}/${id}`,
+        method: "POST",
+      }),
+      invalidatesTags: ["Attendance", "UnApprovedAttendance"],
+    }),
   }),
 });
 
-export const { useGetAttendaceDataQuery } = attendaceApi;
+export const {
+  useGetAttendaceDataQuery,
+  useGetUnApprovedAttendaceDataQuery,
+  useApproveAttendanceMutation,
+} = attendaceApi;
