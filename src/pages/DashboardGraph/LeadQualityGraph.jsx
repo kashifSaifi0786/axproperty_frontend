@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Chart from "react-apexcharts";
 import { Box, Typography, MenuItem, Select } from "@mui/material";
 import { useLeadQualityQuery } from "../../store/services/leads";
@@ -22,6 +22,7 @@ function LeadQualityGraph() {
   const [selectedValue, setSelectedValue] = useState("yesterday");
   const { data, isLoading } = useLeadQualityQuery({});
 
+  
   let chartData = data?.[selectedValue] || {
         "Qualified": 0,
         "Disqualified": 0,
@@ -47,54 +48,57 @@ function LeadQualityGraph() {
 
   const isEmptyData = !series || series.reduce((a, b) => a + b, 0) === 0;
 
-const options = {
-  chart: {
-    type: "donut",
-  },
-  labels: isEmptyData ? ["No Data"] : labels,
-  colors: isEmptyData ? ["#e0e0e0"] : colors,
-  stroke: {
-    width: 0,
-  },
-  dataLabels: {
-    enabled: !isEmptyData,
-    formatter: function (val) {
-      return `${Math.round(val)}%`;
+const options = useMemo(() => {
+  return {
+    chart: {
+      type: "donut",
     },
-    style: {
-      fontSize: "16px",
-      fontWeight: "bold",
+    labels: isEmptyData ? ["No Data"] : labels,
+    colors: isEmptyData ? ["#e0e0e0"] : colors,
+    stroke: {
+      width: 0,
     },
-  },
-  legend: {
-    show: false,
-  },
-  tooltip: {
-    enabled: !isEmptyData,
-    y: {
-      formatter: (val) => `${val} leads`,
+    dataLabels: {
+      enabled: !isEmptyData,
+      formatter: function (val) {
+        return `${Math.round(val)}%`;
+      },
+      style: {
+        fontSize: "16px",
+        fontWeight: "bold",
+      },
     },
-  },
-  plotOptions: {
-    pie: {
-      donut: {
-        size: "50%",
-        labels: {
-          show: true,
-          total: {
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      enabled: !isEmptyData,
+      y: {
+        formatter: (val) => `${val} leads`,
+      },
+    },
+    plotOptions: {
+      pie: {
+        donut: {
+          size: "50%",
+          labels: {
             show: true,
-            label: isEmptyData ? "No Data" : "Total",
-            formatter: function () {
-              return isEmptyData ? "0" : chartData?.Total?.toString();
+            total: {
+              show: true,
+              label: isEmptyData ? "No Data" : "Total",
+              formatter: () => isEmptyData ? "0" : chartData.Total.toString(),
             },
           },
         },
       },
     },
-  },
-};
+  };
+}, [isEmptyData, labels, colors, selectedValue, chartData.Total]);
 
-// For the series, use:
+
+
+
+// For the series:
 series = isEmptyData ? [100] : series;
 
   return (
@@ -105,6 +109,8 @@ series = isEmptyData ? [100] : series;
         p: { xs: "0.5rem 0.5rem", sm: "1.2rem" },
         borderRadius: "11.7px",
       }}
+      maxHeight={"475px"} 
+      minHeight={"475px"}
     >
       <Box display="flex" justifyContent="space-between" alignItems="center">
         <Typography
@@ -129,7 +135,7 @@ series = isEmptyData ? [100] : series;
         {isLoading ? (
           <Typography>Loading...</Typography>
         ) : (<>
-          <Chart options={options} series={series} type="donut" width="300" />
+          <Chart key={selectedValue} options={options} series={series} type="donut" width="300" />
           </>
         )}
       </Box>
