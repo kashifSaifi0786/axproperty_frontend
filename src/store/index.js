@@ -23,6 +23,9 @@ import {
   summaryOfEOI,
   topDeveloper,
   topPerformance,
+  leadQualityDashboard,
+  leadProjectWiseDashboard,
+  closingLeadProjectWiseDashboard
 } from "./services/leads";
 import { leadDetailsApi } from "./services/leadDetail";
 import { assignUsersAPi } from "./services/assigningUsers";
@@ -89,6 +92,9 @@ export const store = configureStore({
     [topDeveloper.reducerPath]: topDeveloper.reducer,
     [inactiveApi.reducerPath]: inactiveApi.reducer,
     [summaryApi.reducerPath]: summaryApi.reducer,
+    [leadQualityDashboard.reducerPath]: leadQualityDashboard.reducer,
+    [leadProjectWiseDashboard.reducerPath]: leadProjectWiseDashboard.reducer,
+    [closingLeadProjectWiseDashboard.reducerPath]: closingLeadProjectWiseDashboard.reducer,
     // [summaryOfEOI.reducerPath]: summaryOfEOI.reducer,
 
     auth: authReducer,
@@ -141,7 +147,10 @@ export const store = configureStore({
       topPerformance.middleware,
       topDeveloper.middleware,
       inactiveApi.middleware,
-      summaryApi.middleware
+      summaryApi.middleware,
+      leadQualityDashboard.middleware,
+      leadProjectWiseDashboard.middleware,
+      closingLeadProjectWiseDashboard.middleware,
       // summaryOfEOI.middleware
     ),
 });
