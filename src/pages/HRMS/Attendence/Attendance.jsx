@@ -10,8 +10,8 @@ import { Link } from "react-router-dom";
 // import { MenuItem } from "@mui/material";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
 // import { AgentAttendence } from "./AgentAttendence";
-// import { useSelector } from "react-redux";
-import { HrmsStatusObj } from "../../../utils/menuItems";
+import { useSelector } from "react-redux";
+import { HrmsStatusObj, isAdmin } from "../../../utils/menuItems";
 // import { formatDate } from "../../../utils/commonMethods";
 import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
@@ -20,11 +20,16 @@ import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGra
 import { formatDate } from "../../../utils/commonMethods";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
-import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
+import {
+  useApproveAttendanceMutation,
+  useGetAttendaceDataQuery,
+  useGetUnApprovedAttendaceDataQuery,
+} from "../../../store/services/attendance";
 import { FileDownload } from "@mui/icons-material";
 import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
 import BasicDialog from "../../../components/BasicDialog";
 import ExportModule from "../../../components/HrManagements/Attendance/ExportModul";
+import { toast } from "react-toastify";
 
 //columns
 export const attColumns = [
@@ -100,15 +105,83 @@ const columns = [
   },
 ];
 
+// un-approved att columns
+export const unApprovedAttColumns = [
+  {
+    field: "name",
+    headerName: "Employee Name",
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "createdAt",
+    headerName: "Date",
+    minWidth: 100,
+    valueGetter: (params) => formatDate(params.row.createdAt),
+    flex: 1,
+  },
+  {
+    field: "role",
+    headerName: "Role",
+    valueGetter: (params) => userTypes[params?.row?.role],
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "email",
+    headerName: "Email Address",
+
+    minWidth: 150,
+    flex: 1,
+  },
+
+  {
+    field: "mobile",
+    headerName: "Mobile No.",
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "status",
+    headerName: "Status",
+    renderCell: (params) => {
+      const status = [params.row.status] || "";
+      return (
+        <Typography color={statusColor[status]}>
+          {HrmsStatusObj[status]}
+        </Typography>
+      );
+    },
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "action",
+    headerName: "Action",
+    renderCell: (params) => <ApproveAttAction {...params} />,
+    sortable: false,
+    minWidth: 100,
+    flex: 1,
+  },
+];
+
 const Attendance = () => {
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
   });
+  const [paginationModelUnAppAtt, setPaginationModelUnAppAtt] = useState({
+    page: 0,
+    pageSize: 10,
+  });
   const [search, setSearch] = useState("");
+  const [searchUnAppAtt, setSearchUnAppAtt] = useState("");
   const [attSearch, setAttSearch] = useState("");
+  const [attSearchUnAppAtt, setAttSearchUnAppAtt] = useState("");
   const [attStartDate, setAttStartDate] = useState("");
+  const [attStartDateUnAppAtt, setAttStartDateUnAppAtt] = useState("");
   const [attEndDate, setAttEndDate] = useState("");
+  const [attEndDateUnAppAtt, setAttEndDateUnAppAtt] = useState("");
   // const { teams } = useSelector((state) => state.teams);
   const { data, isFetching } = useGetAttendaceDataQuery({
     page: paginationModel.page + 1,
@@ -116,6 +189,14 @@ const Attendance = () => {
     startDate: attStartDate,
     endDate: attEndDate,
   });
+
+  const { data: _data, isFetching: _isFetching } =
+    useGetUnApprovedAttendaceDataQuery({
+      page: paginationModelUnAppAtt.page + 1,
+      search: attSearch,
+      startDate: attStartDate,
+      endDate: attEndDate,
+    });
 
   useEffect(() => {
     const myTimeout = setTimeout(() => {
@@ -172,6 +253,37 @@ const Attendance = () => {
         </Typography>
       </Box>
       <AttDashboardGraph title={"Today Attdendance"} />
+      {/* Un Approved Attendance table */}
+      <HrBasicTable
+        columns={unApprovedAttColumns}
+        rows={_data?.data}
+        title="Un-Approved Attendance"
+        getRowId={(row) => row._id}
+        rowCountState={_data?.pagination?.totalItem}
+        paginationModel={paginationModelUnAppAtt}
+        exportHide
+        customButtons={<ExportModule search={search} />}
+        setPaginationModel={setPaginationModelUnAppAtt}
+        handleSearchChange={(v) =>
+          handleSearchChange(v, setSearchUnAppAtt, setPaginationModelUnAppAtt)
+        }
+        setStartDate={(v) =>
+          handleSearchChange(
+            v,
+            setAttStartDateUnAppAtt,
+            setPaginationModelUnAppAtt
+          )
+        }
+        setEndDate={(v) =>
+          handleSearchChange(
+            v,
+            setAttEndDateUnAppAtt,
+            setPaginationModelUnAppAtt
+          )
+        }
+        loading={_isFetching}
+      />
+      {/* Approved attendance table */}
       <HrBasicTable
         columns={columns}
         rows={data?.data}
@@ -214,6 +326,42 @@ export const AttAction = (params) => {
       >
         View
       </Link>
+    </>
+  );
+};
+
+export const ApproveAttAction = (params) => {
+  const { _id: id } = params.row;
+  const { auth } = useSelector((state) => state.auth);
+  const [approveAttendance, { isLoading, isSuccess, isError, error }] =
+    useApproveAttendanceMutation();
+
+  useEffect(() => {
+    if (isSuccess) {
+      toast.success("Attendance approved successfully");
+    }
+    if (isError) {
+      toast.error(
+        `Approval failed : ${error?.data?.message || "Something went wrong"}`
+      );
+    }
+  }, [isSuccess, isError, error]);
+
+  return (
+    <>
+      {isAdmin.includes(auth?.role) && (
+        <div
+          onClick={() => approveAttendance(id)}
+          style={{
+            textDecoration: "none",
+            color: "#FFC857",
+            cursor: isLoading ? "not-allowed" : "pointer",
+            opacity: isLoading ? 0.5 : 1,
+          }}
+        >
+          {isLoading ? "Approving..." : "Mark Approve"}
+        </div>
+      )}
     </>
   );
 };
