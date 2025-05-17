@@ -757,6 +757,7 @@ const BookingDetails = () => {
                     ["Type of Property", booking?.typeOfProperty],
                     ["Booking Details", booking?.propertyDetails],
                     ["Booking Date", formatDate(booking?.date)],
+                    // ["Booking Form", booking?.bookingForm],
                   ].map(([label, value]) => (
                     <React.Fragment key={label}>
                       <Grid
@@ -782,6 +783,29 @@ const BookingDetails = () => {
                       </Grid>
                     </React.Fragment>
                   ))}
+
+                  <Grid
+                    item
+                    xs={5}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    Booking Form
+                  </Grid>
+                  <Grid item xs={7}>
+                    <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+                      :
+                      {booking?.bookingForm && (
+                        <img
+                          src={ImageReviewIcon}
+                          alt="proof1"
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(booking?.bookingForm)}
+                        />
+                      )}
+                    </Box>
+                  </Grid>
                 </Grid>
               </Grid>
 
@@ -852,6 +876,30 @@ const BookingDetails = () => {
                       </Grid>
                     </React.Fragment>
                   ))}
+
+                  <Grid
+                    item
+                    xs={5}
+                    sx={{
+                      fontSize: { xs: "12px", sm: "1rem", md: "1.2rem" },
+                    }}
+                  >
+                    Other Docs
+                  </Grid>
+                  <Grid item xs={7}>
+                    <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+                      :{" "}
+                      {booking?.otherDocs?.map((img, i) => (
+                        <img
+                          key={i}
+                          src={ImageReviewIcon}
+                          alt={`proof-${i}`}
+                          style={{ height: 30, width: 30, cursor: "pointer" }}
+                          onClick={() => handleReviewOpen(img)}
+                        />
+                      ))}
+                    </Box>
+                  </Grid>
                 </Grid>
               </Grid>
             </Grid>
@@ -901,16 +949,25 @@ const BookingDetails = () => {
             title={"Image Preview"}
             handleClose={handleReviewClose}
           >
-            <img src={url} alt="img" style={{ width: 300, height: 300 }} />
-            <Button
+            <img src={url} alt="img" style={{ width: 500, height: 500 }} />
+            {/* <Button
               size="small"
               variant="contained"
               sx={{ display: "block", ml: "auto" }}
               onClick={() => downloadFile(url)}
             >
               Download
-            </Button>
-            {/* </Box> */}
+            </Button> */}
+            <Link to={url} target="_blank">
+              <Button
+                color="custom"
+                variant="contained"
+                size="small"
+                sx={{ display: "block", ml: "auto" }}
+              >
+                View
+              </Button>
+            </Link>
           </BasicDialog>
 
           <BasicDialog
@@ -1035,6 +1092,7 @@ const BookingDetails = () => {
                     </Grid>
                     <Grid item xs={7}>
                       <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+                        :
                         {booking?.paymentProof && (
                           <img
                             src={ImageReviewIcon}

@@ -416,6 +416,16 @@ const UserDetails = () => {
               name={activeStatusObj[userDetails?.activeStatus] || "NA"}
             />
           </Grid>
+          <Grid item xs={5} md={4}>
+            <DetailsSubTitle title={"Date of Joining"} />
+          </Grid>
+          <Grid item xs={7} md={8}>
+            <DetailsSubTitleName
+              name={
+                userDetails?.exitDate ? formatDate(userDetails?.exitDate) : "NA"
+              }
+            />
+          </Grid>
           {(auth?.role === "sup_admin" || auth?.role === "sub_admin") &&
             userDetails?.devices?.length > 0 && (
               <>

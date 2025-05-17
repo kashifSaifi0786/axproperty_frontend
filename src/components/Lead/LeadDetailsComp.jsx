@@ -12,6 +12,7 @@ import Header from "./Header";
 import { useDispatch, useSelector } from "react-redux";
 import BasicSelect from "../BasicSelect";
 import {
+  isAdmin,
   leadTypeObj,
   status,
   statusObj,
@@ -30,6 +31,7 @@ import { leadsApi } from "../../store/services/leads";
 import DetailsItem from "./DetailsItem";
 import AddNotes from "./AddNotes";
 import ConfirmDialog from "../ConfirmDialog";
+import { DateTimePicker } from "@mui/x-date-pickers";
 dayjs.extend(duration);
 
 const LeadDetailsComp = ({ id = "" }) => {
@@ -56,6 +58,7 @@ const LeadDetailsComp = ({ id = "" }) => {
     status: lead?.status || "",
     statusInfo: lead?.statusInfo || "",
     comments: lead?.comments || "",
+    followUpTime: dayjs(dayjs().add(10, "m")),
   });
 
   useEffect(() => {
@@ -63,6 +66,7 @@ const LeadDetailsComp = ({ id = "" }) => {
       status: lead?.status,
       statusInfo: lead?.statusInfo,
       comments: lead?.comments,
+      followUpTime: dayjs(dayjs().add(10, "m")),
     });
   }, [lead]);
   const handleChange = (e) => {
@@ -245,6 +249,28 @@ const LeadDetailsComp = ({ id = "" }) => {
             }
           />
 
+          {values.status === "followUp_required" && (
+            <DetailsItem
+              title="Follow Up Time"
+              value={
+                isAccess ? (
+                  <DateTimePicker
+                    name={"followUpTime"}
+                    value={values.followUpTime}
+                    handleChange={handleChange}
+                    slotProps={{
+                      field: {
+                        size: "small",
+                      },
+                    }}
+                    sx={{ minWidth: "250px" }}
+                    minDateTime={dayjs(new Date())}
+                  />
+                ) : null
+              }
+            />
+          )}
+
           <Grid
             item
             xs={4}
@@ -336,72 +362,78 @@ const LeadDetailsComp = ({ id = "" }) => {
             </Grid>
           ) : null}
 
-          {lead?.notes?.map((note) => (
-            <Grid
-              item
-              xs={12}
-              key={note.createdAt}
-              display="flex"
-              justifyContent="space-between"
-              alignItems="center"
-            >
-              {/* Note Box with 75% width */}
-              <Box
-                sx={{
-                  border: "1px solid black",
-                  borderRadius: 2,
-                  py: 1,
-                  px: 2,
-                  mr: 1,
-                  width: "80%", // Set the width to 75%
-                }}
+          {lead?.notes
+            ?.filter(
+              (note) =>
+                isAdmin.includes(auth?.role) || note.createdBy === auth?._id
+            )
+            ?.map((note) => (
+              <Grid
+                item
+                xs={12}
+                key={note.createdAt}
+                display="flex"
+                justifyContent="space-between"
+                alignItems="center"
               >
-                <Box sx={{ flex: 1 }}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                    }}
-                  >
-                    <Typography>{note.createdByName}</Typography>
-                    <Typography>
-                      {formatDate(note.createdAt)} {formatTime(note.createdAt)}
+                {/* Note Box with 75% width */}
+                <Box
+                  sx={{
+                    border: "1px solid black",
+                    borderRadius: 2,
+                    py: 1,
+                    px: 2,
+                    mr: 1,
+                    width: "80%", // Set the width to 75%
+                  }}
+                >
+                  <Box sx={{ flex: 1 }}>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                      }}
+                    >
+                      <Typography>{note.createdByName}</Typography>
+                      <Typography>
+                        {formatDate(note.createdAt)}{" "}
+                        {formatTime(note.createdAt)}
+                      </Typography>
+                    </Box>
+                    <Typography fontSize={12} mt={1}>
+                      {note.note}
                     </Typography>
                   </Box>
-                  <Typography fontSize={12} mt={1}>
-                    {note.note}
-                  </Typography>
                 </Box>
-              </Box>
 
-              {/* Icon buttons with rounded border and gap between them */}
-              {(auth.role === "sup_admin" || auth.role === "sub_admin") && (
-                <Box sx={{ display: "flex", gap: "10px" }}>
-                  <IconButton
-                    sx={{
-                      width: "35px",
-                      height: "35px",
-                      border: "1px solid black",
-                    }} // Rounded icon button
-                    onClick={() => handleOpenEdit(note)}
-                  >
-                    <Edit />
-                  </IconButton>
-                  <IconButton
-                    sx={{
-                      width: "35px",
-                      height: "35px",
-                      border: "1px solid black",
-                    }} // Rounded icon button
-                    onClick={() => handleOpenDelete(note?._id)}
-                  >
-                    <Delete />
-                  </IconButton>
-                </Box>
-              )}
-            </Grid>
-          ))}
+                {/* Icon buttons with rounded border and gap between them */}
+                {(auth.role === "sup_admin" || auth.role === "sub_admin") && (
+                  <Box sx={{ display: "flex", gap: "10px" }}>
+                    <IconButton
+                      sx={{
+                        width: "35px",
+                        height: "35px",
+                        border: "1px solid black",
+                      }} // Rounded icon button
+                      onClick={() => handleOpenEdit(note)}
+                    >
+                      <Edit />
+                    </IconButton>
+                    <IconButton
+                      sx={{
+                        width: "35px",
+                        height: "35px",
+                        border: "1px solid black",
+                      }} // Rounded icon button
+                      onClick={() => handleOpenDelete(note?._id)}
+                    >
+                      <Delete />
+                    </IconButton>
+                  </Box>
+                )}
+              </Grid>
+            ))}
 
           <AddNotes
             isOpen={openNote}
