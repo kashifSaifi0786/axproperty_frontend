@@ -35,6 +35,9 @@ import BasicSelect from "../../components/BasicSelect";
 import { DatePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
 import { useGetInactiveDataQuery } from "../../store/services/user";
+import LeadQualityGraph from "../DashboardGraph/LeadQualityGraph";
+import LeadProjectWise from "../DashboardGraph/LeadProjectWise";
+import ClosingLeadProjectWise from "../DashboardGraph/ClosingLeadProjectWise";
 
 const leadColumns = [
   {
@@ -286,7 +289,8 @@ const InactiveColumns = [
   {
     field: "lastConfirmedBookingDate",
     headerName: "Last Confirmed Booking Date",
-    valueGetter: (params) => formatDate(params.row.lastConfirmedBookingDate) ?? "N/A",
+    valueGetter: (params) =>
+      formatDate(params.row.lastConfirmedBookingDate) ?? "N/A",
     minWidth: 120,
     flex: 1,
   },
@@ -306,8 +310,6 @@ const InactiveColumns = [
     flex: 1,
   },
 ];
-
-
 
 const Dashboard = () => {
   const { data } = useGetDashboardDataQuery();
@@ -445,7 +447,6 @@ const Dashboard = () => {
       >
         Dashboard
       </Grid>
-
       {/* Cards for Leads, Meetings, Bookings, Employees */}
       <Grid item xs={6} md={3}>
         <Link to="/leads">
@@ -465,6 +466,59 @@ const Dashboard = () => {
       <Grid item xs={6} md={3}>
         <Card title={"Employees"} count={data?.users || 0} />
       </Grid>
+      {/* new cards */}
+      {/* <Grid item xs={12} md={12}>
+        <LeadQualityGraph />
+        <LeadProjectWise />
+        <>Third</>
+      </Grid> */}
+      <Grid container rowSpacing={4} columnSpacing={2} mt={3} justifyContent="center" marginLeft={"-5px"} >
+        <Grid
+          item
+          xs={12}
+          sm={4}
+          md={3.6} // 3.6/12 = 30%
+          sx={{
+            minWidth: { xs: "100%", sm: 0 },
+          }}
+        >
+          <Box sx={{ width: "100%" }}>
+            <LeadQualityGraph />
+          </Box>
+        </Grid>
+
+        {/* Second Card - 35% */}
+        <Grid
+          item
+          xs={12}
+          sm={4.2}
+          md={4.2} // 4.2/12 = 35%
+          sx={{
+            minWidth: { xs: "100%", sm: 0 },
+          }}
+        >
+          <Box sx={{ width: "100%" }}>
+            <LeadProjectWise />
+          </Box>
+        </Grid>
+
+        {/* Third Card - 35% */}
+        <Grid
+          item
+          xs={12}
+          sm={4.1}
+          md={4.1} // 4.2/12 = 35%
+          sx={{
+            minWidth: { xs: "100%", sm: 0 },
+          }}
+        >
+          <Box sx={{ width: "100%" }}>
+            <ClosingLeadProjectWise />
+          </Box>
+        </Grid>
+      </Grid>
+
+      
 
       <Grid item xs={12} md={12}>
         <BasicTable
@@ -567,16 +621,13 @@ const Dashboard = () => {
           }
         />
       </Grid>
-
       {/* Charts Section - Displayed in Flex Row */}
       <Grid item xs={12} md={6}>
         <ApexChartWithMaterialUI />
       </Grid>
-
       <Grid item xs={12} md={6}>
         <ExperessionInterest />
       </Grid>
-
       <Grid item xs={12} md={12}>
         <BasicTable
           title="Top Performers"
@@ -674,7 +725,6 @@ const Dashboard = () => {
           }
         />
       </Grid>
-
       <Grid item xs={12} md={12}>
         <BasicTable
           title="Top Developers"
@@ -773,7 +823,6 @@ const Dashboard = () => {
           }
         />
       </Grid>
-
       {/* Progress Sections */}
       <Grid item xs={12} md={6}>
         <Grid container rowSpacing={4} columnSpacing={2}>
@@ -785,12 +834,10 @@ const Dashboard = () => {
           </Grid>
         </Grid>
       </Grid>
-
       {/* Commission Graph */}
       <Grid item xs={12} md={6}>
         <CommissionGraph />
       </Grid>
-
       {/* Leads Table */}
       {/* <Grid item xs={12} md={6}>
         <ServerTable
@@ -811,7 +858,6 @@ const Dashboard = () => {
           loading={isFetching}
         />
       </Grid> */}
-
       {/* Meetings Table */}
       {/* <Grid item xs={12} md={6}>
         <ServerTable
