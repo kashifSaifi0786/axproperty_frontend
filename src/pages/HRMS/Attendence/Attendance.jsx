@@ -10,8 +10,8 @@ import { Link } from "react-router-dom";
 // import { MenuItem } from "@mui/material";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
 // import { AgentAttendence } from "./AgentAttendence";
-// import { useSelector } from "react-redux";
-import { HrmsStatusObj } from "../../../utils/menuItems";
+import { useSelector } from "react-redux";
+import { HrmsStatusObj, isAdmin } from "../../../utils/menuItems";
 // import { formatDate } from "../../../utils/commonMethods";
 import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
@@ -29,6 +29,7 @@ import { FileDownload } from "@mui/icons-material";
 import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
 import BasicDialog from "../../../components/BasicDialog";
 import ExportModule from "../../../components/HrManagements/Attendance/ExportModul";
+import { toast } from "react-toastify";
 
 //columns
 export const attColumns = [
@@ -331,22 +332,36 @@ export const AttAction = (params) => {
 
 export const ApproveAttAction = (params) => {
   const { _id: id } = params.row;
-  const [approveAttendance, { isLoading, isSuccess, error }] =
+  const { auth } = useSelector((state) => state.auth);
+  const [approveAttendance, { isLoading, isSuccess, isError, error }] =
     useApproveAttendanceMutation();
+
+  useEffect(() => {
+    if (isSuccess) {
+      toast.success("Attendance approved successfully");
+    }
+    if (isError) {
+      toast.error(
+        `Approval failed : ${error?.data?.message || "Something went wrong"}`
+      );
+    }
+  }, [isSuccess, isError, error]);
 
   return (
     <>
-      <div
-        onClick={() => approveAttendance(id)}
-        style={{
-          textDecoration: "none",
-          color: "#FFC857",
-          cursor: isLoading ? "not-allowed" : "pointer",
-          opacity: isLoading ? 0.5 : 1,
-        }}
-      >
-        {isLoading ? "Approving..." : "Mark Approve"}
-      </div>
+      {isAdmin.includes(auth?.role) && (
+        <div
+          onClick={() => approveAttendance(id)}
+          style={{
+            textDecoration: "none",
+            color: "#FFC857",
+            cursor: isLoading ? "not-allowed" : "pointer",
+            opacity: isLoading ? 0.5 : 1,
+          }}
+        >
+          {isLoading ? "Approving..." : "Mark Approve"}
+        </div>
+      )}
     </>
   );
 };
