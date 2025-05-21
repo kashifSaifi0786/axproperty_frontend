@@ -14,6 +14,7 @@ const ClosingLeadProjectWise = () => {
   const currentDate = new Date();
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
+  const [totalCount, setTotalCount] = useState(0)
 
   const [isInitialized, setIsInitialized] = useState(false);
   useEffect(() => {
@@ -43,7 +44,13 @@ const ClosingLeadProjectWise = () => {
         `${Apis.closingLeadProjectWiseDashboard}?startDate=${sendData.startDate}&endDate=${sendData?.endDate}`
       );
       if (data?.leadCount) {
-        setApiData(data?.leadCount ?? []);
+        const modified = data?.leadCount?.map((item) => ({
+          x: item.projectName,
+          y: item.count,
+        }));
+        setApiData(modified ?? []);
+        const total = modified.reduce((prev, next) => next?.y + prev, 0)
+        setTotalCount(total)
       }
     } catch (err) {
       toast.error(err?.response?.data || err);
@@ -55,6 +62,7 @@ const ClosingLeadProjectWise = () => {
       handleSubmit();
     }
   }, [startDate, endDate, isInitialized]);
+
 
   const [state, setState] = useState({
     series: [
@@ -105,6 +113,10 @@ const ClosingLeadProjectWise = () => {
             fontSize: "12px",
             colors: "#000",
           },
+          formatter: function (value) {
+            const val = String(value || "");
+            return val.length > 10 ? val.slice(0, 10) + "..." : val;
+          },
         },
         axisTicks: {
           show: false,
@@ -127,6 +139,11 @@ const ClosingLeadProjectWise = () => {
         borderColor: "#e0e0e0",
       },
       tooltip: {
+        x: {
+          formatter: function (_, { dataPointIndex, w }) {
+            return w.config.series[0]?.data[dataPointIndex]?.x || '';
+          },
+        },
         y: {
           formatter: (val) => val.toFixed(0),
         },
@@ -134,32 +151,32 @@ const ClosingLeadProjectWise = () => {
     },
   });
 
+
   useEffect(() => {
     if (apiData?.length) {
-      const labels = apiData.map((item) => item.projectName || item.day);
-      const counts = apiData.map((item) => item.count);
-
       setState((prevState) => ({
         ...prevState,
         series: [
           {
             name: "Leads",
-            data: counts,
+            data: apiData,
           },
         ],
         options: {
           ...prevState.options,
           xaxis: {
             ...prevState.options.xaxis,
-            categories: labels,
+            categories: apiData.map(itm => itm.x),
           },
         },
       }));
     }
   }, [apiData]);
 
+
+  
   return (
-    <Box style={{ padding: 0, width: "100%" }} minHeight={"475px"}>
+    <Box style={{ padding: 0, width: "100%" }} maxHeight={"475px"} minHeight={"475px"}>
       <Grid
         container
         spacing={3}
@@ -175,6 +192,7 @@ const ClosingLeadProjectWise = () => {
               width: "100%",
               borderRadius: "10px",
               position: "relative",
+              maxHeight: "475px",
               minHeight: "475px",
             }}
           >
@@ -204,6 +222,7 @@ const ClosingLeadProjectWise = () => {
               mb={4}
             >
               Closing Lead Project Wise
+              <Typography color={"#899499"} fontSize={"15px"}>Total: {totalCount}</Typography>
             </Typography>
 
             {apiData?.length > 0 ? (
