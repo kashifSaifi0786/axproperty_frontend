@@ -52,23 +52,32 @@ export const attColumns = [
     flex: 1,
   },
   {
-    field: "role",
-    headerName: "Role",
-    valueGetter: (params) => userTypes[params?.row?.role],
+    field: "punchedIn",
+    headerName: "Check-in Time",
+    valueGetter: (params) =>
+      params.row?.punchedIn ? formatDate(params.row?.punchedIn) : "-",
     minWidth: 100,
     flex: 1,
   },
   {
-    field: "email",
-    headerName: "Email Address",
-
-    minWidth: 150,
+    field: "punchInMeetingLocation",
+    headerName: "Check-in Location",
+    valueGetter: (params) => params.row?.punchInMeetingLocation ?? "-",
+    minWidth: 100,
     flex: 1,
   },
-
   {
-    field: "mobile",
-    headerName: "Mobile No.",
+    field: "punchedOut",
+    headerName: "Check-out Time",
+    valueGetter: (params) =>
+      params.row?.punchedOut ? formatDate(params.row?.punchedOut) : "-",
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "punchOutMeetingLocation",
+    headerName: "Check-out Location",
+    valueGetter: (params) => params.row?.punchOutMeetingLocation ?? "-",
     minWidth: 100,
     flex: 1,
   },
@@ -126,23 +135,32 @@ export const unApprovedAttColumns = [
     flex: 1,
   },
   {
-    field: "role",
-    headerName: "Role",
-    valueGetter: (params) => userTypes[params?.row?.role],
+    field: "punchedIn",
+    headerName: "Check-in Time",
+    valueGetter: (params) =>
+      params.row?.punchedIn ? formatDate(params.row?.punchedIn) : "-",
     minWidth: 100,
     flex: 1,
   },
   {
-    field: "email",
-    headerName: "Email Address",
-
-    minWidth: 150,
+    field: "punchInMeetingLocation",
+    headerName: "Check-in Location",
+    valueGetter: (params) => params.row?.punchInMeetingLocation ?? "-",
+    minWidth: 100,
     flex: 1,
   },
-
   {
-    field: "mobile",
-    headerName: "Mobile No.",
+    field: "punchedOut",
+    headerName: "Check-out Time",
+    valueGetter: (params) =>
+      params.row?.punchedOut ? formatDate(params.row?.punchedOut) : "-",
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "punchOutMeetingLocation",
+    headerName: "Check-out Location",
+    valueGetter: (params) => params.row?.punchOutMeetingLocation ?? "-",
     minWidth: 100,
     flex: 1,
   },
@@ -203,9 +221,9 @@ const Attendance = () => {
   const { data: _data, isFetching: _isFetching } =
     useGetUnApprovedAttendaceDataQuery({
       page: paginationModelUnAppAtt.page + 1,
-      search: attSearch,
-      startDate: attStartDate,
-      endDate: attEndDate,
+      search: attSearchUnAppAtt,
+      startDate: attStartDateUnAppAtt,
+      endDate: attEndDateUnAppAtt,
     });
 
   const [
@@ -222,6 +240,16 @@ const Attendance = () => {
       clearTimeout(myTimeout);
     };
   }, [search]);
+
+  useEffect(() => {
+    const unAppAttTimeout = setTimeout(() => {
+      setAttSearchUnAppAtt(searchUnAppAtt);
+    }, 1000);
+
+    return () => {
+      clearTimeout(unAppAttTimeout);
+    };
+  }, [searchUnAppAtt]);
 
   const handleSearchChange = (v, setValue, setPaginationModel) => {
     setValue(v);
@@ -327,7 +355,7 @@ const Attendance = () => {
         rowCountState={_data?.pagination?.totalItem}
         paginationModel={paginationModelUnAppAtt}
         exportHide
-        customButtons={<ExportModule search={search} />}
+        customButtons={<ExportModule search={searchUnAppAtt} />}
         setPaginationModel={setPaginationModelUnAppAtt}
         handleSearchChange={(v) =>
           handleSearchChange(v, setSearchUnAppAtt, setPaginationModelUnAppAtt)
