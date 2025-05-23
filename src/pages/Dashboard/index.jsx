@@ -38,6 +38,7 @@ import { useGetInactiveDataQuery } from "../../store/services/user";
 import LeadQualityGraph from "../DashboardGraph/LeadQualityGraph";
 import LeadProjectWise from "../DashboardGraph/LeadProjectWise";
 import ClosingLeadProjectWise from "../DashboardGraph/ClosingLeadProjectWise";
+import { useSelector } from "react-redux";
 
 const leadColumns = [
   {
@@ -312,6 +313,9 @@ const InactiveColumns = [
 ];
 
 const Dashboard = () => {
+  const { auth } = useSelector((state) => state.auth);
+  const allowedRolesForGraphics = ["sup_admin", "sub_admin", "sr_manager"]
+
   const { data } = useGetDashboardDataQuery();
   const [leadPaginationModel, setLeadPaginationModel] = useState({
     page: 0,
@@ -466,13 +470,10 @@ const Dashboard = () => {
       <Grid item xs={6} md={3}>
         <Card title={"Employees"} count={data?.users || 0} />
       </Grid>
-      {/* new cards */}
-      {/* <Grid item xs={12} md={12}>
-        <LeadQualityGraph />
-        <LeadProjectWise />
-        <>Third</>
-      </Grid> */}
-      <Grid container rowSpacing={4} columnSpacing={2} mt={3} justifyContent="center" marginLeft={"-5px"} >
+
+
+      {/* Graph cards */}
+      {allowedRolesForGraphics.includes(auth?.role) && <Grid container rowSpacing={4} columnSpacing={2} mt={3} mb={4} justifyContent="center" marginLeft={"-2px"} >
         <Grid
           item
           xs={12}
@@ -516,7 +517,7 @@ const Dashboard = () => {
             <ClosingLeadProjectWise />
           </Box>
         </Grid>
-      </Grid>
+      </Grid>}
 
       
 

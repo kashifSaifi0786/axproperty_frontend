@@ -44,7 +44,11 @@ const Apis = {
   deleteMeetingsById: baseUrl + "meeting/deleteMeetingsById",
   bookingApprovedById: baseUrl + "booking/bookingApprovedById",
   bookingRejectedById: baseUrl + "booking/bookingRejectedById",
+
   deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
+  bulkStatusUpdateById: baseUrl + "lead/bulkStatusUpdateById",
+
+
   deleteBookingsById: baseUrl + "booking/deleteBookingsById",
   changePassword: baseUrl + "user/changePassword",
   setPassword: baseUrl + "user/setPassword",
