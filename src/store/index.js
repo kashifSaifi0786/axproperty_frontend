@@ -25,7 +25,7 @@ import {
   topPerformance,
   leadQualityDashboard,
   leadProjectWiseDashboard,
-  closingLeadProjectWiseDashboard
+  closingLeadProjectWiseDashboard,
 } from "./services/leads";
 import { leadDetailsApi } from "./services/leadDetail";
 import { assignUsersAPi } from "./services/assigningUsers";
@@ -51,6 +51,7 @@ import { assignedHistory } from "./services/leads";
 import { leadPoolApi } from "./services/leadPool";
 import { incentiveList } from "./services/Incentive";
 import { incentiveDetailsApi } from "./services/incentiveDetails";
+import { hrmsSettingsApi } from "./services/hrmsSettings";
 
 export const store = configureStore({
   reducer: {
@@ -59,6 +60,7 @@ export const store = configureStore({
     [creditLeavesApi.reducerPath]: creditLeavesApi.reducer,
     [latestAuthApi.reducerPath]: latestAuthApi.reducer,
     [attendaceApi.reducerPath]: attendaceApi.reducer,
+    [hrmsSettingsApi.reducerPath]: hrmsSettingsApi.reducer,
     [leaveApi.reducerPath]: leaveApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
     [leadsApi.reducerPath]: leadsApi.reducer,
@@ -94,7 +96,8 @@ export const store = configureStore({
     [summaryApi.reducerPath]: summaryApi.reducer,
     [leadQualityDashboard.reducerPath]: leadQualityDashboard.reducer,
     [leadProjectWiseDashboard.reducerPath]: leadProjectWiseDashboard.reducer,
-    [closingLeadProjectWiseDashboard.reducerPath]: closingLeadProjectWiseDashboard.reducer,
+    [closingLeadProjectWiseDashboard.reducerPath]:
+      closingLeadProjectWiseDashboard.reducer,
     // [summaryOfEOI.reducerPath]: summaryOfEOI.reducer,
 
     auth: authReducer,
@@ -114,6 +117,7 @@ export const store = configureStore({
       creditLeavesApi.middleware,
       latestAuthApi.middleware,
       attendaceApi.middleware,
+      hrmsSettingsApi.middleware,
       leaveApi.middleware,
       userApi.middleware,
       leadsApi.middleware,
@@ -150,7 +154,7 @@ export const store = configureStore({
       summaryApi.middleware,
       leadQualityDashboard.middleware,
       leadProjectWiseDashboard.middleware,
-      closingLeadProjectWiseDashboard.middleware,
+      closingLeadProjectWiseDashboard.middleware
       // summaryOfEOI.middleware
     ),
 });

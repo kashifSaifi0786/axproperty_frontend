@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
-// import { Grid } from "@mui/material";
+import { Box, CircularProgress, Typography } from "@mui/material";
+import { Grid } from "@mui/material";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import { Card } from "../../../components/HrManagements/Card";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
@@ -25,11 +25,16 @@ import {
   useGetAttendaceDataQuery,
   useGetUnApprovedAttendaceDataQuery,
 } from "../../../store/services/attendance";
-import { FileDownload } from "@mui/icons-material";
-import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
-import BasicDialog from "../../../components/BasicDialog";
+// import { FileDownload } from "@mui/icons-material";
+// import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
+// import BasicDialog from "../../../components/BasicDialog";
 import ExportModule from "../../../components/HrManagements/Attendance/ExportModul";
 import { toast } from "react-toastify";
+import {
+  useGetHrmsAdminSettingsQuery,
+  useToggleHrmsAdminSettingsMutation,
+} from "../../../store/services/hrmsSettings";
+import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
 
 //columns
 export const attColumns = [
@@ -183,6 +188,11 @@ const Attendance = () => {
   const [attEndDate, setAttEndDate] = useState("");
   const [attEndDateUnAppAtt, setAttEndDateUnAppAtt] = useState("");
   // const { teams } = useSelector((state) => state.teams);
+  const { data: settingsRes, isLoading: getSettingsLoading } =
+    useGetHrmsAdminSettingsQuery();
+
+  const settings = settingsRes?.data;
+
   const { data, isFetching } = useGetAttendaceDataQuery({
     page: paginationModel.page + 1,
     search: attSearch,
@@ -198,6 +208,11 @@ const Attendance = () => {
       endDate: attEndDate,
     });
 
+  const [
+    toggleAttendanceApproval,
+    { isLoading: updateSettingsLoading, isSuccess, isError },
+  ] = useToggleHrmsAdminSettingsMutation();
+
   useEffect(() => {
     const myTimeout = setTimeout(() => {
       setAttSearch(search);
@@ -211,6 +226,18 @@ const Attendance = () => {
   const handleSearchChange = (v, setValue, setPaginationModel) => {
     setValue(v);
     setPaginationModel((state) => ({ ...state, page: 0 }));
+  };
+
+  const handleToggle = async () => {
+    try {
+      await toggleAttendanceApproval(
+        !settings?.approveBasedAttendance
+      ).unwrap();
+    } catch (error) {
+      toast.error(
+        `Toggle failed : ${error?.data?.message || "Something went wrong"}`
+      );
+    }
   };
 
   // const modifiedExportData = useMemo(() => {
@@ -245,11 +272,49 @@ const Attendance = () => {
           sx={{
             color: "#222B45",
             fontSize: "1.5rem",
-            fontWeight: "600",
-            width: "fit-content",
+            fontWeight: 600,
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1rem",
           }}
         >
           <UserLable />
+
+          <Grid
+            item
+            xs={12}
+            md={12}
+            sx={{ display: "flex", alignItems: "center", gap: 1, mt: 2 }}
+          >
+            <DetailsSubTitle
+              title={"Auto Approve Attendance"}
+              sx={{ fontWeight: "bold" }}
+            />
+            {/* <Switch checked={isPoolRestricted} onChange={handleSwitchChange} /> */}
+            {updateSettingsLoading || getSettingsLoading ? (
+              <CircularProgress size={24} />
+            ) : settings?.approveBasedAttendance ? (
+              <img
+                src="/off.svg"
+                alt="Off"
+                width="50px"
+                height="50px"
+                style={{ cursor: "pointer" }}
+                onClick={handleToggle}
+              />
+            ) : (
+              <img
+                src="/on.svg"
+                alt="On"
+                width="50px"
+                height="50px"
+                style={{ cursor: "pointer" }}
+                onClick={handleToggle}
+              />
+            )}
+          </Grid>
         </Typography>
       </Box>
       <AttDashboardGraph title={"Today Attdendance"} />
