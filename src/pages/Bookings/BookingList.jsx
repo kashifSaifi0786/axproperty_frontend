@@ -172,7 +172,7 @@ const BookingsList = () => {
     {
       field: "developer",
       headerName: "Developer",
-      valueGetter: (params) => developerObj[params.row.developer],
+      valueGetter: (params) => params.row.developer?.name ?? developerObj[params.row.developer],
       minWidth: 150,
       flex: 1,
     },
