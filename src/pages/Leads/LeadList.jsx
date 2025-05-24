@@ -3,17 +3,19 @@ import {
   Box,
   Button,
   CircularProgress,
+  Grid,
   IconButton,
   Menu,
   MenuItem,
   TextField,
   Tooltip,
+  Typography,
 } from "@mui/material";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import BasicTable from "../../components/BasicTable";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../components/Lead/Header";
-import { Assignment, Delete, MoreVert } from "@mui/icons-material";
+import { Assignment, Delete, MoreVert, AutoMode } from "@mui/icons-material";
 import { Link, useSearchParams } from "react-router-dom";
 import BasicSelect from "../../components/BasicSelect";
 import BasicDialog from "../../components/BasicDialog";
@@ -22,7 +24,12 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { WhatsApp } from "@mui/icons-material";
-import { leadTypeObj, statusObj, userTypes } from "../../utils/menuItems";
+import {
+  leadTypeObj,
+  status,
+  statusObj,
+  userTypes,
+} from "../../utils/menuItems";
 import {
   checkInTeam,
   filterArr,
@@ -35,6 +42,9 @@ import { leadsApi, useGetLeadsDataQuery } from "../../store/services/leads";
 import { useGetAssignUsersQuery } from "../../store/services/assigningUsers";
 import DownloadExcel from "../../components/DownloadExcel";
 import SelectProject from "../Projects/SelectProject";
+import DetailsItem from "../../components/Lead/DetailsItem";
+import { DateTimePicker } from "@mui/x-date-pickers";
+import dayjs from "dayjs";
 
 // const socket = io("http://localhost:5000/");
 
@@ -47,6 +57,7 @@ const LeadList = () => {
   const { type, exist, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
+  const [openStatusChange, setOpenStatusChange] = useState(false);
   const [leadType, setLeadType] = useState(
     localStorage.getItem("leadType") || "lead"
   );
@@ -134,6 +145,14 @@ const LeadList = () => {
     setOpenDelete(true);
   };
 
+  const handleOpenStatusChange = () => {
+    if (rowSelectionModel.length === 0) {
+      toast.success("Please select at least 1 Lead");
+      return;
+    }
+    setOpenStatusChange(true);
+  };
+
   const handleDelete = async () => {
     setLoading(true);
     try {
@@ -146,6 +165,42 @@ const LeadList = () => {
       dispatch(leadsApi.util.invalidateTags(["Leads"]));
       toast.success(data);
       setOpenDelete(false);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    setLoading(false);
+  };
+
+  const defaultBulkStatusChangeData = {
+    selectedStatus: null,
+    followUpTime: null,
+    comments: "",
+  };
+  const [bulkStatusChangeData, setBulkStatusChnageData] = useState(
+    defaultBulkStatusChangeData
+  );
+
+  const changeBulkStatusData = (field, value) => {
+    setBulkStatusChnageData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleCloseStatusChange = () => {
+    setOpenStatusChange(false);
+    setBulkStatusChnageData(defaultBulkStatusChangeData);
+    setRowSelectionModel([]);
+  };
+  const submitBulkStatusChange = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(Apis.bulkStatusUpdateById, {
+        _ids: rowSelectionModel,
+        status: bulkStatusChangeData.selectedStatus,
+        followUpTime: bulkStatusChangeData.followUpTime,
+        comments: bulkStatusChangeData.comments,
+      });
+      dispatch(leadsApi.util.invalidateTags(["Leads"]));
+      toast.success(data?.message);
+      handleCloseStatusChange();
     } catch (err) {
       toast.error(err?.response?.data || err);
     }
@@ -389,6 +444,11 @@ const LeadList = () => {
                 <Delete />
               </IconButton>
             )}
+            {isAdmin && (
+              <IconButton color="custom" onClick={handleOpenStatusChange}>
+                <AutoMode />
+              </IconButton>
+            )}
             {assignPermission && (
               <IconButton
                 sx={{ ml: { xs: "0px", md: 1 } }}
@@ -432,6 +492,67 @@ const LeadList = () => {
       />
       <BasicDialog open={open} handleClose={handleClose} title={"Assign Lead"}>
         <AssignForm handleClose={handleClose} leads={rowSelectionModel} />
+      </BasicDialog>
+
+      {/* status */}
+      <BasicDialog
+        open={openStatusChange}
+        handleClose={() => handleCloseStatusChange()}
+        title={"Bulk Lead Status Update"}
+      >
+        <Box>
+          <Typography>Status</Typography>
+          <BasicSelect
+            name={"selectedStatus"}
+            value={bulkStatusChangeData.selectedStatus}
+            handleChange={(e) =>
+              changeBulkStatusData("selectedStatus", e.target.value)
+            }
+            items={status}
+            size={"small"}
+            sx={{ minWidth: "250px" }}
+          />
+        </Box>
+
+        {bulkStatusChangeData.selectedStatus === "followUp_required" && (
+          <Box mt={2}>
+            <Typography>Follow Up Time</Typography>
+            <DateTimePicker
+              name={"followUpTime"}
+              value={bulkStatusChangeData.followUpTime}
+              onChange={(val) => changeBulkStatusData("followUpTime", val)}
+              slotProps={{
+                field: {
+                  size: "small",
+                },
+              }}
+              sx={{ minWidth: "250px" }}
+              minDateTime={dayjs(new Date())}
+            />
+          </Box>
+        )}
+
+        <Box mt={2}>
+          <Typography>Comments</Typography>
+          <TextField
+            name="comments"
+            value={bulkStatusChangeData.comments}
+            size="small"
+            sx={{ minWidth: "250px" }}
+            onChange={(e) => changeBulkStatusData("comments", e.target.value)}
+            multiline
+            rows={2}
+          />
+        </Box>
+        <Box mt={2}>
+          <Button
+            variant="contained"
+            color="custom"
+            onClick={submitBulkStatusChange}
+          >
+            Submit
+          </Button>
+        </Box>
       </BasicDialog>
     </Box>
   );

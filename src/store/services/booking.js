@@ -87,6 +87,7 @@ export const bookingsApi = createApi({
         paymentMode,
         token,
         search,
+        exclude={}
       }) => {
         try {
           const { data } = await API_AXIOS.get(Apis.booking, {
@@ -116,6 +117,7 @@ export const bookingsApi = createApi({
               search,
               paymentStatus,
               paymentMode,
+              exclude: encodeURIComponent(JSON.stringify(exclude || {}))
             },
           });
 
