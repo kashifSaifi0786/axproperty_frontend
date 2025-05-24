@@ -1,12 +1,15 @@
-import { Box } from "@mui/material";
-import {
-  AttAction,
-  attColumns,
-} from "../../../pages/HRMS/Attendence/Attendance";
+import { Box, Typography } from "@mui/material";
+import { AttAction } from "../../../pages/HRMS/Attendence/Attendance";
 import { useEffect, useState } from "react";
 import HrBasicTable from "../HrBasicTable";
 import { useGetAttendaceDataQuery } from "../../../store/services/attendance";
 import ExportModule from "./ExportModul";
+import { formatDate } from "../../../utils/commonMethods";
+import {
+  HrmsStatusObj,
+  statusColor,
+  userTypes,
+} from "../../../utils/menuItems";
 
 const IssueList = () => {
   const [issueSearch, setIssueSearch] = useState("");
@@ -25,6 +28,57 @@ const IssueList = () => {
     endDate: issueEndDate,
     issue: true,
   });
+
+  const attColumns = [
+    {
+      field: "name",
+      headerName: "Employee Name",
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "createdAt",
+      headerName: "Date",
+      minWidth: 100,
+      valueGetter: (params) => formatDate(params.row.createdAt),
+      flex: 1,
+    },
+    {
+      field: "role",
+      headerName: "Role",
+      valueGetter: (params) => userTypes[params?.row?.role],
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "email",
+      headerName: "Email Address",
+
+      minWidth: 150,
+      flex: 1,
+    },
+
+    {
+      field: "mobile",
+      headerName: "Mobile No.",
+      minWidth: 100,
+      flex: 1,
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      renderCell: (params) => {
+        const status = [params.row.status] || "";
+        return (
+          <Typography color={statusColor[status]}>
+            {HrmsStatusObj[status]}
+          </Typography>
+        );
+      },
+      minWidth: 100,
+      flex: 1,
+    },
+  ];
 
   const issueColumns = [
     ...attColumns,
