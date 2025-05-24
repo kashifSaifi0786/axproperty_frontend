@@ -1,6 +1,13 @@
 import { Formik } from "formik";
 import React, { useCallback, useState } from "react";
-import { Grid, Typography } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  FormControlLabel,
+  Grid,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers";
 import BasicSelect from "../BasicSelect";
 import LoadButton from "../LoadButton";
@@ -48,6 +55,13 @@ const LeadAdForm = ({ handleClose }) => {
     teamLead: query?.teamLead ? query?.teamLead : "",
     agent: query?.agent ? query?.agent : "",
     individual: query?.individual ?? "false",
+    exclude: {
+      srManager: query?.exclude?.srManager ?? false,
+      manager: query?.exclude?.manager ?? false,
+      assistantManager: query?.exclude?.assistantManager ?? false,
+      teamLead: query?.exclude?.teamLead ?? false,
+      agent: query?.exclude?.agent ?? false,
+    },
   });
 
   const filterUsers = useCallback(
@@ -198,21 +212,46 @@ const LeadAdForm = ({ handleClose }) => {
               />
             </Grid>
 
-            {console.log("207", values.individual)}
+            {/* {console.log("207", values.individual)} */}
             {values.individual === "false" && (
               <>
                 {isAdminSrmanager.includes(auth?.role) && (
                   <Grid item xs={12} sm={6} md={4}>
-                    <Typography
+                    <Stack
+                      direction="row"
+                      spacing={5}
                       sx={{
-                        fontSize: 18,
-                        mb: 1,
-                        fontWeight: 500,
-                        color: "#000000",
+                        justifyContent: "space-between",
+                        alignItems: "center",
                       }}
                     >
-                      Sr Manager
-                    </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: 18,
+                          mb: 1,
+                          fontWeight: 500,
+                          color: "#000000",
+                        }}
+                      >
+                        Sr Manager
+                      </Typography>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            size="12px"
+                            onChange={(e) =>
+                              setFieldValue("exclude", {
+                                ...(values.exclude || {}),
+                                srManager: e.target.checked,
+                              })
+                            }
+                            checked={values.exclude.srManager}
+                          />
+                        }
+                        label="Exclude"
+                      />
+                    </Stack>
+
                     <BasicSelect
                       value={values.srManager}
                       name={"srManager"}
@@ -225,16 +264,40 @@ const LeadAdForm = ({ handleClose }) => {
 
                 {!ManagerAMTeamLeadAgent && (
                   <Grid item xs={12} sm={6} md={4}>
-                    <Typography
+                    <Stack
+                      direction="row"
+                      spacing={5}
                       sx={{
-                        fontSize: 18,
-                        mb: 1,
-                        fontWeight: 500,
-                        color: "#000000",
+                        justifyContent: "space-between",
+                        alignItems: "center",
                       }}
                     >
-                      Team Manager
-                    </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: 18,
+                          mb: 1,
+                          fontWeight: 500,
+                          color: "#000000",
+                        }}
+                      >
+                        Team Manager
+                      </Typography>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            size="12px"
+                            onChange={(e) =>
+                              setFieldValue("exclude", {
+                                ...(values.exclude || {}),
+                                manager: e.target.checked,
+                              })
+                            }
+                            checked={values.exclude.manager}
+                          />
+                        }
+                        label="Exclude"
+                      />
+                    </Stack>
                     <BasicSelect
                       value={values.manager}
                       name={"manager"}
@@ -247,16 +310,40 @@ const LeadAdForm = ({ handleClose }) => {
 
                 {!AMTeamLeadAgent && (
                   <Grid item xs={12} sm={6} md={4}>
-                    <Typography
+                    <Stack
+                      direction="row"
+                      spacing={5}
                       sx={{
-                        fontSize: 18,
-                        mb: 1,
-                        fontWeight: 500,
-                        color: "#000000",
+                        justifyContent: "space-between",
+                        alignItems: "center",
                       }}
                     >
-                      Assistant Manager
-                    </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: 18,
+                          mb: 1,
+                          fontWeight: 500,
+                          color: "#000000",
+                        }}
+                      >
+                        Assistant Manager
+                      </Typography>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            size="12px"
+                            onChange={(e) =>
+                              setFieldValue("exclude", {
+                                ...(values.exclude || {}),
+                                assistantManager: e.target.checked,
+                              })
+                            }
+                            checked={values.exclude.assistantManager}
+                          />
+                        }
+                        label="Exclude"
+                      />
+                    </Stack>
                     <BasicSelect
                       value={values.assistantManager}
                       name={"assistantManager"}
@@ -269,16 +356,40 @@ const LeadAdForm = ({ handleClose }) => {
 
                 {!teamLeadAgent && (
                   <Grid item xs={12} sm={6} md={4}>
-                    <Typography
+                    <Stack
+                      direction="row"
+                      spacing={5}
                       sx={{
-                        fontSize: 18,
-                        mb: 1,
-                        fontWeight: 500,
-                        color: "#000000",
+                        justifyContent: "space-between",
+                        alignItems: "center",
                       }}
                     >
-                      Team Lead
-                    </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: 18,
+                          mb: 1,
+                          fontWeight: 500,
+                          color: "#000000",
+                        }}
+                      >
+                        Team Lead
+                      </Typography>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            size="12px"
+                            onChange={(e) =>
+                              setFieldValue("exclude", {
+                                ...(values.exclude || {}),
+                                teamLead: e.target.checked,
+                              })
+                            }
+                            checked={values.exclude.teamLead}
+                          />
+                        }
+                        label="Exclude"
+                      />
+                    </Stack>
                     <BasicSelect
                       value={values.teamLead}
                       name={"teamLead"}
@@ -290,16 +401,40 @@ const LeadAdForm = ({ handleClose }) => {
                 )}
                 {!agent && (
                   <Grid item xs={12} sm={6} md={4}>
-                    <Typography
+                    <Stack
+                      direction="row"
+                      spacing={5}
                       sx={{
-                        fontSize: 18,
-                        mb: 1,
-                        fontWeight: 500,
-                        color: "#000000",
+                        justifyContent: "space-between",
+                        alignItems: "center",
                       }}
                     >
-                      Agents
-                    </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: 18,
+                          mb: 1,
+                          fontWeight: 500,
+                          color: "#000000",
+                        }}
+                      >
+                        Agents
+                      </Typography>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            size="12px"
+                            onChange={(e) =>
+                              setFieldValue("exclude", {
+                                ...(values.exclude || {}),
+                                agent: e.target.checked,
+                              })
+                            }
+                            checked={values.exclude.agent}
+                          />
+                        }
+                        label="Exclude"
+                      />
+                    </Stack>
                     <BasicSelect
                       value={values.agent}
                       name={"agent"}

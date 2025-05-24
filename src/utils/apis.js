@@ -25,7 +25,8 @@ const Apis = {
   bookingDashboard: baseUrl + "dashboard/bookings",
   leadQualityDashboard: baseUrl + "dashboard/lead-quality",
   leadProjectWiseDashboard: baseUrl + "dashboard/lead-project-wise",
-  closingLeadProjectWiseDashboard: baseUrl + "dashboard/closing-lead-project-wise",
+  closingLeadProjectWiseDashboard:
+    baseUrl + "dashboard/closing-lead-project-wise",
 
   getBookingDetailsById: baseUrl + "booking/getBookingDetailsById",
   bookingPayment: baseUrl + "booking/updatePayment",
@@ -44,7 +45,11 @@ const Apis = {
   deleteMeetingsById: baseUrl + "meeting/deleteMeetingsById",
   bookingApprovedById: baseUrl + "booking/bookingApprovedById",
   bookingRejectedById: baseUrl + "booking/bookingRejectedById",
+
   deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
+  bulkStatusUpdateById: baseUrl + "lead/bulkStatusUpdateById",
+
+
   deleteBookingsById: baseUrl + "booking/deleteBookingsById",
   changePassword: baseUrl + "user/changePassword",
   setPassword: baseUrl + "user/setPassword",
@@ -91,6 +96,12 @@ const Apis = {
   attUpdateStatus: baseUrl + "hrms/att/updateStatusById",
   hrmsAttApprove: baseUrl + "hrms/att/approve-attendance",
   hrmsGetNotApprovedAtt: baseUrl + "hrms/att/get-notapproved-attendance",
+
+  // HRMS Settings
+  getHrmsSettings: baseUrl + "hrms/hrms-settings",
+  setApproveAttendanceSetting:
+    baseUrl + "hrms/hrms-settings/set-approve-attendance",
+
   // Attendance Dashboard api
   hrmsDashboard: baseUrl + "hrms/dashboard",
   hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",

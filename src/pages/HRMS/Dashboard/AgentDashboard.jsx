@@ -37,10 +37,10 @@ export const AgentDashboard = () => {
         title={`Welcome ${auth?.name} ${auth?.lastName || ""}`}
         style={{
           borderBottom: "none",
-          "@media(max-width: 600px)":{
-           flexDirection: "column",
-           gap:1
-        },
+          "@media(max-width: 600px)": {
+            flexDirection: "column",
+            gap: 1,
+          },
         }}
       >
         {isAllowedRole && (
@@ -160,7 +160,7 @@ export const AgentDashboard = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <RemotePunch openCheck={openCheck}  handleClose={handleCheck}/>
+        <RemotePunch openCheck={openCheck} handleClose={handleCheck} />
       </ConfirmDialog>
       {/*Check Out */}
       <ConfirmDialog
@@ -176,7 +176,7 @@ export const AgentDashboard = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <RemotePunch openCheck={openCheck}  handleClose={handleCheck}/>
+        <RemotePunch openCheck={openCheck} handleClose={handleCheck} />
       </ConfirmDialog>
     </Box>
   );

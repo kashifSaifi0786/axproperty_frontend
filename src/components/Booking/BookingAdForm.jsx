@@ -3,9 +3,12 @@ import React, { useCallback, useMemo, useState } from "react";
 import { getAdvanceSearch } from "../../store/reducers/queryData";
 import {
   Box,
+  Checkbox,
+  FormControlLabel,
   Grid,
   MenuItem,
   Select,
+  Stack,
   TextField,
   Typography,
 } from "@mui/material";
@@ -75,6 +78,13 @@ const BookingAdForm = ({ handleClose }) => {
     assistantManager: query?.assistantManager ? query?.assistantManager : [],
     teamLead: query?.teamLead ? query?.teamLead : [],
     agent: query?.agent ? query?.agent : [],
+    exclude: {
+      srManager: query?.exclude?.srManager ?? false,
+      manager: query?.exclude?.manager ?? false,
+      assistantManager: query?.exclude?.assistantManager ?? false,
+      teamLead: query?.exclude?.teamLead ?? false,
+      agent: query?.exclude?.agent ?? false,
+    },
   });
 
   const filterUsers = useCallback(
@@ -475,16 +485,40 @@ const BookingAdForm = ({ handleClose }) => {
 
             {!SrmManagerAMTeamLeadAgent && (
               <Grid item xs={12} sm={6} md={4}>
-                <Typography
+                <Stack
+                  direction="row"
+                  spacing={5}
                   sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
+                    justifyContent: "space-between",
+                    alignItems: "center",
                   }}
                 >
-                  Sr Manager
-                </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    Sr Manager
+                  </Typography>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        size="12px"
+                        onChange={(e) =>
+                          setFieldValue("exclude", {
+                            ...(values.exclude || {}),
+                            srManager: e.target.checked,
+                          })
+                        }
+                        checked={values.exclude.srManager}
+                      />
+                    }
+                    label="Exclude"
+                  />
+                </Stack>
 
                 <MultiSelect
                   name="srManager"
@@ -497,16 +531,40 @@ const BookingAdForm = ({ handleClose }) => {
 
             {!ManagerAMTeamLeadAgent && (
               <Grid item xs={12} sm={6} md={4}>
-                <Typography
+                <Stack
+                  direction="row"
+                  spacing={5}
                   sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
+                    justifyContent: "space-between",
+                    alignItems: "center",
                   }}
                 >
-                  Team Manager
-                </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    Team Manager
+                  </Typography>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        size="12px"
+                        onChange={(e) =>
+                          setFieldValue("exclude", {
+                            ...(values.exclude || {}),
+                            manager: e.target.checked,
+                          })
+                        }
+                        checked={values.exclude.manager}
+                      />
+                    }
+                    label="Exclude"
+                  />
+                </Stack>
                 <MultiSelect
                   value={values.manager}
                   name={"manager"}
@@ -517,16 +575,40 @@ const BookingAdForm = ({ handleClose }) => {
             )}
             {!AMTeamLeadAgent && (
               <Grid item xs={12} sm={6} md={4}>
-                <Typography
+                <Stack
+                  direction="row"
+                  spacing={5}
                   sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
+                    justifyContent: "space-between",
+                    alignItems: "center",
                   }}
                 >
-                  Assistant Manager
-                </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    Assistant Manager
+                  </Typography>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        size="12px"
+                        onChange={(e) =>
+                          setFieldValue("exclude", {
+                            ...(values.exclude || {}),
+                            assistantManager: e.target.checked,
+                          })
+                        }
+                        checked={values.exclude.assistantManager}
+                      />
+                    }
+                    label="Exclude"
+                  />
+                </Stack>
                 <MultiSelect
                   value={values.assistantManager}
                   name={"assistantManager"}
@@ -537,16 +619,40 @@ const BookingAdForm = ({ handleClose }) => {
             )}
             {!teamLeadAgent && (
               <Grid item xs={12} sm={6} md={4}>
-                <Typography
+                <Stack
+                  direction="row"
+                  spacing={5}
                   sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
+                    justifyContent: "space-between",
+                    alignItems: "center",
                   }}
                 >
-                  Team Lead
-                </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    Team Lead
+                  </Typography>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        size="12px"
+                        onChange={(e) =>
+                          setFieldValue("exclude", {
+                            ...(values.exclude || {}),
+                            teamLead: e.target.checked,
+                          })
+                        }
+                        checked={values.exclude.teamLead}
+                      />
+                    }
+                    label="Exclude"
+                  />
+                </Stack>
                 <MultiSelect
                   value={values.teamLead}
                   name={"teamLead"}
@@ -557,16 +663,40 @@ const BookingAdForm = ({ handleClose }) => {
             )}
             {!agent && (
               <Grid item xs={12} sm={6} md={4}>
-                <Typography
+                <Stack
+                  direction="row"
+                  spacing={5}
                   sx={{
-                    fontSize: 18,
-                    mb: 1,
-                    fontWeight: 500,
-                    color: "#000000",
+                    justifyContent: "space-between",
+                    alignItems: "center",
                   }}
                 >
-                  Agents
-                </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      mb: 1,
+                      fontWeight: 500,
+                      color: "#000000",
+                    }}
+                  >
+                    Agents
+                  </Typography>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        size="12px"
+                        onChange={(e) =>
+                          setFieldValue("exclude", {
+                            ...(values.exclude || {}),
+                            agent: e.target.checked,
+                          })
+                        }
+                        checked={values.exclude.agent}
+                      />
+                    }
+                    label="Exclude"
+                  />
+                </Stack>
                 <MultiSelect
                   value={values.agent}
                   name={"agent"}
