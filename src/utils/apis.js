@@ -47,7 +47,7 @@ const Apis = {
 
   deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
   bulkStatusUpdateById: baseUrl + "lead/bulkStatusUpdateById",
-
+  bulkStatusUpdateById: baseUrl + "lead/sendToLeadPool",
 
   deleteBookingsById: baseUrl + "booking/deleteBookingsById",
   changePassword: baseUrl + "user/changePassword",
