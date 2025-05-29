@@ -167,6 +167,15 @@ const ApexChartWithMaterialUI = () => {
       },
       xaxis: {
         categories: [],
+        labels: {
+          rotate: -45,
+          style: {
+            fontSize: "10px",
+          },
+          show: true,
+        },
+        tickPlacement: "on",
+        tickAmount: 5,
       },
       yaxis: {
         labels: {
@@ -195,6 +204,15 @@ const ApexChartWithMaterialUI = () => {
           ...prevState.options,
           xaxis: {
             categories: categories,
+            labels: {
+              rotate: -45,
+              style: {
+                fontSize: "10px",
+              },
+              show: true,
+            },
+            tickPlacement: "on",
+            tickAmount: 5,
           },
           tooltip: {
             y: {

@@ -1,7 +1,9 @@
 export let baseUrl = process.env.REACT_APP_BASE_URL;
 // export let baseUrl = "https://axproperty-api-new.onrender.com/api/";
 // export let baseUrl = "https://axproperty-api-project-branch.onrender.com/api/";
-// export let baseUrl = "http://192.168.0.162:9000/api/";
+
+// export let baseUrl = "http://localhost:5000/api/";
+
 // let baseUrl = "https://293b-2409-4085-879f-e246-818-2c67-2651-66a.ngrok-free.app/api/"
 
 const Apis = {
@@ -17,9 +19,15 @@ const Apis = {
   project: baseUrl + "project",
   getLeadById: baseUrl + "lead/getLeadById",
   meetingDetailsById: baseUrl + "meeting/meetingDetailsById",
+
   dashboard: baseUrl + "dashboard",
   meetingDashboard: baseUrl + "dashboard/meetings",
   bookingDashboard: baseUrl + "dashboard/bookings",
+  leadQualityDashboard: baseUrl + "dashboard/lead-quality",
+  leadProjectWiseDashboard: baseUrl + "dashboard/lead-project-wise",
+  closingLeadProjectWiseDashboard:
+    baseUrl + "dashboard/closing-lead-project-wise",
+
   getBookingDetailsById: baseUrl + "booking/getBookingDetailsById",
   bookingPayment: baseUrl + "booking/updatePayment",
   getMeetingForBooking: baseUrl + "meeting/getMeetingForBooking",
@@ -37,7 +45,11 @@ const Apis = {
   deleteMeetingsById: baseUrl + "meeting/deleteMeetingsById",
   bookingApprovedById: baseUrl + "booking/bookingApprovedById",
   bookingRejectedById: baseUrl + "booking/bookingRejectedById",
+
   deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
+  bulkStatusUpdateById: baseUrl + "lead/bulkStatusUpdateById",
+
+
   deleteBookingsById: baseUrl + "booking/deleteBookingsById",
   changePassword: baseUrl + "user/changePassword",
   setPassword: baseUrl + "user/setPassword",
@@ -82,6 +94,14 @@ const Apis = {
   hrmsRaiseIssues: baseUrl + "hrms/att/issueRaiseById",
   getAttDetails: baseUrl + "hrms/att/getDetailsById",
   attUpdateStatus: baseUrl + "hrms/att/updateStatusById",
+  hrmsAttApprove: baseUrl + "hrms/att/approve-attendance",
+  hrmsGetNotApprovedAtt: baseUrl + "hrms/att/get-notapproved-attendance",
+
+  // HRMS Settings
+  getHrmsSettings: baseUrl + "hrms/hrms-settings",
+  setApproveAttendanceSetting:
+    baseUrl + "hrms/hrms-settings/set-approve-attendance",
+
   // Attendance Dashboard api
   hrmsDashboard: baseUrl + "hrms/dashboard",
   hrmsLeaveCancel: baseUrl + "hrms/leave/leaveCancelById",
@@ -134,7 +154,7 @@ const Apis = {
 
   //HRMS User Devices delete
   deleteDevices: baseUrl + "hrms/user/update-devices",
-  uploadFile : baseUrl + "media/upload",
+  uploadFile: baseUrl + "media/upload",
 };
 
 export default Apis;
