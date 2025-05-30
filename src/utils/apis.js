@@ -10,6 +10,7 @@ const Apis = {
   baseUrl,
   login: baseUrl + "auth/login",
   users: baseUrl + "user",
+  hierarchyUsers: baseUrl + "team/getMyAllTeamMembers",
   leads: baseUrl + "lead",
   meeting: baseUrl + "meeting",
   team: baseUrl + "team",
@@ -47,7 +48,7 @@ const Apis = {
 
   deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
   bulkStatusUpdateById: baseUrl + "lead/bulkStatusUpdateById",
-  bulkStatusUpdateById: baseUrl + "lead/sendToLeadPool",
+  sendToLeadPool: baseUrl + "lead/sendToLeadPool",
 
   deleteBookingsById: baseUrl + "booking/deleteBookingsById",
   changePassword: baseUrl + "user/changePassword",

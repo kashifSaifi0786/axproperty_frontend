@@ -14,7 +14,7 @@ import { creditLeavesApi } from "./services/creditLeavesData";
 import { latestAuthApi } from "./services/authService";
 import { attendaceApi } from "./services/attendance";
 import { leaveApi } from "./services/leaves";
-import { inactiveApi, userApi } from "./services/user";
+import { inactiveApi, userApi, hierarchyUsersApi } from "./services/user";
 import {
   leadsApi,
   meetingHistory,
@@ -61,6 +61,7 @@ export const store = configureStore({
     [attendaceApi.reducerPath]: attendaceApi.reducer,
     [leaveApi.reducerPath]: leaveApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
+    [hierarchyUsersApi.reducerPath]: hierarchyUsersApi.reducer,
     [leadsApi.reducerPath]: leadsApi.reducer,
     [meetingsApi.reducerPath]: meetingsApi.reducer,
     [leadDetailsApi.reducerPath]: leadDetailsApi.reducer,
@@ -116,6 +117,7 @@ export const store = configureStore({
       attendaceApi.middleware,
       leaveApi.middleware,
       userApi.middleware,
+      hierarchyUsersApi.middleware,
       leadsApi.middleware,
       leadDetailsApi.middleware,
       assignUsersAPi.middleware,

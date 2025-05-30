@@ -224,7 +224,7 @@ const LeadList = () => {
   const sendBulkLeadToPool = async () => {
     setLoading(true);
     try {
-      const { data } = await API_AXIOS.post(Apis.bulkStatusUpdateById, {
+      const { data } = await API_AXIOS.post(Apis.sendToLeadPool, {
         _ids: rowSelectionModel,
       });
       dispatch(leadsApi.util.invalidateTags(["Leads"]));
