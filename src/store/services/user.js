@@ -30,12 +30,13 @@ export const inactiveApi = createApi({
   tagTypes: ["Inactive"],
   endpoints: (builder) => ({
     getInactiveData: builder.query({
-      query: ({ page = 1, role, search }) => ({
+      query: ({ page = 1, role, search, limit=10 }) => ({
         url: Apis.inactiveUser,
         params: {
           page,
           role,
           search,
+          limit
         },
       }),
       providesTags: ["Inactive"],

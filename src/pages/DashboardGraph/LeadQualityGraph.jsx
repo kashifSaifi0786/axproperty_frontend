@@ -239,7 +239,7 @@ function LeadQualityGraph() {
               </Typography> */}
             </Typography>
             <>
-              <Box mt={3}>
+              <Box mt={3} display={"flex"} justifyContent={"center"} alignItems={"center"} >
                 {series && (
                   <Chart
                     key={`donut-${chartKey}`}

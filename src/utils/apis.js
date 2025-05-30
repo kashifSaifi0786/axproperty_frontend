@@ -12,6 +12,7 @@ const Apis = {
   users: baseUrl + "user",
   hierarchyUsers: baseUrl + "team/getMyAllTeamMembers",
   leads: baseUrl + "lead",
+  leadFollowUpNotification: baseUrl + "lead/notification",
   meeting: baseUrl + "meeting",
   team: baseUrl + "team",
   booking: baseUrl + "booking",
