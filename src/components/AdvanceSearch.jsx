@@ -8,6 +8,7 @@ import LeadAdForm from "./Lead/LeadAdForm";
 import MeetingAdForm from "./Meeting/MeetingAdForm";
 import BookingAdForm from "./Booking/BookingAdForm";
 import { clearQuery } from "../store/reducers/query";
+import { useHierarchyUsersDataQuery } from "../store/services/user";
 
 const AdvanceSearch = ({ handleClose, title }) => {
   const { type } = useSelector((state) => state.query);
@@ -19,6 +20,9 @@ const AdvanceSearch = ({ handleClose, title }) => {
     const selectedCategory = e.target.value;
     setCatagory(selectedCategory);
   };
+
+  const { data = {}} = useHierarchyUsersDataQuery();
+  // console.log("hierarchy users", data)
 
   return (
     <Box>
@@ -67,11 +71,11 @@ const AdvanceSearch = ({ handleClose, title }) => {
         </Grid>
 
         {catagory === "lead" ? (
-          <LeadAdForm handleClose={handleClose} />
+          <LeadAdForm handleClose={handleClose} users={data} />
         ) : catagory === "meeting" ? (
-          <MeetingAdForm handleClose={handleClose} />
+          <MeetingAdForm handleClose={handleClose} users={data}  />
         ) : catagory === "booking" ? (
-          <BookingAdForm handleClose={handleClose} />
+          <BookingAdForm handleClose={handleClose} users={data} />
         ) : null}
       </Box>
     </Box>

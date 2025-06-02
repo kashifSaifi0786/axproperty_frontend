@@ -18,11 +18,13 @@ const LeadProjectWise = () => {
 
   const [isInitialized, setIsInitialized] = useState(false);
   useEffect(() => {
-    const firstDayOfMonth = dayjs().startOf("month");
-    const lastDayOfMonth = dayjs().endOf("month");
+    // const firstDayOfMonth = dayjs().startOf("month");
+    // const lastDayOfMonth = dayjs().endOf("month");
+    const defaultYesterdayStart = dayjs().subtract(1, 'day').startOf('day');
+    const defaultYesterdayEnd = dayjs().subtract(1, 'day').endOf('day');
 
-    setStartDate(firstDayOfMonth);
-    setEndDate(lastDayOfMonth);
+    setStartDate(defaultYesterdayStart);
+    setEndDate(defaultYesterdayEnd);
     setIsInitialized(true);
   }, []);
 

@@ -30,12 +30,13 @@ export const inactiveApi = createApi({
   tagTypes: ["Inactive"],
   endpoints: (builder) => ({
     getInactiveData: builder.query({
-      query: ({ page = 1, role, search }) => ({
+      query: ({ page = 1, role, search, limit=10 }) => ({
         url: Apis.inactiveUser,
         params: {
           page,
           role,
           search,
+          limit
         },
       }),
       providesTags: ["Inactive"],
@@ -45,3 +46,23 @@ export const inactiveApi = createApi({
 });
 
 export const { useGetInactiveDataQuery } = inactiveApi;
+
+
+
+export const hierarchyUsersApi = createApi({
+  reducerPath: "hierarchyUsers",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["hierarchyUsers"],
+  endpoints: (builder) => ({
+    hierarchyUsersData: builder.query({
+      query: () => ({
+        url: Apis.hierarchyUsers,
+      }),
+      providesTags: ["hierarchyUsers"],
+      //   transformResponse: (res) => res,
+      keepUnusedDataFor: 180,
+    }),
+  }),
+});
+
+export const { useHierarchyUsersDataQuery } = hierarchyUsersApi;

@@ -81,7 +81,7 @@ const agentColumns = [
   {
     field: "totalBookings",
     headerName: "Total Bookings",
-    valueGetter: (params) => params?.row?.totalBookings || "0",
+    valueGetter: (params) => params?.row?.totalBookingWeight?.toFixed(2) || "0",
     minWidth: 120,
     flex: 1,
   },

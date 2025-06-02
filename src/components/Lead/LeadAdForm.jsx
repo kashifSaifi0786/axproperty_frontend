@@ -24,13 +24,14 @@ import {
 import Apis from "../../utils/apis";
 import dayjs from "dayjs";
 import CustomRadio from "../CustomRadio";
+import MultiSelect from "../MultiSelect";
 
-const LeadAdForm = ({ handleClose }) => {
+const LeadAdForm = ({ handleClose, users }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const { auth } = useSelector((state) => state.auth);
-  const { users } = useSelector((state) => state.users);
+  // const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
   const { query } = useSelector((state) => state.query);
   const agent = auth?.role === "agent";
@@ -49,11 +50,11 @@ const LeadAdForm = ({ handleClose }) => {
     endDate: query?.startDate
       ? dayjs(query?.endDate).endOf("day")
       : dayjs(Date.now()),
-    srManager: query?.srManager ? query?.srManager : "",
-    manager: query?.manager ? query?.manager : "",
-    assistantManager: query?.assistantManager ?? "",
-    teamLead: query?.teamLead ? query?.teamLead : "",
-    agent: query?.agent ? query?.agent : "",
+    srManager: query?.srManager ? query?.srManager : [],
+    manager: query?.manager ? query?.manager : [],
+    assistantManager: query?.assistantManager ?? [],
+    teamLead: query?.teamLead ? query?.teamLead : [],
+    agent: query?.agent ? query?.agent : [],
     individual: query?.individual ?? "false",
     exclude: {
       srManager: query?.exclude?.srManager ?? false,
@@ -62,20 +63,21 @@ const LeadAdForm = ({ handleClose }) => {
       teamLead: query?.exclude?.teamLead ?? false,
       agent: query?.exclude?.agent ?? false,
     },
+    teamId: query?.teamId ? query?.teamId : undefined,
   });
 
-  const filterUsers = useCallback(
-    (value) => {
-      return jsonSort(
-        teamUsers(teams, users)?.filter((user) =>
-          user.role === value ? true : false
-        ),
-        "name",
-        true
-      ).map((user) => ({ value: user._id, label: user.name }));
-    },
-    [teams, users]
-  );
+  // const filterUsers = useCallback(
+  //   (value) => {
+  //     return jsonSort(
+  //       teamUsers(teams, users)?.filter((user) =>
+  //         user.role === value ? true : false
+  //       ),
+  //       "name",
+  //       true
+  //     ).map((user) => ({ value: user._id, label: user.name }));
+  //   },
+  //   [teams, users]
+  // );
 
   return (
     <Formik
@@ -172,25 +174,6 @@ const LeadAdForm = ({ handleClose }) => {
                 }}
               />
             </Grid>
-            {/* <Grid item xs={12} sm={6} md={4}>
-              <Typography
-                sx={{
-                  fontSize: 18,
-                  mb: 1,
-                  fontWeight: 500,
-                  color: "#000000",
-                }}
-              >
-                Type
-              </Typography>
-              <BasicSelect
-                value={values.type}
-                name={"type"}
-                size="small"
-                handleChange={handleChange}
-                items={leadType}
-              />
-            </Grid> */}
 
             <Grid item xs={12} sm={6} md={4}>
               <Typography
@@ -252,12 +235,12 @@ const LeadAdForm = ({ handleClose }) => {
                       />
                     </Stack>
 
-                    <BasicSelect
+                    <MultiSelect
                       value={values.srManager}
                       name={"srManager"}
-                      size="small"
-                      handleChange={handleChange}
-                      items={filterUsers("sr_manager")}
+                      // size="small"
+                      handleChange={setFieldValue}
+                      items={users?.["sr_manager"]}
                     />
                   </Grid>
                 )}
@@ -298,12 +281,12 @@ const LeadAdForm = ({ handleClose }) => {
                         label="Exclude"
                       />
                     </Stack>
-                    <BasicSelect
+                    <MultiSelect
                       value={values.manager}
                       name={"manager"}
-                      size="small"
-                      handleChange={handleChange}
-                      items={filterUsers("manager")}
+                      // size="small"
+                      handleChange={setFieldValue}
+                      items={users?.["manager"]}
                     />
                   </Grid>
                 )}
@@ -344,12 +327,12 @@ const LeadAdForm = ({ handleClose }) => {
                         label="Exclude"
                       />
                     </Stack>
-                    <BasicSelect
+                    <MultiSelect
                       value={values.assistantManager}
                       name={"assistantManager"}
-                      size="small"
-                      handleChange={handleChange}
-                      items={filterUsers("assistant_manager")}
+                      // size="small"
+                      handleChange={setFieldValue}
+                      items={users?.["assistant_manager"]}
                     />
                   </Grid>
                 )}
@@ -390,12 +373,12 @@ const LeadAdForm = ({ handleClose }) => {
                         label="Exclude"
                       />
                     </Stack>
-                    <BasicSelect
+                    <MultiSelect
                       value={values.teamLead}
                       name={"teamLead"}
-                      size="small"
-                      handleChange={handleChange}
-                      items={filterUsers("team_lead")}
+                      // size="small"
+                      handleChange={setFieldValue}
+                      items={users?.["team_lead"]}
                     />
                   </Grid>
                 )}
@@ -435,12 +418,43 @@ const LeadAdForm = ({ handleClose }) => {
                         label="Exclude"
                       />
                     </Stack>
-                    <BasicSelect
+                    <MultiSelect
                       value={values.agent}
                       name={"agent"}
+                      // size="small"
+                      handleChange={setFieldValue}
+                      items={users?.["agent"]}
+                    />
+                  </Grid>
+                )}
+
+                                {!agent && (
+                  <Grid item xs={12} sm={6} md={4}>
+                    <Stack
+                      direction="row"
+                      spacing={5}
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontSize: 18,
+                          mb: 1,
+                          fontWeight: 500,
+                          color: "#000000",
+                        }}
+                      >
+                        Team
+                      </Typography>
+                    </Stack>
+                    <BasicSelect
+                      value={values.teamId}
+                      name={"teamId"}
                       size="small"
                       handleChange={handleChange}
-                      items={filterUsers("agent")}
+                      items={teams.map(itm => ({value: itm._id, label: itm.name}))}
                     />
                   </Grid>
                 )}
