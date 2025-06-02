@@ -54,8 +54,17 @@ export const attColumns = [
   {
     field: "punchedIn",
     headerName: "Check-in Time",
-    valueGetter: (params) =>
-      params.row?.punchedIn ? formatDate(params.row?.punchedIn) : "-",
+    valueGetter: (params) => {
+      const punchedIn = params.row?.punchedIn;
+      if (!punchedIn) return "-";
+
+      const date = new Date(punchedIn);
+      return date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
     minWidth: 100,
     flex: 1,
   },
@@ -69,8 +78,17 @@ export const attColumns = [
   {
     field: "punchedOut",
     headerName: "Check-out Time",
-    valueGetter: (params) =>
-      params.row?.punchedOut ? formatDate(params.row?.punchedOut) : "-",
+    valueGetter: (params) => {
+      const punchedOut = params.row?.punchedOut;
+      if (!punchedOut) return "-";
+
+      const date = new Date(punchedOut);
+      return date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
     minWidth: 100,
     flex: 1,
   },
@@ -137,8 +155,17 @@ export const unApprovedAttColumns = [
   {
     field: "punchedIn",
     headerName: "Check-in Time",
-    valueGetter: (params) =>
-      params.row?.punchedIn ? formatDate(params.row?.punchedIn) : "-",
+    valueGetter: (params) => {
+      const punchedIn = params.row?.punchedIn;
+      if (!punchedIn) return "-";
+
+      const date = new Date(punchedIn);
+      return date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
     minWidth: 100,
     flex: 1,
   },
@@ -152,8 +179,17 @@ export const unApprovedAttColumns = [
   {
     field: "punchedOut",
     headerName: "Check-out Time",
-    valueGetter: (params) =>
-      params.row?.punchedOut ? formatDate(params.row?.punchedOut) : "-",
+    valueGetter: (params) => {
+      const punchedOut = params.row?.punchedOut;
+      if (!punchedOut) return "-";
+
+      const date = new Date(punchedOut);
+      return date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
     minWidth: 100,
     flex: 1,
   },
