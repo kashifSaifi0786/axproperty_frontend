@@ -331,6 +331,14 @@ const LeadList = () => {
       flex: 1,
     },
     {
+      field: "assignedAt",
+      headerName: "Assigned At",
+      valueFormatter: ({ value }) =>
+        `${formatDate(value ?? '-')}`,
+      minWidth: 120,
+      flex: 1,
+    },
+    {
       field: "self",
       headerName: "Self",
       valueGetter: (params) => (params.row.self ? "yes" : "No"),
