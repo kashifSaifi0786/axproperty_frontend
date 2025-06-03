@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
-// import { Grid } from "@mui/material";
+import { Box, CircularProgress, Typography } from "@mui/material";
+import { Grid } from "@mui/material";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import { Card } from "../../../components/HrManagements/Card";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
@@ -25,11 +25,16 @@ import {
   useGetAttendaceDataQuery,
   useGetUnApprovedAttendaceDataQuery,
 } from "../../../store/services/attendance";
-import { FileDownload } from "@mui/icons-material";
-import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
-import BasicDialog from "../../../components/BasicDialog";
+// import { FileDownload } from "@mui/icons-material";
+// import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
+// import BasicDialog from "../../../components/BasicDialog";
 import ExportModule from "../../../components/HrManagements/Attendance/ExportModul";
 import { toast } from "react-toastify";
+import {
+  useGetHrmsAdminSettingsQuery,
+  useToggleHrmsAdminSettingsMutation,
+} from "../../../store/services/hrmsSettings";
+import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
 
 //columns
 export const attColumns = [
@@ -47,23 +52,50 @@ export const attColumns = [
     flex: 1,
   },
   {
-    field: "role",
-    headerName: "Role",
-    valueGetter: (params) => userTypes[params?.row?.role],
+    field: "punchedIn",
+    headerName: "Check-in Time",
+    valueGetter: (params) => {
+      const punchedIn = params.row?.punchedIn;
+      if (!punchedIn) return "-";
+
+      const date = new Date(punchedIn);
+      return date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
     minWidth: 100,
     flex: 1,
   },
   {
-    field: "email",
-    headerName: "Email Address",
-
-    minWidth: 150,
+    field: "punchInMeetingLocation",
+    headerName: "Check-in Location",
+    valueGetter: (params) => params.row?.punchInMeetingLocation ?? "-",
+    minWidth: 100,
     flex: 1,
   },
-
   {
-    field: "mobile",
-    headerName: "Mobile No.",
+    field: "punchedOut",
+    headerName: "Check-out Time",
+    valueGetter: (params) => {
+      const punchedOut = params.row?.punchedOut;
+      if (!punchedOut) return "-";
+
+      const date = new Date(punchedOut);
+      return date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "punchOutMeetingLocation",
+    headerName: "Check-out Location",
+    valueGetter: (params) => params.row?.punchOutMeetingLocation ?? "-",
     minWidth: 100,
     flex: 1,
   },
@@ -121,23 +153,50 @@ export const unApprovedAttColumns = [
     flex: 1,
   },
   {
-    field: "role",
-    headerName: "Role",
-    valueGetter: (params) => userTypes[params?.row?.role],
+    field: "punchedIn",
+    headerName: "Check-in Time",
+    valueGetter: (params) => {
+      const punchedIn = params.row?.punchedIn;
+      if (!punchedIn) return "-";
+
+      const date = new Date(punchedIn);
+      return date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
     minWidth: 100,
     flex: 1,
   },
   {
-    field: "email",
-    headerName: "Email Address",
-
-    minWidth: 150,
+    field: "punchInMeetingLocation",
+    headerName: "Check-in Location",
+    valueGetter: (params) => params.row?.punchInMeetingLocation ?? "-",
+    minWidth: 100,
     flex: 1,
   },
-
   {
-    field: "mobile",
-    headerName: "Mobile No.",
+    field: "punchedOut",
+    headerName: "Check-out Time",
+    valueGetter: (params) => {
+      const punchedOut = params.row?.punchedOut;
+      if (!punchedOut) return "-";
+
+      const date = new Date(punchedOut);
+      return date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
+    minWidth: 100,
+    flex: 1,
+  },
+  {
+    field: "punchOutMeetingLocation",
+    headerName: "Check-out Location",
+    valueGetter: (params) => params.row?.punchOutMeetingLocation ?? "-",
     minWidth: 100,
     flex: 1,
   },
@@ -183,6 +242,11 @@ const Attendance = () => {
   const [attEndDate, setAttEndDate] = useState("");
   const [attEndDateUnAppAtt, setAttEndDateUnAppAtt] = useState("");
   // const { teams } = useSelector((state) => state.teams);
+  const { data: settingsRes, isLoading: getSettingsLoading } =
+    useGetHrmsAdminSettingsQuery();
+
+  const settings = settingsRes?.data;
+
   const { data, isFetching } = useGetAttendaceDataQuery({
     page: paginationModel.page + 1,
     search: attSearch,
@@ -193,10 +257,15 @@ const Attendance = () => {
   const { data: _data, isFetching: _isFetching } =
     useGetUnApprovedAttendaceDataQuery({
       page: paginationModelUnAppAtt.page + 1,
-      search: attSearch,
-      startDate: attStartDate,
-      endDate: attEndDate,
+      search: attSearchUnAppAtt,
+      startDate: attStartDateUnAppAtt,
+      endDate: attEndDateUnAppAtt,
     });
+
+  const [
+    toggleAttendanceApproval,
+    { isLoading: updateSettingsLoading, isSuccess, isError },
+  ] = useToggleHrmsAdminSettingsMutation();
 
   useEffect(() => {
     const myTimeout = setTimeout(() => {
@@ -208,9 +277,31 @@ const Attendance = () => {
     };
   }, [search]);
 
+  useEffect(() => {
+    const unAppAttTimeout = setTimeout(() => {
+      setAttSearchUnAppAtt(searchUnAppAtt);
+    }, 1000);
+
+    return () => {
+      clearTimeout(unAppAttTimeout);
+    };
+  }, [searchUnAppAtt]);
+
   const handleSearchChange = (v, setValue, setPaginationModel) => {
     setValue(v);
     setPaginationModel((state) => ({ ...state, page: 0 }));
+  };
+
+  const handleToggle = async () => {
+    try {
+      await toggleAttendanceApproval(
+        !settings?.approveBasedAttendance
+      ).unwrap();
+    } catch (error) {
+      toast.error(
+        `Toggle failed : ${error?.data?.message || "Something went wrong"}`
+      );
+    }
   };
 
   // const modifiedExportData = useMemo(() => {
@@ -245,11 +336,49 @@ const Attendance = () => {
           sx={{
             color: "#222B45",
             fontSize: "1.5rem",
-            fontWeight: "600",
-            width: "fit-content",
+            fontWeight: 600,
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1rem",
           }}
         >
           <UserLable />
+
+          <Grid
+            item
+            xs={12}
+            md={12}
+            sx={{ display: "flex", alignItems: "center", gap: 1, mt: 2 }}
+          >
+            <DetailsSubTitle
+              title={"Auto Approve Attendance"}
+              sx={{ fontWeight: "bold" }}
+            />
+            {/* <Switch checked={isPoolRestricted} onChange={handleSwitchChange} /> */}
+            {updateSettingsLoading || getSettingsLoading ? (
+              <CircularProgress size={24} />
+            ) : settings?.approveBasedAttendance ? (
+              <img
+                src="/off.svg"
+                alt="Off"
+                width="50px"
+                height="50px"
+                style={{ cursor: "pointer" }}
+                onClick={handleToggle}
+              />
+            ) : (
+              <img
+                src="/on.svg"
+                alt="On"
+                width="50px"
+                height="50px"
+                style={{ cursor: "pointer" }}
+                onClick={handleToggle}
+              />
+            )}
+          </Grid>
         </Typography>
       </Box>
       <AttDashboardGraph title={"Today Attdendance"} />
@@ -262,7 +391,7 @@ const Attendance = () => {
         rowCountState={_data?.pagination?.totalItem}
         paginationModel={paginationModelUnAppAtt}
         exportHide
-        customButtons={<ExportModule search={search} />}
+        customButtons={<ExportModule search={searchUnAppAtt} />}
         setPaginationModel={setPaginationModelUnAppAtt}
         handleSearchChange={(v) =>
           handleSearchChange(v, setSearchUnAppAtt, setPaginationModelUnAppAtt)
