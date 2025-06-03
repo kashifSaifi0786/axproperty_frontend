@@ -64,6 +64,7 @@ const LeadAdForm = ({ handleClose, users }) => {
       agent: query?.exclude?.agent ?? false,
     },
     teamId: query?.teamId ? query?.teamId : undefined,
+    dateKey: query?.dateKey ? query?.dateKey : "createdAt",
   });
 
   // const filterUsers = useCallback(
@@ -126,6 +127,28 @@ const LeadAdForm = ({ handleClose, users }) => {
                 />
               </Grid>
             )}
+            <Grid item xs={12} sm={6} md={4}>
+              <Typography
+                sx={{
+                  fontSize: 18,
+                  mb: 1,
+                  fontWeight: 500,
+                  color: "#000000",
+                }}
+              >
+                Date Filter By
+              </Typography>
+              <BasicSelect
+                value={values.dateKey}
+                name={"dateKey"}
+                size="small"
+                handleChange={handleChange}
+                items={[
+                  { label: "Creation Time", value: "createdAt" },
+                  { label: "Updation Time", value: "updatedAt" },
+                ]}
+              />
+            </Grid>
             <Grid item xs={12} sm={6} md={4}>
               <Typography
                 sx={{
@@ -428,7 +451,7 @@ const LeadAdForm = ({ handleClose, users }) => {
                   </Grid>
                 )}
 
-                                {!agent && (
+                {!agent && (
                   <Grid item xs={12} sm={6} md={4}>
                     <Stack
                       direction="row"
@@ -454,7 +477,10 @@ const LeadAdForm = ({ handleClose, users }) => {
                       name={"teamId"}
                       size="small"
                       handleChange={handleChange}
-                      items={teams.map(itm => ({value: itm._id, label: itm.name}))}
+                      items={teams.map((itm) => ({
+                        value: itm._id,
+                        label: itm.name,
+                      }))}
                     />
                   </Grid>
                 )}

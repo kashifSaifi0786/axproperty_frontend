@@ -29,6 +29,7 @@ export const leadsApi = createApi({
         projectId,
         exclude = {},
         teamId = '',
+        dateKey = 'createdAt',
       }) => ({
         url: Apis.leads,
         params: {
@@ -49,7 +50,8 @@ export const leadsApi = createApi({
           skipType,
           projectId,
           exclude: encodeURIComponent(JSON.stringify(exclude || {})),
-          teamId
+          teamId,
+          dateKey,
         },
       }),
       providesTags: ["Leads"],
