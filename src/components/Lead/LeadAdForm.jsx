@@ -6,6 +6,7 @@ import {
   FormControlLabel,
   Grid,
   Stack,
+  TextField,
   Typography,
 } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers";
@@ -25,6 +26,7 @@ import Apis from "../../utils/apis";
 import dayjs from "dayjs";
 import CustomRadio from "../CustomRadio";
 import MultiSelect from "../MultiSelect";
+import { useGetProjectsDataQuery } from "../../store/services/project";
 
 const LeadAdForm = ({ handleClose, users }) => {
   const dispatch = useDispatch();
@@ -33,6 +35,17 @@ const LeadAdForm = ({ handleClose, users }) => {
   const { auth } = useSelector((state) => state.auth);
   // const { users } = useSelector((state) => state.users);
   const { teams } = useSelector((state) => state.teams);
+
+  const { data: projectsData, isFetching: isFetchingProjects } =
+    useGetProjectsDataQuery({
+      page: 1,
+      limit: Number.MAX_SAFE_INTEGER,
+    });
+  const projectList = projectsData?.data.map((itm) => ({
+    label: itm?.projectName,
+    value: itm._id,
+  }));
+
   const { query } = useSelector((state) => state.query);
   const agent = auth?.role === "agent";
   const teamLeadAgent = auth?.role === "team_lead" || auth?.role === "agent";
@@ -65,6 +78,8 @@ const LeadAdForm = ({ handleClose, users }) => {
     },
     teamId: query?.teamId ? query?.teamId : undefined,
     dateKey: query?.dateKey ? query?.dateKey : "createdAt",
+    projectId: query?.projectId ? query?.projectId : "",
+    source: query?.source ? query?.source : "",
   });
 
   // const filterUsers = useCallback(
@@ -215,6 +230,46 @@ const LeadAdForm = ({ handleClose, users }) => {
                 size="small"
                 handleChange={handleChange}
                 items={status}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={6} md={4}>
+              <Typography
+                sx={{
+                  fontSize: 18,
+                  mb: 1,
+                  fontWeight: 500,
+                  color: "#000000",
+                }}
+              >
+                Project
+              </Typography>
+              <BasicSelect
+                value={values.projectId}
+                name={"projectId"}
+                size="small"
+                handleChange={handleChange}
+                items={projectList}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={6} md={4}>
+              <Typography
+                sx={{
+                  fontSize: 18,
+                  mb: 1,
+                  fontWeight: 500,
+                  color: "#000000",
+                }}
+              >
+                Source
+              </Typography>
+              <TextField
+                name="source"
+                value={values.source}
+                onChange={handleChange}
+                fullWidth
+                size="small"
               />
             </Grid>
 
