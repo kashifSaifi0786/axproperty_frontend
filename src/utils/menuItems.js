@@ -288,6 +288,44 @@ export const HrmsStatusObj = {
   cancel: "Cancel",
 };
 
+export const HrmsStatusInterviewObj = {
+  scheduled: "Schedule",
+  reschedule: "Reschedule",
+  selected: "Selected",
+  rejected: "Rejected",
+  notComing: "Not Coming",
+};
+
+export const statusReferral = {
+  paid: "Paid",
+  unpaid: "UnPaid",
+  pending: "Pending",
+};
+export const referralColor = {
+  paid: "#4ABC04",
+  unpaid: "#FF0000",
+  pending: "#0095FF",
+};
+export const referralStatus = [
+  { value: "paid", label: "Paid" },
+  { value: "unpaid", label: "UnPaid" },
+  { value: "pending", label: "Pending" },
+];
+export const interviewStatus = [
+  { value: "scheduled", label: "Schedule" },
+  { value: "reschedule", label: "Reschedule" },
+  { value: "selected", label: "Selected" },
+  { value: "rejected", label: "Rejected" },
+  { value: "notComing", label: "Not Coming" },
+];
+export const interviewStatusColor = {
+  selected: "#4ABC04",
+  scheduled: "#0095FF",
+  reschedule: "#D89E27",
+  rejected: "#FF0000",
+  notComing: "#FF7A00",
+};
+
 export const statusColor = {
   present: "#4ABC04",
   new: "#FFE500",
@@ -336,6 +374,41 @@ export const activeStatus = [
   { value: "onboard", label: "On Board" },
   { value: "resign", label: "Resigned" },
   { value: "terminated", label: "Terminated" },
+];
+
+export const qualification = [
+  { value: "postgraduation", label: "Post Graduation" },
+  { value: "bachelor", label: "Bachelor of Technology" },
+  { value: "12th", label: "Secondary School" },
+];
+
+export const referredBy = [
+  { value: "employee", label: "Employee" },
+  { value: "external", label: "External" },
+];
+
+export const designation = [
+  { label: "Portfolio Manager", value: "portfolio_manager" },
+  { label: "Sr. Portfolio Manager", value: "sr_portfolio_manager" },
+  { label: "Area Manager", value: "area_manager" },
+  { label: "Sr. Area Manager", value: "sr_area_manager" },
+  { label: "Regional Manager", value: "regional_manager" },
+  { label: "Sr. Regional Manager", value: "sr_regional_manager" },
+  { label: "Vice President Sales", value: "vice_president_sales" },
+  { label: "Director", value: "director" },
+  { label: "CEO", value: "ceo" },
+  { label: "IT Manager", value: "it_manager" },
+  { label: "IT Executive", value: "it_executive" },
+  { label: "Marketing Manager", value: "marketing_manager" },
+  { label: "Marketing Executive", value: "marketing_executive" },
+  { label: "Accountant", value: "accountant" },
+  { label: "Finance Executive", value: "finance_executive" },
+  { label: "Finance Manager", value: "finance_manager" },
+  { label: "HR Manager", value: "hr_manager" },
+  { label: "Recruiter", value: "recruiter" },
+  { label: "Administrator", value: "administrator" },
+  { label: "Receptionist", value: "receptionist" },
+  { label: "Content Creator", value: "content_creator" },
 ];
 
 export const activeStatusObj = {

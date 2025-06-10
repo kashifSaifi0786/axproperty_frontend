@@ -16,6 +16,10 @@ import LeaveGraph from "../../../components/HrManagements/LeaveGraph";
 import DashbordLeaveList from "../../../components/HrManagements/DashbordLeaveList";
 import AbsentUser from "../../../components/HrManagements/Dashboard/AbsentUser";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
+import InterviewGraph from "../../../components/HrManagements/InterviewGraph";
+import WorkdayGraph from "../../../components/HrManagements/WorkdayGraph";
+import DashboardInterviewList from "../../../components/HrManagements/DashboardInterviewList";
+import ReportPnlChart from "../../../components/HrManagements/ReportPnlChart";
 
 const columnsOnLeave = [
   {
@@ -111,7 +115,6 @@ const HrDashboard = () => {
   //   };
   // }, [search]);
 
-
   useEffect(() => {
     const getDashboardData = async () => {
       try {
@@ -125,9 +128,6 @@ const HrDashboard = () => {
 
     getDashboardData();
   }, []);
-
-  
-
 
   return (
     // <Box sx={{ width: "100%" }}>
@@ -253,52 +253,65 @@ const HrDashboard = () => {
     //       </Grid>
     //     </Box>
     //   )}
-     
+
     // </Box>
-    
+
     <Box sx={{ width: "100%" }}>
       <AgentDashboard />
       <Box>
-       {auth?.role !== "agent" && <Box sx={{ marginTop: "2rem" }}>
-          <Grid container rowSpacing={2} columnSpacing={2}>
-            <Grid item xs={6} sm={4} md={2.4}>
-              <Card
-                employeeNum={data?.present || "0"}
-                type={"Present Employee"}
-              />
+        {auth?.role !== "agent" && (
+          <Box sx={{ marginTop: "2rem" }}>
+            <Grid container rowSpacing={2} columnSpacing={2}>
+              <Grid item xs={6} sm={4} md={2.4}>
+                <Card
+                  employeeNum={data?.present || "0"}
+                  type={"Present Employee"}
+                />
+              </Grid>
+              <Grid item xs={6} sm={4} md={2.4}>
+                <Card
+                  employeeNum={data?.leave || "0"}
+                  type={"Employees on Leave"}
+                />
+              </Grid>
+              <Grid item xs={6} sm={4} md={2.4}>
+                <Card
+                  employeeNum={data?.absent || "0"}
+                  type={"Employees Absent"}
+                />
+              </Grid>
+              <Grid item xs={6} sm={4} md={2.4}>
+                <Card
+                  employeeNum={data?.remoteCheckIn || "0"}
+                  type={"Remote Checked-in"}
+                />
+              </Grid>
+              <Grid item xs={6} sm={4} md={2.4}>
+                <Card
+                  employeeNum={data?.leaveApplications || "0"}
+                  type={"Leave Application"}
+                />
+              </Grid>
             </Grid>
-            <Grid item xs={6} sm={4} md={2.4}>
-              <Card
-                employeeNum={data?.leave || "0"}
-                type={"Employees on Leave"}
-              />
-            </Grid>
-            <Grid item xs={6} sm={4} md={2.4}>
-              <Card
-                employeeNum={data?.absent || "0"}
-                type={"Employees Absent"}
-              />
-            </Grid>
-            <Grid item xs={6} sm={4} md={2.4}>
-              <Card
-                employeeNum={data?.remoteCheckIn || "0"}
-                type={"Remote Checked-in"}
-              />
-            </Grid>
-            <Grid item xs={6} sm={4} md={2.4}>
-              <Card
-                employeeNum={data?.leaveApplications || "0"}
-                type={"Leave Application"}
-              />
-            </Grid>
-          </Grid>
-        </Box>}
-       {auth?.role !== "agent" && <Box sx={{ marginTop: "2rem" }}>
-          <Grid container rowSpacing={2} columnSpacing={2}>
-            <Grid item xs={12} md={6}>
-              <AttendanceGraph />
-            </Grid>
-            {/* <Grid item xs={12} md={4}>
+          </Box>
+        )}
+        {auth?.role !== "agent" && (
+          <Box sx={{ marginTop: "2rem" }}>
+            <Grid container rowSpacing={2} columnSpacing={2}>
+              <Grid item xs={12} md={4}>
+                <Box
+                  sx={{
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    padding: "10px",
+                    // minHeight: "380px",
+                  }}
+                >
+                  <AttendanceGraph />
+                </Box>
+              </Grid>
+              {/* <Grid item xs={12} md={4}>
               <Box
                 sx={{
                   boxShadow: "3px 4px 10px 0px #00000012",
@@ -318,45 +331,142 @@ const HrDashboard = () => {
                 />
               </Box>
             </Grid> */}
-            <Grid item xs={12} md={6}>
-              <LeaveGraph title={"Leave"} />
+              <Grid item xs={12} md={4}>
+                <Box
+                  sx={{
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    padding: "10px",
+                    // minHeight: "380px",
+                  }}
+                >
+                  <WorkdayGraph title={"Working Days"} />
+                </Box>
+              </Grid>
+              <Grid item xs={12} md={4}>
+                <Box
+                  sx={{
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    padding: "10px",
+                    // minHeight: "380px",
+                  }}
+                >
+                  <LeaveGraph title={"Leave"} />
+                </Box>
+              </Grid>
+            </Grid>
+          </Box>
+        )}
+        <Box sx={{ marginTop: "1.5rem" }}>
+          <Grid container rowSpacing={2} columnSpacing={2}>
+            <Grid item xs={12} md={4}>
+              <Box
+                sx={{
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  padding: "10px",
+                }}
+              >
+                <InterviewGraph title={"Interviews"} />
+              </Box>
+            </Grid>
+            <Grid item xs={12} md={8}>
+              <Box
+                sx={{
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  padding: "10px",
+                }}
+              >
+                <DashboardInterviewList />
+              </Box>
             </Grid>
           </Grid>
-        </Box>}
-       {auth?.role !== "agent" && <Grid container rowSpacing={2} columnSpacing={2}>
-          <Grid item xs={12} sm={12} md={6.5}>
-            <HrBasicTable
-              columns={columnsOnLeave}
-              rows={rows}
-              showDateFilter={false}
-              searchFilter={false}
-              onlyHeader={false}
-              title="Employees On Leave Todays"
-              getRowId={(row) => row._id}
-              rowCountState={rowCountState}
-              hideFooterPagination
-              exportHide
-              hideSearch
-              footer={() => moreFooter("/HrManagement/leaves")}
-              handleSearchChange={setSearch}
-              paginationModel={{
-                page: 0,
-                pageSize: 10,
-              }}
-              loading={loading}
-            />
+        </Box>
+        <Box sx={{ marginTop: "2rem" }}>
+          <Grid container rowSpacing={2} columnSpacing={2}>
+            <Grid item xs={12} md={4}>
+              <Box
+                sx={{
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  padding: "10px",
+                  // minHeight: "380px",
+                }}
+              >
+                <ReportPnlChart />
+              </Box>
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <Box
+                sx={{
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  padding: "10px",
+                  // minHeight: "380px",
+                }}
+              >
+                <ReportPnlChart />
+              </Box>
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <Box
+                sx={{
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  padding: "10px",
+                  // minHeight: "380px",
+                }}
+              >
+                <ReportPnlChart />
+              </Box>
+            </Grid>
           </Grid>
-          <Grid item xs={12} sm={12} md={5.5}>
-            <AbsentUser />
+        </Box>
+        {auth?.role !== "agent" && (
+          <Grid container rowSpacing={2} columnSpacing={2}>
+            <Grid item xs={12} sm={12} md={6.5}>
+              <HrBasicTable
+                columns={columnsOnLeave}
+                rows={rows}
+                showDateFilter={false}
+                searchFilter={false}
+                onlyHeader={false}
+                title="Employees On Leave Todays"
+                getRowId={(row) => row._id}
+                rowCountState={rowCountState}
+                hideFooterPagination
+                exportHide
+                hideSearch
+                footer={() => moreFooter("/HrManagement/leaves")}
+                handleSearchChange={setSearch}
+                paginationModel={{
+                  page: 0,
+                  pageSize: 10,
+                }}
+                loading={loading}
+              />
+            </Grid>
+            <Grid item xs={12} sm={12} md={5.5}>
+              <AbsentUser />
+            </Grid>
           </Grid>
-        </Grid>}
+        )}
         <Grid container rowSpacing={2} columnSpacing={2}>
-          <Grid item  xs={12} lg={12} md={12}>
+          <Grid item xs={12} lg={12} md={12}>
             <DashbordLeaveList />
           </Grid>
         </Grid>
       </Box>
-  </Box>
+    </Box>
   );
 };
 

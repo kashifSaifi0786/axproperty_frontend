@@ -116,7 +116,7 @@ const AddBulk = () => {
           <TextField
             type="file"
             size="small"
-            accept=".xlsx, .xls"
+            accept=".xlsx, .xls "
             onChange={handleFileChange}
             fullWidth
           />

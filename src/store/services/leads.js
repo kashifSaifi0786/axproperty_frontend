@@ -47,7 +47,7 @@ export const leadsApi = createApi({
           endDate,
           skipType,
           projectId,
-          exclude: encodeURIComponent(JSON.stringify(exclude || {}))
+          exclude: encodeURIComponent(JSON.stringify(exclude || {})),
         },
       }),
       providesTags: ["Leads"],
@@ -182,21 +182,16 @@ export const summaryApi = createApi({
 
 export const { useGetSummaryOfBusinessQuery } = summaryApi;
 
-
-
-
-
-
 export const leadQualityDashboard = createApi({
   reducerPath: "leadQuality",
   baseQuery: baseQueryWithAuth,
   tagTypes: ["Lead Quality"],
   endpoints: (builder) => ({
     leadQuality: builder.query({
-      queryFn: async ({ }) => {
+      queryFn: async ({}) => {
         try {
           const { data } = await API_AXIOS.get(Apis.leadQualityDashboard);
-          return {data: data ?? {}};
+          return { data: data ?? {} };
         } catch (error) {
           return {
             error: error.response ? error.response.data : error.message,
@@ -210,8 +205,6 @@ export const leadQualityDashboard = createApi({
 });
 export const { useLeadQualityQuery } = leadQualityDashboard;
 
-
-
 export const leadProjectWiseDashboard = createApi({
   reducerPath: "leadProjectWise",
   baseQuery: baseQueryWithAuth,
@@ -224,7 +217,7 @@ export const leadProjectWiseDashboard = createApi({
             startDate,
             endDate,
           });
-          return {data: data ?? {}};
+          return { data: data ?? {} };
         } catch (error) {
           return {
             error: error.response ? error.response.data : error.message,
@@ -238,8 +231,6 @@ export const leadProjectWiseDashboard = createApi({
 });
 export const { useLeadProjectWiseQuery } = leadProjectWiseDashboard;
 
-
-
 export const closingLeadProjectWiseDashboard = createApi({
   reducerPath: "closingLeadProjectWise",
   baseQuery: baseQueryWithAuth,
@@ -248,12 +239,15 @@ export const closingLeadProjectWiseDashboard = createApi({
     closingLeadProjectWise: builder.query({
       queryFn: async ({ startDate, endDate }) => {
         try {
-          const { data } = await API_AXIOS.get(Apis.closingLeadProjectWiseDashboard, {
-            startDate,
-            endDate,
-          });
+          const { data } = await API_AXIOS.get(
+            Apis.closingLeadProjectWiseDashboard,
+            {
+              startDate,
+              endDate,
+            }
+          );
 
-          return {data: data ?? {}};
+          return { data: data ?? {} };
         } catch (error) {
           return {
             error: error.response ? error.response.data : error.message,
@@ -265,5 +259,5 @@ export const closingLeadProjectWiseDashboard = createApi({
     }),
   }),
 });
-export const { useClosingLeadProjectWiseQuery } = closingLeadProjectWiseDashboard;
-
+export const { useClosingLeadProjectWiseQuery } =
+  closingLeadProjectWiseDashboard;

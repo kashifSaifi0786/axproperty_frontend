@@ -49,7 +49,6 @@ const Apis = {
   deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
   bulkStatusUpdateById: baseUrl + "lead/bulkStatusUpdateById",
 
-
   deleteBookingsById: baseUrl + "booking/deleteBookingsById",
   changePassword: baseUrl + "user/changePassword",
   setPassword: baseUrl + "user/setPassword",
@@ -96,6 +95,15 @@ const Apis = {
   attUpdateStatus: baseUrl + "hrms/att/updateStatusById",
   hrmsAttApprove: baseUrl + "hrms/att/approve-attendance",
   hrmsGetNotApprovedAtt: baseUrl + "hrms/att/get-notapproved-attendance",
+  hrmsInterview: baseUrl + "recruitment",
+  deleteInterviewByIds: baseUrl + "recruitment/delete-multiple-candidate",
+  getHrmsInterviewDetails: baseUrl + "recruitment",
+  statusChangeInterviewByIds: baseUrl + "recruitment/changestatus",
+  hrmsRescheduleInterview: baseUrl + "recruitment/reschedule",
+  hrmsPostInterviewProcess: baseUrl + "recruitment/post-intervierw-process",
+  referralList: baseUrl + "refferal",
+  referralListDetails: baseUrl + "refferal",
+  referralDelete: baseUrl + "refferal/delete",
 
   // HRMS Settings
   getHrmsSettings: baseUrl + "hrms/hrms-settings",

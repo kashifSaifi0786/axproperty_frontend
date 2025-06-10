@@ -172,7 +172,8 @@ const BookingsList = () => {
     {
       field: "developer",
       headerName: "Developer",
-      valueGetter: (params) => params.row.developer?.name ?? developerObj[params.row.developer],
+      valueGetter: (params) =>
+        params.row.developer?.name ?? developerObj[params.row.developer],
       minWidth: 150,
       flex: 1,
     },
@@ -455,6 +456,16 @@ const More = (params) => {
           // <MenuItem>Create Invoice</MenuItem>
           // </Link>
         )}
+        <Link
+          to={`/referral/add-referral?type=client_loyality&id=${params.row._id}`}
+        >
+          <MenuItem>Pay Client Loyality</MenuItem>
+        </Link>
+        <Link
+          to={`/referral/add-referral?type=booking_referral&id=${params.row._id}`}
+        >
+          <MenuItem>Pay Booking Refferal</MenuItem>
+        </Link>
       </Menu>
     </>
   );

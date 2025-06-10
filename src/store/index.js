@@ -52,6 +52,8 @@ import { leadPoolApi } from "./services/leadPool";
 import { incentiveList } from "./services/Incentive";
 import { incentiveDetailsApi } from "./services/incentiveDetails";
 import { hrmsSettingsApi } from "./services/hrmsSettings";
+import { referralList } from "./services/referral";
+import { referralListDetailsApi } from "./services/referralListDetails";
 
 export const store = configureStore({
   reducer: {
@@ -98,6 +100,8 @@ export const store = configureStore({
     [leadProjectWiseDashboard.reducerPath]: leadProjectWiseDashboard.reducer,
     [closingLeadProjectWiseDashboard.reducerPath]:
       closingLeadProjectWiseDashboard.reducer,
+    [referralList.reducerPath]: referralList.reducer,
+    [referralListDetailsApi.reducerPath]: referralListDetailsApi.reducer,
     // [summaryOfEOI.reducerPath]: summaryOfEOI.reducer,
 
     auth: authReducer,
@@ -154,7 +158,8 @@ export const store = configureStore({
       summaryApi.middleware,
       leadQualityDashboard.middleware,
       leadProjectWiseDashboard.middleware,
-      closingLeadProjectWiseDashboard.middleware
-      // summaryOfEOI.middleware
+      closingLeadProjectWiseDashboard.middleware,
+      referralList.middleware,
+      referralListDetailsApi.middleware
     ),
 });
