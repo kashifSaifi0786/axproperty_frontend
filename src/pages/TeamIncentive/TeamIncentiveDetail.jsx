@@ -9,7 +9,7 @@ import { userTypeArr } from "../../utils/menuItems";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
-import { incentiveList } from "../../store/services/Incentive";
+import { teamIncentiveList } from "../../store/services/Incentive";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { formatDate, formatTime } from "../../utils/commonMethods";
 
@@ -25,13 +25,11 @@ const TeamIncentiveDetails = () => {
   const handlePayout = async () => {
     setOpenPayout(true);
     setLoading(true);
-    console.log("data", id);
+    // console.log("data", id);
     try {
-      const { data } = await API_AXIOS.post(`${Apis.incentivePayout}/${id}`);
-      console.log("data", data);
-      dispatch(incentiveList.util.invalidateTags(["Incentives"]));
+      const { data } = await API_AXIOS.post(`${Apis.teamIncentive}/${id}/pay`);
+      dispatch(teamIncentiveList.util.invalidateTags(["teamIncentiveList"]));
       toast.success(data);
-      setOpenPayout(false);
     } catch (err) {
       toast.error(err?.response?.data || err);
     }
