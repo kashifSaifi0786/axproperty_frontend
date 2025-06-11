@@ -315,6 +315,10 @@ export const interviewStatus = [
   { value: "rejected", label: "Rejected" },
   { value: "notComing", label: "Not Coming" },
 ];
+export const interviewChangeStatus = [
+  { value: "selected", label: "Selected" },
+  { value: "rejected", label: "Rejected" },
+];
 export const interviewStatusColor = {
   selected: "#4ABC04",
   scheduled: "#0095FF",

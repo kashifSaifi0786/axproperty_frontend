@@ -19,7 +19,12 @@ import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTit
 import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
 import fileImage from "../../../assets/fileImage.svg";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
-import { interviewStatus, qualification } from "../../../utils/menuItems";
+import {
+  designation,
+  interviewChangeStatus,
+  interviewStatus,
+  qualification,
+} from "../../../utils/menuItems";
 import { useFormik } from "formik";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
@@ -71,44 +76,35 @@ const QontoStepIconRoot = styled("div")(({ theme, ownerState }) => ({
 
 function QontoStepIcon(props) {
   const { active, completed, className, step } = props;
+  const isHighlighted = active || completed;
+
   return (
     <QontoStepIconRoot ownerState={{ active }} className={className}>
-      {completed ? (
-        <Box
-          sx={{
-            backgroundColor: "#FFC857",
-            width: "50px",
-            height: "50px",
-            alignItem: "center",
-            textAlign: "center",
-            borderRadius: "50%",
-            padding: "7px 7px",
+      <Box
+        sx={{
+          backgroundColor: isHighlighted ? "#FFC857" : "#8F9BB3",
+          width: "50px",
+          height: "50px",
+          alignItems: "center",
+          justifyContent: "center",
+          display: "flex",
+          flexDirection: "column",
+          textAlign: "center",
+          borderRadius: "50%",
+          padding: "7px",
+        }}
+      >
+        <div
+          className="QontoStepIcon-circle"
+          style={{
+            fontWeight: "bold",
+            marginBottom: 2,
           }}
         >
-          <div
-            className="QontoStepIcon-circle"
-            style={{ backgroundColor: "red" }}
-          >
-            {step}
-          </div>
-          <DoneIcon style={{ color: "#FFFFFF", fontSize: "2rem" }} />
-        </Box>
-      ) : (
-        <Box
-          sx={{
-            backgroundColor: "#8F9BB3",
-            width: "50px",
-            height: "50px",
-            alignItem: "center",
-            textAlign: "center",
-            borderRadius: "50%",
-            padding: "7px 7px",
-          }}
-        >
-          <div className="QontoStepIcon-circle">{step}</div>
-          <DoneIcon style={{ color: "#FFFFFF", fontSize: "2rem" }} />
-        </Box>
-      )}
+          {step}
+        </div>
+        <DoneIcon style={{ color: "#FFFFFF", fontSize: "2rem" }} />
+      </Box>
     </QontoStepIconRoot>
   );
 }
@@ -127,21 +123,6 @@ export const HorizontalStepper = ({ activeStep, steps = [] }) => {
         activeStep={activeStep}
         alternativeLabel
         connector={<ColorStepConnector />}
-        sx={{
-          flexWrap: "wrap",
-          justifyContent: "center",
-          rowGap: "2rem",
-          columnGap: "1rem",
-          "& .MuiStep-root": {
-            flexBasis: {
-              xs: "100%", // full-width on mobile
-              sm: "45%", // two steps per row
-              md: "30%", // three per row
-              lg: "22%", // four per row
-              xl: "18%", // more on large screens
-            },
-          },
-        }}
       >
         {steps.map((label, index) => (
           <Step key={index} completed={index < activeStep}>
@@ -259,6 +240,11 @@ const InterviewDetail = () => {
     qualification.find((item) => item.value === statusQualification)?.label ||
     "";
 
+  const statusDesign = interviewDetails?.data?.offer?.designation || "";
+
+  const matchedDesination =
+    designation.find((item) => item.value === statusDesign)?.label || "";
+
   return (
     <>
       <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -324,6 +310,42 @@ const InterviewDetail = () => {
                 )}`}
               />
             </Grid>
+            {interviewDetails?.data?.offer?.offerAccepted === true && (
+              <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+                <Grid item xs={12} md={12}>
+                  <DetailsHeader heading={"Offer Details"} />
+                </Grid>
+                <LeaveItem lable={"Designation"} value={matchedDesination} />
+                <LeaveItem
+                  lable={"PnL"}
+                  value={interviewDetails?.data?.offer?.pnl || ""}
+                />
+                <LeaveItem
+                  lable={"Reporting Manager"}
+                  value={interviewDetails?.data?.offer?.reportingManager || ""}
+                />
+                <LeaveItem
+                  lable={"Offer Accepted"}
+                  value={
+                    interviewDetails?.data?.offer?.offerAccepted === true
+                      ? "Yes"
+                      : interviewDetails?.data?.offer?.offerAccepted === false
+                      ? "No"
+                      : ""
+                  }
+                />
+                <LeaveItem
+                  lable={"Salary"}
+                  value={interviewDetails?.data?.offer?.salaryOffered || ""}
+                />
+                <LeaveItem
+                  lable={"Joining Date"}
+                  value={`${formatDate(
+                    interviewDetails?.data?.offer?.joiningDate
+                  )} ${formatTime(interviewDetails?.data?.offer?.joiningDate)}`}
+                />
+              </Grid>
+            )}
             <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
               <Grid item xs={12} md={12}>
                 <DetailsHeader heading={"Supported Documents"} />
@@ -334,20 +356,30 @@ const InterviewDetail = () => {
               <Grid item xs={8} md={9}>
                 <DetailsSubTitleName>
                   <Box sx={{ display: "flex", gap: 2 }}>
-                    <img
-                      src={ImageReviewIcon}
-                      alt="imagereview"
-                      style={{
-                        height: 30,
-                        width: 30,
-                        cursor: "pointer",
-                      }}
-                      onClick={() =>
-                        handleReviewOpen(
-                          interviewDetails?.data?.cv?.beforeInterview
-                        )
-                      }
-                    />
+                    {interviewDetails?.data?.cv?.beforeInterview && (
+                      <img
+                        src={ImageReviewIcon}
+                        alt="beforeInterview"
+                        style={{ height: 30, width: 30, cursor: "pointer" }}
+                        onClick={() =>
+                          handleReviewOpen(
+                            interviewDetails?.data?.cv?.beforeInterview
+                          )
+                        }
+                      />
+                    )}
+                    {interviewDetails?.data?.cv?.afterInterview && (
+                      <img
+                        src={ImageReviewIcon}
+                        alt="afterInterview"
+                        style={{ height: 30, width: 30, cursor: "pointer" }}
+                        onClick={() =>
+                          handleReviewOpen(
+                            interviewDetails?.data?.cv?.afterInterview
+                          )
+                        }
+                      />
+                    )}
                   </Box>
                 </DetailsSubTitleName>
               </Grid>
@@ -397,7 +429,7 @@ const InterviewDetail = () => {
           name="newStatus"
           handleChange={handleChange}
           label="Select Status"
-          items={interviewStatus}
+          items={interviewChangeStatus}
         />
         <CustomBottom
           style={{

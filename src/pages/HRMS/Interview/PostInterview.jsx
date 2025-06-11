@@ -12,10 +12,7 @@ import { Formik, useFormik } from "formik";
 import Apis from "../../../utils/apis";
 import { toast } from "react-toastify";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
-import dayjs from "dayjs";
-import { PhoneInput } from "react-international-phone";
 import { designation } from "../../../utils/menuItems";
-import * as XLSX from "xlsx";
 import FileUpload from "../../../components/FileUpload";
 import { useDispatch } from "react-redux";
 import { PostInterviewSchema } from "../../../utils/validation";
@@ -218,9 +215,6 @@ const HrPostInterview = () => {
                 value={values.pnl}
                 name="pnl"
                 handleChange={handleFormChange}
-                // handleChange={(v) =>
-                //   setFieldValue("srManager", v?.target?.value)
-                // }
                 handleBlur={handleBlur}
                 label="PnL"
                 items={pnlOption}
