@@ -297,19 +297,16 @@ export const HrmsStatusInterviewObj = {
 };
 
 export const statusReferral = {
-  paid: "Paid",
-  unpaid: "UnPaid",
-  pending: "Pending",
+  Paid: "Paid",
+  unPaid: "UnPaid",
 };
 export const referralColor = {
-  paid: "#4ABC04",
-  unpaid: "#FF0000",
-  pending: "#0095FF",
+  Paid: "#4ABC04",
+  unPaid: "#FF0000",
 };
 export const referralStatus = [
-  { value: "paid", label: "Paid" },
-  { value: "unpaid", label: "UnPaid" },
-  { value: "pending", label: "Pending" },
+  { value: "Paid", label: "Paid" },
+  { value: "unPaid", label: "UnPaid" },
 ];
 export const interviewStatus = [
   { value: "scheduled", label: "Schedule" },

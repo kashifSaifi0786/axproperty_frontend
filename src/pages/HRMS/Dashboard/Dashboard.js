@@ -360,34 +360,37 @@ const HrDashboard = () => {
             </Grid>
           </Box>
         )}
-        <Box sx={{ marginTop: "1.5rem" }}>
-          <Grid container rowSpacing={2} columnSpacing={2}>
-            <Grid item xs={12} md={4}>
-              <Box
-                sx={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  padding: "10px",
-                }}
-              >
-                <InterviewGraph title={"Interviews"} />
-              </Box>
+        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+          <Box sx={{ marginTop: "1.5rem" }}>
+            <Grid container rowSpacing={2} columnSpacing={2}>
+              <Grid item xs={12} md={4}>
+                <Box
+                  sx={{
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    padding: "10px",
+                  }}
+                >
+                  <InterviewGraph title={"Interviews"} />
+                </Box>
+              </Grid>
+              <Grid item xs={12} md={8}>
+                <Box
+                  sx={{
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    padding: "10px",
+                  }}
+                >
+                  <DashboardInterviewList />
+                </Box>
+              </Grid>
             </Grid>
-            <Grid item xs={12} md={8}>
-              <Box
-                sx={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  padding: "10px",
-                }}
-              >
-                <DashboardInterviewList />
-              </Box>
-            </Grid>
-          </Grid>
-        </Box>
+          </Box>
+        )}
+        a
         <Box sx={{ marginTop: "2rem" }}>
           <Grid container rowSpacing={2} columnSpacing={2}>
             <Grid item xs={12} md={4}>

@@ -87,9 +87,9 @@ const ReferralList = () => {
   };
   const columns = [
     {
-      field: "ClinetName",
+      field: "clinetName",
       headerName: "Name",
-      valueGetter: (params) => params?.row?.ClinetName,
+      valueGetter: (params) => params?.row?.clinetName,
       minWidth: 200,
       flex: 1,
     },
@@ -107,10 +107,10 @@ const ReferralList = () => {
       flex: 1,
     },
     {
-      field: "status",
+      field: "Status",
       headerName: "Status",
       renderCell: (params) => {
-        let status = params?.row?.status || "";
+        let status = params?.row?.Status || "";
         return (
           <Typography color={referralColor[status]}>
             {statusReferral[status]}

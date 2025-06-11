@@ -240,6 +240,7 @@ const InterviewDetail = () => {
         resetForm();
         refetch();
       } catch (error) {
+        toast.error(error?.response?.data?.message || "Something went wrong");
         console.error("Error changing status:", error);
       } finally {
         setLoading(false);

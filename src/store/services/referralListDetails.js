@@ -8,9 +8,8 @@ export const referralListDetailsApi = createApi({
   tagTypes: ["ReferralListDetail"],
   endpoints: (builder) => ({
     getReferralListDetailsById: builder.query({
-      query: (referralId) => ({
-        url: `${Apis.referralListDetails}`,
-        params: { refferal_id: referralId },
+      query: (id) => ({
+        url: `${Apis.referralListDetails}/${id}`,
       }),
       providesTags: ["ReferralListDetail"],
       keepUnusedDataFor: 300,

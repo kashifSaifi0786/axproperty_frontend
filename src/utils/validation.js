@@ -194,3 +194,17 @@ export const RescheduleInterviewSchema = Yup.object({
     .required("Date and time is required")
     .typeError("Valid date and time required"),
 });
+
+export const ReferralEditSchema = Yup.object().shape({
+  clinetName: Yup.string().required("Name is required"),
+  email: Yup.string()
+    .email("Invalid email format")
+    .required("Email is required"),
+  Passport_number: Yup.string().required("Passport number is required"),
+  Eid: Yup.string().required("EID number is required"),
+  Nationality: Yup.string().required("Nationality is required"),
+  Address: Yup.string().required("Address is required"),
+  passport: Yup.string().required("Passport upload is required"),
+  visa: Yup.string().required("Visa upload is required"),
+  Eid_document: Yup.string().required("EID upload is required"),
+});

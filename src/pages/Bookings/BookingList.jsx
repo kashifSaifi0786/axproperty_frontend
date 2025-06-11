@@ -457,12 +457,12 @@ const More = (params) => {
           // </Link>
         )}
         <Link
-          to={`/referral/add-referral?type=client_loyality&id=${params.row._id}`}
+          to={`/referral/add-referral?type=clientLoyality&id=${params.row._id}`}
         >
           <MenuItem>Pay Client Loyality</MenuItem>
         </Link>
         <Link
-          to={`/referral/add-referral?type=booking_referral&id=${params.row._id}`}
+          to={`/referral/add-referral?type=bookingRefferal&id=${params.row._id}`}
         >
           <MenuItem>Pay Booking Refferal</MenuItem>
         </Link>

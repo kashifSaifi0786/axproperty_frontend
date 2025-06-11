@@ -15,11 +15,15 @@ import { useGetReferralListDetailsByIdQuery } from "../../store/services/referra
 import { referralStatus, statusReferral } from "../../utils/menuItems";
 import BasicDialog from "../../components/BasicDialog";
 import ImageReviewIcon from "../../../src/ImageReviewIcon.svg";
+import Apis from "../../utils/apis";
+import { API_AXIOS } from "../../http/interceptor";
+import { toast } from "react-toastify";
 
 const ReferralDetails = () => {
   const { id } = useParams();
   const [openImage, setOpenImage] = useState(false);
   const [url, setUrl] = useState("");
+  const [loading, setLoading] = useState(false);
   const { data: referralList, refetch } =
     useGetReferralListDetailsByIdQuery(id);
   const [openChangeStatus, setOpenChangeStatus] = useState(false);
@@ -39,15 +43,29 @@ const ReferralDetails = () => {
     setOpenImage(true);
   };
 
-  const { handleSubmit, loading, resetForm } = useFormik({
-    onSubmit: (values) => {
-      console.log("Submitted Values:", values);
-      setOpenChangeStatus(false);
-      resetForm();
+  const { values, handleSubmit } = useFormik({
+    initialValues: {
+      Status: "Paid",
+    },
+    onSubmit: async (values) => {
+      try {
+        setLoading(true);
+        const { data } = await API_AXIOS.post(
+          `${Apis.statusChangeReferralIds}?refferal_id=${id}`,
+          { Status: values.Status }
+        );
+        toast.success(data?.message || "Referral status updated successfully");
+        setOpenChangeStatus(false);
+        refetch();
+      } catch (error) {
+        toast.error(error?.response?.data?.message || "Something went wrong");
+      } finally {
+        setLoading(false);
+      }
     },
   });
 
-  const statusValue = referralList?.data?.[0]?.status || "";
+  const statusValue = referralList?.data?.Status || "";
 
   const matchedLabel =
     referralStatus.find((item) => item.value === statusValue)?.label || "";
@@ -93,47 +111,44 @@ const ReferralDetails = () => {
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <LeaveItem
               lable={"Name"}
-              value={referralList?.data?.[0]?.ClinetName || ""}
+              value={referralList?.data?.clinetName || ""}
             />
             <LeaveItem
               lable={"Mobile Number"}
-              value={referralList?.data?.[0]?.mobile || ""}
+              value={referralList?.data?.mobile || ""}
             />
             <LeaveItem
               lable={"Email Address"}
-              value={referralList?.data?.[0]?.email || ""}
+              value={referralList?.data?.email || ""}
             />
             <LeaveItem
               lable={"Passport Number"}
-              value={referralList?.data?.[0]?.Passport_number || ""}
+              value={referralList?.data?.Passport_number || ""}
             />
-            <LeaveItem
-              lable={"EID"}
-              value={referralList?.data?.[0]?.Eid || ""}
-            />
+            <LeaveItem lable={"EID"} value={referralList?.data?.Eid || ""} />
             <LeaveItem
               lable={"Nationality"}
-              value={referralList?.data?.[0]?.Nationality || ""}
+              value={referralList?.data?.Nationality || ""}
             />
             <LeaveItem
               lable={"Address"}
-              value={referralList?.data?.[0]?.Address || ""}
+              value={referralList?.data?.Address || ""}
             />
             <LeaveItem
               lable={"Unit Name"}
-              value={referralList?.data?.[0]?.UnitName || ""}
+              value={referralList?.data?.UnitName || ""}
             />
             <LeaveItem
               lable={"Project Name"}
-              value={referralList?.data?.[0]?.ProjectNumber || ""}
+              value={referralList?.data?.ProjectNumber || ""}
             />
             <LeaveItem
               lable={"Developer Name"}
-              value={referralList?.data?.[0]?.DeveloperName || ""}
+              value={referralList?.data?.DeveloperName || ""}
             />
             <LeaveItem
               lable={"Referral Amount"}
-              value={referralList?.data?.[0]?.RefferalAmount || ""}
+              value={referralList?.data?.RefferalAmount || ""}
             />
             <LeaveItem lable={"Status"} value={matchedLabel} />
           </Grid>
@@ -156,7 +171,7 @@ const ReferralDetails = () => {
                       cursor: "pointer",
                     }}
                     onClick={() =>
-                      handleReviewOpen(referralList?.data?.[0]?.passport)
+                      handleReviewOpen(referralList?.data?.passport)
                     }
                   />
                   <img
@@ -167,9 +182,7 @@ const ReferralDetails = () => {
                       width: 30,
                       cursor: "pointer",
                     }}
-                    onClick={() =>
-                      handleReviewOpen(referralList?.data?.[0]?.visa)
-                    }
+                    onClick={() => handleReviewOpen(referralList?.data?.visa)}
                   />
                   <img
                     src={ImageReviewIcon}
@@ -180,7 +193,7 @@ const ReferralDetails = () => {
                       cursor: "pointer",
                     }}
                     onClick={() =>
-                      handleReviewOpen(referralList?.data?.[0]?.Eid_document)
+                      handleReviewOpen(referralList?.data?.Eid_document)
                     }
                   />
                 </DetailsSubTitleName>
@@ -225,7 +238,7 @@ const ReferralDetails = () => {
           sx={{
             display: "flex",
             justifyContent: "center",
-            mt: 4, // same as marginTop: "2rem"
+            mt: 4,
           }}
         >
           <CustomBottom
