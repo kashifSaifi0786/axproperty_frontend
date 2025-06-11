@@ -121,60 +121,58 @@ const LeadDetailsComp = ({ id = "" }) => {
     setOpenNote(true);
   };
 
-
-  const [followupMessage, setFollowUpMessage] = useState("")
-  const [isfollowupOpen, setisfollowupOpen] = useState(false)
+  const [followupMessage, setFollowUpMessage] = useState("");
+  const [isfollowupOpen, setisfollowupOpen] = useState(false);
   const handleFollowUpClose = () => {
-    setisfollowupOpen(false)
-    setFollowUpMessage("")
-  }
+    setisfollowupOpen(false);
+    setFollowUpMessage("");
+  };
 
   const submitFollowUpMessage = async () => {
     setLoading(true);
-      try {
-        const { data } = await API_AXIOS.post(Apis.leadFollowUpNotification, {
-          leadId: id,
-          message: followupMessage,
-        });
-        toast.success(data?.message);
-        handleFollowUpClose();
-      } catch (err) {
-        toast.error(err?.response?.data?.message || err);
-      }
-      setLoading(false);
-    };
-
+    try {
+      const { data } = await API_AXIOS.post(Apis.leadFollowUpNotification, {
+        leadId: id,
+        message: followupMessage,
+      });
+      toast.success(data?.message);
+      handleFollowUpClose();
+    } catch (err) {
+      toast.error(err?.response?.data?.message || err);
+    }
+    setLoading(false);
+  };
 
   return (
     <Box>
-            <BasicDialog
-              open={isfollowupOpen}
-              handleClose={() => handleFollowUpClose()}
-              title={"Send follow up notification"}
-              loading={loading}
-            >
-              <Box>
-                <Typography>Message</Typography>
-                <TextField
-                  name="followupMessage"
-                  value={followupMessage}
-                  size="small"
-                  sx={{ minWidth: "250px" }}
-                  onChange={(e) => setFollowUpMessage(e.target.value)}
-                  multiline
-                  rows={3}
-                />
-              </Box>
-              <Box mt={2}>
-                <Button
-                  variant="contained"
-                  color="custom"
-                  onClick={submitFollowUpMessage}
-                >
-                  Submit
-                </Button>
-              </Box>
-            </BasicDialog>
+      <BasicDialog
+        open={isfollowupOpen}
+        handleClose={() => handleFollowUpClose()}
+        title={"Send follow up notification"}
+        loading={loading}
+      >
+        <Box>
+          <Typography>Message</Typography>
+          <TextField
+            name="followupMessage"
+            value={followupMessage}
+            size="small"
+            sx={{ minWidth: "250px" }}
+            onChange={(e) => setFollowUpMessage(e.target.value)}
+            multiline
+            rows={3}
+          />
+        </Box>
+        <Box mt={2}>
+          <Button
+            variant="contained"
+            color="custom"
+            onClick={submitFollowUpMessage}
+          >
+            Submit
+          </Button>
+        </Box>
+      </BasicDialog>
       <Box sx={{ bgcolor: "#FCFAFA", p: { xs: "1rem", md: "1.8rem" } }}>
         <Box
           sx={{
@@ -204,21 +202,21 @@ const LeadDetailsComp = ({ id = "" }) => {
           )}
 
           {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-              <Typography
-                variant="contained"
-                sx={{
-                  bgcolor: "#BFBFBF",
-                  color: "black",
-                  fontWeight: "600",
-                  padding: "10px 20px",
-                  "&:hover": { bgcolor: "#BFBFBF" },
-                  borderRadius: "4px",
-                  cursor: "pointer",
-                }}
-                onClick={() => setisfollowupOpen(true)}
-              >
-                Send Follow Up Notification
-              </Typography>
+            <Typography
+              variant="contained"
+              sx={{
+                bgcolor: "#BFBFBF",
+                color: "black",
+                fontWeight: "600",
+                padding: "10px 20px",
+                "&:hover": { bgcolor: "#BFBFBF" },
+                borderRadius: "4px",
+                cursor: "pointer",
+              }}
+              onClick={() => setisfollowupOpen(true)}
+            >
+              Send Follow Up Notification
+            </Typography>
           )}
         </Box>
 
@@ -328,7 +326,9 @@ const LeadDetailsComp = ({ id = "" }) => {
                   <DateTimePicker
                     name={"followUpTime"}
                     value={values.followUpTime}
-                    handleChange={handleChange}
+                    onChange={(newValue) =>
+                      setValues((prev) => ({ ...prev, followUpTime: newValue }))
+                    }
                     slotProps={{
                       field: {
                         size: "small",
