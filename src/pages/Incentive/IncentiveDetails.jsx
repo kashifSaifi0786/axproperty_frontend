@@ -21,70 +21,6 @@ const IncentiveDetails = () => {
   const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
   const [loading, setLoading] = useState(false);
   const [openPayout, setOpenPayout] = useState(false);
-  // console.log("payoutId", id);
-
-  // const incentiveData = {
-  //   paidIncentive: 0,
-  //   _id: "677d1e3be26cc5ec93f9bf27",
-  //   userId: {
-  //     _id: "65cc6bcfafbd070ad666d94a",
-  //     name: "Shubhangi Upreti",
-  //     email: "shubhangi@swavishsoftware.com",
-  //     role: "assistant_manager",
-  //   },
-  //   totalRevenue: 37500,
-  //   totalIncentive: 7500,
-  //   status: "unpaid",
-  //   month: 0,
-  //   year: 2025,
-  //   pendingBookings: [],
-  //   isCalculated: true,
-  //   bookings: [
-  //     {
-  //       bookingId: {
-  //         _id: "677d1bccef1e758d7c44d1d4",
-  //         projectName: "Project",
-  //         lead: "66b465df85bf15e8fcacf0a5",
-  //         clientName: "Javed",
-  //         clientEmail: "dev1@swavishsoftware.com",
-  //         clientMobile: "971-6397506060",
-  //       },
-  //       revenue: 37500,
-  //       isCalculated: false,
-  //       _id: "677d1e3be26cc5ec93f9bf28",
-  //     },
-  //     {
-  //       bookingId: {
-  //         _id: "677d1bccef1e758d7c44d1d4",
-  //         projectName: "Project 1",
-  //         lead: "66b465df85bf15e8fcacf0a5",
-  //         clientName: "Dhananjay",
-  //         clientEmail: "dev1@swavishsoftware.com",
-  //         clientMobile: "971-6397506060",
-  //       },
-  //       revenue: 37500,
-  //       isCalculated: false,
-  //       _id: "677d1e3be26cc5ec93f9bf28",
-  //     },
-  //     {
-  //       bookingId: {
-  //         _id: "677d1bccef1e758d7c44d1d4",
-  //         projectName: "Project 3",
-  //         lead: "66b465df85bf15e8fcacf0a5",
-  //         clientName: "Soud",
-  //         clientEmail: "dev1@swavishsoftware.com",
-  //         clientMobile: "971-6397506060",
-  //       },
-  //       revenue: 37500,
-  //       isCalculated: false,
-  //       _id: "677d1e3be26cc5ec93f9bf28",
-  //     },
-  //   ],
-  //   distributions: [],
-  //   createdAt: "2025-01-07T12:29:47.714Z",
-  //   updatedAt: "2025-01-07T12:31:29.332Z",
-  //   __v: 1,
-  // };
 
   const handlePayout = async () => {
     setOpenPayout(true);
@@ -101,6 +37,8 @@ const IncentiveDetails = () => {
     }
     setLoading(false);
   };
+
+  
   return (
     <Box>
       <Box

@@ -116,6 +116,8 @@ const InventiveLIst = Loadable(lazy(() => import("./pages/Incentive/IncentiveLis
 
 //Team Incentive List
 const TeamIncentiveList = Loadable(lazy(() => import("./pages/TeamIncentive/TeamIncentive")))
+const TeamIncentiveDetail = Loadable(lazy(() => import("./pages/TeamIncentive/TeamIncentiveDetail")))
+
 const InventiveDetails = Loadable(lazy(() => import("./pages/Incentive/IncentiveDetails")))
 
 function App() {
@@ -339,6 +341,10 @@ function App() {
         {
           path: "team-incentive",
           element: <TeamIncentiveList />,
+        },
+        {
+          path: "team-incentive/:id",
+          element: <TeamIncentiveDetail />,
         },
         
       ],

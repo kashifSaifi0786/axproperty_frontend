@@ -145,6 +145,8 @@ const Apis = {
   incentive: baseUrl + "incentive/getIncentives",
   incentiveDetails: baseUrl + "incentive/details",
   incentivePayout: baseUrl + "incentive/payIncentive",
+  // team Incentive
+  teamIncentive: baseUrl + "teamIncentive/",
 
   // Confirmed Business
   confirmedBusiness: baseUrl + "booking/confirmedBusinessBooking",

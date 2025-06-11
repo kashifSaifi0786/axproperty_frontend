@@ -18,3 +18,21 @@ export const incentiveDetailsApi = createApi({
 });
 
 export const { useGetIncentiveDetailsByIdQuery } = incentiveDetailsApi;
+
+
+export const teamIncentiveDetailsApi = createApi({
+  reducerPath: "teamIncentiveDetails",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["teamIncentiveDetail"],
+  endpoints: (builder) => ({
+    getTeamIncentiveDetailsById: builder.query({
+      query: (id) => ({
+        url: `${Apis.teamIncentive}/${id}`,
+      }),
+      providesTags: ["teamIncentiveDetail"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetTeamIncentiveDetailsByIdQuery } = teamIncentiveDetailsApi;

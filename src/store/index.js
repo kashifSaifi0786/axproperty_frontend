@@ -49,8 +49,8 @@ import { invoiceDetailsApi } from "./services/invoiceDetails";
 import { teamRoleExpense } from "./services/teamRoleExpense";
 import { assignedHistory } from "./services/leads";
 import { leadPoolApi } from "./services/leadPool";
-import { incentiveList } from "./services/Incentive";
-import { incentiveDetailsApi } from "./services/incentiveDetails";
+import { incentiveList , teamIncentiveList} from "./services/Incentive";
+import { incentiveDetailsApi, teamIncentiveDetailsApi } from "./services/incentiveDetails";
 import { hrmsSettingsApi } from "./services/hrmsSettings";
 
 export const store = configureStore({
@@ -90,7 +90,9 @@ export const store = configureStore({
     [meetingHistory.reducerPath]: meetingHistory.reducer,
     [leadPoolApi.reducerPath]: leadPoolApi.reducer,
     [incentiveList.reducerPath]: incentiveList.reducer,
+    [teamIncentiveList.reducerPath]: teamIncentiveList.reducer,
     [incentiveDetailsApi.reducerPath]: incentiveDetailsApi.reducer,
+    [teamIncentiveDetailsApi.reducerPath]: teamIncentiveDetailsApi.reducer,
     [topPerformance.reducerPath]: topPerformance.reducer,
     [topDeveloper.reducerPath]: topDeveloper.reducer,
     [inactiveApi.reducerPath]: inactiveApi.reducer,
@@ -149,7 +151,9 @@ export const store = configureStore({
       meetingHistory.middleware,
       leadPoolApi.middleware,
       incentiveList.middleware,
+      teamIncentiveList.middleware,
       incentiveDetailsApi.middleware,
+      teamIncentiveDetailsApi.middleware,
       topPerformance.middleware,
       topDeveloper.middleware,
       inactiveApi.middleware,
