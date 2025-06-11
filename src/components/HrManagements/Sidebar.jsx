@@ -26,7 +26,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 
 // HrManagement
 import { Header } from "./Header";
-import { HrmsSideBarList } from "../../utils/HrmsSideBarList";
+import { HrmsSideBarList as DefaultHrmsSideBarList } from "../../utils/HrmsSideBarList";
 
 const drawerWidth = 240;
 
@@ -84,9 +84,16 @@ export default function Sidebar() {
   const [open, setOpen] = useState(window.innerWidth > 600);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
   const [selectedItem, setSelectedItem] = useState(null);
- 
- 
   const location = useLocation();
+  const isSupOrSubAdmin =
+    auth?.role === "sup_admin" || auth?.role === "sub_admin";
+  const HrmsSideBarList = [...DefaultHrmsSideBarList];
+  if (!isSupOrSubAdmin) {
+    const interviewIndex = HrmsSideBarList.findIndex(
+      (item) => item.text === "Interview"
+    );
+    if (interviewIndex !== -1) HrmsSideBarList.splice(interviewIndex, 1);
+  }
 
   useEffect(() => {
     const handleResize = () => {
@@ -116,8 +123,6 @@ export default function Sidebar() {
   const handleListItemClick = (index) => {
     setSelectedItem(index);
   };
-
-  
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -196,7 +201,7 @@ export default function Sidebar() {
                   paddingBottom: "0px",
                   display: "block",
                   borderRadius: "10px",
-                  
+
                   "&:hover":
                     selectedItem === index
                       ? "#eacf98"

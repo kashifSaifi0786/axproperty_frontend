@@ -262,6 +262,14 @@ const Header = () => {
                     <MenuItem>Incentive</MenuItem>
                   </Box>
                 </Link>
+                <Link to={"/referral"}>
+                  <Box sx={{ display: "flex" }}>
+                    <MenuItem>
+                      <AttachMoneyIcon sx={{ color: "#FFC857" }} />
+                    </MenuItem>
+                    <MenuItem>Referral</MenuItem>
+                  </Box>
+                </Link>
               </Box>
             )}
 

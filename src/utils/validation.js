@@ -153,3 +153,58 @@ export const HrmsAddUserSchema = Yup.object().shape({
   email: Yup.string().email("Invalid Email").required("Email is required"),
   //role: Yup.string().required("Role is Required")
 });
+
+export const InterviewSchema = Yup.object().shape({
+  name: Yup.string().required("First name is required"),
+  lastName: Yup.string().required("Last name is required"),
+  email: Yup.string()
+    .email("Invalid email address")
+    .required("Email is required"),
+  date: Yup.date()
+    .required("Interview date and time is required")
+    .typeError("Valid date and time required"),
+  referredBy: Yup.string().required("Referred By is required"),
+  qualification: Yup.string().required("Qualification is required"),
+  beforeInterview: Yup.string().required("CV is required"),
+  realEstateExperience: Yup.number()
+    .typeError("Experience must be a number")
+    .min(0, "Experience cannot be negative")
+    .required("Real estate experience is required"),
+});
+
+export const PostInterviewSchema = Yup.object({
+  remarks: Yup.string().required("Remarks are required"),
+  reportingManager: Yup.string().required("Reporting Manager is required"),
+  salaryOffered: Yup.string()
+    .matches(/^\d+$/, "Salary must be a number")
+    .required("Salary Offered is required"),
+  designation: Yup.string().required("Designation is required"),
+  joiningDate: Yup.string().required("Joining Date is required"),
+  offerAccepted: Yup.string()
+    .oneOf(["yes", "no"], "Select Yes or No")
+    .required("Offer acceptance is required"),
+  offerLetter: Yup.string().required("Offer letter file is required"),
+  afterInterview: Yup.string().required("After interview file is required"),
+  pnl: Yup.string().required("PnL is required"),
+});
+
+export const RescheduleInterviewSchema = Yup.object({
+  remarks: Yup.string().required("Remarks are required"),
+  time: Yup.date()
+    .required("Date and time is required")
+    .typeError("Valid date and time required"),
+});
+
+export const ReferralEditSchema = Yup.object().shape({
+  clinetName: Yup.string().required("Name is required"),
+  email: Yup.string()
+    .email("Invalid email format")
+    .required("Email is required"),
+  Passport_number: Yup.string().required("Passport number is required"),
+  Eid: Yup.string().required("EID number is required"),
+  Nationality: Yup.string().required("Nationality is required"),
+  Address: Yup.string().required("Address is required"),
+  passport: Yup.string().required("Passport upload is required"),
+  visa: Yup.string().required("Visa upload is required"),
+  Eid_document: Yup.string().required("EID upload is required"),
+});

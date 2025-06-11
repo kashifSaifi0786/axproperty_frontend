@@ -23,7 +23,7 @@ export const columns = [
     field: "name",
     headerName: "Employee Name",
     minWidth: 150,
-   
+
     flex: 1,
   },
 
@@ -84,7 +84,6 @@ const AllLeaveList = () => {
   const { auth } = useSelector((state) => state.auth);
   const [leaveData, setLeaveData] = useState([]);
   const today = dayjs().get("date");
-
 
   useEffect(() => {
     const getLeave = async () => {
@@ -173,7 +172,13 @@ const AllLeaveList = () => {
           <CustomBox
             style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}
           >
-            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
               <Typography
                 sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
               >
@@ -190,7 +195,6 @@ const AllLeaveList = () => {
             </Box>
           </CustomBox>
           <AllLeaveList1 title={"Leave"} />
-        
         </React.Fragment>
       )}
     </Box>
