@@ -98,7 +98,17 @@ const Apis = {
   attUpdateStatus: baseUrl + "hrms/att/updateStatusById",
   hrmsAttApprove: baseUrl + "hrms/att/approve-attendance",
   hrmsGetNotApprovedAtt: baseUrl + "hrms/att/get-notapproved-attendance",
-
+  hrmsInterview: baseUrl + "recruitment",
+  deleteInterviewByIds: baseUrl + "recruitment/delete-multiple-candidate",
+  getHrmsInterviewDetails: baseUrl + "recruitment",
+  statusChangeInterviewByIds: baseUrl + "recruitment/changestatus",
+  hrmsRescheduleInterview: baseUrl + "recruitment/reschedule",
+  hrmsPostInterviewProcess: baseUrl + "recruitment/post-intervierw-process",
+  referralList: baseUrl + "refferal",
+  referralListDetails: baseUrl + "refferal",
+  referralDelete: baseUrl + "refferal/delete",
+  referralAdd: baseUrl + "refferal",
+  statusChangeReferralIds: baseUrl + "refferal/update_status",
   // HRMS Settings
   getHrmsSettings: baseUrl + "hrms/hrms-settings",
   setApproveAttendanceSetting:

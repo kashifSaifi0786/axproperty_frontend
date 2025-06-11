@@ -53,6 +53,18 @@ const AddLeave = Loadable(lazy(() => import("./pages/HRMS/Leaves/AddLeave")));
 const LeaveDetails = Loadable(
   lazy(() => import("./pages/HRMS/Leaves/LeaveDetails"))
 );
+const Interview = Loadable(
+  lazy(() => import("./pages/HRMS/Interview/Interview"))
+);
+const HrAddInterview = Loadable(
+  lazy(() => import("./pages/HRMS/Interview/AddInterview"))
+);
+const HrPostInterview = Loadable(
+  lazy(() => import("./pages/HRMS/Interview/PostInterview"))
+);
+const InterviewDetail = Loadable(
+  lazy(() => import("./pages/HRMS/Interview/InterviewDetail"))
+);
 const Projects = Loadable(lazy(() => import("./pages/Projects/ProjectList")));
 const AddProject = Loadable(
   lazy(() => import("./pages/Projects/CreateProject"))
@@ -95,31 +107,61 @@ const BookingDetails = Loadable(
 const DeveloperList = Loadable(
   lazy(() => import("./pages/Developers/DeveloperList"))
 );
-console.log('hi')
-const ExpenseCatList = Loadable(lazy(() => import("./pages/Expense/ExpenseCatList")));
-const ExpenseCategory = Loadable(lazy(() => import("./pages/Expense/ExpenseCategory")));
-const ExpenseListDetails = Loadable(lazy(() => import("./pages/Expense/ExpenseListDetails")));
+console.log("hi");
+const ExpenseCatList = Loadable(
+  lazy(() => import("./pages/Expense/ExpenseCatList"))
+);
+const ExpenseCategory = Loadable(
+  lazy(() => import("./pages/Expense/ExpenseCategory"))
+);
+const ExpenseListDetails = Loadable(
+  lazy(() => import("./pages/Expense/ExpenseListDetails"))
+);
 const ExpenseList = Loadable(lazy(() => import("./pages/Expense/ExpenseList")));
 const AddExpenses = Loadable(lazy(() => import("./pages/Expense/AddExpenses")));
-const ExpenseCatDetails = Loadable(lazy(() => import("./pages/Expense/ExpenseCatDetails")));
+const ExpenseCatDetails = Loadable(
+  lazy(() => import("./pages/Expense/ExpenseCatDetails"))
+);
 
 // Invoice list
 const InvoiceList = Loadable(lazy(() => import("./pages/Invoice/InvoiceList")));
-const AddInvoice = Loadable(lazy(() => import("./pages/Invoice/AddInvoice")))
-const InvoiceDetails = Loadable(lazy(() => import("./pages/Invoice/InvoiceDetails")))
+const AddInvoice = Loadable(lazy(() => import("./pages/Invoice/AddInvoice")));
+const InvoiceDetails = Loadable(
+  lazy(() => import("./pages/Invoice/InvoiceDetails"))
+);
 
 //LeadPool List
-const LeadListPool = Loadable(lazy(() => import("./pages/LeadPool/LeadPoolList")))
+const LeadListPool = Loadable(
+  lazy(() => import("./pages/LeadPool/LeadPoolList"))
+);
 
 //Incentive LIst
-const InventiveLIst = Loadable(lazy(() => import("./pages/Incentive/IncentiveList")));
+const InventiveLIst = Loadable(
+  lazy(() => import("./pages/Incentive/IncentiveList"))
+);
 
 //Team Incentive List
-const TeamIncentiveList = Loadable(lazy(() => import("./pages/TeamIncentive/TeamIncentive")))
-const TeamIncentiveDetail = Loadable(lazy(() => import("./pages/TeamIncentive/TeamIncentiveDetail")))
+const TeamIncentiveList = Loadable(
+  lazy(() => import("./pages/TeamIncentive/TeamIncentive"))
+);
+const TeamIncentiveDetail = Loadable(
+  lazy(() => import("./pages/TeamIncentive/TeamIncentiveDetail"))
+);
 
-const InventiveDetails = Loadable(lazy(() => import("./pages/Incentive/IncentiveDetails")))
+const InventiveDetails = Loadable(
+  lazy(() => import("./pages/Incentive/IncentiveDetails"))
+);
 
+//ReferralList
+const ReferralList = Loadable(
+  lazy(() => import("./pages/Referral/ReferralList"))
+);
+const ReferralDetails = Loadable(
+  lazy(() => import("./pages/Referral/ReferralDetails"))
+);
+const ReferralEdit = Loadable(
+  lazy(() => import("./pages/Referral/ReferralEdit"))
+);
 function App() {
   const router = createBrowserRouter([
     {
@@ -196,6 +238,22 @@ function App() {
             {
               path: "leaveDetails/:id",
               element: <LeaveDetails />,
+            },
+            {
+              path: "interview",
+              element: <Interview />,
+            },
+            {
+              path: "addInterview",
+              element: <HrAddInterview />,
+            },
+            {
+              path: "postInterview",
+              element: <HrPostInterview />,
+            },
+            {
+              path: "interviewDetail/:id",
+              element: <InterviewDetail />,
             },
           ],
         },
@@ -301,7 +359,7 @@ function App() {
         {
           path: "expense/category-details/:id",
           element: <ExpenseCatDetails />,
-        },        
+        },
         {
           path: "expense/expense-list",
           element: <ExpenseList />,
@@ -346,7 +404,18 @@ function App() {
           path: "team-incentive/:id",
           element: <TeamIncentiveDetail />,
         },
-        
+        {
+          path: "referral",
+          element: <ReferralList />,
+        },
+        {
+          path: "referral/referral-details/:id",
+          element: <ReferralDetails />,
+        },
+        {
+          path: "referral/add-referral",
+          element: <ReferralEdit />,
+        },
       ],
     },
   ]);
