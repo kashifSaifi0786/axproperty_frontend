@@ -32,6 +32,7 @@ const DownloadExcel = ({ api, params = {}, module }) => {
       const response = await API_AXIOS.get(api, {
         params: {
           ...params,
+          exclude: encodeURIComponent(JSON.stringify(params?.exclude || {})),
           downloadExcel: true,
           startDate,
           endDate,
