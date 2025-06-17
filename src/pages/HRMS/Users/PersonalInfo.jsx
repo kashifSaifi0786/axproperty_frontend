@@ -21,7 +21,6 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
   const id = searchParams.get("id");
   const token = searchParams.get("token");
   const name = searchParams.get("name");
-  const lastName = searchParams.get("lastName");
   const [bankStatements, setBankStatements] = useState([]);
   const [addressProof, setAddressProof] = useState([]);
   const [copyCurrentToPermanent, setCopyCurrentToPermanent] = useState(false);
@@ -30,7 +29,7 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
     useFormik({
       initialValues: {
         name: name || "",
-        lastName: lastName || "",
+        lastName: "",
         DOB: dayjs(user?.DOB) || "",
         mobile: "",
         currentAddress: {
@@ -183,8 +182,6 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
     setFieldValue("mobile", phone);
   };
 
-  
-
   return (
     <Box sx={{ width: "100%" }}>
       <Grid container rowSpacing={2} columnSpacing={4} mt={2}>
@@ -230,8 +227,6 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
           />
         </Grid> */}
         <Grid item xs={12} sm={6} md={6}>
-          
-
           <>
             <Typography
               sx={{
@@ -366,16 +361,21 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
       </Grid>
       <Grid container rowSpacing={2} columnSpacing={4} mt={4}>
         <Grid item xs={12} sm={12} md={12}>
-          <Box sx={{ display: "flex", gap: 10, "@media(max-width: 600px)":{
-              flexDirection: "column",
-              gap: "2px"
-          } }}>
+          <Box
+            sx={{
+              display: "flex",
+              gap: 10,
+              "@media(max-width: 600px)": {
+                flexDirection: "column",
+                gap: "2px",
+              },
+            }}
+          >
             <Typography
               sx={{
                 color: "#202020",
                 fontSize: "20px",
                 fontWeight: "600",
-                
               }}
             >
               PERMAMENT ADDRESS
