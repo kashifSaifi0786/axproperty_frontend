@@ -15,7 +15,13 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import BasicTable from "../../components/BasicTable";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../components/Lead/Header";
-import { Assignment, Delete, MoreVert, AutoMode, Backup } from "@mui/icons-material";
+import {
+  Assignment,
+  Delete,
+  MoreVert,
+  AutoMode,
+  Backup,
+} from "@mui/icons-material";
 import { Link, useSearchParams } from "react-router-dom";
 import BasicSelect from "../../components/BasicSelect";
 import BasicDialog from "../../components/BasicDialog";
@@ -207,19 +213,18 @@ const LeadList = () => {
     setLoading(false);
   };
 
-
-  const [isOpenSendToPoolDialog, setIsOpenSendToPoolDialog] = useState(false)
+  const [isOpenSendToPoolDialog, setIsOpenSendToPoolDialog] = useState(false);
   const handleCancelSendToPool = () => {
     setRowSelectionModel([]);
-    setIsOpenSendToPoolDialog(false)
-  }
-    const handleOpenSendToPool = () => {
-    if(rowSelectionModel?.length === 0){
+    setIsOpenSendToPoolDialog(false);
+  };
+  const handleOpenSendToPool = () => {
+    if (rowSelectionModel?.length === 0) {
       toast.success("Please select at least 1 Lead");
       return;
     }
-    setIsOpenSendToPoolDialog(true)
-  }
+    setIsOpenSendToPoolDialog(true);
+  };
 
   const sendBulkLeadToPool = async () => {
     setLoading(true);
@@ -233,7 +238,7 @@ const LeadList = () => {
       toast.error(err?.response?.data || err);
     }
     setLoading(false);
-    setIsOpenSendToPoolDialog(false)
+    setIsOpenSendToPoolDialog(false);
   };
 
   const columns = [
@@ -334,8 +339,8 @@ const LeadList = () => {
       field: "assignedAt",
       headerName: "Assigned At",
       valueFormatter: ({ value }) =>
-        `${formatDate(value ?? '-')}`,
-      minWidth: 120,
+        value ? `${formatTime(value)} ${formatDate(value)}` : "-",
+      minWidth: 170,
       flex: 1,
     },
     {
@@ -374,6 +379,21 @@ const LeadList = () => {
         `${formatTime(params.row.updatedAt)} ${formatDate(
           params.row.updatedAt
         )}`,
+      minWidth: 170,
+      flex: 1,
+    },
+    {
+      field: "claimedAt",
+      headerName: "Claimed At",
+      valueFormatter: ({ value }) =>
+        value ? `${formatTime(value)} ${formatDate(value)}` : "-",
+      minWidth: 170,
+      flex: 1,
+    },
+    {
+      field: "claimCount",
+      headerName: "Claim Count",
+      valueFormatter: ({ value }) => value || 0,
       minWidth: 170,
       flex: 1,
     },
@@ -477,17 +497,29 @@ const LeadList = () => {
               />
             )}
             {isAdmin && (
-              <IconButton color="custom" title="Delete" onClick={handleOpenDelete}>
+              <IconButton
+                color="custom"
+                title="Delete"
+                onClick={handleOpenDelete}
+              >
                 <Delete />
               </IconButton>
             )}
             {isAdmin && (
-              <IconButton color="custom" title="Change Status" onClick={handleOpenStatusChange}>
+              <IconButton
+                color="custom"
+                title="Change Status"
+                onClick={handleOpenStatusChange}
+              >
                 <AutoMode />
               </IconButton>
             )}
             {isAdmin && (
-              <IconButton color="custom" title="Send to Lead Pool" onClick={handleOpenSendToPool}>
+              <IconButton
+                color="custom"
+                title="Send to Lead Pool"
+                onClick={handleOpenSendToPool}
+              >
                 <Backup />
               </IconButton>
             )}
