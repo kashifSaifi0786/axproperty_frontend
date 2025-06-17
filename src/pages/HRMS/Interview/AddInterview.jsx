@@ -23,14 +23,17 @@ import * as XLSX from "xlsx";
 import { DateTimePicker } from "@mui/x-date-pickers";
 import FileUpload from "../../../components/FileUpload";
 import { InterviewSchema } from "../../../utils/validation";
+import { useDispatch, useSelector } from "react-redux";
 
 const HrAddInterview = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
   const [loading, setLoading] = useState(false);
   const [referredOption, setReferredOption] = useState([]);
-  const [cvBefore, setCvBefore] = useState(null);
+  const { users } = useSelector((state) => state.users);
+
   const {
     values,
     setFieldValue,
@@ -98,6 +101,12 @@ const HrAddInterview = () => {
 
   const handlePhoneInputChange = (phone) => {
     setFieldValue("mobile", phone);
+  };
+
+  const filterUsers = (role) => {
+    return users
+      ?.filter((user) => (role ? user.role === role : true))
+      .map((user) => ({ value: user._id, label: user.name }));
   };
 
   return (

@@ -26,11 +26,11 @@ const RescheduleInterview = ({ handleClose, buttonColor, id, refetch }) => {
         const { data } = await API_AXIOS.post(Apis.hrmsRescheduleInterview, {
           candidateId: id,
           stage: "reschedule",
-          time: dayjs(values.time).toISOString(),
-          remarks: values.remarks,
+          time: dayjs(values?.time).toISOString(),
+          remarks: values?.remarks,
         });
 
-        toast.success(data.message || "Interview rescheduled successfully");
+        toast.success(data?.message || "Interview rescheduled successfully");
         resetForm();
         handleClose();
 
@@ -88,7 +88,7 @@ const RescheduleInterview = ({ handleClose, buttonColor, id, refetch }) => {
           Enter Date & Time
         </Typography>
         <DateTimePicker
-          value={values.time}
+          value={values?.time}
           disablePast
           format="DD/MM/YYYY HH:mm A"
           onChange={(newValue) => setFieldValue("time", newValue)}
@@ -97,8 +97,8 @@ const RescheduleInterview = ({ handleClose, buttonColor, id, refetch }) => {
             field: { size: "small" },
           }}
         />
-        {errors.time && touched.time ? (
-          <Box sx={{ color: "red" }}>{errors.time}</Box>
+        {errors?.time && touched?.time ? (
+          <Box sx={{ color: "red" }}>{errors?.time}</Box>
         ) : null}
       </Grid>
 
@@ -109,14 +109,14 @@ const RescheduleInterview = ({ handleClose, buttonColor, id, refetch }) => {
         <TextField
           name="remarks"
           placeholder="Enter remarks"
-          value={values.remarks}
+          value={values?.remarks}
           onChange={handleChange}
           fullWidth
           multiline
           minRows={3}
         />
-        {errors.remarks && touched.remarks ? (
-          <Box sx={{ color: "red" }}>{errors.remarks}</Box>
+        {errors?.remarks && touched?.remarks ? (
+          <Box sx={{ color: "red" }}>{errors?.remarks}</Box>
         ) : null}
       </Grid>
 

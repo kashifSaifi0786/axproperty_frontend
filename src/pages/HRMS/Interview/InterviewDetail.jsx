@@ -176,32 +176,30 @@ const InterviewDetail = () => {
     setOpenImage(true);
   }, []);
 
-  useEffect(() => {
-    const getData = async () => {
-      try {
-        const { data } = await API_AXIOS.get(
-          `${Apis.getHrmsInterviewDetails}/${id}`
+  const getData = async () => {
+    try {
+      const { data } = await API_AXIOS.get(
+        `${Apis.getHrmsInterviewDetails}/${id}`
+      );
+      setInterviewDetails(data);
+      const progress = data?.data?.progress || [];
+
+      // Map stage to readable label using interviewStatus or fallback to stage itself
+      const stepsFromProgress = progress.map((item) => {
+        return (
+          interviewStatus.find(
+            (status) => status.value.toLowerCase() === item.stage.toLowerCase()
+          )?.label || item.stage
         );
-        setInterviewDetails(data);
-        const progress = data?.data?.progress || [];
+      });
 
-        // Map stage to readable label using interviewStatus or fallback to stage itself
-        const stepsFromProgress = progress.map((item) => {
-          return (
-            interviewStatus.find(
-              (status) =>
-                status.value.toLowerCase() === item.stage.toLowerCase()
-            )?.label || item.stage
-          );
-        });
-
-        setStepperSteps(stepsFromProgress);
-        setCurrentSteps(stepsFromProgress.length - 1);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
+      setStepperSteps(stepsFromProgress);
+      setCurrentSteps(stepsFromProgress.length - 1);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
+  useEffect(() => {
     getData();
   }, [id]);
 
@@ -219,7 +217,8 @@ const InterviewDetail = () => {
         toast.success(data?.message || "Status changes successfully");
         setOpenChangeStatus(false);
         resetForm();
-        refetch();
+        // refetch();
+        await getData();
       } catch (error) {
         toast.error(error?.response?.data?.message || "Something went wrong");
         console.error("Error changing status:", error);
@@ -298,7 +297,9 @@ const InterviewDetail = () => {
               />
               <LeaveItem
                 lable={"Referred By"}
-                value={interviewDetails?.data?.referredBy?.name || ""}
+                value={`${interviewDetails?.data?.referredBy?.name || ""} ${
+                  interviewDetails?.data?.referredBy?.lastName || ""
+                }`}
               />
               <LeaveItem lable={"Status"} value={matchedLabel} />
               <LeaveItem
@@ -310,20 +311,35 @@ const InterviewDetail = () => {
                 )}`}
               />
             </Grid>
-            {interviewDetails?.data?.offer?.offerAccepted === true && (
-              <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-                <Grid item xs={12} md={12}>
-                  <DetailsHeader heading={"Offer Details"} />
-                </Grid>
+            <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+              <Grid item xs={12} md={12}>
+                <DetailsHeader heading={"Offer Details"} />
+              </Grid>
+              {interviewDetails?.data?.offer?.designation && (
                 <LeaveItem lable={"Designation"} value={matchedDesination} />
+              )}
+              {interviewDetails?.data?.offer?.pnl?.name && (
                 <LeaveItem
                   lable={"PnL"}
-                  value={interviewDetails?.data?.offer?.pnl || ""}
+                  value={`${interviewDetails?.data?.offer?.pnl?.name || ""} ${
+                    interviewDetails?.data?.offer?.pnl?.lastName || ""
+                  }`}
                 />
+              )}
+              {interviewDetails?.data?.offer?.reportingManager?.name && (
                 <LeaveItem
                   lable={"Reporting Manager"}
-                  value={interviewDetails?.data?.offer?.reportingManager || ""}
+                  value={`
+                    ${
+                      interviewDetails?.data?.offer?.reportingManager?.name ||
+                      ""
+                    } ${
+                    interviewDetails?.data?.offer?.reportingManager?.lastName ||
+                    ""
+                  }`}
                 />
+              )}
+              {interviewDetails?.data?.offer?.offerAccepted && (
                 <LeaveItem
                   lable={"Offer Accepted"}
                   value={
@@ -334,18 +350,23 @@ const InterviewDetail = () => {
                       : ""
                   }
                 />
+              )}
+              {interviewDetails?.data?.offer?.salaryOffered && (
                 <LeaveItem
                   lable={"Salary"}
                   value={interviewDetails?.data?.offer?.salaryOffered || ""}
                 />
+              )}
+              {interviewDetails?.data?.offer?.joiningDate && (
                 <LeaveItem
                   lable={"Joining Date"}
                   value={`${formatDate(
                     interviewDetails?.data?.offer?.joiningDate
                   )} ${formatTime(interviewDetails?.data?.offer?.joiningDate)}`}
                 />
-              </Grid>
-            )}
+              )}
+            </Grid>
+
             <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
               <Grid item xs={12} md={12}>
                 <DetailsHeader heading={"Supported Documents"} />

@@ -45,6 +45,12 @@ const AllInterviewList = ({ title }) => {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
 
+  let params = {
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+  };
+
   const getInterview = async () => {
     setLoading(true);
     try {
@@ -252,7 +258,11 @@ const AllInterviewList = ({ title }) => {
         handleClose={handleCloseFile}
         // title={"Reschedule Time"}
       >
-        <RescheduleInterview id={_id} handleClose={handleCloseFile} />
+        <RescheduleInterview
+          id={_id}
+          handleClose={handleCloseFile}
+          refetch={getInterview}
+        />
       </BasicDialog>
     </>
   );
@@ -267,6 +277,10 @@ const Export = ({ search }) => {
   };
   const handleClose = () => {
     setAnchorEl(null);
+  };
+  const params = {
+    page: "all",
+    search,
   };
 
   return (
@@ -283,7 +297,13 @@ const Export = ({ search }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <ExportInterview search={search} handleClose={handleClose} />
+        <ExportInterview
+          search={search}
+          handleClose={handleClose}
+          api={Apis.hrmsInterview}
+          params={params}
+          module={"Interview"}
+        />
       </Menu>
     </>
   );
