@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Box, Grid, TextField, Typography } from "@mui/material";
+import React, { useMemo, useState } from "react";
+import { Box, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
@@ -7,19 +7,12 @@ import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { API_AXIOS, API_AXIOS_MULTIPART } from "../../../http/interceptor";
-import { Formik, useFormik } from "formik";
+import { API_AXIOS } from "../../../http/interceptor";
+import { useFormik } from "formik";
 import Apis from "../../../utils/apis";
 import { toast } from "react-toastify";
-import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
-import dayjs from "dayjs";
 import { PhoneInput } from "react-international-phone";
-import {
-  activeStatus,
-  qualification,
-  referredBy,
-} from "../../../utils/menuItems";
-import * as XLSX from "xlsx";
+import { qualification } from "../../../utils/menuItems";
 import { DateTimePicker } from "@mui/x-date-pickers";
 import FileUpload from "../../../components/FileUpload";
 import { InterviewSchema } from "../../../utils/validation";
@@ -31,7 +24,6 @@ const HrAddInterview = () => {
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
   const [loading, setLoading] = useState(false);
-  const [referredOption, setReferredOption] = useState([]);
   const { users } = useSelector((state) => state.users);
 
   const {
@@ -40,7 +32,6 @@ const HrAddInterview = () => {
     handleChange,
     handleBlur,
     handleSubmit,
-    resetForm,
     refetch,
     errors,
     touched,
@@ -74,21 +65,6 @@ const HrAddInterview = () => {
     },
   });
 
-  useEffect(() => {
-    const getReferred = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsUser}`);
-        setReferredOption(
-          data?.data?.map((us) => ({ value: us._id, label: us.name }))
-        );
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    if (!id) getReferred();
-  }, [id]);
-
   const handleFormChange = (e) => {
     e.preventDefault();
     const { name, value } = e.target;
@@ -103,11 +79,9 @@ const HrAddInterview = () => {
     setFieldValue("mobile", phone);
   };
 
-  const filterUsers = (role) => {
-    return users
-      ?.filter((user) => (role ? user.role === role : true))
-      .map((user) => ({ value: user._id, label: user.name }));
-  };
+  const filterUsers = useMemo(() => {
+    return users?.map((user) => ({ value: user._id, label: user.name }));
+  }, [users]);
 
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -246,7 +220,7 @@ const HrAddInterview = () => {
                 handleChange={handleFormChange}
                 handleBlur={handleBlur}
                 label="Referred By"
-                items={referredOption}
+                items={filterUsers}
               />
               {errors.referredBy && touched.referredBy ? (
                 <Box sx={{ color: "red" }}>{errors.referredBy}</Box>

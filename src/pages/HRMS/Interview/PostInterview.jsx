@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Box, Grid, TextField, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
@@ -14,7 +14,7 @@ import { toast } from "react-toastify";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 import { designation } from "../../../utils/menuItems";
 import FileUpload from "../../../components/FileUpload";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { PostInterviewSchema } from "../../../utils/validation";
 
 const HrPostInterview = () => {
@@ -23,8 +23,8 @@ const HrPostInterview = () => {
   const id = searchParams.get("id");
   const candidateId = searchParams.get("candidateId");
   const [loading, setLoading] = useState(false);
-  const [pnlOption, setPnlOption] = useState([]);
-  const [reportingOption, setReportingOption] = useState([]);
+  const { users } = useSelector((state) => state.users);
+
   const dispatch = useDispatch();
   const {
     values,
@@ -94,40 +94,15 @@ const HrPostInterview = () => {
     window.history.back();
   };
 
-  useEffect(() => {
-    const getPnl = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsUser}`);
-        setPnlOption(
-          data?.data?.map((us) => ({ value: us._id, label: us.name }))
-        );
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    if (!id) getPnl();
-  }, [id]);
-  useEffect(() => {
-    const getReporting = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsUser}`);
-        setReportingOption(
-          data?.data?.map((us) => ({ value: us._id, label: us.name }))
-        );
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    if (!id) getReporting();
-  }, [id]);
-
   const handleFormChange = (e) => {
     e.preventDefault();
     const { name, value } = e.target;
     setFieldValue(name, value);
   };
+
+  const filterUsers = useMemo(() => {
+    return users?.map((user) => ({ value: user._id, label: user.name }));
+  }, [users]);
 
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -216,8 +191,8 @@ const HrPostInterview = () => {
                 name="pnl"
                 handleChange={handleFormChange}
                 handleBlur={handleBlur}
-                label="PnL"
-                items={pnlOption}
+                label="PNL"
+                items={filterUsers}
               />
               {errors.pnl && touched.pnl ? (
                 <Box sx={{ color: "red" }}>{errors.pnl}</Box>
@@ -233,7 +208,7 @@ const HrPostInterview = () => {
                 // }
                 handleBlur={handleBlur}
                 label="Reporting Manager"
-                items={reportingOption}
+                items={filterUsers}
               />
               {errors.reportingManager && touched.reportingManager ? (
                 <Box sx={{ color: "red" }}>{errors.reportingManager}</Box>
