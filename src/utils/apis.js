@@ -10,7 +10,9 @@ const Apis = {
   baseUrl,
   login: baseUrl + "auth/login",
   users: baseUrl + "user",
+  hierarchyUsers: baseUrl + "team/getMyAllTeamMembers",
   leads: baseUrl + "lead",
+  leadFollowUpNotification: baseUrl + "lead/notification",
   meeting: baseUrl + "meeting",
   team: baseUrl + "team",
   booking: baseUrl + "booking",
@@ -48,6 +50,7 @@ const Apis = {
 
   deleteLeadsByIds: baseUrl + "lead/deleteLeadsByIds",
   bulkStatusUpdateById: baseUrl + "lead/bulkStatusUpdateById",
+  sendToLeadPool: baseUrl + "lead/sendToLeadPool",
 
   deleteBookingsById: baseUrl + "booking/deleteBookingsById",
   changePassword: baseUrl + "user/changePassword",
@@ -154,6 +157,8 @@ const Apis = {
   incentive: baseUrl + "incentive/getIncentives",
   incentiveDetails: baseUrl + "incentive/details",
   incentivePayout: baseUrl + "incentive/payIncentive",
+  // team Incentive
+  teamIncentive: baseUrl + "teamIncentive/",
 
   // Confirmed Business
   confirmedBusiness: baseUrl + "booking/confirmedBusinessBooking",

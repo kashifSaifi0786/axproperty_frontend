@@ -189,38 +189,6 @@ const User = () => {
     },
   ];
 
-  // const handleSubmit = async () => {
-  //   try {
-  //     setLoading(true);
-  //     const { data } = await API_AXIOS.post(
-  //       `${Apis.sendInvitation}/${expiredId}`,
-  //       { remark }
-  //     );
-  //     toast.success(data?.message);
-  //     setOpenExpired(false);
-  //     setPaginationModel({
-  //       page: 0,
-  //       pageSize: 10,
-  //     });
-  //   } catch (err) {
-  //     toast.error(err?.response?.date);
-  //     console.log(err);
-  //   }
-  //   setLoading(false);
-  // };
-
-  // useEffect(() => {
-  //   const getUserData = async () => {
-  //     try {
-  //       const { data } = await API_AXIOS.get(`${Apis.hrmsUserDasbordData}`);
-  //       setUserDashboardData(data?.data);
-  //     } catch (error) {
-  //       console.error("Error fetching data:", error);
-  //     }
-  //   };
-  //   getUserData();
-  // }, []);
-
   const handleSearchChange = (v) => {
     setSearch(v);
     setPaginationModel((state) => ({ ...state, page: 0 }));
@@ -298,7 +266,6 @@ const User = () => {
           setPaginationModel={setPaginationModel}
         />
       </ConfirmDialog>
-      
     </>
   );
 };

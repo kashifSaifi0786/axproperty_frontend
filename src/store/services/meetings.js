@@ -17,6 +17,7 @@ const getMeetingData = async ({
   startDate,
   endDate,
   exclude={},
+  teamId='',
 }) => {
   try {
     const { data } = await API_AXIOS.get(Apis.meeting, {
@@ -34,6 +35,7 @@ const getMeetingData = async ({
         startDate,
         endDate,
         exclude: encodeURIComponent(JSON.stringify(exclude || {})),
+        teamId,
       },
     });
     return { data };
