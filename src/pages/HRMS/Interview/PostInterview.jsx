@@ -240,19 +240,7 @@ const HrPostInterview = () => {
                 <Box sx={{ color: "red" }}>{errors.afterInterview}</Box>
               ) : null}
             </Grid>
-            <Grid item xs={12} sm={6}>
-              <CustomSelect
-                value={values.reportingManager}
-                name="reportingManager"
-                handleChange={handleFormChange}
-                handleBlur={handleBlur}
-                label="Reporting Manager"
-                items={reportingOption}
-              />
-              {errors.reportingManager && touched.reportingManager ? (
-                <Box sx={{ color: "red" }}>{errors.reportingManager}</Box>
-              ) : null}
-            </Grid>
+
             <Grid item xs={12} sm={12} md={12}>
               <Typography
                 sx={{

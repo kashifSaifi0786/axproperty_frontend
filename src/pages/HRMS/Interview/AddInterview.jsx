@@ -16,6 +16,7 @@ import { designation, qualification } from "../../../utils/menuItems";
 import { DateTimePicker } from "@mui/x-date-pickers";
 import FileUpload from "../../../components/FileUpload";
 import { InterviewSchema } from "../../../utils/validation";
+import { useSelector } from "react-redux";
 
 const HrAddInterview = () => {
   const navigate = useNavigate();
