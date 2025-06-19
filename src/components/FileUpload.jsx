@@ -14,6 +14,7 @@ const FileUpload = ({
   acceptedFormats,
   onChange,
   error,
+  labelSx,
 }) => {
   const [file, setFile] = useState(null);
   const [fileError, setFileError] = useState("");
@@ -50,8 +51,16 @@ const FileUpload = ({
 
   return (
     <Box sx={{ mb: 1 }}>
-      <Box sx={{ fontSize: 18, mb: 1, fontWeight: 500 }}>{label}</Box>
-
+      <Box
+        sx={{
+          fontSize: 18,
+          fontWeight: 500,
+          mb: 1,
+          ...labelSx,
+        }}
+      >
+        {label}
+      </Box>
       <TextField
         type="file"
         name={name}

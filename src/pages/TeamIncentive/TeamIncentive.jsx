@@ -5,12 +5,10 @@ import { MoreVert } from "@mui/icons-material";
 import { Link, useSearchParams } from "react-router-dom";
 import { updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
-import { useGetExpenseCatDataQuery } from "../../store/services/expenseCat";
-import IncentiveHeader from "../../components/Incentive/IncentiveHeader";
 import TeamIncentiveHeader from "../../components/TeamIncentive/TeamIncentive";
+import { useGetTeamIncentivesDataQuery } from "../../store/services/Incentive";
 
 const TeamInvoiceList = () => {
-  const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
   const { type } = useSelector((state) => state.query);
   const [expenseType, setExpenseType] = useState(
@@ -24,23 +22,18 @@ const TeamInvoiceList = () => {
     page: searchParams.get("page") || 0,
     pageSize: 10,
   });
-  const checkQuery = type === "expense";
 
   let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
     search,
-    // type: expenseType,
-    // ...(checkQuery && query),
   };
   const {
-    data: expenseCat,
+    data: teamIncentiveData,
     refetch,
     isFetching,
-  } = useGetExpenseCatDataQuery(params);
-  console.log("dataCat", expenseCat);
+  } = useGetTeamIncentivesDataQuery(params);
 
-  const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
 
   useEffect(() => {
     setPaginationModel((model) => ({
@@ -60,85 +53,77 @@ const TeamInvoiceList = () => {
     };
   }, [searchValue]);
 
-  //   const handleClickOpen = (project) => {
-  //     if (rowSelectionModel.length === 0) {
-  //       toast.success("Please select at least 1 Expense");
-  //       return;
-  //     }
-  //     setOpen(true);
-  //   };
 
-  //   const handleClose = () => {
-  //     setRowSelectionModel([]);
-  //     setOpen(false);
-  //   };
+  const statusObj = {
+    "in_progress": "In Progress",
+    "ready_to_go": "Ready To Go",
+    "paid_out": "Paid Out",
+  }
 
-  //   const handleOpenDelete = () => {
-  //     if (rowSelectionModel.length === 0) {
-  //       toast.success("Please select at least 1 Expense");
-  //       return;
-  //     }
-  //     setOpenDelete(true);
-  //   };
+    const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
 
-  //   const handleDelete = async () => {
-  //     setLoading(true);
-  //     try {
-  //       const { data } = await API_AXIOS.post(Apis.deleteExpenseList, {
-  //         ids: rowSelectionModel,
-  //       });
-  //       setRowSelectionModel([]);
-  //       dispatch(getExpenseCat());
-  //       dispatch(expenseCatList.util.invalidateTags(["ExpenseCat"]));
-  //       refetch();
-  //       toast.success(data.message);
-  //       setOpenDelete(false);
-  //     } catch (err) {
-  //       toast.error(err?.response?.data || err);
-  //     }
-  //     setLoading(false);
-  //   };
 
   const columns = [
     {
-      field: "responsiblePerson",
+      field: "userId",
       headerName: "User Name",
-      valueGetter: (params) => params?.row?.responsiblePerson?.name,
+      valueGetter: (params) => params?.row?.userId?.name, //add role
       minWidth: 200,
       flex: 1,
     },
     {
-      field: "team",
-      headerName: "Months",
-      valueGetter: (params) => params?.row?.team,
+      field: "teamId",
+      headerName: "Team",
+      valueGetter: (params) => params?.row?.teamId?.name,
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "expenseCategory",
+      field: "month",
+      headerName: "Month",
+      valueGetter: (params) => months[params?.row?.month] ?? "N/A",
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "year",
       headerName: "Year",
-      valueGetter: (params) =>
-        params?.row?.expenseCategory?.name
-          ? params?.row?.expenseCategory?.name
-          : "N/A",
+      valueGetter: (params) => params?.row?.year,
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "expenseSubCategory",
-      headerName: "Last Update",
-      valueGetter: (params) =>
-        params?.row?.expenseSubCategory?.name
-          ? params?.row?.expenseSubCategory?.name
-          : "N/A",
+      field: "status",
+      headerName: "Status",
+      valueGetter: (params) => statusObj?.[params?.row?.status] ?? "In Progress",
       minWidth: 150,
       flex: 1,
     },
     {
-      field: "vatPercent",
-      headerName: "Type",
-      valueGetter: (params) => params?.row?.vatPercent,
-      minWidth: 100,
+      field: "incentiveAmount",
+      headerName: "Incentive Amount",
+      valueGetter: (params) => params?.row?.incentiveAmount,
+      minWidth: 150,
+      flex: 1,
+    },
+    {
+      field: "paidAmount",
+      headerName: "Paid Amount",
+      valueGetter: (params) => params?.row?.paidAmount,
+      minWidth: 150,
       flex: 1,
     },
     {
@@ -169,9 +154,9 @@ const TeamInvoiceList = () => {
       <ServerTable
         title="Team Incentive"
         columns={columns}
-        rows={expenseCat?.data || []}
+        rows={teamIncentiveData?.items || []}
         getRowId={(row) => row._id}
-        rowCountState={expenseCat?.pagination?.totalItem}
+        rowCountState={teamIncentiveData?.totalItem}
         paginationModel={paginationModel}
         setPaginationModel={(newModel) => {
           updateSearchParams(setSearchParams, { page: newModel?.page });
@@ -183,30 +168,6 @@ const TeamInvoiceList = () => {
         rowSelectionModel={rowSelectionModel}
         onSearchChange={(v) => setSearchValue(v)}
         loading={isFetching}
-        // customButtons={
-        //   <>
-        //     {isAdmin && (
-        //       <IconButton color="custom" onClick={handleOpenDelete}>
-        //         <Delete />
-        //       </IconButton>
-        //     )}
-        //     <Link to="/expense/add-expense">
-        //       <Button
-        //         variant="contained"
-        //         color="custom"
-        //         sx={{
-        //           "@media(max-width: 600px)": {
-        //             fontSize: "13px",
-        //             padding: "5px 20px",
-        //             mr: "5px",
-        //           },
-        //         }}
-        //       >
-        //         Add Expenses
-        //       </Button>
-        //     </Link>
-        //   </>
-        // }
         sx={{
           "& .new": {
             backgroundColor: "#b9d5ff91",
@@ -225,18 +186,6 @@ const TeamInvoiceList = () => {
           }
         }}
       />
-
-      {/* <ConfirmDialog
-        open={openDelete}
-        title={`Are you sure, you want to delete`}
-        actionButtonLabel={"Delete"}
-        handleConfirm={handleDelete}
-        loading={loading}
-        handleClose={() => {
-          handleClose();
-          setOpenDelete(false);
-        }}
-      /> */}
     </Box>
   );
 };
@@ -265,10 +214,10 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/expense/expense-details/${params.row._id}`}>
+        <Link to={`/team-incentive/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
-        {isSupSubAdmin && (
+        {/* {isSupSubAdmin && (
           <Link
             to={{
               pathname: "/expense/add-expense",
@@ -277,7 +226,7 @@ const More = (params) => {
           >
             <MenuItem>Edit</MenuItem>
           </Link>
-        )}
+        )} */}
       </Menu>
     </>
   );

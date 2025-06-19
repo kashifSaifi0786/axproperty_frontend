@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -32,6 +32,7 @@ import { formatDate, formatTime } from "../../../utils/commonMethods";
 import { toast } from "react-toastify";
 import ImageReviewIcon from "../../../../src/ImageReviewIcon.svg";
 import BasicDialog from "../../../components/BasicDialog";
+import { InterviewStatusSchema } from "../../../utils/validation";
 
 /*Stepper Start */
 const steps = [
@@ -203,16 +204,26 @@ const InterviewDetail = () => {
     getData();
   }, [id]);
 
-  const { values, handleChange, handleSubmit, resetForm, refetch } = useFormik({
+  const {
+    values,
+    handleChange,
+    handleSubmit,
+    resetForm,
+    refetch,
+    errors,
+    touched,
+  } = useFormik({
     initialValues: {
       newStatus: "",
+      remarks: "",
     },
+    validationSchema: InterviewStatusSchema,
     onSubmit: async (values, { resetForm }) => {
       try {
         setLoading(true);
         const { data } = await API_AXIOS.post(
           `${Apis.statusChangeInterviewByIds}?candidateId=${id}`,
-          { newStatus: values.newStatus }
+          { newStatus: values?.newStatus, remarks: values?.remarks }
         );
         toast.success(data?.message || "Status changes successfully");
         setOpenChangeStatus(false);
@@ -371,10 +382,10 @@ const InterviewDetail = () => {
               <Grid item xs={12} md={12}>
                 <DetailsHeader heading={"Supported Documents"} />
               </Grid>
-              <Grid item xs={4} md={3}>
+              <Grid item xs={4} md={4}>
                 <DetailsSubTitle title={"Attachments"} />
               </Grid>
-              <Grid item xs={8} md={9}>
+              <Grid item xs={8} md={8}>
                 <DetailsSubTitleName>
                   <Box sx={{ display: "flex", gap: 2 }}>
                     {interviewDetails?.data?.cv?.beforeInterview && (
@@ -444,14 +455,44 @@ const InterviewDetail = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <CustomSelect
-          value={values.newStatus}
-          placeholder={"Select"}
-          name="newStatus"
-          handleChange={handleChange}
-          label="Select Status"
-          items={interviewChangeStatus}
-        />
+        <Grid item xs={12} sm={12} md={12}>
+          <CustomSelect
+            value={values.newStatus}
+            placeholder={"Select"}
+            name="newStatus"
+            handleChange={handleChange}
+            label="Select Status"
+            items={interviewChangeStatus}
+          />
+          {errors.newStatus && touched.newStatus ? (
+            <Box sx={{ color: "red" }}>{errors.newStatus}</Box>
+          ) : null}
+        </Grid>
+        <Grid item xs={12} sm={12} md={12}>
+          <Typography
+            sx={{
+              fontSize: 16,
+              mt: 1,
+              fontWeight: 600,
+              color: "#000000",
+            }}
+          >
+            Remarks
+          </Typography>
+          <TextField
+            // label="Remarks"
+            name="remarks"
+            placeholder="Enter remarks"
+            value={values.remarks}
+            onChange={handleChange}
+            fullWidth
+            multiline
+            minRows={3}
+          />
+          {errors.remarks && touched.remarks ? (
+            <Box sx={{ color: "red" }}>{errors.remarks}</Box>
+          ) : null}
+        </Grid>
         <CustomBottom
           style={{
             marginTop: "2rem",

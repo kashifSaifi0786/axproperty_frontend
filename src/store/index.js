@@ -14,7 +14,7 @@ import { creditLeavesApi } from "./services/creditLeavesData";
 import { latestAuthApi } from "./services/authService";
 import { attendaceApi } from "./services/attendance";
 import { leaveApi } from "./services/leaves";
-import { inactiveApi, userApi } from "./services/user";
+import { inactiveApi, userApi, hierarchyUsersApi } from "./services/user";
 import {
   leadsApi,
   meetingHistory,
@@ -49,8 +49,8 @@ import { invoiceDetailsApi } from "./services/invoiceDetails";
 import { teamRoleExpense } from "./services/teamRoleExpense";
 import { assignedHistory } from "./services/leads";
 import { leadPoolApi } from "./services/leadPool";
-import { incentiveList } from "./services/Incentive";
-import { incentiveDetailsApi } from "./services/incentiveDetails";
+import { incentiveList , teamIncentiveList} from "./services/Incentive";
+import { incentiveDetailsApi, teamIncentiveDetailsApi } from "./services/incentiveDetails";
 import { hrmsSettingsApi } from "./services/hrmsSettings";
 import { referralList } from "./services/referral";
 import { referralListDetailsApi } from "./services/referralListDetails";
@@ -65,6 +65,7 @@ export const store = configureStore({
     [hrmsSettingsApi.reducerPath]: hrmsSettingsApi.reducer,
     [leaveApi.reducerPath]: leaveApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
+    [hierarchyUsersApi.reducerPath]: hierarchyUsersApi.reducer,
     [leadsApi.reducerPath]: leadsApi.reducer,
     [meetingsApi.reducerPath]: meetingsApi.reducer,
     [leadDetailsApi.reducerPath]: leadDetailsApi.reducer,
@@ -91,7 +92,9 @@ export const store = configureStore({
     [meetingHistory.reducerPath]: meetingHistory.reducer,
     [leadPoolApi.reducerPath]: leadPoolApi.reducer,
     [incentiveList.reducerPath]: incentiveList.reducer,
+    [teamIncentiveList.reducerPath]: teamIncentiveList.reducer,
     [incentiveDetailsApi.reducerPath]: incentiveDetailsApi.reducer,
+    [teamIncentiveDetailsApi.reducerPath]: teamIncentiveDetailsApi.reducer,
     [topPerformance.reducerPath]: topPerformance.reducer,
     [topDeveloper.reducerPath]: topDeveloper.reducer,
     [inactiveApi.reducerPath]: inactiveApi.reducer,
@@ -124,6 +127,7 @@ export const store = configureStore({
       hrmsSettingsApi.middleware,
       leaveApi.middleware,
       userApi.middleware,
+      hierarchyUsersApi.middleware,
       leadsApi.middleware,
       leadDetailsApi.middleware,
       assignUsersAPi.middleware,
@@ -151,7 +155,9 @@ export const store = configureStore({
       meetingHistory.middleware,
       leadPoolApi.middleware,
       incentiveList.middleware,
+      teamIncentiveList.middleware,
       incentiveDetailsApi.middleware,
+      teamIncentiveDetailsApi.middleware,
       topPerformance.middleware,
       topDeveloper.middleware,
       inactiveApi.middleware,

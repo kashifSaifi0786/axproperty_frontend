@@ -37,3 +37,32 @@ export const incentiveList = createApi({
 
 
 export const { useGetIncentivesDataQuery } = incentiveList;
+
+
+export const teamIncentiveList = createApi({
+  reducerPath: "teamIncentiveList",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["teamIncentiveList"],
+  endpoints: (builder) => ({
+    getTeamIncentivesData: builder.query({
+      query: ({
+        page = 1,
+        limit,
+        search,
+        
+      }) => ({
+        url: `${Apis.teamIncentive}`,
+        params: {
+          page,
+          limit,
+          search, 
+        },
+      }),
+      providesTags: ["teamIncentiveList"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+
+export const { useGetTeamIncentivesDataQuery } = teamIncentiveList;

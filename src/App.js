@@ -143,6 +143,10 @@ const InventiveLIst = Loadable(
 const TeamIncentiveList = Loadable(
   lazy(() => import("./pages/TeamIncentive/TeamIncentive"))
 );
+const TeamIncentiveDetail = Loadable(
+  lazy(() => import("./pages/TeamIncentive/TeamIncentiveDetail"))
+);
+
 const InventiveDetails = Loadable(
   lazy(() => import("./pages/Incentive/IncentiveDetails"))
 );
@@ -396,11 +400,15 @@ function App() {
           element: <TeamIncentiveList />,
         },
         {
+          path: "team-incentive/:id",
+          element: <TeamIncentiveDetail />,
+        },
+        {
           path: "referral",
           element: <ReferralList />,
         },
         {
-          path: "referral/referral-details/:id",
+          path: "referral/:id",
           element: <ReferralDetails />,
         },
         {

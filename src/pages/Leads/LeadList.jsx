@@ -15,7 +15,13 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import BasicTable from "../../components/BasicTable";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../components/Lead/Header";
-import { Assignment, Delete, MoreVert, AutoMode } from "@mui/icons-material";
+import {
+  Assignment,
+  Delete,
+  MoreVert,
+  AutoMode,
+  Backup,
+} from "@mui/icons-material";
 import { Link, useSearchParams } from "react-router-dom";
 import BasicSelect from "../../components/BasicSelect";
 import BasicDialog from "../../components/BasicDialog";
@@ -207,6 +213,34 @@ const LeadList = () => {
     setLoading(false);
   };
 
+  const [isOpenSendToPoolDialog, setIsOpenSendToPoolDialog] = useState(false);
+  const handleCancelSendToPool = () => {
+    setRowSelectionModel([]);
+    setIsOpenSendToPoolDialog(false);
+  };
+  const handleOpenSendToPool = () => {
+    if (rowSelectionModel?.length === 0) {
+      toast.success("Please select at least 1 Lead");
+      return;
+    }
+    setIsOpenSendToPoolDialog(true);
+  };
+
+  const sendBulkLeadToPool = async () => {
+    setLoading(true);
+    try {
+      const { data } = await API_AXIOS.post(Apis.sendToLeadPool, {
+        _ids: rowSelectionModel,
+      });
+      dispatch(leadsApi.util.invalidateTags(["Leads"]));
+      toast.success(data?.message);
+    } catch (err) {
+      toast.error(err?.response?.data || err);
+    }
+    setLoading(false);
+    setIsOpenSendToPoolDialog(false);
+  };
+
   const columns = [
     {
       field: "source",
@@ -302,6 +336,14 @@ const LeadList = () => {
       flex: 1,
     },
     {
+      field: "assignedAt",
+      headerName: "Assigned At",
+      valueFormatter: ({ value }) =>
+        value ? `${formatTime(value)} ${formatDate(value)}` : "-",
+      minWidth: 170,
+      flex: 1,
+    },
+    {
       field: "self",
       headerName: "Self",
       valueGetter: (params) => (params.row.self ? "yes" : "No"),
@@ -337,6 +379,21 @@ const LeadList = () => {
         `${formatTime(params.row.updatedAt)} ${formatDate(
           params.row.updatedAt
         )}`,
+      minWidth: 170,
+      flex: 1,
+    },
+    {
+      field: "claimedAt",
+      headerName: "Claimed At",
+      valueFormatter: ({ value }) =>
+        value ? `${formatTime(value)} ${formatDate(value)}` : "-",
+      minWidth: 170,
+      flex: 1,
+    },
+    {
+      field: "claimCount",
+      headerName: "Claim Count",
+      valueFormatter: ({ value }) => value || 0,
       minWidth: 170,
       flex: 1,
     },
@@ -440,13 +497,30 @@ const LeadList = () => {
               />
             )}
             {isAdmin && (
-              <IconButton color="custom" onClick={handleOpenDelete}>
+              <IconButton
+                color="custom"
+                title="Delete"
+                onClick={handleOpenDelete}
+              >
                 <Delete />
               </IconButton>
             )}
             {isAdmin && (
-              <IconButton color="custom" onClick={handleOpenStatusChange}>
+              <IconButton
+                color="custom"
+                title="Change Status"
+                onClick={handleOpenStatusChange}
+              >
                 <AutoMode />
+              </IconButton>
+            )}
+            {isAdmin && (
+              <IconButton
+                color="custom"
+                title="Send to Lead Pool"
+                onClick={handleOpenSendToPool}
+              >
+                <Backup />
               </IconButton>
             )}
             {assignPermission && (
@@ -454,6 +528,7 @@ const LeadList = () => {
                 sx={{ ml: { xs: "0px", md: 1 } }}
                 color="custom"
                 onClick={handleClickOpen}
+                title="Assign Lead"
               >
                 <Assignment />
               </IconButton>
@@ -489,6 +564,15 @@ const LeadList = () => {
           handleClose();
           setOpenDelete(false);
         }}
+      />
+
+      <ConfirmDialog
+        open={isOpenSendToPoolDialog}
+        title={`Are you sure, you want to send to pool`}
+        actionButtonLabel={"Send to Lead Pool"}
+        handleConfirm={sendBulkLeadToPool}
+        loading={loading}
+        handleClose={handleCancelSendToPool}
       />
       <BasicDialog open={open} handleClose={handleClose} title={"Assign Lead"}>
         <AssignForm handleClose={handleClose} leads={rowSelectionModel} />

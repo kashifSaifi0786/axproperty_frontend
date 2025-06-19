@@ -41,7 +41,6 @@ const HrPostInterview = () => {
       remarks: "",
       reportingManager: "",
       salaryOffered: "",
-      designation: "",
       joiningDate: "",
       offerAccepted: "",
       offerLetter: "",
@@ -58,7 +57,6 @@ const HrPostInterview = () => {
           salaryOffered: values.salaryOffered,
           offerAccepted: values.offerAccepted === "yes",
           joiningDate: values.joiningDate,
-          designation: values.designation,
           reportingManager: values.reportingManager,
           pnl: values.pnl || "string",
           remarks: values.remarks,
@@ -157,22 +155,10 @@ const HrPostInterview = () => {
                 placeholder="Enter Salary"
                 value={values.salaryOffered}
                 onChange={handleChange}
+                type="number"
               />
-              {errors.salaryOffered && touched.salaryOffered ? (
-                <Box sx={{ color: "red" }}>{errors.salaryOffered}</Box>
-              ) : null}
-            </Grid>
-            <Grid item xs={12} sm={6} md={6}>
-              <CustomSelect
-                value={values.designation}
-                placeholder={"Select"}
-                name="designation"
-                handleChange={handleChange}
-                label="Designation"
-                items={designation}
-              />
-              {errors.designation && touched.designation ? (
-                <Box sx={{ color: "red" }}>{errors.designation}</Box>
+              {errors?.salaryOffered && touched?.salaryOffered ? (
+                <Box sx={{ color: "red" }}>{errors?.salaryOffered}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
@@ -218,7 +204,6 @@ const HrPostInterview = () => {
               <Typography
                 sx={{
                   fontSize: 16,
-                  mb: 1,
                   fontWeight: 600,
                   color: "#000000",
                 }}
@@ -228,6 +213,7 @@ const HrPostInterview = () => {
               <FileUpload
                 acceptedFormats=".png, .jpg, .jpeg, .pdf"
                 onChange={(data) => setFieldValue("offerLetter", data.urls[0])}
+                labelSx={{ mb: 0 }}
               />
               {errors.offerLetter && touched.offerLetter ? (
                 <Box sx={{ color: "red" }}>{errors.offerLetter}</Box>
@@ -237,7 +223,6 @@ const HrPostInterview = () => {
               <Typography
                 sx={{
                   fontSize: 16,
-                  mb: 1,
                   fontWeight: 600,
                   color: "#000000",
                 }}
@@ -249,9 +234,23 @@ const HrPostInterview = () => {
                 onChange={(data) =>
                   setFieldValue("afterInterview", data.urls[0])
                 }
+                labelSx={{ mb: 0 }}
               />
               {errors.afterInterview && touched.afterInterview ? (
                 <Box sx={{ color: "red" }}>{errors.afterInterview}</Box>
+              ) : null}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <CustomSelect
+                value={values.reportingManager}
+                name="reportingManager"
+                handleChange={handleFormChange}
+                handleBlur={handleBlur}
+                label="Reporting Manager"
+                items={reportingOption}
+              />
+              {errors.reportingManager && touched.reportingManager ? (
+                <Box sx={{ color: "red" }}>{errors.reportingManager}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={12} md={12}>
