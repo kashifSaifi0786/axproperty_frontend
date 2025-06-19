@@ -47,20 +47,20 @@ const ReferralEdit = () => {
     touched,
   } = useFormik({
     initialValues: {
-      clinetName: "",
+      clientName: "",
       email: "",
       mobile: "",
-      DeveloperName: "",
-      Passport_number: "",
-      Eid: "",
-      Nationality: "",
-      Address: "",
-      UnitName: "",
-      ProjectNumber: "",
-      passport: "",
-      visa: "",
-      Eid_document: "",
-      RefferalAmount: "",
+      developerName: "",
+      passportNumber: "",
+      eidNumber: "",
+      nationality: "",
+      address: "",
+      unitName: "",
+      projectNumber: "",
+      passportDocument: "",
+      visaDocument: "",
+      eidDocument: "",
+      referralAmount: "",
     },
     validationSchema: ReferralEditSchema,
     onSubmit: async (values) => {
@@ -88,13 +88,13 @@ const ReferralEdit = () => {
 
   useEffect(() => {
     if (booking) {
-      setFieldValue("UnitName", booking?.unit || "");
-      setFieldValue("ProjectNumber", booking?.projectName || "");
-      setFieldValue("DeveloperName", booking?.developer?.name || "");
+      setFieldValue("unitName", booking?.unit || "");
+      setFieldValue("projectNumber", booking?.projectName || "");
+      setFieldValue("developerName", booking?.developer?.name || "");
       if (type === "clientLoyality") {
-        setFieldValue("RefferalAmount", booking?.clientLoyalty || "");
+        setFieldValue("referralAmount", booking?.clientLoyalty || "");
       } else if (type === "bookingRefferal") {
-        setFieldValue("RefferalAmount", booking?.brokerReferral || "");
+        setFieldValue("referralAmount", booking?.brokerReferral || "");
       }
     }
   }, [booking, type, setFieldValue]);
@@ -120,13 +120,13 @@ const ReferralEdit = () => {
             <Grid item xs={12} sm={6} md={4}>
               <CustomTextInput
                 label="Name"
-                name="clinetName"
+                name="clientName"
                 placeholder="Enter Name"
-                value={values.clinetName}
+                value={values.clientName}
                 onChange={handleChange}
               />
-              {errors.clinetName && touched.clinetName ? (
-                <Box sx={{ color: "red" }}>{errors.clinetName}</Box>
+              {errors.clientName && touched.clientName ? (
+                <Box sx={{ color: "red" }}>{errors.clientName}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
@@ -172,57 +172,57 @@ const ReferralEdit = () => {
             <Grid item xs={12} sm={6} md={4}>
               <CustomTextInput
                 label="Passport Number"
-                name="Passport_number"
+                name="passportNumber"
                 placeholder="Enter Passport Number"
-                value={values.Passport_number}
+                value={values.passportNumber}
                 onChange={handleChange}
               />
-              {errors.Passport_number && touched.Passport_number ? (
-                <Box sx={{ color: "red" }}>{errors.Passport_number}</Box>
+              {errors.passportNumber && touched.passportNumber ? (
+                <Box sx={{ color: "red" }}>{errors.passportNumber}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
               <CustomTextInput
                 label="EID"
-                name="Eid"
+                name="eidNumber"
                 placeholder="Enter EID"
-                value={values.Eid}
+                value={values.eidNumber}
                 onChange={handleChange}
               />
-              {errors.Eid && touched.Eid ? (
-                <Box sx={{ color: "red" }}>{errors.Eid}</Box>
+              {errors.eidNumber && touched.eidNumber ? (
+                <Box sx={{ color: "red" }}>{errors.eidNumber}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
               <CustomTextInput
                 label="Nationality"
-                name="Nationality"
+                name="nationality"
                 placeholder="Enter Nationality"
-                value={values.Nationality}
+                value={values.nationality}
                 onChange={handleChange}
               />
-              {errors.Nationality && touched.Nationality ? (
-                <Box sx={{ color: "red" }}>{errors.Nationality}</Box>
+              {errors.nationality && touched.nationality ? (
+                <Box sx={{ color: "red" }}>{errors.nationality}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
               <CustomTextInput
                 label="Address"
-                name="Address"
+                name="address"
                 placeholder="Enter Address"
-                value={values.Address}
+                value={values.address}
                 onChange={handleChange}
               />
-              {errors.Address && touched.Address ? (
-                <Box sx={{ color: "red" }}>{errors.Address}</Box>
+              {errors.address && touched.address ? (
+                <Box sx={{ color: "red" }}>{errors.address}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
               <CustomTextInput
                 label="Unit Number"
-                name="UnitName"
+                name="unitName"
                 placeholder="Enter Unit Number"
-                value={values.UnitName}
+                value={values.unitName}
                 onChange={handleChange}
                 disabled
               />
@@ -230,9 +230,9 @@ const ReferralEdit = () => {
             <Grid item xs={12} sm={6} md={4}>
               <CustomTextInput
                 label="Project Name"
-                name="ProjectNumber"
+                name="projectNumber"
                 placeholder="Enter Project Name"
-                value={values.ProjectNumber}
+                value={values.projectNumber}
                 onChange={handleChange}
                 disabled
               />
@@ -240,9 +240,9 @@ const ReferralEdit = () => {
             <Grid item xs={12} sm={4}>
               <CustomTextInput
                 label="Developer Name"
-                name="DeveloperName"
+                name="developerName"
                 placeholder="Enter developer Name"
-                value={values.DeveloperName}
+                value={values.developerName}
                 onChange={handleChange}
                 disabled
               />
@@ -250,23 +250,13 @@ const ReferralEdit = () => {
             <Grid item xs={12} sm={6} md={4}>
               <CustomTextInput
                 label="Referral Amount"
-                name="RefferalAmount"
+                name="referralAmount"
                 placeholder="Enter Referral Amount"
-                value={values.RefferalAmount}
+                value={values.referralAmount}
                 onChange={handleChange}
                 disabled
               />
             </Grid>
-            {/* <Grid item xs={12} sm={4}>
-              <CustomSelect
-                value={values.referredBy}
-                placeholder={"Select"}
-                name="referredBy"
-                handleChange={handleChange}
-                label="Status"
-                items={referredBy}
-              />
-            </Grid> */}
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Documents Upload"} />
             </Grid>
@@ -283,10 +273,12 @@ const ReferralEdit = () => {
               </Typography>
               <FileUpload
                 acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                onChange={(data) => setFieldValue("passport", data.urls[0])}
+                onChange={(data) =>
+                  setFieldValue("passportDocument", data.urls[0])
+                }
               />
-              {errors.passport && touched.passport ? (
-                <Box sx={{ color: "red" }}>{errors.passport}</Box>
+              {errors.passportDocument && touched.passportDocument ? (
+                <Box sx={{ color: "red" }}>{errors.passportDocument}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={4}>
@@ -302,10 +294,10 @@ const ReferralEdit = () => {
               </Typography>
               <FileUpload
                 acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                onChange={(data) => setFieldValue("visa", data.urls[0])}
+                onChange={(data) => setFieldValue("visaDocument", data.urls[0])}
               />
-              {errors.visa && touched.visa ? (
-                <Box sx={{ color: "red" }}>{errors.visa}</Box>
+              {errors.visaDocument && touched.visaDocument ? (
+                <Box sx={{ color: "red" }}>{errors.visaDocument}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={4}>
@@ -321,10 +313,10 @@ const ReferralEdit = () => {
               </Typography>
               <FileUpload
                 acceptedFormats=".png, .jpg, .jpeg, .pdf"
-                onChange={(data) => setFieldValue("Eid_document", data.urls[0])}
+                onChange={(data) => setFieldValue("eidDocument", data.urls[0])}
               />
-              {errors.Eid_document && touched.Eid_document ? (
-                <Box sx={{ color: "red" }}>{errors.Eid_document}</Box>
+              {errors.eidDocument && touched.eidDocument ? (
+                <Box sx={{ color: "red" }}>{errors.eidDocument}</Box>
               ) : null}
             </Grid>
           </Grid>

@@ -107,7 +107,6 @@ const BookingDetails = Loadable(
 const DeveloperList = Loadable(
   lazy(() => import("./pages/Developers/DeveloperList"))
 );
-console.log("hi");
 const ExpenseCatList = Loadable(
   lazy(() => import("./pages/Expense/ExpenseCatList"))
 );
@@ -409,7 +408,7 @@ function App() {
           element: <ReferralList />,
         },
         {
-          path: "referral/referral-details/:id",
+          path: "referral/:id",
           element: <ReferralDetails />,
         },
         {

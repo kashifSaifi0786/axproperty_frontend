@@ -109,6 +109,8 @@ const Apis = {
   referralDelete: baseUrl + "refferal/delete",
   referralAdd: baseUrl + "refferal",
   statusChangeReferralIds: baseUrl + "refferal/update_status",
+  downloadInterview: baseUrl + "recruitment/download/excel",
+
   // HRMS Settings
   getHrmsSettings: baseUrl + "hrms/hrms-settings",
   setApproveAttendanceSetting:

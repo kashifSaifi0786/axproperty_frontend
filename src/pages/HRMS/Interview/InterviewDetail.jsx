@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -17,7 +17,6 @@ import DetailsHeader from "../../../components/HrManagements/DetailsHeader";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTitleName";
 import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
-import fileImage from "../../../assets/fileImage.svg";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import {
   designation,
@@ -32,6 +31,7 @@ import { formatDate, formatTime } from "../../../utils/commonMethods";
 import { toast } from "react-toastify";
 import ImageReviewIcon from "../../../../src/ImageReviewIcon.svg";
 import BasicDialog from "../../../components/BasicDialog";
+import { InterviewStatusSchema } from "../../../utils/validation";
 
 /*Stepper Start */
 const steps = [
@@ -75,7 +75,7 @@ const QontoStepIconRoot = styled("div")(({ theme, ownerState }) => ({
 }));
 
 function QontoStepIcon(props) {
-  const { active, completed, className, step } = props;
+  const { active, completed, className } = props;
   const isHighlighted = active || completed;
 
   return (
@@ -94,7 +94,7 @@ function QontoStepIcon(props) {
           padding: "7px",
         }}
       >
-        <div
+        {/* <div
           className="QontoStepIcon-circle"
           style={{
             fontWeight: "bold",
@@ -102,7 +102,7 @@ function QontoStepIcon(props) {
           }}
         >
           {step}
-        </div>
+        </div> */}
         <DoneIcon style={{ color: "#FFFFFF", fontSize: "2rem" }} />
       </Box>
     </QontoStepIconRoot>
@@ -151,7 +151,6 @@ export const HorizontalStepper = ({ activeStep, steps = [] }) => {
 
 const InterviewDetail = () => {
   const [searchParams] = useSearchParams();
-  // const id = searchParams.get("id");
   const { id } = useParams();
   const [currentStep, setCurrentSteps] = useState(0);
   const { auth } = useSelector((state) => state.auth);
@@ -176,74 +175,75 @@ const InterviewDetail = () => {
     setOpenImage(true);
   }, []);
 
-  useEffect(() => {
-    const getData = async () => {
-      try {
-        const { data } = await API_AXIOS.get(
-          `${Apis.getHrmsInterviewDetails}/${id}`
+  const getData = async () => {
+    try {
+      const { data } = await API_AXIOS.get(
+        `${Apis.getHrmsInterviewDetails}/${id}`
+      );
+      setInterviewDetails(data);
+      const progress = data?.data?.progress || [];
+      const stepsFromProgress = progress?.map((item) => {
+        return (
+          interviewStatus?.find(
+            (status) =>
+              status?.value?.toLowerCase() === item?.stage?.toLowerCase()
+          )?.label || item?.stage
         );
-        setInterviewDetails(data);
-        const progress = data?.data?.progress || [];
+      });
 
-        // Map stage to readable label using interviewStatus or fallback to stage itself
-        const stepsFromProgress = progress.map((item) => {
-          return (
-            interviewStatus.find(
-              (status) =>
-                status.value.toLowerCase() === item.stage.toLowerCase()
-            )?.label || item.stage
-          );
-        });
-
-        setStepperSteps(stepsFromProgress);
-        setCurrentSteps(stepsFromProgress.length - 1);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
+      setStepperSteps(stepsFromProgress);
+      setCurrentSteps(stepsFromProgress?.length - 1);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
+  useEffect(() => {
     getData();
   }, [id]);
 
-  const { values, handleChange, handleSubmit, resetForm, refetch } = useFormik({
-    initialValues: {
-      newStatus: "",
-    },
-    onSubmit: async (values, { resetForm }) => {
-      try {
-        setLoading(true);
-        const { data } = await API_AXIOS.post(
-          `${Apis.statusChangeInterviewByIds}?candidateId=${id}`,
-          { newStatus: values.newStatus }
-        );
-        toast.success(data?.message || "Status changes successfully");
-        setOpenChangeStatus(false);
-        resetForm();
-        refetch();
-      } catch (error) {
-        toast.error(error?.response?.data?.message || "Something went wrong");
-        console.error("Error changing status:", error);
-      } finally {
-        setLoading(false);
-      }
-    },
-  });
+  const { values, handleChange, handleSubmit, resetForm, errors, touched } =
+    useFormik({
+      initialValues: {
+        newStatus: "",
+        remarks: "",
+      },
+      validationSchema: InterviewStatusSchema,
+      onSubmit: async (values, { resetForm }) => {
+        try {
+          setLoading(true);
+          const { data } = await API_AXIOS.post(
+            `${Apis.statusChangeInterviewByIds}?candidateId=${id}`,
+            { newStatus: values?.newStatus, remarks: values?.remarks }
+          );
+          toast.success(data?.message || "Status changes successfully");
+          setOpenChangeStatus(false);
+          resetForm();
+          // refetch();
+          await getData();
+        } catch (error) {
+          toast.error(error?.response?.data?.message || "Something went wrong");
+          console.error("Error changing status:", error);
+        } finally {
+          setLoading(false);
+        }
+      },
+    });
 
   const statusValue = interviewDetails?.data?.interview?.status || "";
 
   const matchedLabel =
-    interviewStatus.find((item) => item.value === statusValue)?.label || "";
+    interviewStatus?.find((item) => item?.value === statusValue)?.label || "";
 
   const statusQualification = interviewDetails?.data?.qualification || "";
 
   const matchQualification =
-    qualification.find((item) => item.value === statusQualification)?.label ||
+    qualification.find((item) => item?.value === statusQualification)?.label ||
     "";
 
   const statusDesign = interviewDetails?.data?.offer?.designation || "";
 
   const matchedDesination =
-    designation.find((item) => item.value === statusDesign)?.label || "";
+    designation.find((item) => item?.value === statusDesign)?.label || "";
 
   return (
     <>
@@ -298,7 +298,9 @@ const InterviewDetail = () => {
               />
               <LeaveItem
                 lable={"Referred By"}
-                value={interviewDetails?.data?.referredBy?.name || ""}
+                value={`${interviewDetails?.data?.referredBy?.name || ""} ${
+                  interviewDetails?.data?.referredBy?.lastName || ""
+                }`}
               />
               <LeaveItem lable={"Status"} value={matchedLabel} />
               <LeaveItem
@@ -310,20 +312,35 @@ const InterviewDetail = () => {
                 )}`}
               />
             </Grid>
-            {interviewDetails?.data?.offer?.offerAccepted === true && (
-              <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
-                <Grid item xs={12} md={12}>
-                  <DetailsHeader heading={"Offer Details"} />
-                </Grid>
+            <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+              <Grid item xs={12} md={12}>
+                <DetailsHeader heading={"Offer Details"} />
+              </Grid>
+              {interviewDetails?.data?.offer?.designation && (
                 <LeaveItem lable={"Designation"} value={matchedDesination} />
+              )}
+              {interviewDetails?.data?.offer?.pnl?.name && (
                 <LeaveItem
                   lable={"PnL"}
-                  value={interviewDetails?.data?.offer?.pnl || ""}
+                  value={`${interviewDetails?.data?.offer?.pnl?.name || ""} ${
+                    interviewDetails?.data?.offer?.pnl?.lastName || ""
+                  }`}
                 />
+              )}
+              {interviewDetails?.data?.offer?.reportingManager?.name && (
                 <LeaveItem
                   lable={"Reporting Manager"}
-                  value={interviewDetails?.data?.offer?.reportingManager || ""}
+                  value={`
+                    ${
+                      interviewDetails?.data?.offer?.reportingManager?.name ||
+                      ""
+                    } ${
+                    interviewDetails?.data?.offer?.reportingManager?.lastName ||
+                    ""
+                  }`}
                 />
+              )}
+              {interviewDetails?.data?.offer?.offerAccepted && (
                 <LeaveItem
                   lable={"Offer Accepted"}
                   value={
@@ -334,26 +351,31 @@ const InterviewDetail = () => {
                       : ""
                   }
                 />
+              )}
+              {interviewDetails?.data?.offer?.salaryOffered && (
                 <LeaveItem
                   lable={"Salary"}
                   value={interviewDetails?.data?.offer?.salaryOffered || ""}
                 />
+              )}
+              {interviewDetails?.data?.offer?.joiningDate && (
                 <LeaveItem
                   lable={"Joining Date"}
                   value={`${formatDate(
                     interviewDetails?.data?.offer?.joiningDate
                   )} ${formatTime(interviewDetails?.data?.offer?.joiningDate)}`}
                 />
-              </Grid>
-            )}
+              )}
+            </Grid>
+
             <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
               <Grid item xs={12} md={12}>
                 <DetailsHeader heading={"Supported Documents"} />
               </Grid>
-              <Grid item xs={4} md={3}>
+              <Grid item xs={4} md={4}>
                 <DetailsSubTitle title={"Attachments"} />
               </Grid>
-              <Grid item xs={8} md={9}>
+              <Grid item xs={8} md={8}>
                 <DetailsSubTitleName>
                   <Box sx={{ display: "flex", gap: 2 }}>
                     {interviewDetails?.data?.cv?.beforeInterview && (
@@ -423,14 +445,44 @@ const InterviewDetail = () => {
             Cancel
           </CustomBottom>
         </CommonHeader>
-        <CustomSelect
-          value={values.newStatus}
-          placeholder={"Select"}
-          name="newStatus"
-          handleChange={handleChange}
-          label="Select Status"
-          items={interviewChangeStatus}
-        />
+        <Grid item xs={12} sm={12} md={12}>
+          <CustomSelect
+            value={values.newStatus}
+            placeholder={"Select"}
+            name="newStatus"
+            handleChange={handleChange}
+            label="Select Status"
+            items={interviewChangeStatus}
+          />
+          {errors.newStatus && touched.newStatus ? (
+            <Box sx={{ color: "red" }}>{errors.newStatus}</Box>
+          ) : null}
+        </Grid>
+        <Grid item xs={12} sm={12} md={12}>
+          <Typography
+            sx={{
+              fontSize: 16,
+              mt: 1,
+              fontWeight: 600,
+              color: "#000000",
+            }}
+          >
+            Remarks
+          </Typography>
+          <TextField
+            // label="Remarks"
+            name="remarks"
+            placeholder="Enter remarks"
+            value={values.remarks}
+            onChange={handleChange}
+            fullWidth
+            multiline
+            minRows={3}
+          />
+          {errors.remarks && touched.remarks ? (
+            <Box sx={{ color: "red" }}>{errors.remarks}</Box>
+          ) : null}
+        </Grid>
         <CustomBottom
           style={{
             marginTop: "2rem",
