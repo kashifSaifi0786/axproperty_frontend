@@ -17,7 +17,6 @@ import DetailsHeader from "../../../components/HrManagements/DetailsHeader";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import DetailsSubTitleName from "../../../components/HrManagements/DetailsSubTitleName";
 import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
-import fileImage from "../../../assets/fileImage.svg";
 import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import {
   designation,
@@ -76,7 +75,7 @@ const QontoStepIconRoot = styled("div")(({ theme, ownerState }) => ({
 }));
 
 function QontoStepIcon(props) {
-  const { active, completed, className, step } = props;
+  const { active, completed, className } = props;
   const isHighlighted = active || completed;
 
   return (
@@ -95,7 +94,7 @@ function QontoStepIcon(props) {
           padding: "7px",
         }}
       >
-        <div
+        {/* <div
           className="QontoStepIcon-circle"
           style={{
             fontWeight: "bold",
@@ -103,7 +102,7 @@ function QontoStepIcon(props) {
           }}
         >
           {step}
-        </div>
+        </div> */}
         <DoneIcon style={{ color: "#FFFFFF", fontSize: "2rem" }} />
       </Box>
     </QontoStepIconRoot>
@@ -152,7 +151,6 @@ export const HorizontalStepper = ({ activeStep, steps = [] }) => {
 
 const InterviewDetail = () => {
   const [searchParams] = useSearchParams();
-  // const id = searchParams.get("id");
   const { id } = useParams();
   const [currentStep, setCurrentSteps] = useState(0);
   const { auth } = useSelector((state) => state.auth);
@@ -184,18 +182,17 @@ const InterviewDetail = () => {
       );
       setInterviewDetails(data);
       const progress = data?.data?.progress || [];
-
-      // Map stage to readable label using interviewStatus or fallback to stage itself
-      const stepsFromProgress = progress.map((item) => {
+      const stepsFromProgress = progress?.map((item) => {
         return (
-          interviewStatus.find(
-            (status) => status.value.toLowerCase() === item.stage.toLowerCase()
-          )?.label || item.stage
+          interviewStatus?.find(
+            (status) =>
+              status?.value?.toLowerCase() === item?.stage?.toLowerCase()
+          )?.label || item?.stage
         );
       });
 
       setStepperSteps(stepsFromProgress);
-      setCurrentSteps(stepsFromProgress.length - 1);
+      setCurrentSteps(stepsFromProgress?.length - 1);
     } catch (error) {
       console.error("Error fetching data:", error);
     }
@@ -204,56 +201,49 @@ const InterviewDetail = () => {
     getData();
   }, [id]);
 
-  const {
-    values,
-    handleChange,
-    handleSubmit,
-    resetForm,
-    refetch,
-    errors,
-    touched,
-  } = useFormik({
-    initialValues: {
-      newStatus: "",
-      remarks: "",
-    },
-    validationSchema: InterviewStatusSchema,
-    onSubmit: async (values, { resetForm }) => {
-      try {
-        setLoading(true);
-        const { data } = await API_AXIOS.post(
-          `${Apis.statusChangeInterviewByIds}?candidateId=${id}`,
-          { newStatus: values?.newStatus, remarks: values?.remarks }
-        );
-        toast.success(data?.message || "Status changes successfully");
-        setOpenChangeStatus(false);
-        resetForm();
-        // refetch();
-        await getData();
-      } catch (error) {
-        toast.error(error?.response?.data?.message || "Something went wrong");
-        console.error("Error changing status:", error);
-      } finally {
-        setLoading(false);
-      }
-    },
-  });
+  const { values, handleChange, handleSubmit, resetForm, errors, touched } =
+    useFormik({
+      initialValues: {
+        newStatus: "",
+        remarks: "",
+      },
+      validationSchema: InterviewStatusSchema,
+      onSubmit: async (values, { resetForm }) => {
+        try {
+          setLoading(true);
+          const { data } = await API_AXIOS.post(
+            `${Apis.statusChangeInterviewByIds}?candidateId=${id}`,
+            { newStatus: values?.newStatus, remarks: values?.remarks }
+          );
+          toast.success(data?.message || "Status changes successfully");
+          setOpenChangeStatus(false);
+          resetForm();
+          // refetch();
+          await getData();
+        } catch (error) {
+          toast.error(error?.response?.data?.message || "Something went wrong");
+          console.error("Error changing status:", error);
+        } finally {
+          setLoading(false);
+        }
+      },
+    });
 
   const statusValue = interviewDetails?.data?.interview?.status || "";
 
   const matchedLabel =
-    interviewStatus.find((item) => item.value === statusValue)?.label || "";
+    interviewStatus?.find((item) => item?.value === statusValue)?.label || "";
 
   const statusQualification = interviewDetails?.data?.qualification || "";
 
   const matchQualification =
-    qualification.find((item) => item.value === statusQualification)?.label ||
+    qualification.find((item) => item?.value === statusQualification)?.label ||
     "";
 
   const statusDesign = interviewDetails?.data?.offer?.designation || "";
 
   const matchedDesination =
-    designation.find((item) => item.value === statusDesign)?.label || "";
+    designation.find((item) => item?.value === statusDesign)?.label || "";
 
   return (
     <>
