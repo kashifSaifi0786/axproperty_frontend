@@ -294,6 +294,7 @@ export const HrmsStatusInterviewObj = {
   selected: "Selected",
   rejected: "Rejected",
   notComing: "Not Coming",
+  postInterview: "Post Interview",
 };
 
 export const statusReferral = {
@@ -314,10 +315,12 @@ export const interviewStatus = [
   { value: "selected", label: "Selected" },
   { value: "rejected", label: "Rejected" },
   { value: "notComing", label: "Not Coming" },
+  { value: "postInterview", label: "Post Interview" },
 ];
 export const interviewChangeStatus = [
   { value: "selected", label: "Selected" },
   { value: "rejected", label: "Rejected" },
+  { value: "notComing", label: "Not Coming" },
 ];
 export const interviewStatusColor = {
   selected: "#4ABC04",
@@ -325,6 +328,7 @@ export const interviewStatusColor = {
   reschedule: "#D89E27",
   rejected: "#FF0000",
   notComing: "#FF7A00",
+  postInterview: "#FFE500",
 };
 
 export const statusColor = {

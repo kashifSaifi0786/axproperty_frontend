@@ -401,7 +401,7 @@ function App() {
           element: <ReferralList />,
         },
         {
-          path: "referral/referral-details/:id",
+          path: "referral/:id",
           element: <ReferralDetails />,
         },
         {

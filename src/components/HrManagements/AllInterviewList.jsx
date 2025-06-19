@@ -90,10 +90,6 @@ const AllInterviewList = ({ title }) => {
       clearTimeout(debounceTime);
     };
   }, [searchValue]);
-  const handleClose = () => {
-    setRowSelectionModel([]);
-    setOpen(false);
-  };
   const handleOpenDelete = () => {
     if (rowSelectionModel.length === 0) {
       toast.success("Please select at least 1 Interview");
@@ -132,19 +128,6 @@ const AllInterviewList = ({ title }) => {
   const handleCloseFile = () => {
     setId(null);
     setOpenUploadFile(false);
-  };
-
-  const handleDeleteConfirm = () => {
-    setLoading(true);
-    setRows((prev) => prev.filter((row) => row._id !== deleteId));
-    setLoading(false);
-    setOpenDelete(false);
-    setDeleteId(null);
-  };
-
-  const handleSearchChange = (v) => {
-    setSearch(v);
-    setPaginationModel((state) => ({ ...state, page: 0 }));
   };
 
   const columns = [

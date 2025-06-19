@@ -87,9 +87,9 @@ const ReferralList = () => {
   };
   const columns = [
     {
-      field: "clinetName",
+      field: "clientName",
       headerName: "Name",
-      valueGetter: (params) => params?.row?.clinetName,
+      valueGetter: (params) => params?.row?.clientName,
       minWidth: 200,
       flex: 1,
     },
@@ -107,10 +107,10 @@ const ReferralList = () => {
       flex: 1,
     },
     {
-      field: "Status",
+      field: "status",
       headerName: "Status",
       renderCell: (params) => {
-        let status = params?.row?.Status || "";
+        let status = params?.row?.status || "";
         return (
           <Typography color={referralColor[status]}>
             {statusReferral[status]}
@@ -208,7 +208,7 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/referral/referral-details/${params?.row?._id}`}>
+        <Link to={`/referral/${params?.row?._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
         {/* <Link

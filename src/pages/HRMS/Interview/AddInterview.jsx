@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Grid, TextField, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import CustomTextInput from "../../../components/HrManagements/CustomInput";
@@ -7,32 +7,22 @@ import CustomSelect from "../../../components/HrManagements/CustomSelect";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { BackBox } from "../../../components/HrManagements/BackBox";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { API_AXIOS, API_AXIOS_MULTIPART } from "../../../http/interceptor";
-import { Formik, useFormik } from "formik";
+import { API_AXIOS } from "../../../http/interceptor";
+import { useFormik } from "formik";
 import Apis from "../../../utils/apis";
 import { toast } from "react-toastify";
-import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
-import dayjs from "dayjs";
 import { PhoneInput } from "react-international-phone";
-import {
-  activeStatus,
-  qualification,
-  referredBy,
-} from "../../../utils/menuItems";
-import * as XLSX from "xlsx";
+import { designation, qualification } from "../../../utils/menuItems";
 import { DateTimePicker } from "@mui/x-date-pickers";
 import FileUpload from "../../../components/FileUpload";
 import { InterviewSchema } from "../../../utils/validation";
-import { useDispatch, useSelector } from "react-redux";
 
 const HrAddInterview = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
   const [loading, setLoading] = useState(false);
   const [referredOption, setReferredOption] = useState([]);
-  const { users } = useSelector((state) => state.users);
 
   const {
     values,
@@ -55,6 +45,7 @@ const HrAddInterview = () => {
       qualification: "",
       beforeInterview: "",
       realEstateExperience: "",
+      designation: "",
     },
     validationSchema: InterviewSchema,
     onSubmit: async (values, { resetForm }) => {
@@ -101,12 +92,6 @@ const HrAddInterview = () => {
 
   const handlePhoneInputChange = (phone) => {
     setFieldValue("mobile", phone);
-  };
-
-  const filterUsers = (role) => {
-    return users
-      ?.filter((user) => (role ? user.role === role : true))
-      .map((user) => ({ value: user._id, label: user.name }));
   };
 
   return (
@@ -252,11 +237,23 @@ const HrAddInterview = () => {
                 <Box sx={{ color: "red" }}>{errors.referredBy}</Box>
               ) : null}
             </Grid>
+            <Grid item xs={12} sm={6} md={6}>
+              <CustomSelect
+                value={values.designation}
+                placeholder={"Select"}
+                name="designation"
+                handleChange={handleChange}
+                label="Designation"
+                items={designation}
+              />
+              {errors.designation && touched.designation ? (
+                <Box sx={{ color: "red" }}>{errors.designation}</Box>
+              ) : null}
+            </Grid>
             <Grid item xs={12} sm={6}>
               <Typography
                 sx={{
                   fontSize: 16,
-                  mb: 1,
                   fontWeight: 600,
                   color: "#000000",
                 }}
@@ -268,6 +265,7 @@ const HrAddInterview = () => {
                 onChange={(data) =>
                   setFieldValue("beforeInterview", data.urls[0])
                 }
+                labelSx={{ mb: 0 }}
               />
               {errors.beforeInterview && touched.beforeInterview ? (
                 <Box sx={{ color: "red" }}>{errors.beforeInterview}</Box>
