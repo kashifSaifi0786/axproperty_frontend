@@ -1,7 +1,7 @@
 import React from "react";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 
 export default function CustomMenu({
   buttonLabel,
@@ -12,20 +12,9 @@ export default function CustomMenu({
   handleClick,
   handleClose,
 }) {
-  // const [anchorEl, setAnchorEl] = React.useState(null);
-  // const open = Boolean(anchorEl);
-
-  // const handleClick = (event) => {
-  //   setAnchorEl(event.currentTarget);
-  // };
-
-  // const handleClose = () => {
-  //   setAnchorEl(null);
-  // };
-
   return (
     <Box sx={{ ...style }}>
-      <Typography
+      <Box
         sx={{ cursor: "pointer" }}
         id="basic-button"
         aria-controls={open ? "basic-menu" : undefined}
@@ -34,7 +23,7 @@ export default function CustomMenu({
         onClick={handleClick}
       >
         {buttonLabel}
-      </Typography>
+      </Box>
       <Menu
         id="basic-menu"
         anchorEl={anchorEl}

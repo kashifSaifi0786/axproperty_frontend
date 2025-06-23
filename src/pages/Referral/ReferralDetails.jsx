@@ -45,14 +45,14 @@ const ReferralDetails = () => {
 
   const { values, handleSubmit } = useFormik({
     initialValues: {
-      Status: "Paid",
+      status: "Paid",
     },
     onSubmit: async (values) => {
       try {
         setLoading(true);
         const { data } = await API_AXIOS.post(
           `${Apis.statusChangeReferralIds}?refferal_id=${id}`,
-          { Status: values.Status }
+          { status: values.status }
         );
         toast.success(data?.message || "Referral status updated successfully");
         setOpenChangeStatus(false);
@@ -65,7 +65,7 @@ const ReferralDetails = () => {
     },
   });
 
-  const statusValue = referralList?.data?.Status || "";
+  const statusValue = referralList?.data?.status || "";
 
   const matchedLabel =
     referralStatus.find((item) => item.value === statusValue)?.label || "";
@@ -111,7 +111,7 @@ const ReferralDetails = () => {
           <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
             <LeaveItem
               lable={"Name"}
-              value={referralList?.data?.clinetName || ""}
+              value={referralList?.data?.clientName || ""}
             />
             <LeaveItem
               lable={"Mobile Number"}
@@ -123,32 +123,35 @@ const ReferralDetails = () => {
             />
             <LeaveItem
               lable={"Passport Number"}
-              value={referralList?.data?.Passport_number || ""}
+              value={referralList?.data?.passportNumber || ""}
             />
-            <LeaveItem lable={"EID"} value={referralList?.data?.Eid || ""} />
+            <LeaveItem
+              lable={"EID"}
+              value={referralList?.data?.eidNumber || ""}
+            />
             <LeaveItem
               lable={"Nationality"}
-              value={referralList?.data?.Nationality || ""}
+              value={referralList?.data?.nationality || ""}
             />
             <LeaveItem
               lable={"Address"}
-              value={referralList?.data?.Address || ""}
+              value={referralList?.data?.address || ""}
             />
             <LeaveItem
               lable={"Unit Name"}
-              value={referralList?.data?.UnitName || ""}
+              value={referralList?.data?.unitName || ""}
             />
             <LeaveItem
               lable={"Project Name"}
-              value={referralList?.data?.ProjectNumber || ""}
+              value={referralList?.data?.projectNumber || ""}
             />
             <LeaveItem
               lable={"Developer Name"}
-              value={referralList?.data?.DeveloperName || ""}
+              value={referralList?.data?.developerName || ""}
             />
             <LeaveItem
               lable={"Referral Amount"}
-              value={referralList?.data?.RefferalAmount || ""}
+              value={referralList?.data?.referralAmount || ""}
             />
             <LeaveItem lable={"Status"} value={matchedLabel} />
           </Grid>
@@ -156,46 +159,54 @@ const ReferralDetails = () => {
             <Grid item xs={12} md={12}>
               <DetailsHeader heading={"Supported Documents"} />
             </Grid>
-            <Grid item xs={4} md={3}>
+            <Grid item xs={4} md={4}>
               <DetailsSubTitle title={"Attachments"} />
             </Grid>
-            <Grid item xs={8} md={9}>
+            <Grid item xs={8} md={8}>
               <Box sx={{ display: "flex", flexDirection: "column", gap: "2" }}>
                 <DetailsSubTitleName>
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{
-                      height: 30,
-                      width: 30,
-                      cursor: "pointer",
-                    }}
-                    onClick={() =>
-                      handleReviewOpen(referralList?.data?.passport)
-                    }
-                  />
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{
-                      height: 30,
-                      width: 30,
-                      cursor: "pointer",
-                    }}
-                    onClick={() => handleReviewOpen(referralList?.data?.visa)}
-                  />
-                  <img
-                    src={ImageReviewIcon}
-                    alt="imagereview"
-                    style={{
-                      height: 30,
-                      width: 30,
-                      cursor: "pointer",
-                    }}
-                    onClick={() =>
-                      handleReviewOpen(referralList?.data?.Eid_document)
-                    }
-                  />
+                  {referralList?.data?.passportDocument && (
+                    <img
+                      src={ImageReviewIcon}
+                      alt="imagereview"
+                      style={{
+                        height: 30,
+                        width: 30,
+                        cursor: "pointer",
+                      }}
+                      onClick={() =>
+                        handleReviewOpen(referralList?.data?.passportDocument)
+                      }
+                    />
+                  )}
+                  {referralList?.data?.visaDocument && (
+                    <img
+                      src={ImageReviewIcon}
+                      alt="imagereview"
+                      style={{
+                        height: 30,
+                        width: 30,
+                        cursor: "pointer",
+                      }}
+                      onClick={() =>
+                        handleReviewOpen(referralList?.data?.visaDocument)
+                      }
+                    />
+                  )}
+                  {referralList?.data?.eidDocument && (
+                    <img
+                      src={ImageReviewIcon}
+                      alt="imagereview"
+                      style={{
+                        height: 30,
+                        width: 30,
+                        cursor: "pointer",
+                      }}
+                      onClick={() =>
+                        handleReviewOpen(referralList?.data?.eidDocument)
+                      }
+                    />
+                  )}
                 </DetailsSubTitleName>
               </Box>
             </Grid>
@@ -224,6 +235,7 @@ const ReferralDetails = () => {
       <ConfirmDialog
         open={openChangeStatus}
         handleClose={() => setOpenChangeStatus(false)}
+        width={"300px"}
       >
         <CommonHeader title={"Payout"} style={{ marginBottom: "1.4rem" }}>
           <CustomBottom
@@ -243,13 +255,13 @@ const ReferralDetails = () => {
         >
           <CustomBottom
             style={{
-              width: "25%",
+              width: "100%",
             }}
             sx={{
               width: {
                 xs: "100%",
                 sm: "100%",
-                md: "25%",
+                md: "100%",
               },
             }}
             loading={loading}

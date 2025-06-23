@@ -12,7 +12,6 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import CustomMenu from "./CustomMenu";
 import { HrmsNotification } from "./HrmsNotification";
 
-
 export const Header = () => {
   const location = useLocation();
   const { id } = useParams();
@@ -27,7 +26,7 @@ export const Header = () => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [anchorE2, setAnchorE2] = React.useState(null);
   const open = Boolean(anchorEl);
-  const open2 = Boolean(anchorE2)
+  const open2 = Boolean(anchorE2);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -51,13 +50,10 @@ export const Header = () => {
     navigate("/");
   }, [dispatch, navigate]);
 
-  
-const handleProfile = ()=>{
-  handleCloseProfile()
-   navigate(`userDetails/${auth?._id}`)
-}
-
-  
+  const handleProfile = () => {
+    handleCloseProfile();
+    navigate(`userDetails/${auth?._id}`);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,9 +82,9 @@ const handleProfile = ()=>{
         top: 0,
         padding: 2,
         borderBottom: isScrolled ? " 1px solid #e4e2e0" : "none",
-        "@media(max-width: 600px)":{
-             justifyContent: "flex-end"
-          }
+        "@media(max-width: 600px)": {
+          justifyContent: "flex-end",
+        },
       }}
     >
       {id ? (
@@ -113,43 +109,8 @@ const handleProfile = ()=>{
           gap: "2rem",
           alignItems: "center",
           justifyContent: "center",
-          // "@media(max-width: 600px)":{
-          //    justifyContent: "end"
-          // }
         }}
       >
-        {/* <Box>
-          <TextField
-            placeholder="Search..."
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <IconButton size="small">
-                    <SearchIcon sx={{ fontSize: "1.2rem" }} />
-                  </IconButton>
-                </InputAdornment>
-              ),
-              style: {
-                borderRadius: "0.5rem",
-                backgroundColor: "#F9F9F9",
-                borderBottom: "none !important",
-              },
-              inputProps: {
-                style: {
-                  height: "1.5rem",
-                  padding: "4px",
-                },
-              },
-            }}
-            sx={{
-              width: "100%",
-              "@media(max-width: 600px)": {
-                width: "100%",
-              },
-            }}
-          />
-        </Box> */}
-
         <CustomMenu
           open={open}
           handleClick={handleClick}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Box, Grid, TextField, Typography } from "@mui/material";
 import { CommonHeader } from "../../../components/HrManagements/CommonHeader";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
@@ -14,7 +14,7 @@ import { toast } from "react-toastify";
 import SimpleDatePicker from "../../../components/HrManagements/SimpleDatePicker";
 import { designation } from "../../../utils/menuItems";
 import FileUpload from "../../../components/FileUpload";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { PostInterviewSchema } from "../../../utils/validation";
 
 const HrPostInterview = () => {
@@ -23,8 +23,8 @@ const HrPostInterview = () => {
   const id = searchParams.get("id");
   const candidateId = searchParams.get("candidateId");
   const [loading, setLoading] = useState(false);
-  const [pnlOption, setPnlOption] = useState([]);
-  const [reportingOption, setReportingOption] = useState([]);
+  const { users } = useSelector((state) => state.users);
+
   const dispatch = useDispatch();
   const {
     values,
@@ -41,7 +41,6 @@ const HrPostInterview = () => {
       remarks: "",
       reportingManager: "",
       salaryOffered: "",
-      designation: "",
       joiningDate: "",
       offerAccepted: "",
       offerLetter: "",
@@ -58,7 +57,6 @@ const HrPostInterview = () => {
           salaryOffered: values.salaryOffered,
           offerAccepted: values.offerAccepted === "yes",
           joiningDate: values.joiningDate,
-          designation: values.designation,
           reportingManager: values.reportingManager,
           pnl: values.pnl || "string",
           remarks: values.remarks,
@@ -94,40 +92,15 @@ const HrPostInterview = () => {
     window.history.back();
   };
 
-  useEffect(() => {
-    const getPnl = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsUser}`);
-        setPnlOption(
-          data?.data?.map((us) => ({ value: us._id, label: us.name }))
-        );
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    if (!id) getPnl();
-  }, [id]);
-  useEffect(() => {
-    const getReporting = async () => {
-      try {
-        const { data } = await API_AXIOS.get(`${Apis.hrmsUser}`);
-        setReportingOption(
-          data?.data?.map((us) => ({ value: us._id, label: us.name }))
-        );
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    if (!id) getReporting();
-  }, [id]);
-
   const handleFormChange = (e) => {
     e.preventDefault();
     const { name, value } = e.target;
     setFieldValue(name, value);
   };
+
+  const filterUsers = useMemo(() => {
+    return users?.map((user) => ({ value: user._id, label: user.name }));
+  }, [users]);
 
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
@@ -182,22 +155,10 @@ const HrPostInterview = () => {
                 placeholder="Enter Salary"
                 value={values.salaryOffered}
                 onChange={handleChange}
+                type="number"
               />
-              {errors.salaryOffered && touched.salaryOffered ? (
-                <Box sx={{ color: "red" }}>{errors.salaryOffered}</Box>
-              ) : null}
-            </Grid>
-            <Grid item xs={12} sm={6} md={6}>
-              <CustomSelect
-                value={values.designation}
-                placeholder={"Select"}
-                name="designation"
-                handleChange={handleChange}
-                label="Designation"
-                items={designation}
-              />
-              {errors.designation && touched.designation ? (
-                <Box sx={{ color: "red" }}>{errors.designation}</Box>
+              {errors?.salaryOffered && touched?.salaryOffered ? (
+                <Box sx={{ color: "red" }}>{errors?.salaryOffered}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
@@ -216,8 +177,8 @@ const HrPostInterview = () => {
                 name="pnl"
                 handleChange={handleFormChange}
                 handleBlur={handleBlur}
-                label="PnL"
-                items={pnlOption}
+                label="PNL"
+                items={filterUsers}
               />
               {errors.pnl && touched.pnl ? (
                 <Box sx={{ color: "red" }}>{errors.pnl}</Box>
@@ -233,7 +194,7 @@ const HrPostInterview = () => {
                 // }
                 handleBlur={handleBlur}
                 label="Reporting Manager"
-                items={reportingOption}
+                items={filterUsers}
               />
               {errors.reportingManager && touched.reportingManager ? (
                 <Box sx={{ color: "red" }}>{errors.reportingManager}</Box>
@@ -243,7 +204,6 @@ const HrPostInterview = () => {
               <Typography
                 sx={{
                   fontSize: 16,
-                  mb: 1,
                   fontWeight: 600,
                   color: "#000000",
                 }}
@@ -253,6 +213,7 @@ const HrPostInterview = () => {
               <FileUpload
                 acceptedFormats=".png, .jpg, .jpeg, .pdf"
                 onChange={(data) => setFieldValue("offerLetter", data.urls[0])}
+                labelSx={{ mb: 0 }}
               />
               {errors.offerLetter && touched.offerLetter ? (
                 <Box sx={{ color: "red" }}>{errors.offerLetter}</Box>
@@ -262,7 +223,6 @@ const HrPostInterview = () => {
               <Typography
                 sx={{
                   fontSize: 16,
-                  mb: 1,
                   fontWeight: 600,
                   color: "#000000",
                 }}
@@ -274,11 +234,13 @@ const HrPostInterview = () => {
                 onChange={(data) =>
                   setFieldValue("afterInterview", data.urls[0])
                 }
+                labelSx={{ mb: 0 }}
               />
               {errors.afterInterview && touched.afterInterview ? (
                 <Box sx={{ color: "red" }}>{errors.afterInterview}</Box>
               ) : null}
             </Grid>
+
             <Grid item xs={12} sm={12} md={12}>
               <Typography
                 sx={{

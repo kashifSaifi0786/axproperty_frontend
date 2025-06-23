@@ -45,6 +45,12 @@ const AllInterviewList = ({ title }) => {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
 
+  let params = {
+    page: parseInt(searchParams.get("page")) + 1 || 1,
+    limit: paginationModel.pageSize,
+    search,
+  };
+
   const getInterview = async () => {
     setLoading(true);
     try {
@@ -84,10 +90,6 @@ const AllInterviewList = ({ title }) => {
       clearTimeout(debounceTime);
     };
   }, [searchValue]);
-  const handleClose = () => {
-    setRowSelectionModel([]);
-    setOpen(false);
-  };
   const handleOpenDelete = () => {
     if (rowSelectionModel.length === 0) {
       toast.success("Please select at least 1 Interview");
@@ -126,19 +128,6 @@ const AllInterviewList = ({ title }) => {
   const handleCloseFile = () => {
     setId(null);
     setOpenUploadFile(false);
-  };
-
-  const handleDeleteConfirm = () => {
-    setLoading(true);
-    setRows((prev) => prev.filter((row) => row._id !== deleteId));
-    setLoading(false);
-    setOpenDelete(false);
-    setDeleteId(null);
-  };
-
-  const handleSearchChange = (v) => {
-    setSearch(v);
-    setPaginationModel((state) => ({ ...state, page: 0 }));
   };
 
   const columns = [
@@ -252,7 +241,11 @@ const AllInterviewList = ({ title }) => {
         handleClose={handleCloseFile}
         // title={"Reschedule Time"}
       >
-        <RescheduleInterview id={_id} handleClose={handleCloseFile} />
+        <RescheduleInterview
+          id={_id}
+          handleClose={handleCloseFile}
+          refetch={getInterview}
+        />
       </BasicDialog>
     </>
   );
@@ -267,6 +260,10 @@ const Export = ({ search }) => {
   };
   const handleClose = () => {
     setAnchorEl(null);
+  };
+  const params = {
+    page: "all",
+    search,
   };
 
   return (
@@ -283,7 +280,13 @@ const Export = ({ search }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <ExportInterview search={search} handleClose={handleClose} />
+        <ExportInterview
+          search={search}
+          handleClose={handleClose}
+          api={Apis.hrmsInterview}
+          params={params}
+          module={"Interview"}
+        />
       </Menu>
     </>
   );
