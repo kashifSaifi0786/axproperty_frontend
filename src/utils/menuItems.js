@@ -102,6 +102,7 @@ export const statusObj = {
   new: "New",
   assign: "Assigned",
   claimed: "Claimed",
+  lost: "Lost",
   contacted: "Contacted",
   no_response: "No Response",
   active_cold: "Active Cold",
