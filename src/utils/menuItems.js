@@ -608,6 +608,16 @@ export const businessStatus = [
   { value: "eoi_canceled", label: "EOI Cancelled" },
 ];
 
+export const shiftType = [
+  { value: "normal", label: "Normal" },
+  { value: "custom", label: "Custom" },
+];
+
+export const shiftObj = {
+  normal: "Normal",
+  custom: "Custom",
+};
+
 export const buisnessObj = {
   confirm_business: "Confirm Business",
   eoi: "EOI",

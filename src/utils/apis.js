@@ -182,6 +182,10 @@ const Apis = {
   //HRMS User Devices delete
   deleteDevices: baseUrl + "hrms/user/update-devices",
   uploadFile: baseUrl + "media/upload",
+
+  //Department
+  addDepartment: baseUrl + "departments/add",
+  departments: baseUrl + "departments",
 };
 
 export default Apis;

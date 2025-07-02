@@ -65,6 +65,15 @@ const HrPostInterview = Loadable(
 const InterviewDetail = Loadable(
   lazy(() => import("./pages/HRMS/Interview/InterviewDetail"))
 );
+const Departments = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments"))
+);
+const DepartmentDetails = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments/DepartmentDetails"))
+);
+const AddDepartment = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments/AddDepartment"))
+);
 const Shift = Loadable(lazy(() => import("./pages/HRMS/Shift/Shift")));
 const AddShift = Loadable(lazy(() => import("./pages/HRMS/Shift/AddShift")));
 const AssignShift = Loadable(
@@ -269,6 +278,18 @@ function App() {
             {
               path: "interviewDetail/:id",
               element: <InterviewDetail />,
+            },
+            {
+              path: "payroll/department",
+              element: <Departments />,
+            },
+            {
+              path: "payroll/department/addDepartment",
+              element: <AddDepartment />,
+            },
+            {
+              path: "payroll/department/:id",
+              element: <DepartmentDetails />,
             },
             {
               path: "shift",

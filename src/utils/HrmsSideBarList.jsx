@@ -32,6 +32,17 @@ export const HrmsSideBarList = [
     link: "/HrManagement/interview",
   },
   {
+    text: "Payroll",
+    icons: Diversity2Icon,
+    children: [
+      {
+        text: "Department",
+        icons: Diversity2Icon,
+        link: "/HrManagement/payroll/department",
+      },
+    ],
+  },
+  {
     text: "Shift",
     icons: Diversity2Icon,
     link: "/HrManagement/shift",
