@@ -110,6 +110,17 @@ const Apis = {
   referralAdd: baseUrl + "refferal",
   statusChangeReferralIds: baseUrl + "refferal/update_status",
   downloadInterview: baseUrl + "recruitment/download/excel",
+  getShiftList: baseUrl + "shifts",
+  addShift: baseUrl + "shifts/add",
+  viewDepartment: (id) => `${baseUrl}shifts/${id}/departments`,
+  assignShift: baseUrl + "shifts/assign",
+  allDepartments: baseUrl + "departments",
+  allUsers: (id) => `${baseUrl}shifts/${id}/users`,
+  updateShift: baseUrl + "shifts",
+  deleteShift: baseUrl + "shifts",
+  getUsersOffDays: baseUrl + "offdays/users",
+  getDepartmentsOffDays: baseUrl + "departments",
+  addsetOffDays: baseUrl + "offdays/set",
 
   // HRMS Settings
   getHrmsSettings: baseUrl + "hrms/hrms-settings",

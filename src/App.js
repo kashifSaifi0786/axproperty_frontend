@@ -65,6 +65,22 @@ const HrPostInterview = Loadable(
 const InterviewDetail = Loadable(
   lazy(() => import("./pages/HRMS/Interview/InterviewDetail"))
 );
+const Shift = Loadable(lazy(() => import("./pages/HRMS/Shift/Shift")));
+const AddShift = Loadable(lazy(() => import("./pages/HRMS/Shift/AddShift")));
+const AssignShift = Loadable(
+  lazy(() => import("./pages/HRMS/Shift/AssignShift"))
+);
+const ViewDepartment = Loadable(
+  lazy(() => import("./pages/HRMS/Shift/ViewDepartment"))
+);
+const ViewEmployees = Loadable(
+  lazy(() => import("./pages/HRMS/Shift/ViewEmployees"))
+);
+
+const OffDays = Loadable(lazy(() => import("./pages/HRMS/OffDays/OffDays")));
+const AddOffDays = Loadable(
+  lazy(() => import("./pages/HRMS/OffDays/AddOffDays"))
+);
 const Projects = Loadable(lazy(() => import("./pages/Projects/ProjectList")));
 const AddProject = Loadable(
   lazy(() => import("./pages/Projects/CreateProject"))
@@ -253,6 +269,38 @@ function App() {
             {
               path: "interviewDetail/:id",
               element: <InterviewDetail />,
+            },
+            {
+              path: "shift",
+              element: <Shift />,
+            },
+            {
+              path: "addShift",
+              element: <AddShift />,
+            },
+            {
+              path: "addShift/:id",
+              element: <AddShift />,
+            },
+            {
+              path: "viewDepartment/:id",
+              element: <ViewDepartment />,
+            },
+            {
+              path: "assignShift",
+              element: <AssignShift />,
+            },
+            {
+              path: "viewEmployees/:id",
+              element: <ViewEmployees />,
+            },
+            {
+              path: "offDays",
+              element: <OffDays />,
+            },
+            {
+              path: "addOffDays",
+              element: <AddOffDays />,
             },
           ],
         },

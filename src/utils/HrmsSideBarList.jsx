@@ -31,4 +31,14 @@ export const HrmsSideBarList = [
     icons: Diversity2Icon,
     link: "/HrManagement/interview",
   },
+  {
+    text: "Shift",
+    icons: Diversity2Icon,
+    link: "/HrManagement/shift",
+  },
+  {
+    text: "Off Days",
+    icons: Diversity2Icon,
+    link: "/HrManagement/offDays",
+  },
 ];

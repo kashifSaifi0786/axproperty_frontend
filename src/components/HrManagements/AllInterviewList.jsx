@@ -53,10 +53,12 @@ const AllInterviewList = ({ title }) => {
 
   const getInterview = async () => {
     setLoading(true);
+    const limit = paginationModel?.pageSize || 20;
     try {
       const { data } = await API_AXIOS.get(`${Apis.hrmsInterview}`, {
         params: {
           page: paginationModel?.page + 1,
+          limit,
           search,
         },
       });
