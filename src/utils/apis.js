@@ -175,6 +175,7 @@ const Apis = {
   //Department
   addDepartment: baseUrl + "departments/add",
   departments: baseUrl + "departments",
+  assignDepartments: baseUrl + "departments/assign",
 };
 
 export default Apis;

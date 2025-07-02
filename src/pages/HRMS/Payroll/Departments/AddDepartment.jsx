@@ -13,6 +13,7 @@ import Apis from "../../../../utils/apis";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import dayjs from "dayjs";
+import { BackBox } from "../../../../components/HrManagements/BackBox";
 
 const AddDepartment = () => {
   const [loading, setLoading] = useState(false);
@@ -72,13 +73,7 @@ const AddDepartment = () => {
 
   return (
     <Box sx={{ width: "100%" }}>
-      <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}>
-        <Typography
-          sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
-        >
-          Add Department
-        </Typography>
-      </CustomBox>
+      <BackBox />
 
       <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}>
         <Box
