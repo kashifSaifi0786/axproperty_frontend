@@ -28,12 +28,14 @@ const DepartmentHeader = () => {
               Add Department
             </CustomBottom>
           </Link>
-          <CustomBottom
-            style={{ px: 4 }}
-            //   onClick={handleLeaveApply}
-          >
-            Assign Users
-          </CustomBottom>
+          <Link to={"/HrManagement/payroll/department/assignUsers"}>
+            <CustomBottom
+              style={{ px: 4 }}
+              //   onClick={handleLeaveApply}
+            >
+              Assign Users
+            </CustomBottom>
+          </Link>
         </div>
       </Box>
     </CustomBox>

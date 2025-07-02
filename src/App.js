@@ -13,16 +13,7 @@ import { Box } from "@mui/material";
 import Login from "./pages/Login";
 /*HR Management*/
 import HrmsMainLayout from "./layouts/HrmsMainLayout";
-//import { HrDashboard } from "./pages/HRMS/Dashboard/Dashboard";
-//import { HrAddUser } from "./pages/HRMS/Users/AddUser";
-//import { Attendence } from "./pages/HRMS/Attendence/Attendence";
-//import { User } from "./pages/HRMS/Users/User";
-//import { UserDetails } from "./pages/HRMS/Users/UserDetails";
-//import { UserUpdate } from "./pages/HRMS/Users/UserUpdate";
-//import { AttendenceDetails } from "./pages/HRMS/Attendence/AttendenceDetails";
-//import { AllLeaveList } from "./pages/HRMS/Leaves/AllLeaveList";
-//import { AddLeave } from "./pages/HRMS/Leaves/AddLeave";
-//import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
+
 import { UserApplication } from "./pages/HRMS/Users/UserApplication";
 import Protected from "./components/Protected";
 
@@ -73,6 +64,9 @@ const DepartmentDetails = Loadable(
 );
 const AddDepartment = Loadable(
   lazy(() => import("./pages/HRMS/Payroll/Departments/AddDepartment"))
+);
+const AssignUsers = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments/AssignUsers"))
 );
 const Shift = Loadable(lazy(() => import("./pages/HRMS/Shift/Shift")));
 const AddShift = Loadable(lazy(() => import("./pages/HRMS/Shift/AddShift")));
@@ -286,6 +280,10 @@ function App() {
             {
               path: "payroll/department/addDepartment",
               element: <AddDepartment />,
+            },
+            {
+              path: "payroll/department/assignUsers",
+              element: <AssignUsers />,
             },
             {
               path: "payroll/department/:id",
