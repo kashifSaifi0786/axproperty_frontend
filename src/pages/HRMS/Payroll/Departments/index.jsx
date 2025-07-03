@@ -1,9 +1,11 @@
 import React, { useState } from "react";
-import { Box } from "@mui/material";
+import { Box, Menu, MenuItem } from "@mui/material";
 import HrBasicTable from "../../../../components/HrManagements/HrBasicTable";
 import DepartmentHeader from "../../../../components/HrManagements/Payroll/Department/DepartmentHeader";
 import { useGetDepartmentDataQuery } from "../../../../store/services/department";
 import { shiftObj } from "../../../../utils/menuItems";
+import { MoreVert } from "@mui/icons-material";
+import { Link } from "react-router-dom";
 
 const columns = [
   {
@@ -53,23 +55,22 @@ const columns = [
     },
     flex: 1,
   },
-  // {
-  //   field: "name",
-  //   headerName: "Employee Name",
-  //   minWidth: 150,
-
-  //   flex: 1,
-  // },
+  {
+    field: "action",
+    headerName: "Action",
+    renderCell: (params) => <More {...params} />,
+    sortable: false,
+    minWidth: 100,
+    flex: 1,
+  },
 ];
 
 const Departments = () => {
-  const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
   });
-  const [rowCountState, setRowCountState] = useState(0);
   const [search, setSearch] = useState("");
 
   const { data, isFetching } = useGetDepartmentDataQuery({
@@ -99,11 +100,40 @@ const Departments = () => {
         paginationModel={paginationModel}
         setPaginationModel={setPaginationModel}
         handleSearchChange={(v) => handleSearch(v)}
-        loading={loading}
+        loading={loading || isFetching}
         exportHide
       />
     </Box>
   );
 };
+const More = React.memo((params) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <>
+      <MoreVert sx={{ cursor: "pointer" }} onClick={handleClick} />
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+      >
+        <Link to={`/HrManagement/payroll/department/${params.row._id}`}>
+          <MenuItem>View Details</MenuItem>
+        </Link>
+      </Menu>
+    </>
+  );
+});
 
 export default Departments;

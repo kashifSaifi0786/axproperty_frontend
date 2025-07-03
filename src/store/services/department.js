@@ -23,3 +23,20 @@ export const departmentApi = createApi({
 });
 
 export const { useGetDepartmentDataQuery } = departmentApi;
+
+export const departmentDetailsApi = createApi({
+  reducerPath: "department",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["departmentDetails"],
+  endpoints: (builder) => ({
+    getDepartmentDetailsById: builder.query({
+      query: (id) => ({
+        url: `${Apis.departments}/${id}`,
+      }),
+      providesTags: ["departmentDetails"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetDepartmentDetailsByIdQuery } = departmentDetailsApi;
