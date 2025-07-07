@@ -1,13 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  Box,
-  CircularProgress,
-  FormControlLabel,
-  IconButton,
-  styled,
-  Switch,
-  Typography,
-} from "@mui/material";
+import { Box, CircularProgress, IconButton, Typography } from "@mui/material";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import DetailsHeader from "../../../components/HrManagements/DetailsHeader";
 import { Grid } from "@mui/material";
@@ -32,19 +24,20 @@ import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import ConfirmActionDialog from "../../../components/ConfirmDialog";
 import { formatDate } from "../../../utils/commonMethods";
-import {
-  ArrowBack,
-  Delete,
-  DeleteOutline,
-  Edit,
-  Image,
-} from "@mui/icons-material";
+import { ArrowBack, Delete, DeleteOutline, Edit } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 import LeaveItem from "../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
-import CustomDialog from "../../../components/HrManagements/CustomDialog";
 import UserAdvanceLeave from "../../../components/HrManagements/User/UserAdvanceLeave";
 import BasicDialog from "../../../components/BasicDialog";
 import { updatePoolRestriction } from "../../../store/reducers/user";
+
+let buttonStyle = {
+  border: "1.5px solid #FFC857",
+  boxShadow: "none",
+  padding: "0px 15px",
+  background: "none",
+  color: "#FFC857",
+};
 
 let displayFlex = {
   display: "flex",
@@ -256,49 +249,51 @@ const UserDetails = () => {
             </Typography>
           </Box>
 
-          {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-            <Box
-              sx={{
-                display: "flex",
-                gap: 1,
-                textAlign: "center",
-                "@media(max-width: 600px)": {
-                  justifyContent: "space-between",
-                },
-              }}
-            >
-              {userDetails?.status !== "approved" && (
-                <CustomBottom
-                  style={{
-                    padding: "0px 15px",
-                    // "@media(max-width: 600px)": {
-                    //   fontSize: "10px",
-                    // },
-                  }}
-                  loading={loading}
-                  onClick={() => handleApprovedAccept(id)}
-                >
-                  Accept
-                </CustomBottom>
-              )}
+          <Box
+            sx={{
+              display: "flex",
+              gap: 1,
+              textAlign: "center",
+              "@media(max-width: 600px)": {
+                justifyContent: "space-between",
+              },
+            }}
+          >
+            <Link to={`/HrManagement/userPermission/${id}`}>
               <CustomBottom
-                onClick={handleSendtoUpdate}
                 hoverColor={{ background: "none", color: "#FFC857" }}
-                style={{
-                  border: "1.5px solid #FFC857",
-                  boxShadow: "none",
-                  padding: "0px 15px",
-                  background: "none",
-                  color: "#FFC857",
-                  // "@media(max-width: 600px)": {
-                  //   fontSize: "10px",
-                  // },
-                }}
+                style={buttonStyle}
               >
-                Send For Update
+                Permissions
               </CustomBottom>
-            </Box>
-          )}
+            </Link>
+
+            {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+              <>
+                {userDetails?.status !== "approved" && (
+                  <CustomBottom
+                    style={{
+                      padding: "0px 15px",
+                      // "@media(max-width: 600px)": {
+                      //   fontSize: "10px",
+                      // },
+                    }}
+                    loading={loading}
+                    onClick={() => handleApprovedAccept(id)}
+                  >
+                    Accept
+                  </CustomBottom>
+                )}
+                <CustomBottom
+                  onClick={handleSendtoUpdate}
+                  hoverColor={{ background: "none", color: "#FFC857" }}
+                  style={buttonStyle}
+                >
+                  Send For Update
+                </CustomBottom>
+              </>
+            )}
+          </Box>
         </Box>
         <Grid
           item
