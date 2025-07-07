@@ -31,4 +31,9 @@ export const HrmsSideBarList = [
     icons: Diversity2Icon,
     link: "/HrManagement/interview",
   },
+  {
+    text: "Public Holidays",
+    icons: Diversity2Icon,
+    link: "/HrManagement/holidays",
+  },
 ];

@@ -10,6 +10,7 @@ const ServerTable = ({
   sx,
   title,
   exportHide,
+  showSearchBar = true,
   customButtons,
   rowCountState,
   paginationModel,
@@ -27,6 +28,7 @@ const ServerTable = ({
         bgcolor: "#FCFAFA",
         boxShadow: 2,
         borderRadius: 2,
+        // maxHeight: 800,
         height: 800,
       }}
     >
@@ -69,11 +71,20 @@ const ServerTable = ({
             title,
             customButtons,
             onSearchChange,
+            showSearchBar,
             // exportHide,
           },
         }}
         slots={{
-          toolbar: CustomToolbar,
+          toolbar: (props) => (
+            <CustomToolbar
+              {...props}
+              title={title}
+              customButtons={customButtons}
+              onSearchChange={onSearchChange}
+              showSearchBar={showSearchBar}
+            />
+          ),
         }}
       />
     </Box>
@@ -85,6 +96,7 @@ const CustomToolbar = ({
   customButtons,
   exportHide,
   onSearchChange,
+  showSearchBar,
 }) => {
   const [search, setSearch] = useState("");
   const { auth } = useSelector((state) => state.auth);
@@ -111,17 +123,19 @@ const CustomToolbar = ({
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         {customButtons}
-        <OutlinedInput
-          size="small"
-          placeholder="Search..."
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            if (onSearchChange) {
-              onSearchChange(e.target.value);
-            }
-          }}
-        />
+        {showSearchBar && (
+          <OutlinedInput
+            size="small"
+            placeholder="Search..."
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              if (onSearchChange) {
+                onSearchChange(e.target.value);
+              }
+            }}
+          />
+        )}
         {/* {exportHide ||
         (auth?.role !== "sup_admin" && auth?.role !== "sub_admin") ? null : (
           <GridToolbarExport />

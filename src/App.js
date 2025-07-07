@@ -161,6 +161,19 @@ const ReferralDetails = Loadable(
 const ReferralEdit = Loadable(
   lazy(() => import("./pages/Referral/ReferralEdit"))
 );
+
+// hrms/holiday
+const Holidays = Loadable(lazy(() => import("./pages/HRMS/Holidays/Holidays")));
+const AddHoliday = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/AddHoliday"))
+);
+const AssignHoliday = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/AssignHoliday"))
+);
+const HolidayDetail = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/HolidayDetail"))
+);
+
 function App() {
   const router = createBrowserRouter([
     {
@@ -253,6 +266,23 @@ function App() {
             {
               path: "interviewDetail/:id",
               element: <InterviewDetail />,
+            },
+
+            {
+              path: "holidays",
+              element: <Holidays />,
+            },
+            {
+              path: "holidays/add",
+              element: <AddHoliday />,
+            },
+            {
+              path: "holidays/assign",
+              element: <AssignHoliday />,
+            },
+            {
+              path: "holidays/details/:id",
+              element: <HolidayDetail />,
             },
           ],
         },
