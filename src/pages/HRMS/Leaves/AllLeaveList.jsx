@@ -8,7 +8,7 @@ import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import { useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { formatDate } from "../../../utils/commonMethods";
+import { checkPermission, formatDate } from "../../../utils/commonMethods";
 import { useSelector } from "react-redux";
 import { AllAgentLeave } from "./AllAgentLeave";
 import { HrmsStatusObj, LeaveTypeObj } from "../../../utils/menuItems";
@@ -17,6 +17,7 @@ import AllLeaveList1 from "../../../components/HrManagements/AllLeaveList";
 import { statusColor } from "../../../utils/menuItems";
 import dayjs from "dayjs";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
+import { useUserPermission } from "../../../hooks/user";
 
 export const columns = [
   {
@@ -203,14 +204,21 @@ const AllLeaveList = () => {
 export default AllLeaveList;
 
 const More = (params) => {
+  const { user } = params.row;
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   return (
-    <>
-      <Link
-        to={`/HrManagement/leaveDetails/${params.row._id}`}
-        style={{ textDecoration: "none", color: "#FFC857" }}
-      >
-        View
-      </Link>
-    </>
+    checkPermission(perm, "Recruitment", "scheduleInterview", auth?.role) ||
+    (auth._id === user && (
+      <>
+        <Link
+          to={`/HrManagement/leaveDetails/${params.row._id}`}
+          style={{ textDecoration: "none", color: "#FFC857" }}
+        >
+          View
+        </Link>
+      </>
+    ))
   );
 };

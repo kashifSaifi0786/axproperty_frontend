@@ -7,16 +7,22 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { formatDate, updateSearchParams } from "../../utils/commonMethods";
+import {
+  checkPermission,
+  formatDate,
+  updateSearchParams,
+} from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
 import ExpenseHeader from "../../components/Expense/ExpenseHeader";
 import { useGetExpenseDataQuery } from "../../store/services/expense";
 import { getExpenseCat } from "../../store/reducers/expenseCat";
 import { expenseCatList } from "../../store/services/expenseCat";
+import { useUserPermission } from "../../hooks/user";
 
 const ExpenseCatList = () => {
   // const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const { type, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
@@ -188,26 +194,33 @@ const ExpenseCatList = () => {
         loading={isFetching}
         customButtons={
           <>
-            {isAdmin && (
+            {checkPermission(
+              perm,
+              "Expenses",
+              "deleteCategory",
+              auth?.role
+            ) && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
             )}
-            <Link to={"/expense/add-category"}>
-              <Button
-                variant="contained"
-                color="custom"
-                sx={{
-                  "@media(max-width: 600px)": {
-                    fontSize: "13px",
-                    padding: "5px 20px",
-                    mr: "5px",
-                  },
-                }}
-              >
-                Add Categories
-              </Button>
-            </Link>
+            {checkPermission(perm, "Expenses", "addCategory", auth?.role) && (
+              <Link to={"/expense/add-category"}>
+                <Button
+                  variant="contained"
+                  color="custom"
+                  sx={{
+                    "@media(max-width: 600px)": {
+                      fontSize: "13px",
+                      padding: "5px 20px",
+                      mr: "5px",
+                    },
+                  }}
+                >
+                  Add Categories
+                </Button>
+              </Link>
+            )}
           </>
         }
         sx={{
@@ -246,7 +259,7 @@ const ExpenseCatList = () => {
 
 const More = (params) => {
   const { auth } = useSelector((state) => state.auth);
-  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
+  const perm = useUserPermission(auth?._id);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -268,10 +281,13 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/expense/category-details/${params?.row?._id}`}>
-          <MenuItem>View Details</MenuItem>
-        </Link>
-        {isSupSubAdmin && (
+        {checkPermission(perm, "Expenses", "viewCategory", auth?.role) && (
+          <Link to={`/expense/category-details/${params?.row?._id}`}>
+            <MenuItem>View Details</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(perm, "Expenses", "editCategory", auth?.role) && (
           <Link
             to={{
               pathname: "/expense/add-category",

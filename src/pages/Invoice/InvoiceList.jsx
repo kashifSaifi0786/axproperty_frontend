@@ -7,13 +7,19 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { formatDate, updateSearchParams } from "../../utils/commonMethods";
+import {
+  checkPermission,
+  formatDate,
+  updateSearchParams,
+} from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
 import InvoiceHeader from "../../components/Invoice/InvoiceHeader";
 import { useGetInvoiceDataQuery } from "../../store/services/Invoice";
+import { useUserPermission } from "../../hooks/user";
 
 const InvoiceList = () => {
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const { type, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
@@ -30,8 +36,6 @@ const InvoiceList = () => {
     pageSize: 10,
   });
   const checkQuery = type === "invoice";
-
-  const isAdmin = auth?.role === "sup_admin" || auth?.role === "sub_admin";
 
   let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
@@ -221,7 +225,7 @@ const InvoiceList = () => {
         loading={isFetching}
         customButtons={
           <>
-            {isAdmin && (
+            {checkPermission(perm, "Invoices", "delete", auth?.role) && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
@@ -266,7 +270,8 @@ const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const { auth } = useSelector((state) => state.auth);
-  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
+  const perm = useUserPermission(auth?._id);
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -286,10 +291,13 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/invoice/invoice-details/${params.row._id}`}>
-          <MenuItem>View Details</MenuItem>
-        </Link>
-        {isSupSubAdmin && (
+        {checkPermission(perm, "Invoices", "viewDetails", auth?.role) && (
+          <Link to={`/invoice/invoice-details/${params.row._id}`}>
+            <MenuItem>View Details</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(perm, "Invoices", "update", auth?.role) && (
           <Link
             to={{
               pathname: "/invoice/add-invoice",

@@ -23,13 +23,14 @@ import {
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../../components/HrManagements/ConfirmDialog";
 import ConfirmActionDialog from "../../../components/ConfirmDialog";
-import { formatDate } from "../../../utils/commonMethods";
+import { checkPermission, formatDate } from "../../../utils/commonMethods";
 import { ArrowBack, Delete, DeleteOutline, Edit } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 import LeaveItem from "../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
 import UserAdvanceLeave from "../../../components/HrManagements/User/UserAdvanceLeave";
 import BasicDialog from "../../../components/BasicDialog";
 import { updatePoolRestriction } from "../../../store/reducers/user";
+import { useUserPermission } from "../../../hooks/user";
 
 let buttonStyle = {
   border: "1.5px solid #FFC857",
@@ -49,6 +50,7 @@ const UserDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const [userDetails, setUserDetails] = useState({});
   const [loading, setLoading] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -183,19 +185,21 @@ const UserDetails = () => {
           <ArrowBack sx={{ color: "#463812" }} />
           Back
         </Box>
-        {/* actions */}
-        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-          <Box>
+        <Box>
+          {/* actions */}
+          {checkPermission(perm, "Users", "delete", auth?.role) && (
             <DeleteOutline
               color="custom"
               sx={{ cursor: "pointer" }}
               onClick={handleDeleteToggle}
             />
+          )}
+          {checkPermission(perm, "Users", "edit", auth?.role) && (
             <Link to={`/UserApplication?id=${id}`}>
               <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
             </Link>
-          </Box>
-        )}
+          )}
+        </Box>
       </Box>
 
       <CustomBox
@@ -268,9 +272,15 @@ const UserDetails = () => {
               </CustomBottom>
             </Link>
 
-            {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-              <>
-                {userDetails?.status !== "approved" && (
+            {/* {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && ( */}
+            <>
+              {checkPermission(
+                perm,
+                "Users",
+                "approveRejectUsers",
+                auth?.role
+              ) &&
+                userDetails?.status !== "approved" && (
                   <CustomBottom
                     style={{
                       padding: "0px 15px",
@@ -284,6 +294,12 @@ const UserDetails = () => {
                     Accept
                   </CustomBottom>
                 )}
+              {checkPermission(
+                perm,
+                "Users",
+                "emailNotifications",
+                auth?.role
+              ) && (
                 <CustomBottom
                   onClick={handleSendtoUpdate}
                   hoverColor={{ background: "none", color: "#FFC857" }}
@@ -291,41 +307,44 @@ const UserDetails = () => {
                 >
                   Send For Update
                 </CustomBottom>
-              </>
-            )}
+              )}
+            </>
+            {/* )} */}
           </Box>
         </Box>
-        <Grid
-          item
-          xs={12}
-          md={12}
-          sx={{ display: "flex", alignItems: "center", gap: 1, mt: 2 }}
-        >
-          <DetailsSubTitle
-            title={"Lead Pool Restriction"}
-            sx={{ fontWeight: "bold" }}
-          />
-          {/* <Switch checked={isPoolRestricted} onChange={handleSwitchChange} /> */}
-          {isPoolRestricted ? (
-            <img
-              src="/on.svg"
-              alt="On Image"
-              width="50px"
-              height="50px"
-              style={{ cursor: "pointer" }} // Add cursor pointer here
-              onClick={handleSwitchChange} // Call handleSwitchChange on click
+        {checkPermission(perm, "Users", "leadPoolAccess", auth?.role) && (
+          <Grid
+            item
+            xs={12}
+            md={12}
+            sx={{ display: "flex", alignItems: "center", gap: 1, mt: 2 }}
+          >
+            <DetailsSubTitle
+              title={"Lead Pool Restriction"}
+              sx={{ fontWeight: "bold" }}
             />
-          ) : (
-            <img
-              src="/off.svg"
-              alt="Off Image"
-              width="50px"
-              height="50px"
-              style={{ cursor: "pointer" }} // Add cursor pointer here
-              onClick={handleSwitchChange} // Call handleSwitchChange on click
-            />
-          )}
-        </Grid>
+            {/* <Switch checked={isPoolRestricted} onChange={handleSwitchChange} /> */}
+            {isPoolRestricted ? (
+              <img
+                src="/on.svg"
+                alt="On Image"
+                width="50px"
+                height="50px"
+                style={{ cursor: "pointer" }} // Add cursor pointer here
+                onClick={handleSwitchChange} // Call handleSwitchChange on click
+              />
+            ) : (
+              <img
+                src="/off.svg"
+                alt="Off Image"
+                width="50px"
+                height="50px"
+                style={{ cursor: "pointer" }} // Add cursor pointer here
+                onClick={handleSwitchChange} // Call handleSwitchChange on click
+              />
+            )}
+          </Grid>
+        )}
 
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
           <Grid
@@ -336,7 +355,7 @@ const UserDetails = () => {
           >
             <>
               <DetailsHeader heading={"Personal Details"} />
-              {isAdmin.includes(auth?.role) && (
+              {checkPermission(perm, "Users", "edit", auth?.role) && (
                 <Link to={`/HrManagement/addUser?id=${id}`}>
                   <Edit color="custom" sx={{ ml: 2, cursor: "pointer" }} />
                 </Link>
@@ -421,7 +440,7 @@ const UserDetails = () => {
               }
             />
           </Grid>
-          {(auth?.role === "sup_admin" || auth?.role === "sub_admin") &&
+          {checkPermission(perm, "Users", "deviceLoginAccess", auth?.role) &&
             userDetails?.devices?.length > 0 && (
               <>
                 <Grid item xs={5} md={4}>
@@ -469,7 +488,12 @@ const UserDetails = () => {
             sx={{ display: "flex", alignItems: "center", gap: 1 }}
           >
             <DetailsHeader heading={"Leaves Information"} />
-            {isAdmin.includes(auth?.role) && (
+            {checkPermission(
+              perm,
+              "Leaves",
+              "addAdvanceLeaves",
+              auth?.role
+            ) && (
               <Edit
                 color="custom"
                 sx={{ ml: 2, cursor: "pointer" }}
