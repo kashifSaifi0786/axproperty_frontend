@@ -26,6 +26,7 @@ import {
 } from "../../../utils/commonMethods";
 import ServerTable from "../../ServerTable";
 import { toast } from "react-toastify";
+import EditAssignedHoliday from "./EditAssignedHoliday";
 
 const UsersAndDepartment = () => {
   const { auth } = useSelector((state) => state.auth);
@@ -274,11 +275,18 @@ const UsersAndDepartment = () => {
       />
 
       <BasicDialog
-        b
         open={openUploadFile}
         handleClose={handleCloseFile}
         // title={"Reschedule Time"}
-      ></BasicDialog>
+      >
+        <EditAssignedHoliday
+          id={_id}
+          holidayListType={holidayListType}
+          refetch={getHolidayData}
+          open={openUploadFile}
+          handleClose={handleCloseFile}
+        />
+      </BasicDialog>
     </>
   );
 };
@@ -313,9 +321,9 @@ const More = ({ params, handleOpenFile, handleOpenDelete }) => {
           <MenuItem>View Holiday</MenuItem>
         </Link>
         <MenuItem onClick={() => handleOpenFile(id)}>Edit Holiday</MenuItem>
-        <Link to={`/HrManagement/postInterview?candidateId=${id}`}>
+        {/* <Link to={`/HrManagement/postInterview?candidateId=${id}`}>
           <MenuItem>Delete Holiday</MenuItem>
-        </Link>
+        </Link> */}
       </Menu>
     </>
   );

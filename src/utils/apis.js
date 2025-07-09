@@ -175,6 +175,7 @@ const Apis = {
   // HRMS payroll/holidays
   getHolidays: baseUrl + "holidays",
   addHolidays: baseUrl + "holidays/add",
+  assignHolidays: baseUrl + "holidays/assign",
   getUsersHoliday: baseUrl + "holidays/users",
   getDepartmentsHoliday: baseUrl + "holidays/departments",
   getDepartments: baseUrl + "departments",
