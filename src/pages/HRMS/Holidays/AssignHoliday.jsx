@@ -18,23 +18,31 @@ import Apis from "../../../utils/apis";
 import { API_AXIOS } from "../../../http/interceptor";
 import DropDown from "../../../components/DropDown";
 import { HolidayAssignmentSchema } from "../../../utils/validation";
-
-const holidayOptions = [
-  { label: "Eid", value: "eid" },
-  { label: "Holi", value: "holi" },
-  { label: "Diwali", value: "diwali" },
-];
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const AssignHoliday = () => {
+  const navigate = useNavigate();
   const [changedHolidays, setChangedHolidays] = useState([]);
   const [users, setUsers] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [holidays, setHolidays] = useState([]);
+  const [submitLoading, setSubmitLoading] = useState(false);
+  // users
   const [inputValue, setInputValue] = useState("");
-  const [rows, setRows] = useState([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
+  // departments
+  const [inputValueDptm, setInputValueDptm] = useState("");
+  const [pageDptm, setPageDptm] = useState(1);
+  const [hasMoreDptm, setHasMoreDptm] = useState(true);
+  const [loadingDptm, setLoadingDptm] = useState(false);
+  // holidays
+  const [inputValueHoliday, setInputValueHoliday] = useState("");
+  const [pageHoliday, setPageHoliday] = useState(1);
+  const [hasMoreHoliday, setHasMoreHoliday] = useState(true);
+  const [loadingHoliday, setLoadingHoliday] = useState(false);
 
   useEffect(() => {
     const fetchInitialData = async () => {
@@ -71,9 +79,9 @@ const AssignHoliday = () => {
       });
       console.log("data", data);
       if (page === 1) {
-        setRows(data.data);
+        setUsers(data.data);
       } else {
-        setRows((prev) => [...prev, ...data.data]);
+        setUsers((prev) => [...prev, ...data.data]);
       }
       setHasMore(page < data.pagination.totalPage);
     } catch (error) {
@@ -81,29 +89,106 @@ const AssignHoliday = () => {
     }
     setLoading(false);
   };
+  const getDepartments = async () => {
+    if (!hasMoreDptm) return;
+    setLoadingDptm(true);
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.getDepartments}`, {
+        params: {
+          page,
+          search: inputValueDptm,
+        },
+      });
+      console.log("departments", data);
+      if (page === 1) {
+        setDepartments(data.data);
+      } else {
+        setDepartments((prev) => [...prev, ...data.data]);
+      }
+      setHasMoreDptm(page < data.pagination.totalPage);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    } finally {
+      setLoadingDptm(false);
+    }
+  };
+
+  const getHolidays = async () => {
+    if (!hasMoreHoliday) return;
+    setLoadingHoliday(true);
+    try {
+      const { data } = await API_AXIOS.get(`${Apis.getHolidays}`, {
+        params: {
+          page,
+          search: inputValueHoliday,
+        },
+      });
+      console.log("holidays", data);
+      if (page === 1) {
+        setHolidays(data.data);
+      } else {
+        setHolidays((prev) => [...prev, ...data.data]);
+      }
+      setHasMoreHoliday(page < data.pagination.totalPage);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    } finally {
+      setLoadingHoliday(false);
+    }
+  };
 
   useEffect(() => {
     getUsers();
   }, [page, inputValue, hasMore]);
 
+  useEffect(() => {
+    getHolidays();
+  }, [pageHoliday, inputValueHoliday, hasMoreHoliday]);
+
+  useEffect(() => {
+    getDepartments();
+  }, [pageDptm, inputValueDptm, hasMoreDptm]);
+
   const debouncedHandleInputChange = useMemo(
     () =>
-      debounce((newValue) => {
-        setInputValue(newValue);
-        setPage(1);
-        setRows([]);
-        setHasMore(true);
+      debounce((newValue, forProperty) => {
+        if (forProperty === "users") {
+          setInputValue(newValue);
+          setPage(1);
+          setUsers([]);
+          setHasMore(true);
+        } else if (forProperty === "departments") {
+          setInputValueDptm(newValue);
+          setPageDptm(1);
+          setDepartments([]);
+          setHasMoreDptm(true);
+        } else if (forProperty === "holidays") {
+          setInputValueHoliday(newValue);
+          setPageHoliday(1);
+          setHolidays([]);
+          setHasMoreHoliday(true);
+        }
       }, 1000),
     []
   );
 
-  const handleInputChange = (newValue) => {
-    debouncedHandleInputChange(newValue);
+  const handleInputChange = (newValue, forProperty) => {
+    debouncedHandleInputChange(newValue, forProperty);
   };
 
-  const handleMenuScrollToBottom = () => {
-    if (hasMore && !loading) {
-      setPage((prev) => prev + 1);
+  const handleMenuScrollToBottom = (forProperty) => {
+    if (forProperty === "users") {
+      if (hasMore && !loading) {
+        setPage((prev) => prev + 1);
+      }
+    } else if (forProperty === "departments") {
+      if (hasMoreDptm && !loadingDptm) {
+        setPageDptm((prev) => prev + 1);
+      }
+    } else if (forProperty === "holidays") {
+      if (hasMoreHoliday && !loadingHoliday) {
+        setPageHoliday((prev) => prev + 1);
+      }
     }
   };
 
@@ -115,47 +200,56 @@ const AssignHoliday = () => {
       customHolidays: [],
     },
     validationSchema: HolidayAssignmentSchema,
-    onSubmit: (values) => {
-      const finalPayload = {
-        ...values,
-        customHolidays: changedHolidays.map((holiday) => ({
-          ...holiday,
-          startDate: dayjs(holiday.startDate).format("YYYY-MM-DD"),
-          endDate: dayjs(holiday.endDate).format("YYYY-MM-DD"),
-        })),
-      };
-      console.log("Submitting:", finalPayload);
-      // API call here
+    onSubmit: async (values, { resetForm }) => {
+      try {
+        setSubmitLoading(true);
+        const finalPayload = {
+          users: values.users.map((u) => u._id),
+          departments: values.departments.map((d) => d._id),
+          excludedHolidays: values.excludedHolidays.map((h) => h._id),
+          customHolidays: changedHolidays.map((h) => ({
+            holiday: h.holiday,
+            changedStartDate: dayjs(h.startDate).format("YYYY-MM-DD"),
+            changedEndDate: dayjs(h.endDate).format("YYYY-MM-DD"),
+          })),
+        };
+
+        const { data } = await API_AXIOS.post(
+          Apis.assignHolidays,
+          finalPayload
+        );
+        toast.success(data?.message || "Holiday assigned succesfully");
+        resetForm();
+        navigate("/HrManagement/holidays");
+      } catch (error) {
+        toast.error(error?.response?.data?.message || "Something went wrong");
+      } finally {
+        setSubmitLoading(false);
+      }
     },
   });
 
-  const handleAddHoliday = () => {
-    const { changedHolidays } = formik.values;
-    if (!changedHolidays) return;
-
-    const holidayLabel =
-      holidayOptions.find((opt) => opt.value === changedHolidays)?.label || "";
-
-    setChangedHolidays((prev) => [
-      ...prev,
-      {
-        id: Date.now(),
-        name: holidayLabel,
-        startDate: null,
-        endDate: null,
-      },
-    ]);
-    formik.setFieldValue("customHolidays", []);
-  };
-
   const handleDeleteHoliday = (id) => {
     setChangedHolidays((prev) => prev.filter((item) => item.id !== id));
+    formik.setFieldValue(
+      "customHolidays",
+      formik.values.customHolidays.filter((item) => item.holiday !== id)
+    );
   };
 
   const handleDateChange = (id, key, value) => {
-    setChangedHolidays((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, [key]: value } : item))
-    );
+    setChangedHolidays((prev) => {
+      const updated = prev.map((item) =>
+        item.id === id ? { ...item, [key]: value } : item
+      );
+
+      formik.setFieldValue(
+        "customHolidays",
+        updated.map(({ id, name, ...rest }) => rest)
+      );
+
+      return updated;
+    });
   };
 
   const handleBack = () => {
@@ -174,127 +268,196 @@ const AssignHoliday = () => {
       </Typography>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
+        <Grid
+          item
+          container
+          xs={12}
+          spacing={2}
+          alignItems="center"
+          justifyContent="center"
+        >
+          <Grid item xs={12} sm={5.5}>
+            <Typography fontWeight={600}>Select Users</Typography>
+            <DropDown
+              name="users"
+              value={formik.values.users}
+              placeholder="Search or select users"
+              isMulti
+              isDisabled={formik.values.departments.length > 0}
+              options={users.filter(
+                (option) =>
+                  !formik.values.users.some((u) => u._id === option._id)
+              )}
+              onInputChange={(v) => handleInputChange(v, "users")}
+              onMenuScrollToBottom={(v) => handleMenuScrollToBottom("users")}
+              isLoading={loading}
+              onChange={(selectedOptions) =>
+                formik.setFieldValue("users", selectedOptions)
+              }
+              getOptionLabel={(option) => option?.name}
+              getOptionValue={(option) => option?._id}
+            />
+            {formik.errors.users && formik.touched.users && (
+              <Box sx={{ color: "red" }}>{formik.errors.users}</Box>
+            )}
+          </Grid>
+
+          <Grid item xs={12} sm={1} sx={{ textAlign: "center" }}>
+            <Typography fontWeight={600}>OR</Typography>
+          </Grid>
+
+          <Grid item xs={12} sm={5.5}>
+            <Typography fontWeight={600}>Select Departments</Typography>
+            <DropDown
+              name="departments"
+              value={formik.values.departments}
+              placeholder="Search or select departments"
+              isMulti
+              isDisabled={formik.values.users.length > 0}
+              options={departments.filter(
+                (option) =>
+                  !formik.values.departments.some((d) => d._id === option._id)
+              )}
+              onInputChange={(v) => handleInputChange(v, "departments")}
+              onMenuScrollToBottom={(v) =>
+                handleMenuScrollToBottom("departments")
+              }
+              isLoading={loadingDptm}
+              onChange={(selectedOptions) =>
+                formik.setFieldValue("departments", selectedOptions)
+              }
+              getOptionLabel={(option) => option?.name}
+              getOptionValue={(option) => option?._id}
+            />
+            {formik.errors.departments && formik.touched.departments && (
+              <Box sx={{ color: "red" }}>{formik.errors.departments}</Box>
+            )}
+          </Grid>
+        </Grid>
+
+        <Grid item xs={12}>
+          <Typography fontWeight={600}>Exclude Holidays</Typography>
           <DropDown
-            name="users"
-            value={formik.values.users}
-            placeholder="Search or select users"
+            name="excludedHolidays"
+            value={formik.values.excludedHolidays}
+            placeholder="Search or select Holidays"
             isMulti
-            isDisabled={formik.values.departments.length > 0}
-            options={rows || []}
-            onInputChange={handleInputChange}
-            onMenuScrollToBottom={handleMenuScrollToBottom}
-            isLoading={loading}
+            options={holidays.filter(
+              (option) =>
+                // Exclude if it's in customHolidays
+                !formik.values.customHolidays.some(
+                  (c) => c.holiday === option._id
+                ) &&
+                // Also exclude if already selected in excludedHolidays
+                !formik.values.excludedHolidays.some(
+                  (e) => e._id === option._id
+                )
+            )}
+            onInputChange={(v) => handleInputChange(v, "holidays")}
+            onMenuScrollToBottom={() => handleMenuScrollToBottom("holidays")}
+            isLoading={loadingHoliday}
             onChange={(selectedOptions) => {
-              formik.setFieldValue("users", selectedOptions);
+              formik.setFieldValue("excludedHolidays", selectedOptions);
             }}
             getOptionLabel={(option) => option?.name}
             getOptionValue={(option) => option?._id}
           />
 
-          {formik.errors.users && formik.touched.users && (
-            <Box sx={{ color: "red" }}>{formik.errors.users}</Box>
+          {formik.errors.excludedHolidays &&
+            formik.touched.excludedHolidays && (
+              <Box sx={{ color: "red" }}>{formik.errors.excludedHolidays}</Box>
+            )}
+        </Grid>
+        {/* custom holidays */}
+        <Grid item xs={12}>
+          <Typography fontWeight={600}>Change Holidays</Typography>
+          <DropDown
+            name="customHolidays"
+            value={formik.values.customHolidays.map((h) => {
+              return holidays.find((opt) => opt._id === h.holiday) || {};
+            })}
+            placeholder="Search or select Holidays"
+            isMulti
+            options={holidays.filter(
+              (option) =>
+                // Exclude if it's in excludedHolidays
+                !formik.values.excludedHolidays.some(
+                  (e) => e._id === option._id
+                ) &&
+                // Also exclude if already selected in customHolidays
+                !formik.values.customHolidays.some(
+                  (c) => c.holiday === option._id
+                )
+            )}
+            onChange={(selectedOptions) => {
+              const selectedHolidays = selectedOptions.map((opt) => ({
+                id: opt._id,
+                holiday: opt._id,
+                name: opt.name,
+                startDate: null,
+                endDate: null,
+              }));
+
+              formik.setFieldValue(
+                "customHolidays",
+                selectedHolidays.map(({ id, name, ...rest }) => rest)
+              );
+              setChangedHolidays(selectedHolidays);
+            }}
+            onInputChange={(v) => handleInputChange(v, "holidays")}
+            onMenuScrollToBottom={() => handleMenuScrollToBottom("holidays")}
+            isLoading={loadingHoliday}
+            getOptionLabel={(option) => option?.name}
+            getOptionValue={(option) => option?._id}
+          />
+
+          {formik.errors.customHolidays && formik.touched.customHolidays && (
+            <Box sx={{ color: "red" }}>{formik.errors.customHolidays}</Box>
           )}
         </Grid>
 
-        <Grid item xs={12} md={6}>
-          <Typography fontWeight={600}>Select Departments</Typography>
-          <TextField
-            fullWidth
-            select
-            name="departments"
-            value={formik.values.departments}
-            onChange={formik.handleChange}
-            disabled={formik.values.users !== ""}
-            sx={{ backgroundColor: "#FCFAF5" }}
-          >
-            <MenuItem value="">Select</MenuItem>
-            <MenuItem value="hr">HR</MenuItem>
-            <MenuItem value="dev">Development</MenuItem>
-          </TextField>
-        </Grid>
-
-        <Grid item xs={12}>
-          <Typography fontWeight={600}>Exclude Holidays</Typography>
-          <TextField
-            fullWidth
-            select
-            name="excludedHolidays"
-            value={formik.values.excludedHolidays}
-            onChange={formik.handleChange}
-            SelectProps={{ multiple: true }}
-            sx={{ backgroundColor: "#FCFAF5" }}
-          >
-            {holidayOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
+        {changedHolidays.length > 0 && (
+          <Grid item xs={12}>
+            <Typography fontWeight={600} mt={2}>
+              Changed Holidays
+            </Typography>
+            {changedHolidays.map((holiday) => (
+              <Box
+                key={holiday.id}
+                sx={{
+                  display: "flex",
+                  gap: 2,
+                  mt: 1,
+                  alignItems: "center",
+                }}
+              >
+                <TextField
+                  label="Holiday"
+                  value={holiday.name}
+                  disabled
+                  sx={{ width: "25%" }}
+                />
+                <DatePicker
+                  label="Start Date"
+                  value={holiday.startDate}
+                  onChange={(val) =>
+                    handleDateChange(holiday.id, "startDate", val)
+                  }
+                />
+                <DatePicker
+                  label="End Date"
+                  value={holiday.endDate}
+                  onChange={(val) =>
+                    handleDateChange(holiday.id, "endDate", val)
+                  }
+                />
+                <IconButton onClick={() => handleDeleteHoliday(holiday.id)}>
+                  <Delete />
+                </IconButton>
+              </Box>
             ))}
-          </TextField>
-        </Grid>
-
-        <Grid item xs={12}>
-          <Typography fontWeight={600}>Change Holidays</Typography>
-          <Box sx={{ display: "flex", gap: 2 }}>
-            <TextField
-              fullWidth
-              select
-              name="changeHoliday"
-              value={formik.values.changeHoliday}
-              onChange={formik.handleChange}
-              sx={{ backgroundColor: "#FCFAF5" }}
-            >
-              <MenuItem value="">Select</MenuItem>
-              {holidayOptions.map((option) => (
-                <MenuItem key={option.value} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </TextField>
-            <Button variant="contained" onClick={handleAddHoliday}>
-              Add
-            </Button>
-          </Box>
-        </Grid>
-
-        <Grid item xs={12}>
-          <Typography fontWeight={600} mt={2}>
-            Changed Holidays
-          </Typography>
-          {changedHolidays.map((holiday) => (
-            <Box
-              key={holiday.id}
-              sx={{
-                display: "flex",
-                gap: 2,
-                mt: 1,
-                alignItems: "center",
-              }}
-            >
-              <TextField
-                label="Holiday"
-                value={holiday.name}
-                disabled
-                sx={{ width: "25%" }}
-              />
-              <DatePicker
-                label="Start Date"
-                value={holiday.startDate}
-                onChange={(val) =>
-                  handleDateChange(holiday.id, "startDate", val)
-                }
-              />
-              <DatePicker
-                label="End Date"
-                value={holiday.endDate}
-                onChange={(val) => handleDateChange(holiday.id, "endDate", val)}
-              />
-              <IconButton onClick={() => handleDeleteHoliday(holiday.id)}>
-                <Delete />
-              </IconButton>
-            </Box>
-          ))}
-        </Grid>
+          </Grid>
+        )}
 
         <Grid item xs={12}>
           <Button
