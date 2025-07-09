@@ -209,8 +209,8 @@ const More = (params) => {
   const perm = useUserPermission(auth?._id);
 
   return (
-    checkPermission(perm, "Recruitment", "scheduleInterview", auth?.role) ||
-    (auth._id === user && (
+    (checkPermission(perm, "Leaves", "viewLeaveDetails", auth?.role) ||
+      auth._id === user) && (
       <>
         <Link
           to={`/HrManagement/leaveDetails/${params.row._id}`}
@@ -219,6 +219,6 @@ const More = (params) => {
           View
         </Link>
       </>
-    ))
+    )
   );
 };
