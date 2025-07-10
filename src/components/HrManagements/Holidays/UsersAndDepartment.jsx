@@ -176,6 +176,7 @@ const UsersAndDepartment = () => {
           params={params}
           handleOpenFile={handleOpenFile}
           handleOpenDelete={handleOpenDelete}
+          holidayListType="users"
         />
       ),
       sortable: false,
@@ -222,6 +223,7 @@ const UsersAndDepartment = () => {
           params={params}
           handleOpenFile={handleOpenFile}
           handleOpenDelete={handleOpenDelete}
+          holidayListType="departments"
         />
       ),
       sortable: false,
@@ -255,6 +257,7 @@ const UsersAndDepartment = () => {
           onSearchChange={(v) => setSearchValue(v)}
           loading={loading}
           showSearchBar={false}
+          enableRowSelection={false}
           customButtons={
             <HolidayListSwitcher
               value={holidayListType}
@@ -292,7 +295,12 @@ const UsersAndDepartment = () => {
 };
 export default UsersAndDepartment;
 
-const More = ({ params, handleOpenFile, handleOpenDelete }) => {
+const More = ({
+  params,
+  handleOpenFile,
+  handleOpenDelete,
+  holidayListType,
+}) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -301,6 +309,11 @@ const More = ({ params, handleOpenFile, handleOpenDelete }) => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  const redirectLink =
+    holidayListType === "users"
+      ? `/HrManagement/holidays/user-details/${params.row._id}`
+      : `/HrManagement/holidays/department-details/${params.row._id}`;
   const id = params?.row?._id;
 
   return (
@@ -315,9 +328,7 @@ const More = ({ params, handleOpenFile, handleOpenDelete }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link
-          to={`/HrManagement/holidays/userHolidayDetails/${params.row._id}`}
-        >
+        <Link to={redirectLink}>
           <MenuItem>View Holiday</MenuItem>
         </Link>
         <MenuItem onClick={() => handleOpenFile(id)}>Edit Holiday</MenuItem>

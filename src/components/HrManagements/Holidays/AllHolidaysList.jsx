@@ -180,13 +180,14 @@ const AllHolidaysList = () => {
             updateSearchParams(setSearchParams, { page: newModel.page });
             setPaginationModel(newModel);
           }}
-          onRowSelectionModelChange={(newRowSelectionModel) => {
-            setRowSelectionModel(newRowSelectionModel);
-          }}
-          rowSelectionModel={rowSelectionModel}
+          // onRowSelectionModelChange={(newRowSelectionModel) => {
+          //   setRowSelectionModel(newRowSelectionModel);
+          // }}
+          // rowSelectionModel={rowSelectionModel}
           onSearchChange={(v) => setSearchValue(v)}
           loading={loading}
           showSearchBar={false}
+          enableRowSelection={false}
           // customButtons={}
         />
       </Box>

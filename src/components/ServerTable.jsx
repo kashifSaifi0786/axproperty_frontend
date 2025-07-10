@@ -11,6 +11,7 @@ const ServerTable = ({
   title,
   exportHide,
   showSearchBar = true,
+  enableRowSelection = true,
   customButtons,
   rowCountState,
   paginationModel,
@@ -33,7 +34,7 @@ const ServerTable = ({
       }}
     >
       <DataGrid
-        checkboxSelection
+        checkboxSelection={enableRowSelection}
         {...props}
         // autoHeight
         rows={rows}
