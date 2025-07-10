@@ -25,6 +25,8 @@ import HrmsMainLayout from "./layouts/HrmsMainLayout";
 //import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
 import { UserApplication } from "./pages/HRMS/Users/UserApplication";
 import Protected from "./components/Protected";
+import UserHolidayDetail from "./pages/HRMS/Holidays/UserHolidayDetail";
+import DepartmentHolidayDetail from "./pages/HRMS/Holidays/DepartmentHolidayDetail";
 
 const HrDashboard = Loadable(
   lazy(() => import("./pages/HRMS/Dashboard/Dashboard"))
@@ -283,6 +285,14 @@ function App() {
             {
               path: "holidays/details/:id",
               element: <HolidayDetail />,
+            },
+            {
+              path: "holidays/user-details/:id",
+              element: <UserHolidayDetail />,
+            },
+            {
+              path: "holidays/department-details/:id",
+              element: <DepartmentHolidayDetail />,
             },
           ],
         },

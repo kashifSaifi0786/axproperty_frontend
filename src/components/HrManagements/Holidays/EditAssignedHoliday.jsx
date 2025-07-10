@@ -28,38 +28,53 @@ const EditAssignedHoliday = ({
   refetch,
   holidayListType,
 }) => {
+  const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(false);
   const [initialUserData, setInitialUserData] = useState(null);
   const [initialDeprtData, setInitialDeprtData] = useState(null);
+  const [initialExcludedHolidays, setInitialExcludedHolidays] = useState([]);
+  const [initialCustomHolidays, setInitialCustomHolidays] = useState([]);
   const [changedHolidays, setChangedHolidays] = useState([]);
   // excluded holidays
-  const [page, setPage] = useState(1);
-  const [inputValue, setInputValue] = useState("");
-  const [hasMore, setHasMore] = useState(true);
-  const [loading, setLoading] = useState(false);
+  const [pageExcluded, setPageExcluded] = useState(1);
+  const [inputValueExcluded, setInputValueExcluded] = useState("");
+  const [hasMoreExcluded, setHasMoreExcluded] = useState(true);
+  const [loadingExcluded, setLoadingExcluded] = useState(false);
   const [excludedHolidayOptions, setExcludedHolidayOptions] = useState([]);
 
   // custom holidays
   const [customHolidayOptions, setCustomHolidayOptions] = useState([]);
-  const [inputValueHoliday, setInputValueHoliday] = useState("");
-  const [pageHoliday, setPageHoliday] = useState(1);
-  const [hasMoreHoliday, setHasMoreHoliday] = useState(true);
-  const [loadingHoliday, setLoadingHoliday] = useState(false);
+  const [inputValueCustom, setInputValueCustom] = useState("");
+  const [pageCustom, setPageCustom] = useState(1);
+  const [hasMoreCustom, setHasMoreCustom] = useState(true);
+  const [loadingCustom, setLoadingCustom] = useState(false);
 
-  console.log({ id, holidayListType });
+  const normalizeCustomHolidays = (customHolidays = []) =>
+    customHolidays.map((h) => ({
+      holiday: h.holiday?._id,
+      id: h.holiday?._id,
+      name: h.holiday?.name,
+      startDate: h.changedStartDate
+        ? dayjs(h.changedStartDate)
+        : h.holiday?.startDate
+        ? dayjs(h.holiday?.startDate)
+        : null,
+      endDate: h.changedEndDate
+        ? dayjs(h.changedEndDate)
+        : h.holiday?.endDate
+        ? dayjs(h.holiday?.endDate)
+        : null,
+    }));
 
   const getHolidayDetails = async () => {
     setInitialLoading(true);
     try {
-      console.log({ holidayListType });
-
       const endpoint =
         holidayListType === "users"
           ? Apis.getUsersHoliday
           : Apis.getDepartmentsHoliday;
       const { data } = await API_AXIOS.get(`${endpoint}/${id}`);
-
-      console.log({ HolidayDetails: data });
+      console.log("holidays", data);
 
       if (holidayListType === "users") {
         setInitialDeprtData(null);
@@ -70,79 +85,101 @@ const EditAssignedHoliday = ({
             ...(data?.department?.excludedHolidays || []),
           ],
           customHolidays: [
-            ...(data?.user?.customHolidays.map((h) => ({
-              holiday: h.holiday?._id,
-              id: h.holiday?._id,
-              name: h.holiday?.name,
-              startDate: h.changedStartDate ?? h.startDate,
-              endDate: h.changedEndDate ?? h.endDate,
-            })) || []),
-            ...(data?.department?.customHolidays.map((h) => ({
-              holiday: h.holiday?._id,
-              id: h.holiday?._id,
-              name: h.holiday?.name,
-              startDate: h.changedStartDate ?? h.startDate,
-              endDate: h.changedEndDate ?? h.endDate,
-            })) || []),
+            ...(normalizeCustomHolidays(data?.user?.customHolidays) || []),
+            ...(normalizeCustomHolidays(data?.department?.customHolidays) ||
+              []),
           ],
         });
+        setChangedHolidays([
+          ...normalizeCustomHolidays(data?.user?.customHolidays),
+          ...normalizeCustomHolidays(data?.department?.customHolidays),
+        ]);
+        // set initial excl and custom holidays
+        const initialExcluded = [
+          ...(data?.user?.excludedHolidays || []).map((h) => h._id.toString()),
+          ...(data?.department?.excludedHolidays || []).map((h) =>
+            h._id.toString()
+          ),
+        ];
+        const initialCustom = [
+          ...(data?.user?.customHolidays || []).map((h) =>
+            h?.holiday?._id.toString()
+          ),
+          ...(data?.department?.customHolidays || []).map((h) =>
+            h?.holiday?._id.toString()
+          ),
+        ];
+        setInitialExcludedHolidays(initialExcluded);
+        setInitialCustomHolidays(initialCustom);
       } else {
         setInitialUserData(null);
         setInitialDeprtData({
           name: data?.data?.name || "",
           excludedHolidays: [...(data?.data?.excludedHolidays || [])],
-          customHolidays: [
-            ...(data?.data?.customHolidays.map((h) => ({
-              holiday: h.holiday?._id,
-              id: h.holiday?._id,
-              name: h.holiday?.name,
-              startDate: h.changedStartDate ?? h.startDate,
-              endDate: h.changedEndDate ?? h.endDate,
-            })) || []),
-          ],
+          customHolidays: normalizeCustomHolidays(data?.data?.customHolidays),
         });
+        setChangedHolidays([
+          ...normalizeCustomHolidays(data?.data?.customHolidays),
+        ]);
+        // set initial excl and custom holidays
+        const initialExcluded = (data?.data?.excludedHolidays || []).map(
+          (holiday) => holiday._id.toString()
+        );
+        const initialCustom = (data?.data?.customHolidays || []).map(
+          (holiday) => holiday.holiday._id.toString()
+        );
+        setInitialExcludedHolidays(initialExcluded);
+        setInitialCustomHolidays(initialCustom);
       }
       setInitialLoading(false);
     } catch (error) {
+      console.log(error);
+
       setInitialLoading(false);
       toast.error("Failed to fetch holiday data");
     }
   };
 
-  const getHolidays = async (type = "excluded") => {
-    if (type === "excluded" && !hasMore) return;
-    if (type === "custom" && !hasMoreHoliday) return;
+  const fetchExcludedHolidayOptions = async () => {
+    if (!hasMoreExcluded || loadingExcluded) return;
 
-    if (type === "excluded") setLoading(true);
-    else setLoadingHoliday(true);
-
+    setLoadingExcluded(true);
     try {
-      const { data } = await API_AXIOS.get(`${Apis.getHolidays}`, {
-        params: {
-          page: type === "excluded" ? page : pageHoliday,
-          search: type === "excluded" ? inputValue : inputValueHoliday,
-        },
+      const { data } = await API_AXIOS.get(Apis.getHolidays, {
+        params: { pageExcluded: pageExcluded, search: inputValueExcluded },
       });
 
-      const newOptions = data.data;
-
-      if (type === "excluded") {
-        if (page === 1) setExcludedHolidayOptions(newOptions);
-        else setExcludedHolidayOptions((prev) => [...prev, ...newOptions]);
-
-        setHasMore(page < data.pagination.totalPage);
-      } else {
-        if (pageHoliday === 1) setCustomHolidayOptions(newOptions);
-        else setCustomHolidayOptions((prev) => [...prev, ...newOptions]);
-
-        setHasMoreHoliday(pageHoliday < data.pagination.totalPage);
-      }
-    } catch (error) {
-      console.error("Error fetching data:", error);
+      const fetched = data?.data || [];
+      setExcludedHolidayOptions((prev) =>
+        pageExcluded === 1 ? fetched : [...prev, ...fetched]
+      );
+      setHasMoreExcluded(pageExcluded < data.pagination.totalPage);
+    } catch (err) {
+      console.error("Error fetching excluded holidays", err);
+    } finally {
+      setLoadingExcluded(false);
     }
+  };
 
-    if (type === "excluded") setLoading(false);
-    else setLoadingHoliday(false);
+  const fetchCustomHolidayOptions = async () => {
+    if (!hasMoreCustom || loadingCustom) return;
+
+    setLoadingCustom(true);
+    try {
+      const { data } = await API_AXIOS.get(Apis.getHolidays, {
+        params: { pageExcluded: pageCustom, search: inputValueCustom },
+      });
+
+      const fetched = data?.data || [];
+      setCustomHolidayOptions((prev) =>
+        pageCustom === 1 ? fetched : [...prev, ...fetched]
+      );
+      setHasMoreCustom(pageCustom < data.pagination.totalPage);
+    } catch (err) {
+      console.error("Error fetching custom holidays", err);
+    } finally {
+      setLoadingCustom(false);
+    }
   };
 
   useEffect(() => {
@@ -150,28 +187,28 @@ const EditAssignedHoliday = ({
   }, [id]);
 
   useEffect(() => {
-    getHolidays("excluded");
-  }, [page, inputValue]);
+    fetchExcludedHolidayOptions();
+  }, [pageExcluded, inputValueExcluded, hasMoreExcluded]);
 
   useEffect(() => {
-    getHolidays("custom");
-  }, [pageHoliday, inputValueHoliday]);
+    fetchCustomHolidayOptions();
+  }, [pageExcluded, inputValueCustom, hasMoreCustom]);
 
   const debouncedHandleInputChange = useMemo(
     () =>
       debounce((newValue, forProperty) => {
         if (forProperty === "exclHolidays") {
-          setInputValue(newValue);
-          setPage(1);
+          setInputValueExcluded(newValue);
+          setPageExcluded(1);
           setExcludedHolidayOptions([]);
-          setHasMore(true);
+          setHasMoreExcluded(true);
         } else if (forProperty === "custHolidays") {
-          setInputValueHoliday(newValue);
-          setPageHoliday(1);
+          setInputValueCustom(newValue);
+          setPageCustom(1);
           setCustomHolidayOptions([]);
-          setHasMoreHoliday(true);
+          setHasMoreCustom(true);
         }
-      }, 1000),
+      }, 500),
     []
   );
 
@@ -180,13 +217,13 @@ const EditAssignedHoliday = ({
   };
 
   const handleMenuScrollToBottom = (forProperty) => {
-    if (forProperty === "exclHolidays") {
-      if (hasMore && !loading) {
-        setPage((prev) => prev + 1);
+    if (forProperty === " ") {
+      if (hasMoreExcluded && !loadingExcluded) {
+        setPageExcluded((prev) => prev + 1);
       }
     } else if (forProperty === "custHolidays") {
-      if (hasMoreHoliday && !loadingHoliday) {
-        setPageHoliday((prev) => prev + 1);
+      if (hasMoreCustom && !loadingCustom) {
+        setPageCustom((prev) => prev + 1);
       }
     }
   };
@@ -207,16 +244,46 @@ const EditAssignedHoliday = ({
           },
     // validationSchema: HolidaySchema,
     onSubmit: async (values, { resetForm }) => {
+      const { customHolidays, excludedHolidays } = values;
       try {
         setLoading(true);
-        const payload = {
-          name: values.name,
-          startDate: dayjs(values.startDate).format("YYYY-MM-DD"),
-          endDate: dayjs(values.endDate).format("YYYY-MM-DD"),
-        };
+        let payload;
 
-        const { data } = await API_AXIOS.put(
-          `${Apis.getHolidays}/${id}`,
+        const removedExcludedHolidays = initialExcludedHolidays.filter(
+          (initId) =>
+            !excludedHolidays.some((h) => h._id?.toString() === initId)
+        );
+
+        const removedCustomHolidays = initialCustomHolidays.filter(
+          (initId) =>
+            !customHolidays.some((h) => h.holiday?.toString() === initId)
+        );
+        if (holidayListType === "users") {
+          payload = {
+            users: [id],
+            customHolidays,
+            excludedHolidays,
+            removeExcludedHolidays: removedExcludedHolidays,
+            removeCustomHolidays: removedCustomHolidays,
+          };
+        } else {
+          payload = {
+            departments: [id],
+            customHolidays,
+            excludedHolidays,
+            removeExcludedHolidays: removedExcludedHolidays,
+            removeCustomHolidays: removedCustomHolidays,
+          };
+        }
+
+        console.log({
+          initialExcludedHolidays,
+          initialCustomHolidays,
+          payload,
+        });
+
+        const { data } = await API_AXIOS.post(
+          `${Apis.assignHolidays}`,
           payload
         );
 
@@ -279,7 +346,7 @@ const EditAssignedHoliday = ({
             color: "#000000",
           }}
         >
-          Loading Data...
+          Loading holiday details...
         </Typography>
       </Box>
     );
@@ -351,16 +418,16 @@ const EditAssignedHoliday = ({
           isMulti
           options={excludedHolidayOptions.filter(
             (option) =>
-              // Exclude if it's in customHolidays
               !formik.values.customHolidays.some(
-                (c) => c.holiday === option._id
+                (custom) => custom.holiday === option._id
               ) &&
-              // Also exclude if already selected in excludedHolidays
-              !formik.values.excludedHolidays.some((e) => e._id === option._id)
+              !formik.values.excludedHolidays.some(
+                (excluded) => excluded._id === option._id
+              )
           )}
           onInputChange={(v) => handleInputChange(v, "exclHolidays")}
           onMenuScrollToBottom={() => handleMenuScrollToBottom("exclHolidays")}
-          isLoading={loading}
+          isLoading={loadingExcluded}
           onChange={(selectedOptions) => {
             formik.setFieldValue("excludedHolidays", selectedOptions);
           }}
@@ -377,41 +444,49 @@ const EditAssignedHoliday = ({
         <Typography fontWeight={600}>Change Holidays</Typography>
         <DropDown
           name="customHolidays"
-          value={formik.values.customHolidays.map((h) => {
-            return (
-              customHolidayOptions.find((opt) => opt._id === h.holiday) || {}
-            );
-          })}
+          value={formik.values.customHolidays}
           placeholder="Search or select Holidays"
           isMulti
           options={customHolidayOptions.filter(
             (option) =>
               // Exclude if it's in excludedHolidays
               !formik.values.excludedHolidays.some(
-                (e) => e._id === option._id
+                (e) => e._id === option._id.toString()
               ) &&
               // Also exclude if already selected in customHolidays
               !formik.values.customHolidays.some(
-                (c) => c.holiday === option._id
+                (c) => c.holiday === option._id.toString()
               )
           )}
           onInputChange={(v) => handleInputChange(v, "custHolidays")}
           onMenuScrollToBottom={() => handleMenuScrollToBottom("custHolidays")}
-          isLoading={loadingHoliday}
+          isLoading={loadingCustom}
           onChange={(selectedOptions) => {
-            const selectedHolidays = selectedOptions.map((opt) => ({
-              id: opt._id,
-              holiday: opt._id,
-              name: opt.name,
-              startDate: null,
-              endDate: null,
-            }));
+            console.log({ selectedOptions });
 
-            formik.setFieldValue(
-              "customHolidays",
-              selectedHolidays.map(({ id, name, ...rest }) => rest)
-            );
-            setChangedHolidays(selectedHolidays);
+            const merged = selectedOptions.map((opt) => {
+              const existing = changedHolidays.find(
+                (h) => h.id === opt?._id || opt?.id
+              );
+              console.log({ existing });
+
+              return {
+                id: existing?.id ?? opt._id,
+                holiday: existing?.holiday ?? opt._id,
+                name: existing?.name ?? opt.name,
+                startDate:
+                  existing?.startDate ||
+                  (opt?.startDate ? dayjs(opt.startDate) : null),
+                endDate:
+                  existing?.endDate ||
+                  (opt?.endDate ? dayjs(opt.endDate) : null),
+              };
+            });
+
+            setChangedHolidays(merged);
+
+            // Send to formik values too
+            formik.setFieldValue("customHolidays", merged);
           }}
           getOptionLabel={(option) => option?.name}
           getOptionValue={(option) => option?._id}
