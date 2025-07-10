@@ -70,6 +70,10 @@ export const userTypes = {
   team_lead: "Team Lead",
   agent: "Agent",
 };
+export const referralType = [
+  { value: "clientLoyality", label: "Client Loyality" },
+  { value: "bookingRefferal", label: "Broker Referral" },
+];
 
 export const userTypeArr = [
   { value: "sr_manager", label: "Sr Manager" },

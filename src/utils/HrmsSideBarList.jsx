@@ -50,6 +50,11 @@ export const HrmsSideBarList = [
         icons: Diversity2Icon,
         link: "/HrManagement/offDays",
       },
+      {
+        text: "Allowance",
+        icons: Diversity2Icon,
+        link: "/HrManagement/allowance",
+      },
     ],
   },
 ];

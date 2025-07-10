@@ -121,6 +121,15 @@ const Apis = {
   getUsersOffDays: baseUrl + "offdays/users",
   getDepartmentsOffDays: baseUrl + "departments",
   addsetOffDays: baseUrl + "offdays/set",
+  addGroup: baseUrl + "extra-allowances/groups/add",
+  getListGroup: baseUrl + "extra-allowances/groups",
+  updateGroup: baseUrl + "extra-allowances/groups",
+  deleteGroup: baseUrl + "extra-allowances/groups",
+  addAllowances: baseUrl + "extra-allowances/add",
+  getViewAllowanceList: baseUrl + "extra-allowances",
+  updateExtraAllowance: baseUrl + "extra-allowances",
+  deleteExtraAllowance: baseUrl + "extra-allowances",
+  updateExtraAllowance: baseUrl + "extra-allowances",
 
   // HRMS Settings
   getHrmsSettings: baseUrl + "hrms/hrms-settings",

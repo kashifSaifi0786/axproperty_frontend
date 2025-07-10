@@ -84,6 +84,18 @@ const OffDays = Loadable(lazy(() => import("./pages/HRMS/OffDays/OffDays")));
 const AddOffDays = Loadable(
   lazy(() => import("./pages/HRMS/OffDays/AddOffDays"))
 );
+const Allowance = Loadable(
+  lazy(() => import("./pages/HRMS/Allowance/Allowance"))
+);
+const AddGroup = Loadable(
+  lazy(() => import("./pages/HRMS/Allowance/AddGroup"))
+);
+const ViewAllowance = Loadable(
+  lazy(() => import("./pages/HRMS/Allowance/ViewAllowance"))
+);
+const AddAllowance = Loadable(
+  lazy(() => import("./pages/HRMS/Allowance/AddAllowance"))
+);
 const Projects = Loadable(lazy(() => import("./pages/Projects/ProjectList")));
 const AddProject = Loadable(
   lazy(() => import("./pages/Projects/CreateProject"))
@@ -320,6 +332,30 @@ function App() {
             {
               path: "addOffDays",
               element: <AddOffDays />,
+            },
+            {
+              path: "allowance",
+              element: <Allowance />,
+            },
+            {
+              path: "addGroup",
+              element: <AddGroup />,
+            },
+            {
+              path: "addGroup/:id",
+              element: <AddGroup />,
+            },
+            {
+              path: "addGroup/viewAllowance/:id",
+              element: <ViewAllowance />,
+            },
+            {
+              path: "addAllowance",
+              element: <AddAllowance />,
+            },
+            {
+              path: "addAllowance/:id",
+              element: <AddAllowance />,
             },
           ],
         },

@@ -11,7 +11,11 @@ import { updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
 import ReferralHeader from "../../components/HrManagements/Referral/ReferralHeader";
 import { useGetReferralDataQuery } from "../../store/services/referral";
-import { referralColor, statusReferral } from "../../utils/menuItems";
+import {
+  referralColor,
+  referralType,
+  statusReferral,
+} from "../../utils/menuItems";
 
 const ReferralList = () => {
   const { auth } = useSelector((state) => state.auth);
@@ -103,6 +107,18 @@ const ReferralList = () => {
     {
       field: "mobile",
       headerName: "Mobile Number",
+      minWidth: 200,
+      flex: 1,
+    },
+    {
+      field: "type",
+      headerName: "Referral Type",
+      valueGetter: (params) => {
+        const referType = referralType.find(
+          (item) => item.value === params.row.type
+        );
+        return referType ? referType.label : params.row.type;
+      },
       minWidth: 200,
       flex: 1,
     },

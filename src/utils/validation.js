@@ -259,3 +259,8 @@ export const ShiftSchema = Yup.object().shape({
 //       return (hasUsers || hasDepartments) && !(hasUsers && hasDepartments);
 //     }
 //   );
+
+export const AllowanceSchema = Yup.object().shape({
+  name: Yup.string().required("First name is required"),
+  description: Yup.string().required("Description is required"),
+});
