@@ -123,7 +123,6 @@ const AssignHoliday = () => {
           search: inputValueHoliday,
         },
       });
-      console.log("holidays", data);
       if (page === 1) {
         setHolidays(data.data);
       } else {
