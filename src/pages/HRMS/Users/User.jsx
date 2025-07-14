@@ -25,12 +25,15 @@ import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import { useSelector } from "react-redux";
 import UserInvite from "../../../components/HrManagements/User/UserInvite";
 import ExportUser from "../../../components/HrManagements/User/ExportUser";
+import { checkPermission } from "../../../utils/commonMethods";
+import { useUserPermission } from "../../../hooks/user";
 // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 // import CustomGraph from "../../../components/HrManagements/CustomGraph";
 
 const User = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const [openExpired, setOpenExpired] = useState(false);
   const [expiredId, setExpiredId] = useState("");
   //const [userDashboardData, setUserDashboardData] = useState({});
@@ -117,23 +120,10 @@ const User = () => {
       headerName: "Status",
       renderCell: (params) => {
         let status = params?.row?.status || "";
-        // let expire = params?.row?.isExpire || "";
+
         return (
-          <Typography
-            // onClick={() => (expire ? handleExpired(params.row._id) : undefined)}
-            color={statusColor[status]}
-          >
+          <Typography color={statusColor[status]}>
             {HrmsStatusObj[status]}
-            {/* {expire && (
-              <span
-                style={{
-                  
-                  fontSize: 13,
-                  fontWeight: "600",
-                  cursor: "pointer",
-                }}
-              >{` (Expired)`}</span>
-            )} */}
           </Typography>
         );
       },
@@ -161,13 +151,20 @@ const User = () => {
               />
             ) : (
               <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
-                <Button
-                  variant="outlined"
-                  size="small"
-                  onClick={() => handleExpired(params.row._id)}
-                >
-                  {isInvited ? "Re-Invite" : "Invite"}
-                </Button>
+                {checkPermission(
+                  perm,
+                  "Users",
+                  "emailNotifications",
+                  auth?.role
+                ) && (
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    onClick={() => handleExpired(params.row._id)}
+                  >
+                    {isInvited ? "Re-Invite" : "Invite"}
+                  </Button>
+                )}
                 {expire && (
                   <FiberManualRecordIcon fontSize={"8"} sx={{ color: "red" }} />
                 )}
@@ -201,7 +198,7 @@ const User = () => {
           title={`Welcome ${auth?.name} ${auth?.lastName || ""}`}
           style={{ borderBottom: "none !important" }}
         >
-          {isAdmin?.includes(auth?.role) && (
+          {checkPermission(perm, "Users", "add", auth?.role) && (
             <CustomBottom onClick={handleAddUser} style={{ width: "12%" }}>
               Add User
             </CustomBottom>
@@ -223,33 +220,7 @@ const User = () => {
           customButtons={<Export search={search} />}
         />
       </Box>
-      {/* <ConfirmDialog open={openExpired}>
-        <CommonHeader title={"Link Expired"}>
-          <CustomBottom
-            hoverColor={"#C10404"}
-            style={{ backgroundColor: "#C10404", gap: 10 }}
-            onClick={() => handleExpired()}
-          >
-            Cancel
-          </CustomBottom>
-        </CommonHeader>
-        <CustomTextInput
-          labelStyle={{ marginTop: "2rem" }}
-          label={"Remarks"}
-          placeholder={"Type Here....."}
-          multiline={2}
-          value={remark}
-          onChange={handleChange}
-          rows={3}
-        />
-        <CustomBottom
-          style={{ marginTop: "2rem", width: "40%" }}
-          onClick={handleSubmit}
-          loading={loading}
-        >
-          Resend Form
-        </CustomBottom>
-      </ConfirmDialog> */}
+
       <ConfirmDialog open={openExpired} handleClose={closeUserInvitePopup}>
         <CommonHeader title={"Link Expired"}>
           <CustomBottom
@@ -273,6 +244,8 @@ const User = () => {
 export default User;
 
 const More = (params) => {
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -294,9 +267,11 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/HrManagement/userDetails/${params.row._id}`}>
-          <MenuItem>View Details</MenuItem>
-        </Link>
+        {checkPermission(perm, "Users", "viewUserDetails", auth?.role) && (
+          <Link to={`/HrManagement/userDetails/${params.row._id}`}>
+            <MenuItem>View Details</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

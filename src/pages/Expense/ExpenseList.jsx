@@ -7,7 +7,11 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { formatDate, updateSearchParams } from "../../utils/commonMethods";
+import {
+  checkPermission,
+  formatDate,
+  updateSearchParams,
+} from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
 import ExpenseHeader from "../../components/Expense/ExpenseHeader";
 import {
@@ -15,10 +19,12 @@ import {
   useGetExpenseCatDataQuery,
 } from "../../store/services/expenseCat";
 import { getExpenseCat } from "../../store/reducers/expenseCat";
+import { useUserPermission } from "../../hooks/user";
 
 const ExpenseList = () => {
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const { type } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
@@ -228,26 +234,28 @@ const ExpenseList = () => {
         loading={isFetching}
         customButtons={
           <>
-            {isAdmin && (
+            {checkPermission(perm, "Expenses", "delete", auth?.role) && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
             )}
-            <Link to="/expense/add-expense">
-              <Button
-                variant="contained"
-                color="custom"
-                sx={{
-                  "@media(max-width: 600px)": {
-                    fontSize: "13px",
-                    padding: "5px 20px",
-                    mr: "5px",
-                  },
-                }}
-              >
-                Add Expenses
-              </Button>
-            </Link>
+            {checkPermission(perm, "Expenses", "add", auth?.role) && (
+              <Link to="/expense/add-expense">
+                <Button
+                  variant="contained"
+                  color="custom"
+                  sx={{
+                    "@media(max-width: 600px)": {
+                      fontSize: "13px",
+                      padding: "5px 20px",
+                      mr: "5px",
+                    },
+                  }}
+                >
+                  Add Expenses
+                </Button>
+              </Link>
+            )}
           </>
         }
         sx={{
@@ -288,7 +296,7 @@ const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const { auth } = useSelector((state) => state.auth);
-  const isSupSubAdmin = ["sup_admin", "sub_admin"].includes(auth?.role);
+  const perm = useUserPermission(auth?._id);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -308,10 +316,12 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/expense/expense-details/${params.row._id}`}>
-          <MenuItem>View Details</MenuItem>
-        </Link>
-        {isSupSubAdmin && (
+        {checkPermission(perm, "Expenses", "viewDetails", auth?.role) && (
+          <Link to={`/expense/expense-details/${params.row._id}`}>
+            <MenuItem>View Details</MenuItem>
+          </Link>
+        )}
+        {checkPermission(perm, "Expenses", "edit", auth?.role) && (
           <Link
             to={{
               pathname: "/expense/add-expense",

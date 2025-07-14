@@ -21,19 +21,21 @@ import ExportInterview from "./Interview/ExportInterview";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import {
+  checkPermission,
   formatDate,
   formatTime,
   updateSearchParams,
 } from "../../utils/commonMethods";
 import ServerTable from "../ServerTable";
 import { toast } from "react-toastify";
+import { useUserPermission } from "../../hooks/user";
 
 const AllInterviewList = ({ title }) => {
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
-  const [deleteId, setDeleteId] = useState(null);
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
@@ -43,13 +45,6 @@ const AllInterviewList = ({ title }) => {
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const [rowCountState, setRowCountState] = useState(0);
   const [search, setSearch] = useState("");
-  const [open, setOpen] = useState(false);
-
-  let params = {
-    page: parseInt(searchParams.get("page")) + 1 || 1,
-    limit: paginationModel.pageSize,
-    search,
-  };
 
   const getInterview = async () => {
     setLoading(true);
@@ -218,9 +213,12 @@ const AllInterviewList = ({ title }) => {
             <>
               <Export search={search} />
               {/* {isAdmin && ( */}
-              <IconButton color="custom" onClick={handleOpenDelete}>
-                <Delete />
-              </IconButton>
+              {checkPermission(perm, "Recruitment", "delete", auth?.role) && (
+                <IconButton color="custom" onClick={handleOpenDelete}>
+                  <Delete />
+                </IconButton>
+              )}
+
               {/* )} */}
             </>
           }
@@ -292,6 +290,9 @@ const Export = ({ search }) => {
   );
 };
 const More = ({ params, handleOpenFile, handleOpenDelete }) => {
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -314,10 +315,24 @@ const More = ({ params, handleOpenFile, handleOpenDelete }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/HrManagement/interviewDetail/${params.row._id}`}>
-          <MenuItem>View Details</MenuItem>
-        </Link>
-        <MenuItem onClick={() => handleOpenFile(id)}>Reschedule</MenuItem>
+        {checkPermission(
+          perm,
+          "Recruitment",
+          "viewInterviewReports",
+          auth?.role
+        ) && (
+          <Link to={`/HrManagement/interviewDetail/${params.row._id}`}>
+            <MenuItem>View Details</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(
+          perm,
+          "Recruitment",
+          "scheduleInterview",
+          auth?.role
+        ) && <MenuItem onClick={() => handleOpenFile(id)}>Reschedule</MenuItem>}
+
         <Link to={`/HrManagement/postInterview?candidateId=${id}`}>
           <MenuItem>Post Interviews</MenuItem>
         </Link>
