@@ -157,7 +157,7 @@ export default function Sidebar() {
             </IconButton>
           )}
         </DrawerHeader>
-        <List>
+        {/* <List>
           {HrmsSideBarList?.filter((item) => {
             if (
               item?.text === "Users" &&
@@ -189,60 +189,60 @@ export default function Sidebar() {
                   display: "block",
                   borderRadius: "10px",
 
-            //       "&:hover":
-            //         selectedItem === index
-            //           ? "#eacf98"
-            //           : location.pathname === list.link
-            //           ? "#fff"
-            //           : "transparent",
-            //     }}
-            //     onClick={() => handleListItemClick(index, list)}
-            //   >
-            //     <ListItemButton
-            //       sx={{
-            //         minHeight: 48,
-            //         justifyContent: "center",
-            //         px: 2,
-            //       }}
-            //     >
-            //       <ListItemIcon
-            //         sx={{
-            //           minWidth: 0,
-            //           mr: open ? 2 : "auto",
-            //         }}
-            //       >
-            //         <list.icons
-            //           sx={{
-            //             color:
-            //               selectedItem === index
-            //                 ? "#FFC857"
-            //                 : location.pathname === list.link
-            //                 ? "#FFC857"
-            //                 : "#463812",
-            //           }}
-            //         />
-            //       </ListItemIcon>
-            //       <ListItemText
-            //         primary={list.text}
-            //         sx={{
-            //           "& .MuiTypography-root": {
-            //             fontWeight: 600,
-            //             fontFamily: "",
-            //             fontSize: "15px",
-            //             color:
-            //               selectedItem === index
-            //                 ? "#FFC857"
-            //                 : location.pathname === list.link
-            //                 ? "#FFC857"
-            //                 : "#463812",
-            //           },
-            //         }}
-            //       />
-            //     </ListItemButton>
-            //   </ListItem>
-            // </Link>
-            
-          ))}
+                  "&:hover":
+                    selectedItem === index
+                      ? "#eacf98"
+                      : location.pathname === list.link
+                      ? "#fff"
+                      : "transparent",
+                }}
+                onClick={() => handleListItemClick(index, list)}
+              >
+                <ListItemButton
+                  sx={{
+                    minHeight: 48,
+                    justifyContent: "center",
+                    px: 2,
+                  }}
+                >
+                  <ListItemIcon
+                    sx={{
+                      minWidth: 0,
+                      mr: open ? 2 : "auto",
+                    }}
+                  >
+                    <list.icons
+                      sx={{
+                        color:
+                          selectedItem === index
+                            ? "#FFC857"
+                            : location.pathname === list.link
+                            ? "#FFC857"
+                            : "#463812",
+                      }}
+                    />
+                  </ListItemIcon>
+                  <ListItemText
+                    primary={list.text}
+                    sx={{
+                      "& .MuiTypography-root": {
+                        fontWeight: 600,
+                        fontFamily: "",
+                        fontSize: "15px",
+                        color:
+                          selectedItem === index
+                            ? "#FFC857"
+                            : location.pathname === list.link
+                            ? "#FFC857"
+                            : "#463812",
+                      },
+                    }}
+                  />
+                </ListItemButton>
+              </ListItem>
+            </Link>
+          ))
+                // }}
 
           <Accordion
             sx={{
@@ -262,7 +262,7 @@ export default function Sidebar() {
               eget.
             </AccordionDetails>
           </Accordion>
-        </List> */}
+        </List>  */}
         <List>
           {HrmsSideBarList?.filter(
             (item) => !(auth?.role === "agent" && item?.text === "Users")

@@ -53,11 +53,7 @@ import {
   incentiveDetailsApi,
   teamIncentiveDetailsApi,
 } from "./services/incentiveDetails";
-import { incentiveList, teamIncentiveList } from "./services/Incentive";
-import {
-  incentiveDetailsApi,
-  teamIncentiveDetailsApi,
-} from "./services/incentiveDetails";
+
 import { hrmsSettingsApi } from "./services/hrmsSettings";
 import { referralList } from "./services/referral";
 import { referralListDetailsApi } from "./services/referralListDetails";
