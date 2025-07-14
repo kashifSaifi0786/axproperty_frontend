@@ -213,3 +213,21 @@ export const InterviewStatusSchema = Yup.object({
   remarks: Yup.string().required("Remarks are required"),
   newStatus: Yup.string().required("Status is Required"),
 });
+
+export const HolidaySchema = Yup.object().shape({
+  name: Yup.string().required("First name is required"),
+  startDate: Yup.date()
+    .required("Start date is required")
+    .typeError("Valid date required"),
+  endDate: Yup.date()
+    .required("End date is required")
+    .typeError("Valid date required")
+    .min(Yup.ref("startDate"), "End date must be after start date"),
+});
+
+export const HolidayAssignmentSchema = Yup.object({
+  users: Yup.array(),
+  departments: Yup.array(),
+  excludedHolidays: Yup.array(),
+  customHolidays: Yup.array(),
+});

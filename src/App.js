@@ -25,6 +25,8 @@ import HrmsMainLayout from "./layouts/HrmsMainLayout";
 //import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
 import { UserApplication } from "./pages/HRMS/Users/UserApplication";
 import Protected from "./components/Protected";
+import UserHolidayDetail from "./pages/HRMS/Holidays/UserHolidayDetail";
+import DepartmentHolidayDetail from "./pages/HRMS/Holidays/DepartmentHolidayDetail";
 
 const HrDashboard = Loadable(
   lazy(() => import("./pages/HRMS/Dashboard/Dashboard"))
@@ -164,6 +166,19 @@ const ReferralDetails = Loadable(
 const ReferralEdit = Loadable(
   lazy(() => import("./pages/Referral/ReferralEdit"))
 );
+
+// hrms/holiday
+const Holidays = Loadable(lazy(() => import("./pages/HRMS/Holidays/Holidays")));
+const AddHoliday = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/AddHoliday"))
+);
+const AssignHoliday = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/AssignHoliday"))
+);
+const HolidayDetail = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/HolidayDetail"))
+);
+
 function App() {
   const router = createBrowserRouter([
     {
@@ -260,6 +275,31 @@ function App() {
             {
               path: "interviewDetail/:id",
               element: <InterviewDetail />,
+            },
+
+            {
+              path: "holidays",
+              element: <Holidays />,
+            },
+            {
+              path: "holidays/add",
+              element: <AddHoliday />,
+            },
+            {
+              path: "holidays/assign",
+              element: <AssignHoliday />,
+            },
+            {
+              path: "holidays/details/:id",
+              element: <HolidayDetail />,
+            },
+            {
+              path: "holidays/user-details/:id",
+              element: <UserHolidayDetail />,
+            },
+            {
+              path: "holidays/department-details/:id",
+              element: <DepartmentHolidayDetail />,
             },
           ],
         },
