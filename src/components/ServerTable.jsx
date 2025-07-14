@@ -9,6 +9,7 @@ const ServerTable = ({
   pageSize,
   sx,
   title,
+  subtitle,
   exportHide,
   showSearchBar = true,
   enableRowSelection = true,
@@ -70,6 +71,7 @@ const ServerTable = ({
           },
           toolbar: {
             title,
+            subtitle,
             customButtons,
             onSearchChange,
             showSearchBar,
@@ -94,6 +96,7 @@ const ServerTable = ({
 
 const CustomToolbar = ({
   title,
+  subtitle,
   customButtons,
   exportHide,
   onSearchChange,
@@ -142,8 +145,20 @@ const CustomToolbar = ({
           <GridToolbarExport />
         )}
         <GridToolbarQuickFilter variant="outlined" size="small" /> */}
-      </Box>
-    </GridToolbarContainer>
+        </Box>
+      </GridToolbarContainer>
+      {subtitle && (
+        <Box
+          sx={{
+            fontWeight: 600,
+            fontSize: { xs: "0.8rem", md: "1.1rem" },
+            paddingLeft: "8px",
+          }}
+        >
+          {subtitle}
+        </Box>
+      )}
+    </>
   );
 };
 

@@ -95,11 +95,11 @@ const HrAddInterview = () => {
                 label="First Name"
                 name="name"
                 placeholder="First Name"
-                value={values.name}
+                value={values?.name}
                 onChange={handleChange}
               />
-              {errors.name && touched.name ? (
-                <Box sx={{ color: "red" }}>{errors.name}</Box>
+              {errors?.name && touched?.name ? (
+                <Box sx={{ color: "red" }}>{errors?.name}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
@@ -107,11 +107,11 @@ const HrAddInterview = () => {
                 label="Last Name"
                 name="lastName"
                 placeholder="Last Name"
-                value={values.lastName}
+                value={values?.lastName}
                 onChange={handleChange}
               />
-              {errors.lastName && touched.lastName ? (
-                <Box sx={{ color: "red" }}>{errors.lastName}</Box>
+              {errors?.lastName && touched?.lastName ? (
+                <Box sx={{ color: "red" }}>{errors?.lastName}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
@@ -135,12 +135,12 @@ const HrAddInterview = () => {
                   }}
                   defaultCountry="ae"
                   placeholder="Mobile Number"
-                  value={values.mobile}
+                  value={values?.mobile}
                   onChange={handlePhoneInputChange}
                 />
-                {errors.mobile && touched.mobile && (
+                {errors?.mobile && touched?.mobile && (
                   <Box sx={{ color: "red", fontSize: "13px", mt: "4px" }}>
-                    {errors.mobile}
+                    {errors?.mobile}
                   </Box>
                 )}
               </>
@@ -150,13 +150,13 @@ const HrAddInterview = () => {
                 label={"Email Address"}
                 name="email"
                 placeholder="Email Address"
-                value={values.email}
+                value={values?.email}
                 onChange={handleChange}
                 onBlur={handleBlur}
                 // error={errors.email}
               />
-              {errors.email && touched.email ? (
-                <Box sx={{ color: "red" }}>{errors.email}</Box>
+              {errors?.email && touched?.email ? (
+                <Box sx={{ color: "red" }}>{errors?.email}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
@@ -171,7 +171,7 @@ const HrAddInterview = () => {
                 Date & Time
               </Typography>
               <DateTimePicker
-                value={values.date}
+                value={values?.date}
                 disablePast
                 format="DD/MM/YYYY HH:mm A"
                 onChange={(newValue) => setFieldValue("date", newValue)}
@@ -183,8 +183,8 @@ const HrAddInterview = () => {
                   },
                 }}
               />
-              {errors.date && touched.date ? (
-                <Box sx={{ color: "red" }}>{errors.date}</Box>
+              {errors?.date && touched?.date ? (
+                <Box sx={{ color: "red" }}>{errors?.date}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
@@ -192,51 +192,51 @@ const HrAddInterview = () => {
                 label={"Real Estate Experience"}
                 name="realEstateExperience"
                 placeholder="Enter Experience"
-                value={values.realEstateExperience}
+                value={values?.realEstateExperience}
                 onChange={handleChange}
                 onBlur={handleBlur}
               />
-              {errors.realEstateExperience && touched.realEstateExperience ? (
-                <Box sx={{ color: "red" }}>{errors.realEstateExperience}</Box>
+              {errors?.realEstateExperience && touched?.realEstateExperience ? (
+                <Box sx={{ color: "red" }}>{errors?.realEstateExperience}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6}>
               <CustomSelect
-                value={values.qualification}
+                value={values?.qualification}
                 placeholder={"Select"}
                 name="qualification"
                 handleChange={handleChange}
                 label="Qualification"
                 items={qualification}
               />
-              {errors.qualification && touched.qualification ? (
-                <Box sx={{ color: "red" }}>{errors.qualification}</Box>
+              {errors?.qualification && touched?.qualification ? (
+                <Box sx={{ color: "red" }}>{errors?.qualification}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6}>
               <CustomSelect
-                value={values.referredBy}
+                value={values?.referredBy}
                 name="referredBy"
                 handleChange={handleFormChange}
                 handleBlur={handleBlur}
                 label="Referred By"
                 items={filterUsers}
               />
-              {errors.referredBy && touched.referredBy ? (
-                <Box sx={{ color: "red" }}>{errors.referredBy}</Box>
+              {errors?.referredBy && touched?.referredBy ? (
+                <Box sx={{ color: "red" }}>{errors?.referredBy}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6} md={6}>
               <CustomSelect
-                value={values.designation}
+                value={values?.designation}
                 placeholder={"Select"}
                 name="designation"
                 handleChange={handleChange}
                 label="Designation"
                 items={designation}
               />
-              {errors.designation && touched.designation ? (
-                <Box sx={{ color: "red" }}>{errors.designation}</Box>
+              {errors?.designation && touched?.designation ? (
+                <Box sx={{ color: "red" }}>{errors?.designation}</Box>
               ) : null}
             </Grid>
             <Grid item xs={12} sm={6}>
@@ -256,8 +256,8 @@ const HrAddInterview = () => {
                 }
                 labelSx={{ mb: 0 }}
               />
-              {errors.beforeInterview && touched.beforeInterview ? (
-                <Box sx={{ color: "red" }}>{errors.beforeInterview}</Box>
+              {errors?.beforeInterview && touched?.beforeInterview ? (
+                <Box sx={{ color: "red" }}>{errors?.beforeInterview}</Box>
               ) : null}
             </Grid>
           </Grid>

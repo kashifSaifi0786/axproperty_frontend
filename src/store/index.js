@@ -20,7 +20,6 @@ import {
   meetingHistory,
   statusHistory,
   summaryApi,
-  summaryOfEOI,
   topDeveloper,
   topPerformance,
   leadQualityDashboard,
@@ -54,10 +53,16 @@ import {
   incentiveDetailsApi,
   teamIncentiveDetailsApi,
 } from "./services/incentiveDetails";
+import { incentiveList, teamIncentiveList } from "./services/Incentive";
+import {
+  incentiveDetailsApi,
+  teamIncentiveDetailsApi,
+} from "./services/incentiveDetails";
 import { hrmsSettingsApi } from "./services/hrmsSettings";
 import { referralList } from "./services/referral";
 import { referralListDetailsApi } from "./services/referralListDetails";
 import { userPermissionApi } from "./services/user";
+import { departmentApi } from "./services/department";
 
 export const store = configureStore({
   reducer: {
@@ -110,6 +115,7 @@ export const store = configureStore({
     [referralList.reducerPath]: referralList.reducer,
     [referralListDetailsApi.reducerPath]: referralListDetailsApi.reducer,
     [userPermissionApi.reducerPath]: userPermissionApi.reducer,
+    [departmentApi.reducerPath]: departmentApi.reducer,
     // [summaryOfEOI.reducerPath]: summaryOfEOI.reducer,
 
     auth: authReducer,
@@ -172,6 +178,7 @@ export const store = configureStore({
       closingLeadProjectWiseDashboard.middleware,
       referralList.middleware,
       referralListDetailsApi.middleware,
-      userPermissionApi.middleware
+      userPermissionApi.middleware,
+      departmentApi.middleware
     ),
 });
