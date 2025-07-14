@@ -67,6 +67,9 @@ const Departments = Loadable(
 const DepartmentDetails = Loadable(
   lazy(() => import("./pages/HRMS/Payroll/Departments/DepartmentDetails"))
 );
+const EmployeesByDept = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments/EmployeesByDept"))
+);
 const AddDepartment = Loadable(
   lazy(() => import("./pages/HRMS/Payroll/Departments/AddDepartment"))
 );
@@ -318,6 +321,10 @@ function App() {
             {
               path: "payroll/department/assignUsers",
               element: <AssignUsers />,
+            },
+            {
+              path: "payroll/department/employeesByDepartment",
+              element: <EmployeesByDept />,
             },
             {
               path: "payroll/department/:id",

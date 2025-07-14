@@ -58,7 +58,11 @@ import { hrmsSettingsApi } from "./services/hrmsSettings";
 import { referralList } from "./services/referral";
 import { referralListDetailsApi } from "./services/referralListDetails";
 import { userPermissionApi } from "./services/user";
-import { departmentApi } from "./services/department";
+import {
+  departmentApi,
+  departmentDetailsApi,
+  employeesByDeptApi,
+} from "./services/department";
 
 export const store = configureStore({
   reducer: {
@@ -112,6 +116,8 @@ export const store = configureStore({
     [referralListDetailsApi.reducerPath]: referralListDetailsApi.reducer,
     [userPermissionApi.reducerPath]: userPermissionApi.reducer,
     [departmentApi.reducerPath]: departmentApi.reducer,
+    [departmentDetailsApi.reducerPath]: departmentDetailsApi.reducer,
+    [employeesByDeptApi.reducerPath]: employeesByDeptApi.reducer,
     // [summaryOfEOI.reducerPath]: summaryOfEOI.reducer,
 
     auth: authReducer,
@@ -175,6 +181,8 @@ export const store = configureStore({
       referralList.middleware,
       referralListDetailsApi.middleware,
       userPermissionApi.middleware,
-      departmentApi.middleware
+      departmentApi.middleware,
+      departmentDetailsApi.middleware,
+      employeesByDeptApi.middleware
     ),
 });

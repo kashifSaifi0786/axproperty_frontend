@@ -6,19 +6,35 @@ import CustomTextInput from "../../../../components/HrManagements/CustomInput";
 import CustomSelect from "../../../../components/HrManagements/CustomSelect";
 import { TimePicker } from "@mui/x-date-pickers";
 import { CustomBottom } from "../../../../components/HrManagements/CustomBottom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { shiftType } from "../../../../utils/menuItems";
 import { API_AXIOS } from "../../../../http/interceptor";
 import Apis from "../../../../utils/apis";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import dayjs from "dayjs";
 import { BackBox } from "../../../../components/HrManagements/BackBox";
+import PaginatedSearch from "../../../../components/PaginatedSearch";
+import {
+  departmentApi,
+  useGetDepartmentDetailsByIdQuery,
+} from "../../../../store/services/department";
 
 const AddDepartment = () => {
+  const dispatch = useDispatch();
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get("id");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { users } = useSelector((state) => state.users);
+  const { data } = useGetDepartmentDetailsByIdQuery(id, {
+    skip: !id,
+  });
+
+  const [timeValues, setTimeValues] = useState({
+    startTime: "",
+    endTime: "",
+  });
 
   const {
     values,
@@ -50,16 +66,24 @@ const AddDepartment = () => {
           delete values.shift.detail;
         }
 
-        const { data } = await API_AXIOS.post(
-          `${Apis.addDepartment}`,
-          sendingValues
-        );
+        if (id) {
+          const { data } = await API_AXIOS.put(
+            `${Apis.departments}/${id}`,
+            sendingValues
+          );
+          toast.success(data?.message);
+        } else {
+          const { data } = await API_AXIOS.post(
+            `${Apis.addDepartment}`,
+            sendingValues
+          );
+          toast.success(data?.message);
+        }
 
-        toast.success(data?.message);
-
+        dispatch(departmentApi.util.invalidateTags(["Departments"]));
         navigate("/HrManagement/payroll/department");
       } catch (err) {
-        toast.error(err.response.data);
+        toast.error(err.response.data?.message);
         console.log("err", err);
       } finally {
         setLoading(false);
@@ -71,6 +95,37 @@ const AddDepartment = () => {
     return users?.map((user) => ({ value: user._id, label: user.name }));
   }, [users]);
 
+  useEffect(() => {
+    if (data) {
+      const type = data.shift?.type;
+
+      if (type === "custom") {
+        const today = dayjs().format("YYYY-MM-DD");
+
+        setTimeValues({
+          startTime: dayjs(`${today}T${data.shift.startTime}`),
+          endTime: dayjs(`${today}T${data.shift.endTime}`),
+        });
+      }
+      setValues((prev) => {
+        return {
+          name: data.name,
+          departmentHead: data.departmentHead?._id,
+          shift: {
+            type: data.shift?.type,
+            ...(type === "custom"
+              ? {
+                  startTime: data.shift.startTime,
+                  endTime: data.shift.endTime,
+                }
+              : { detail: data.shift?.detail }),
+          },
+        };
+      });
+    }
+  }, [data]);
+
+  console.log(values);
   return (
     <Box sx={{ width: "100%" }}>
       <BackBox />
@@ -119,65 +174,94 @@ const AddDepartment = () => {
               items={shiftType}
             />
           </Grid>
-          <Grid item xs={12} sm={6} md={6}>
-            <Typography
-              sx={{
-                fontSize: 15,
-                mb: 0,
-                fontWeight: 600,
-                color: "#000000",
-              }}
-            >
-              Start Time
-            </Typography>
-            <TimePicker
-              value={values?.shift?.startTime}
-              onChange={(newValue) =>
-                setFieldValue(
-                  "shift.startTime",
-                  dayjs(newValue).format("HH:mm")
-                )
-              }
-              sx={{ width: "100%" }}
-              slotProps={{
-                field: {
-                  size: "small",
-                  marginTop: 0,
-                },
-              }}
-            />
-            {/* {errors.date && touched.date ? (
+          {values?.shift?.type === "normal" ? (
+            <Grid item xs={12} sm={6} md={6}>
+              <Typography
+                sx={{
+                  fontSize: 15,
+                  mb: 0,
+                  fontWeight: 600,
+                  color: "#000000",
+                }}
+              >
+                Shift
+              </Typography>
+              <PaginatedSearch
+                initialValue={values.shift?.detail}
+                finalValue={(v) => setFieldValue("shift.detail", v)}
+                getOptionLabel={(option) => option?.name}
+                api={Apis.getShiftList}
+                placeholder={"Select Shift"}
+              />
+            </Grid>
+          ) : (
+            <>
+              <Grid item xs={12} sm={6} md={6}>
+                <Typography
+                  sx={{
+                    fontSize: 15,
+                    mb: 0,
+                    fontWeight: 600,
+                    color: "#000000",
+                  }}
+                >
+                  Start Time
+                </Typography>
+                <TimePicker
+                  value={timeValues.startTime}
+                  onChange={(newValue) => {
+                    setFieldValue(
+                      "shift.startTime",
+                      dayjs(newValue).format("HH:mm")
+                    );
+                    setTimeValues((prev) => ({ ...prev, startTime: newValue }));
+                  }}
+                  sx={{ width: "100%" }}
+                  slotProps={{
+                    field: {
+                      size: "small",
+                      marginTop: 0,
+                    },
+                  }}
+                />
+                {/* {errors.date && touched.date ? (
                 <Box sx={{ color: "red" }}>{errors.date}</Box>
               ) : null} */}
-          </Grid>
-          <Grid item xs={12} sm={6} md={6}>
-            <Typography
-              sx={{
-                fontSize: 15,
-                mb: 0,
-                fontWeight: 600,
-                color: "#000000",
-              }}
-            >
-              End Time
-            </Typography>
-            <TimePicker
-              value={values?.shift?.endTime}
-              onChange={(newValue) =>
-                setFieldValue("shift.endTime", dayjs(newValue).format("HH:mm"))
-              }
-              sx={{ width: "100%" }}
-              slotProps={{
-                field: {
-                  size: "small",
-                  marginTop: 0,
-                },
-              }}
-            />
-            {/* {errors.date && touched.date ? (
+              </Grid>
+              <Grid item xs={12} sm={6} md={6}>
+                <Typography
+                  sx={{
+                    fontSize: 15,
+                    mb: 0,
+                    fontWeight: 600,
+                    color: "#000000",
+                  }}
+                >
+                  End Time
+                </Typography>
+                <TimePicker
+                  value={timeValues.endTime}
+                  onChange={(newValue) => {
+                    setFieldValue(
+                      "shift.endTime",
+                      dayjs(newValue).format("HH:mm")
+                    );
+                    setTimeValues((prev) => ({ ...prev, endTime: newValue }));
+                  }}
+                  sx={{ width: "100%" }}
+                  slotProps={{
+                    field: {
+                      size: "small",
+                      marginTop: 0,
+                    },
+                  }}
+                />
+                {/* {errors.date && touched.date ? (
               <Box sx={{ color: "red" }}>{errors.date}</Box>
             ) : null} */}
-          </Grid>
+              </Grid>
+            </>
+          )}
         </Grid>
         <CustomBottom
           style={{

@@ -9,8 +9,11 @@ import { CustomBottom } from "../../../../components/HrManagements/CustomBottom"
 import { toast } from "react-toastify";
 import { API_AXIOS } from "../../../../http/interceptor";
 import { useNavigate } from "react-router-dom";
+import { departmentApi } from "../../../../store/services/department";
+import { useDispatch } from "react-redux";
 
 const AssignUsers = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const { values, setFieldValue, isSubmitting, handleSubmit } = useFormik({
     initialValues: {
@@ -27,7 +30,7 @@ const AssignUsers = () => {
         );
 
         toast.success(data?.message);
-
+        dispatch(departmentApi.util.invalidateTags(["Departments"]));
         navigate("/HrManagement/payroll/department");
       } catch (err) {
         toast.error(err.response.data);

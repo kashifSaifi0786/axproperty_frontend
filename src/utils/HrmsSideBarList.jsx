@@ -55,11 +55,11 @@ export const HrmsSideBarList = [
         icons: Diversity2Icon,
         link: "/HrManagement/allowance",
       },
+      {
+        text: "Public Holidays",
+        icons: Diversity2Icon,
+        link: "/HrManagement/holidays",
+      },
     ],
-  },
-  {
-    text: "Public Holidays",
-    icons: Diversity2Icon,
-    link: "/HrManagement/holidays",
   },
 ];

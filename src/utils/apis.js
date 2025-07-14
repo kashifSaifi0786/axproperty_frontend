@@ -129,7 +129,6 @@ const Apis = {
   getViewAllowanceList: baseUrl + "extra-allowances",
   updateExtraAllowance: baseUrl + "extra-allowances",
   deleteExtraAllowance: baseUrl + "extra-allowances",
-  updateExtraAllowance: baseUrl + "extra-allowances",
 
   // HRMS Settings
   getHrmsSettings: baseUrl + "hrms/hrms-settings",

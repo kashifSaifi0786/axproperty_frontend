@@ -6,11 +6,7 @@ import { useSelector } from "react-redux";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
-import {
-  formatDate,
-  formatTime,
-  updateSearchParams,
-} from "../../utils/commonMethods";
+import { updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../ServerTable";
 import { toast } from "react-toastify";
 
@@ -78,13 +74,6 @@ const AllShift = ({ title }) => {
       clearTimeout(debounceTime);
     };
   }, [searchValue]);
-  //   const handleOpenDelete = () => {
-  //     if (rowSelectionModel.length === 0) {
-  //       toast.success("Please select at least 1 Interview");
-  //       return;
-  //     }
-  //     setOpenDelete(true);
-  //   };
 
   const handleSingleDelete = (id) => {
     setDeleteId(id);
@@ -181,15 +170,6 @@ const AllShift = ({ title }) => {
           onSearchChange={(v) => setSearchValue(v)}
           loading={loading}
           checkboxSelection={false}
-          //   customButtons={
-          //     <>
-          //       {/* {isAdmin && ( */}
-          //       <IconButton color="custom" onClick={handleOpenDelete}>
-          //         <Delete />
-          //       </IconButton>
-          //       {/* )} */}
-          //     </>
-          //   }
         />
       </Box>
 

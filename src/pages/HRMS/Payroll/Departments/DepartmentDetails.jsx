@@ -3,9 +3,15 @@ import React from "react";
 import DepartmentHeader from "../../../../components/HrManagements/Payroll/Department/DepartmentHeader";
 import { CustomBox } from "../../../../components/HrManagements/CustomBox";
 import LeaveItem from "../../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
+import { useGetDepartmentDetailsByIdQuery } from "../../../../store/services/department";
+import { useParams } from "react-router-dom";
+import { shiftObj, userTypes } from "../../../../utils/menuItems";
+import { formatDate } from "../../../../utils/commonMethods";
 
 const DepartmentDetails = () => {
-  const referralList = {};
+  const { id } = useParams();
+  const { data: details = {} } = useGetDepartmentDetailsByIdQuery(id);
+
   return (
     <Box sx={{ width: "100%" }}>
       <DepartmentHeader />
@@ -22,21 +28,38 @@ const DepartmentDetails = () => {
           Department Details
         </Box>
         <Grid container rowSpacing={2} columnSpacing={4} mt={3}>
+          <LeaveItem lable={"Department Name"} value={details?.name || ""} />
           <LeaveItem
-            lable={"Name"}
-            value={referralList?.data?.clientName || ""}
+            lable={"Department Head"}
+            value={
+              `${details?.departmentHead?.name} ${
+                details?.departmentHead?.lastName
+              } (${userTypes[details?.departmentHead?.role]})` || ""
+            }
           />
           <LeaveItem
-            lable={"Mobile Number"}
-            value={referralList?.data?.mobile || ""}
+            lable={"Shift"}
+            value={
+              details?.shift?.type === "normal"
+                ? `${shiftObj[details?.shift?.type]} (${
+                    details?.shift?.detail?.startTime
+                  }-${details?.shift?.detail?.endTime})`
+                : `${shiftObj[details?.shift?.type]} (${
+                    details?.shift?.startTime
+                  }-${details?.shift?.endTime})`
+            }
           />
           <LeaveItem
-            lable={"Email Address"}
-            value={referralList?.data?.email || ""}
+            lable={"Department Head"}
+            value={
+              `${details?.createdBy?.name} ${details?.createdBy?.lastName} (${
+                userTypes[details?.createdBy?.role]
+              })` || ""
+            }
           />
           <LeaveItem
-            lable={"Passport Number"}
-            value={referralList?.data?.passportNumber || ""}
+            lable={"Created At"}
+            value={formatDate(details?.createdAt)}
           />
         </Grid>
       </CustomBox>
