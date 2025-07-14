@@ -20,7 +20,6 @@ import {
   meetingHistory,
   statusHistory,
   summaryApi,
-  summaryOfEOI,
   topDeveloper,
   topPerformance,
   leadQualityDashboard,
@@ -49,11 +48,21 @@ import { invoiceDetailsApi } from "./services/invoiceDetails";
 import { teamRoleExpense } from "./services/teamRoleExpense";
 import { assignedHistory } from "./services/leads";
 import { leadPoolApi } from "./services/leadPool";
-import { incentiveList , teamIncentiveList} from "./services/Incentive";
-import { incentiveDetailsApi, teamIncentiveDetailsApi } from "./services/incentiveDetails";
+import { incentiveList, teamIncentiveList } from "./services/Incentive";
+import {
+  incentiveDetailsApi,
+  teamIncentiveDetailsApi,
+} from "./services/incentiveDetails";
+
 import { hrmsSettingsApi } from "./services/hrmsSettings";
 import { referralList } from "./services/referral";
 import { referralListDetailsApi } from "./services/referralListDetails";
+import { userPermissionApi } from "./services/user";
+import {
+  departmentApi,
+  departmentDetailsApi,
+  employeesByDeptApi,
+} from "./services/department";
 
 export const store = configureStore({
   reducer: {
@@ -105,6 +114,10 @@ export const store = configureStore({
       closingLeadProjectWiseDashboard.reducer,
     [referralList.reducerPath]: referralList.reducer,
     [referralListDetailsApi.reducerPath]: referralListDetailsApi.reducer,
+    [userPermissionApi.reducerPath]: userPermissionApi.reducer,
+    [departmentApi.reducerPath]: departmentApi.reducer,
+    [departmentDetailsApi.reducerPath]: departmentDetailsApi.reducer,
+    [employeesByDeptApi.reducerPath]: employeesByDeptApi.reducer,
     // [summaryOfEOI.reducerPath]: summaryOfEOI.reducer,
 
     auth: authReducer,
@@ -166,6 +179,10 @@ export const store = configureStore({
       leadProjectWiseDashboard.middleware,
       closingLeadProjectWiseDashboard.middleware,
       referralList.middleware,
-      referralListDetailsApi.middleware
+      referralListDetailsApi.middleware,
+      userPermissionApi.middleware,
+      departmentApi.middleware,
+      departmentDetailsApi.middleware,
+      employeesByDeptApi.middleware
     ),
 });

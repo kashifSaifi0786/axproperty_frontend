@@ -7,15 +7,20 @@ import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { updateSearchParams } from "../../utils/commonMethods";
+import { checkPermission, updateSearchParams } from "../../utils/commonMethods";
 import ServerTable from "../../components/ServerTable";
 import ReferralHeader from "../../components/HrManagements/Referral/ReferralHeader";
 import { useGetReferralDataQuery } from "../../store/services/referral";
-import { referralColor, statusReferral } from "../../utils/menuItems";
+import {
+  referralColor,
+  referralType,
+  statusReferral,
+} from "../../utils/menuItems";
+import { useUserPermission } from "../../hooks/user";
 
 const ReferralList = () => {
   const { auth } = useSelector((state) => state.auth);
-  const [open, setOpen] = useState(false);
+  const perm = useUserPermission(auth?._id);
   const [openDelete, setOpenDelete] = useState(false);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
@@ -58,7 +63,6 @@ const ReferralList = () => {
 
   const handleClose = () => {
     setRowSelectionModel([]);
-    setOpen(false);
   };
 
   const handleOpenDelete = () => {
@@ -103,6 +107,18 @@ const ReferralList = () => {
     {
       field: "mobile",
       headerName: "Mobile Number",
+      minWidth: 200,
+      flex: 1,
+    },
+    {
+      field: "type",
+      headerName: "Referral Type",
+      valueGetter: (params) => {
+        const referType = referralType.find(
+          (item) => item.value === params.row.type
+        );
+        return referType ? referType.label : params.row.type;
+      },
       minWidth: 200,
       flex: 1,
     },
@@ -161,7 +177,7 @@ const ReferralList = () => {
         loading={isFetching}
         customButtons={
           <>
-            {isAdmin && (
+            {checkPermission(perm, "Passback", "deleteRecords", auth?.role) && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
@@ -187,6 +203,8 @@ const ReferralList = () => {
 
 const More = (params) => {
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -208,9 +226,12 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/referral/${params?.row?._id}`}>
-          <MenuItem>View Details</MenuItem>
-        </Link>
+        {checkPermission(perm, "Passback", "viewRecordDetails", auth?.role) && (
+          <Link to={`/referral/${params?.row?._id}`}>
+            <MenuItem>View Details</MenuItem>
+          </Link>
+        )}
+
         {/* <Link
             to={{
               pathname: "/referral/add-referral",

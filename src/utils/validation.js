@@ -213,3 +213,72 @@ export const InterviewStatusSchema = Yup.object({
   remarks: Yup.string().required("Remarks are required"),
   newStatus: Yup.string().required("Status is Required"),
 });
+
+export const HolidaySchema = Yup.object().shape({
+  name: Yup.string().required("First name is required"),
+  startDate: Yup.date()
+    .required("Start date is required")
+    .typeError("Valid date required"),
+  endDate: Yup.date()
+    .required("End date is required")
+    .typeError("Valid date required")
+    .min(Yup.ref("startDate"), "End date must be after start date"),
+});
+
+export const HolidayAssignmentSchema = Yup.object({
+  users: Yup.array(),
+  departments: Yup.array(),
+  excludedHolidays: Yup.array(),
+  customHolidays: Yup.array(),
+});
+
+export const ShiftSchema = Yup.object().shape({
+  name: Yup.string().required("First name is required"),
+  startTime: Yup.string().required("Start time is required"),
+  endTime: Yup.string().required("End time is required"),
+});
+
+// export const offDaysSchema = Yup.object()
+//   .shape({
+//     users: Yup.array(),
+//     departments: Yup.array(),
+//     offDayType: Yup.string().oneOf(
+//       ["every", "custom", ""],
+//       "Invalid off day type"
+//     ),
+
+//     everyDays: Yup.array().when("offDayType", {
+//       is: "every",
+//       then: Yup.array().min(1, "Please select at least one day"),
+//       otherwise: Yup.array(),
+//     }),
+
+//     customDays: Yup.array().when("offDayType", {
+//       is: "custom",
+//       then: Yup.array()
+//         .min(1, "Please add at least one custom day")
+//         .of(
+//           Yup.object().shape({
+//             week: Yup.string().required("Week is required"),
+//             day: Yup.string().required("Day is required"),
+//           })
+//         ),
+//       otherwise: Yup.array(),
+//     }),
+//   })
+//   // ✅ Custom test to ensure one of users or departments is selected (not both or none)
+//   .test(
+//     "either-users-or-departments",
+//     "Please select either users or departments (not both)",
+//     function (values) {
+//       const hasUsers = values.users && values.users.length > 0;
+//       const hasDepartments =
+//         values.departments && values.departments.length > 0;
+//       return (hasUsers || hasDepartments) && !(hasUsers && hasDepartments);
+//     }
+//   );
+
+export const AllowanceSchema = Yup.object().shape({
+  name: Yup.string().required("First name is required"),
+  description: Yup.string().required("Description is required"),
+});

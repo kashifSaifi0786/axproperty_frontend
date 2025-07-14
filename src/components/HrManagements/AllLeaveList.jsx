@@ -13,9 +13,13 @@ import { FileDownload } from "@mui/icons-material";
 import ExportLeaves from "./Leaves/ExportLeaves";
 import { isAdminSrmanager } from "../../utils/menuItems";
 import { useSelector } from "react-redux";
+import { checkPermission } from "../../utils/commonMethods";
+import { useUserPermission } from "../../hooks/user";
 
 const AllLeaveList = ({ title }) => {
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
@@ -75,7 +79,9 @@ const AllLeaveList = ({ title }) => {
       loading={loading}
       exportHide
       customButtons={
-        isAdminSrmanager.includes(auth?.role) && <Export search={search} />
+        checkPermission(perm, "Leaves", "exportLeaves", auth?.role) && (
+          <Export search={search} />
+        )
       }
     />
   );

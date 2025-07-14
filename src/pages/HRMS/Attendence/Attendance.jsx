@@ -1,23 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Box, CircularProgress, Typography } from "@mui/material";
-import { Grid } from "@mui/material";
-// import { CustomBox } from "../../../components/HrManagements/CustomBox";
-// import { Card } from "../../../components/HrManagements/Card";
+import { Grid } from "@mui/material"; // import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
-// import { MoreVert } from "@mui/icons-material";
-// import { Menu } from "@mui/material";
+
 import { Link } from "react-router-dom";
-// import { MenuItem } from "@mui/material";
-// import CustomGraph from "../../../components/HrManagements/CustomGraph";
-// import { AgentAttendence } from "./AgentAttendence";
 import { useSelector } from "react-redux";
-import { HrmsStatusObj, isAdmin } from "../../../utils/menuItems";
-// import { formatDate } from "../../../utils/commonMethods";
-import { userTypes } from "../../../utils/menuItems";
+import { HrmsStatusObj, isAdmin } from "../../../utils/menuItems"; // import { formatDate } from "../../../utils/commonMethods";
+
 import { statusColor } from "../../../utils/menuItems";
-//import TotalEmp from "../../../components/HrManagements/TotalEmp";
 import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
-import { formatDate } from "../../../utils/commonMethods";
+import { checkPermission, formatDate } from "../../../utils/commonMethods";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import {
@@ -25,9 +17,7 @@ import {
   useGetAttendaceDataQuery,
   useGetUnApprovedAttendaceDataQuery,
 } from "../../../store/services/attendance";
-// import { FileDownload } from "@mui/icons-material";
-// import ExportAtt from "../../../components/HrManagements/Attendance/ExportAtt";
-// import BasicDialog from "../../../components/BasicDialog";
+
 import ExportModule from "../../../components/HrManagements/Attendance/ExportModul";
 import { toast } from "react-toastify";
 import {
@@ -35,6 +25,7 @@ import {
   useToggleHrmsAdminSettingsMutation,
 } from "../../../store/services/hrmsSettings";
 import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
+import { useUserPermission } from "../../../hooks/user";
 
 //columns
 export const attColumns = [
@@ -99,16 +90,6 @@ export const attColumns = [
     minWidth: 100,
     flex: 1,
   },
-  // {
-  //   field: "punchedInType",
-  //   headerName: "Punch Type",
-  //   renderCell: (params) => {
-  //     const punchedInType = [params.row.punchedInType] || "";
-  //     return <Typography>{punchType[punchedInType]}</Typography>;
-  //   },
-  //   minWidth: 150,
-  //   flex: 1,
-  // },
   {
     field: "status",
     headerName: "Status",
@@ -262,10 +243,8 @@ const Attendance = () => {
       endDate: attEndDateUnAppAtt,
     });
 
-  const [
-    toggleAttendanceApproval,
-    { isLoading: updateSettingsLoading, isSuccess, isError },
-  ] = useToggleHrmsAdminSettingsMutation();
+  const [toggleAttendanceApproval, { isLoading: updateSettingsLoading }] =
+    useToggleHrmsAdminSettingsMutation();
 
   useEffect(() => {
     const myTimeout = setTimeout(() => {
@@ -303,24 +282,6 @@ const Attendance = () => {
       );
     }
   };
-
-  // const modifiedExportData = useMemo(() => {
-  //   let result = data?.data?.map((item) => {
-  //     const userId = item.user;
-  //     const team = checkInTeam(teams, { _id: userId });
-
-  //     return {
-  //       "Employee Name": `${item.name} ${item.lastName}`,
-  //       Date: formatDate(item.createdAt),
-  //       Role: userTypes[item.role],
-  //       "Email Address": item.email,
-  //       "Mobile No.": item.mobile?.replace("+", ""),
-  //       Status: HrmsStatusObj[item.status],
-  //       Team: team?.name,
-  //     };
-  //   });
-  //   return result;
-  // }, [data?.data]);
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -446,22 +407,24 @@ export const AttAction = (params) => {
   const id = params.type === "details" ? _id : user;
   const endpoint =
     params.type === "details" ? "attendenceDetails" : "individualAtt";
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
 
-  return (
-    <>
-      <Link
-        to={`/HrManagement/${endpoint}/${id}`}
-        style={{ textDecoration: "none", color: "#FFC857" }}
-      >
-        View
-      </Link>
-    </>
-  );
+  return checkPermission(perm, "HRMS", "viewAttendanceDetails", auth?.role) ||
+    auth?._id === user ? (
+    <Link
+      to={`/HrManagement/${endpoint}/${id}`}
+      style={{ textDecoration: "none", color: "#FFC857" }}
+    >
+      View
+    </Link>
+  ) : null;
 };
 
 export const ApproveAttAction = (params) => {
   const { _id: id } = params.row;
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const [approveAttendance, { isLoading, isSuccess, isError, error }] =
     useApproveAttendanceMutation();
 
@@ -478,7 +441,7 @@ export const ApproveAttAction = (params) => {
 
   return (
     <>
-      {isAdmin.includes(auth?.role) && (
+      {checkPermission(perm, "HRMS", "attendanceApproval", auth?.role) && (
         <div
           onClick={() => approveAttendance(id)}
           style={{

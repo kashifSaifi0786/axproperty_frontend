@@ -3,6 +3,8 @@ import { Box, Button } from "@mui/material";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { navItems, userTypes } from "../utils/menuItems";
+import { checkPermission } from "../utils/commonMethods";
+import { useUserPermission } from "../hooks/user";
 
 const types = {
   ...userTypes,
@@ -13,6 +15,7 @@ const types = {
 const Navbar = () => {
   const { pathname } = useLocation();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
 
   return (
     <Box sx={{ p: "1.5rem", mb: 1 }}>
@@ -73,9 +76,7 @@ const Navbar = () => {
               ) {
                 return false;
               } else if (
-                auth?.role !== "sup_admin" &&
-                auth?.role !== "sub_admin" &&
-                auth?.role !== "sr_manager" &&
+                !checkPermission(perm, "Leads", "viewProjects", auth?.role) &&
                 item.title === "Projects"
               ) {
                 return false;

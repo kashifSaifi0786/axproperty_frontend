@@ -70,6 +70,10 @@ export const userTypes = {
   team_lead: "Team Lead",
   agent: "Agent",
 };
+export const referralType = [
+  { value: "clientLoyality", label: "Client Loyality" },
+  { value: "bookingRefferal", label: "Broker Referral" },
+];
 
 export const userTypeArr = [
   { value: "sr_manager", label: "Sr Manager" },
@@ -607,6 +611,16 @@ export const businessStatus = [
   { value: "canceled", label: "Cancelled" },
   { value: "eoi_canceled", label: "EOI Cancelled" },
 ];
+
+export const shiftType = [
+  { value: "normal", label: "Normal" },
+  { value: "custom", label: "Custom" },
+];
+
+export const shiftObj = {
+  normal: "Normal",
+  custom: "Custom",
+};
 
 export const buisnessObj = {
   confirm_business: "Confirm Business",

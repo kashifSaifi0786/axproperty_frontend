@@ -10,44 +10,22 @@ import Typography from "@mui/material/Typography";
 import IconButton from "@mui/material/IconButton";
 import { useLocation } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import ListItem from "@mui/material/ListItem";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import Backdrop from "@mui/material/Backdrop";
+import { checkPermission } from "../../utils/commonMethods.js";
+import { useUserPermission } from "../../hooks/user.js";
 
 import Logo from "../../assets/AuthLogo.svg";
-import useMediaQuery from "@mui/material/useMediaQuery";
 
 // HrManagement
 import { Header } from "./Header";
 import { HrmsSideBarList as DefaultHrmsSideBarList } from "../../utils/HrmsSideBarList";
+import SidebarAccordion from "./SidebarAccordion";
+import SidebarItem from "./SidebarItem";
 
 const drawerWidth = 240;
-
-// const Main = styled("main", { shouldForwardProp: (prop) => prop !== "open" })(
-//   ({ theme, open }) => ({
-//     flexGrow: 1,
-//     padding: theme.spacing(3),
-//     transition: theme.transitions.create("margin", {
-//       easing: theme.transitions.easing.sharp,
-//       duration: theme.transitions.duration.leavingScreen,
-//     }),
-//     marginLeft: `-${drawerWidth}px`,
-//     ...(open && {
-//       transition: theme.transitions.create("margin", {
-//         easing: theme.transitions.easing.easeOut,
-//         duration: theme.transitions.duration.enteringScreen,
-//       }),
-//       marginLeft: 0,
-//     }),
-//   })
-// );
 
 const AppBar = styled(MuiAppBar, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -81,6 +59,7 @@ const DrawerHeader = styled("div")(({ theme }) => ({
 export default function Sidebar() {
   const theme = useTheme();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const [open, setOpen] = useState(window.innerWidth > 600);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
   const [selectedItem, setSelectedItem] = useState(null);
@@ -178,10 +157,18 @@ export default function Sidebar() {
             </IconButton>
           )}
         </DrawerHeader>
-        <List>
-          {HrmsSideBarList?.filter(
-            (item) => !(auth?.role === "agent" && item?.text === "Users")
-          ).map((list, index) => (
+        {/* <List>
+          {HrmsSideBarList?.filter((item) => {
+            if (
+              item?.text === "Users" &&
+              (auth?.role === "agent" ||
+                !checkPermission(perm, "Users", "viewUserList", auth?.role))
+            ) {
+              return false;
+            } else {
+              return true;
+            }
+          }).map((list, index) => (
             <Link
               key={index}
               to={
@@ -254,7 +241,56 @@ export default function Sidebar() {
                 </ListItemButton>
               </ListItem>
             </Link>
-          ))}
+          ))
+                // }}
+
+          <Accordion
+            sx={{
+              boxShadow: "none",
+            }}
+          >
+            <AccordionSummary
+              expandIcon={<ExpandMore />}
+              aria-controls="panel1-content"
+              id="panel1-header"
+            >
+              <Typography component="span">Accordion 1</Typography>
+            </AccordionSummary>
+            <AccordionDetails sx={{ ml: 2 }}>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+              eget.
+            </AccordionDetails>
+          </Accordion>
+        </List>  */}
+        <List>
+          {HrmsSideBarList?.filter(
+            (item) => !(auth?.role === "agent" && item?.text === "Users")
+          ).map((item, index) =>
+            item.children?.length ? (
+              <SidebarAccordion
+                key={index}
+                item={item}
+                index={index}
+                open={open}
+                auth={auth}
+                selectedItem={selectedItem}
+                handleListItemClick={handleListItemClick}
+                location={location}
+              />
+            ) : (
+              <SidebarItem
+                key={index}
+                item={item}
+                index={index}
+                open={open}
+                auth={auth}
+                selectedItem={selectedItem}
+                handleListItemClick={handleListItemClick}
+                location={location}
+              />
+            )
+          )}
         </List>
         <Box
           sx={{

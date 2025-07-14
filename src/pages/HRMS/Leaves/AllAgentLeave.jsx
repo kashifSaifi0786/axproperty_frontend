@@ -11,127 +11,15 @@ import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import { useGetCreditLeavesQuery } from "../../../store/services/creditLeavesData";
 import dayjs from "dayjs";
 
-// const columns = [
-//   {
-//     field: "app_id",
-//     headerName: "App ID",
-//     minWidth: 100,
-//     flex: 1,
-//   },
-//   {
-//     field: "applied_date",
-//     headerName: "Applied Date",
-//     minWidth: 100,
-//     flex: 1,
-//   },
-//   {
-//     field: "submited_to",
-//     headerName: "Submited To",
-//     minWidth: 100,
-//     flex: 1,
-//   },
-//   {
-//     field: "remark",
-//     headerName: "Remarks",
-//     minWidth: 100,
-//     flex: 1,
-//   },
-//   {
-//     field: "status",
-//     headerName: "Status",
-//     renderCell: (params) => {
-//       const status = params.row.status || "";
-//       return (
-//         <Typography
-//           color={
-//             status === "Approved"
-//               ? "#4ABC04"
-//               : status === "Rejected"
-//               ? "#FF0000"
-//               : "#64b5f6"
-//           }
-//         >
-//           {status}
-//         </Typography>
-//       );
-//     },
-//     minWidth: 100,
-//     flex: 1,
-//   },
-
-//   {
-//     field: "action",
-//     headerName: "Action",
-//     renderCell: (params) => <More {...params} />,
-//     sortable: false,
-//     minWidth: 80,
-//     flex: 1,
-//   },
-// ];
-
-// const rows = [
-//   {
-//     id: 1,
-//     app_id: "002",
-//     applied_date: "10/10/10",
-//     submited_to: "manager01",
-//     remark: "Remarks",
-//     status: "Approved",
-//     action: "View",
-//   },
-//   {
-//     id: 2,
-//     app_id: "003",
-//     applied_date: "10/10/10",
-//     submited_to: "manager01",
-//     remark: "Remarks",
-//     status: "Rejected",
-//     action: "View",
-//   },
-//   {
-//     id: 3,
-//     app_id: "004",
-//     applied_date: "10/10/10",
-//     submited_to: "manager01",
-//     remark: "Remarks",
-//     status: "Rejected",
-//     action: "View",
-//   },
-// ];
-
 export const AllAgentLeave = () => {
   const navigate = useNavigate();
-  // const [rows, setRows] = useState([]);
-  // const [loading, setLoading] = useState(false);
-  // const [paginationModel, setPaginationModel] = useState({
-  //   page: 0,
-  //   pageSize: 10,
-  // });
-  // const [rowCountState, setRowCountState] = useState(0);
+
   const { data } = useGetCreditLeavesQuery();
   const today = dayjs().get("date");
 
   const handleLeaveApply = () => {
     navigate("/HrManagement/addLeave");
   };
-
-  // useEffect(() => {
-  //   const getUsers = async () => {
-  //     setLoading(true);
-  //     try {
-  //       const { data } = await API_AXIOS.get(
-  //         `${Apis.hrmsLeave}?page=${paginationModel?.page + 1}`
-  //       );
-  //       setRows(data?.data);
-  //       setRowCountState((prev) => data?.pagination?.totalItem ?? prev);
-  //     } catch (error) {
-  //       console.error("Error fetching data:", error);
-  //     }
-  //     setLoading(false);
-  //   };
-
-  //   getUsers();
-  // }, [paginationModel?.page]);
 
   return (
     <Box>
