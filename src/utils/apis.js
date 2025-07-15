@@ -22,6 +22,7 @@ const Apis = {
   getLeadById: baseUrl + "lead/getLeadById",
   meetingDetailsById: baseUrl + "meeting/meetingDetailsById",
 
+  dashboardProfitAndLoss: baseUrl + "salary/pnl",
   dashboard: baseUrl + "dashboard",
   meetingDashboard: baseUrl + "dashboard/meetings",
   bookingDashboard: baseUrl + "dashboard/bookings",
