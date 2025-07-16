@@ -103,7 +103,6 @@ const AllHolidaysList = () => {
       const { data } = await API_AXIOS.delete(
         `${Apis.getHolidays}/${deleteId}`
       );
-      console.log("Delete success:", data);
       await getHolidayData();
       toast.success(data.message || "Holiday deleted successfully.");
       setOpenDelete(false);

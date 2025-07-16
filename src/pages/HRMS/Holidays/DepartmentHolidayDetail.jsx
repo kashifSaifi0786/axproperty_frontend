@@ -39,11 +39,6 @@ const DepartmentHolidayDetail = () => {
 
   const customHolidays = holidayDetails?.customHolidays || [];
 
-  console.log({
-    excludedHolidays,
-    customHolidays,
-  });
-
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <BackBox onClick={handleBack} />
