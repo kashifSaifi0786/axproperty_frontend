@@ -36,4 +36,9 @@ export const HrmsSideBarList = [
     icons: Diversity2Icon,
     link: "/HrManagement/holidays",
   },
+  {
+    text: "Salary Slips",
+    icons: Diversity2Icon,
+    link: "/HrManagement/salary-slips",
+  },
 ];

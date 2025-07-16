@@ -25,8 +25,6 @@ import HrmsMainLayout from "./layouts/HrmsMainLayout";
 //import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
 import { UserApplication } from "./pages/HRMS/Users/UserApplication";
 import Protected from "./components/Protected";
-import UserHolidayDetail from "./pages/HRMS/Holidays/UserHolidayDetail";
-import DepartmentHolidayDetail from "./pages/HRMS/Holidays/DepartmentHolidayDetail";
 
 const HrDashboard = Loadable(
   lazy(() => import("./pages/HRMS/Dashboard/Dashboard"))
@@ -178,6 +176,21 @@ const AssignHoliday = Loadable(
 const HolidayDetail = Loadable(
   lazy(() => import("./pages/HRMS/Holidays/HolidayDetail"))
 );
+const UserHolidayDetail = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/UserHolidayDetail"))
+);
+
+const DepartmentHolidayDetail = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/DepartmentHolidayDetail"))
+);
+
+// hrms/salary
+const SalarySlips = Loadable(
+  lazy(() => import("./pages/HRMS/SalarySlip/SalarySlips"))
+);
+const SalarySlipDetails = Loadable(
+  lazy(() => import("./pages/HRMS/SalarySlip/SalarySlipDetails"))
+);
 
 function App() {
   const router = createBrowserRouter([
@@ -300,6 +313,14 @@ function App() {
             {
               path: "holidays/department-details/:id",
               element: <DepartmentHolidayDetail />,
+            },
+            {
+              path: "salary-slips",
+              element: <SalarySlips />,
+            },
+            {
+              path: "salary-slips/details/:id",
+              element: <SalarySlipDetails />,
             },
           ],
         },

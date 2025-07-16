@@ -258,3 +258,12 @@ export const HolidayAssignmentSchema = Yup.object()
       return users.length > 0 || departments.length > 0;
     }
   );
+
+export const updateSalaryStatusSchema = Yup.object().shape({
+  status: Yup.string().required("Status is required"),
+  paymentMethod: Yup.string().when("status", {
+    is: (val) => val?.toLowerCase() === "paid",
+    then: (schema) => schema.required("Payment method is required"),
+    otherwise: (schema) => schema.notRequired().nullable(),
+  }),
+});

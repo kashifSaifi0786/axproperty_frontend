@@ -172,7 +172,6 @@ const Apis = {
   deleteDevices: baseUrl + "hrms/user/update-devices",
   uploadFile: baseUrl + "media/upload",
 
-
   // HRMS payroll/holidays
   getHolidays: baseUrl + "holidays",
   addHolidays: baseUrl + "holidays/add",
@@ -183,7 +182,8 @@ const Apis = {
 
   permission: baseUrl + "permission",
   updatePermission: baseUrl + "permission/updatePermission",
-
+  // HRMS payroll/salary-slips
+  getSalarySlips: baseUrl + "salary",
 };
 
 export default Apis;
