@@ -7,6 +7,7 @@ import { useGetDepartmentDetailsByIdQuery } from "../../../../store/services/dep
 import { useParams } from "react-router-dom";
 import { shiftObj, userTypes } from "../../../../utils/menuItems";
 import { formatDate } from "../../../../utils/commonMethods";
+import { BackBox } from "../../../../components/HrManagements/BackBox";
 
 const DepartmentDetails = () => {
   const { id } = useParams();
@@ -14,6 +15,7 @@ const DepartmentDetails = () => {
 
   return (
     <Box sx={{ width: "100%" }}>
+      <BackBox />
       <DepartmentHeader />
 
       <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}>
@@ -50,13 +52,44 @@ const DepartmentDetails = () => {
             }
           />
           <LeaveItem
-            lable={"Department Head"}
+            lable={"Off Days"}
+            value={
+              details?.offDays?.type === "every"
+                ? details?.offDays.days.map((day) => (
+                    <span key={day}>{day} </span>
+                  ))
+                : details?.offDays?.customDays?.map((day) => (
+                    <span>
+                      {day.week} {day.day},{" "}
+                    </span>
+                  ))
+            }
+          />
+          <LeaveItem
+            lable={"Excluded Holiday"}
+            value={details?.excludedHolidays?.map((eh) => (
+              <span key={eh._id}>{eh.name}, </span>
+            ))}
+          />
+          <LeaveItem
+            lable={"Custom Holiday"}
+            value={details?.customHolidays?.map((eh) => (
+              <span key={eh?.holiday?._id}>
+                {eh?.holiday?.name} ({formatDate(eh?.holiday?.startDate)}-
+                {formatDate(eh?.holiday?.endDate)}),
+              </span>
+            ))}
+          />
+
+          <LeaveItem
+            lable={"Created By"}
             value={
               `${details?.createdBy?.name} ${details?.createdBy?.lastName} (${
                 userTypes[details?.createdBy?.role]
               })` || ""
             }
           />
+
           <LeaveItem
             lable={"Created At"}
             value={formatDate(details?.createdAt)}

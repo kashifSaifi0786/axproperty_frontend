@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { BackBox } from "../../../../components/HrManagements/BackBox";
-import { Box, Container, Grid } from "@mui/material";
+import { Box, Container, Grid, Typography } from "@mui/material";
 import { CustomBox } from "../../../../components/HrManagements/CustomBox";
 import PaginatedSearch from "../../../../components/PaginatedSearch";
 import Apis from "../../../../utils/apis";
@@ -56,6 +56,16 @@ const AssignUsers = () => {
         </Box>
         <Grid container rowSpacing={3} columnSpacing={4} mt={1}>
           <Grid item xs={12} sm={6} md={6}>
+            <Typography
+              sx={{
+                fontSize: 16,
+                mb: 0,
+                fontWeight: 600,
+                color: "#000000",
+              }}
+            >
+              Select Users
+            </Typography>
             <PaginatedSearch
               initialValue={values.users}
               finalValue={(v) => setFieldValue("users", v)}
@@ -63,12 +73,24 @@ const AssignUsers = () => {
               getOptionLabel={(option) => option?.name}
               api={Apis.hrmsUser}
               apiParams={{ status: "approved" }}
+              placeholder={"Select Users"}
             />
           </Grid>
           <Grid item xs={12} sm={6} md={6}>
+            <Typography
+              sx={{
+                fontSize: 16,
+                mb: 0,
+                fontWeight: 600,
+                color: "#000000",
+              }}
+            >
+              Select Department
+            </Typography>
             <PaginatedSearch
               initialValue={values.department}
               finalValue={(v) => setFieldValue("department", v)}
+              placeholder={"Select Department"}
               getOptionLabel={(option) => option?.name}
               api={Apis.departments}
             />

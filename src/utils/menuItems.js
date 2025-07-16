@@ -628,3 +628,8 @@ export const buisnessObj = {
   canceled: "Cancelled",
   eoi_canceled: "EOI Cancelled",
 };
+
+export const offDaysObj = {
+  every: "Every",
+  custom: "Custom",
+};
