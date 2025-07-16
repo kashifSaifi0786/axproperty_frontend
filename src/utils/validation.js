@@ -225,12 +225,39 @@ export const HolidaySchema = Yup.object().shape({
     .min(Yup.ref("startDate"), "End date must be after start date"),
 });
 
-export const HolidayAssignmentSchema = Yup.object({
-  users: Yup.array(),
-  departments: Yup.array(),
-  excludedHolidays: Yup.array(),
-  customHolidays: Yup.array(),
-});
+export const HolidayAssignmentSchema = Yup.object()
+  .shape({
+    users: Yup.array(),
+    departments: Yup.array(),
+
+    excludedHolidays: Yup.array(),
+
+    customHolidays: Yup.array()
+      .of(
+        Yup.object().shape({
+          holiday: Yup.string().required("Holiday ID missing"),
+          startDate: Yup.string().nullable(),
+          endDate: Yup.string().nullable(),
+        })
+      )
+      .test(
+        "customHolidays-valid-dates",
+        "Start and End date are required for all custom holidays",
+        (value) => {
+          if (!value || value.length === 0) return true;
+          return value.every((item) => !!item.startDate && !!item.endDate);
+        }
+      ),
+  })
+  .test(
+    "users-or-departments-required",
+    "Select at least one user or department",
+    function (value) {
+      const users = value.users || [];
+      const departments = value.departments || [];
+      return users.length > 0 || departments.length > 0;
+    }
+  );
 
 export const ShiftSchema = Yup.object().shape({
   name: Yup.string().required("First name is required"),
@@ -282,3 +309,4 @@ export const AllowanceSchema = Yup.object().shape({
   name: Yup.string().required("First name is required"),
   description: Yup.string().required("Description is required"),
 });
+

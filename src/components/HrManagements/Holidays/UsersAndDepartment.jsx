@@ -110,7 +110,6 @@ const UsersAndDepartment = () => {
       const { data } = await API_AXIOS.post(Apis.deleteInterviewByIds, {
         candidateIds: rowSelectionModel,
       });
-      console.log("Delete success:", data);
       setRowSelectionModel([]);
       await getHolidayData();
       toast.success(data.message || "Interview(s) deleted successfully.");

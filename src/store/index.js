@@ -33,7 +33,7 @@ import { meetingDetailsApi } from "./services/meetingDetail";
 import { bookingsApi } from "./services/booking";
 import { meetingsFrBApi } from "./services/meetingsForBooking";
 import { bookingDetailsApi } from "./services/bookingDetail";
-import { dashboardDataApi } from "./services/dashboardData";
+import { dashboardDataApi, dashboardPnLDataApi } from "./services/dashboardData";
 import { dashboardMeetingApi } from "./services/meetingDashboard";
 import { dashboardBookingApi } from "./services/bookingDashboard";
 import { commissionDataApi } from "./services/commissionData";
@@ -84,6 +84,7 @@ export const store = configureStore({
     [meetingsFrBApi.reducerPath]: meetingsFrBApi.reducer,
     [bookingDetailsApi.reducerPath]: bookingDetailsApi.reducer,
     [dashboardDataApi.reducerPath]: dashboardDataApi.reducer,
+    [dashboardPnLDataApi.reducerPath]: dashboardPnLDataApi.reducer,
     [dashboardMeetingApi.reducerPath]: dashboardMeetingApi.reducer,
     [dashboardBookingApi.reducerPath]: dashboardBookingApi.reducer,
     [commissionDataApi.reducerPath]: commissionDataApi.reducer,
@@ -150,6 +151,7 @@ export const store = configureStore({
       meetingsFrBApi.middleware,
       bookingDetailsApi.middleware,
       dashboardDataApi.middleware,
+      dashboardPnLDataApi.middleware,
       dashboardMeetingApi.middleware,
       dashboardBookingApi.middleware,
       commissionDataApi.middleware,
