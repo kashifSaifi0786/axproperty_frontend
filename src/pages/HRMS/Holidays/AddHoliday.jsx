@@ -61,7 +61,7 @@ const AddHoliday = () => {
       <BackBox onClick={handleBack} />
       <Box>
         <CustomBox style={{ border: "1px solid #463812" }}>
-          <CommonHeader title={"Candidate Details"} />
+          <CommonHeader title={"Holiday Details"} />
           <Grid container rowSpacing={3} columnSpacing={4} mt={1}>
             <Grid item xs={12} sm={6} md={6}>
               <CustomTextInput
