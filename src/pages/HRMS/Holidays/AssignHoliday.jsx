@@ -44,28 +44,6 @@ const AssignHoliday = () => {
   const [hasMoreHoliday, setHasMoreHoliday] = useState(true);
   const [loadingHoliday, setLoadingHoliday] = useState(false);
 
-  useEffect(() => {
-    const fetchInitialData = async () => {
-      try {
-        const [deptRes, holidayRes] = await Promise.all([
-          API_AXIOS.get(Apis.getDepartments),
-          API_AXIOS.get(Apis.getHolidays),
-        ]);
-
-        setDepartments(deptRes.data?.data || []);
-        setHolidays(holidayRes.data?.data || []);
-        console.log({
-          departments: deptRes,
-          holidays: holidayRes,
-        });
-      } catch (err) {
-        console.error("Fetching error:", err);
-      }
-    };
-
-    fetchInitialData();
-  }, []);
-
   const getUsers = async () => {
     if (!hasMore) return;
     setLoading(true);
@@ -77,7 +55,6 @@ const AssignHoliday = () => {
           search: inputValue,
         },
       });
-      console.log("data", data);
       if (page === 1) {
         setUsers(data.data);
       } else {
@@ -99,7 +76,6 @@ const AssignHoliday = () => {
           search: inputValueDptm,
         },
       });
-      console.log("departments", data);
       if (page === 1) {
         setDepartments(data.data);
       } else {
@@ -212,6 +188,8 @@ const AssignHoliday = () => {
             changedEndDate: dayjs(h.endDate).format("YYYY-MM-DD"),
           })),
         };
+
+        console.log({ finalPayload });
 
         const { data } = await API_AXIOS.post(
           Apis.assignHolidays,
@@ -372,9 +350,16 @@ const AssignHoliday = () => {
           <Typography fontWeight={600}>Change Holidays</Typography>
           <DropDown
             name="customHolidays"
-            value={formik.values.customHolidays.map((h) => {
-              return holidays.find((opt) => opt._id === h.holiday) || {};
-            })}
+            value={formik.values.customHolidays
+              .map((h) => {
+                console.log({
+                  customHolidays: formik.values.customHolidays,
+                  holidays,
+                });
+
+                return holidays.find((opt) => opt._id === h.holiday);
+              })
+              .filter(Boolean)}
             placeholder="Search or select Holidays"
             isMulti
             options={holidays.filter(
@@ -389,18 +374,20 @@ const AssignHoliday = () => {
                 )
             )}
             onChange={(selectedOptions) => {
-              const selectedHolidays = selectedOptions.map((opt) => ({
-                id: opt._id,
-                holiday: opt._id,
-                name: opt.name,
-                startDate: null,
-                endDate: null,
-              }));
+              const selectedHolidays = selectedOptions.map((opt) => {
+                const startDate = opt?.startDate ? dayjs(opt.startDate) : null;
+                const endDate = opt?.endDate ? dayjs(opt.endDate) : null;
 
-              formik.setFieldValue(
-                "customHolidays",
-                selectedHolidays.map(({ id, name, ...rest }) => rest)
-              );
+                return {
+                  id: opt._id,
+                  holiday: opt._id,
+                  name: opt.name,
+                  startDate,
+                  endDate,
+                };
+              });
+
+              formik.setFieldValue("customHolidays", selectedHolidays);
               setChangedHolidays(selectedHolidays);
             }}
             onInputChange={(v) => handleInputChange(v, "holidays")}
