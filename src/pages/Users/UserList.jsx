@@ -117,7 +117,9 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+        {checkPermission(perm, "Users", "delete", auth?.role) && (
+          <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+        )}
 
         {checkPermission(perm, "Users", "edit", auth?.role) && (
           <MenuItem>

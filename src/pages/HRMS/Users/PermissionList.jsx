@@ -92,7 +92,7 @@ const PermissionList = ({ data, onSubmit, id }) => {
             aria-controls="panel1-content"
             id="panel1-header"
           >
-            <Typography component="span" color={theme.palette.custom.main}>
+            <Typography component="span" color={theme.palette.custom.second}>
               {moduleName}
             </Typography>
           </AccordionSummary>

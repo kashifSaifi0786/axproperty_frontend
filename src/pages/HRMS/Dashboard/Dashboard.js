@@ -20,6 +20,7 @@ import InterviewGraph from "../../../components/HrManagements/InterviewGraph";
 import WorkdayGraph from "../../../components/HrManagements/WorkdayGraph";
 import DashboardInterviewList from "../../../components/HrManagements/DashboardInterviewList";
 import ReportPnlChart from "../../../components/HrManagements/ReportPnlChart";
+import ProfitAndLoss from "./ProfitAndLoss";
 
 const columnsOnLeave = [
   {
@@ -388,9 +389,9 @@ const HrDashboard = () => {
                 </Box>
               </Grid>
             </Grid>
+            <ProfitAndLoss />
           </Box>
         )}
-        a
         <Box sx={{ marginTop: "2rem" }}>
           <Grid container rowSpacing={2} columnSpacing={2}>
             <Grid item xs={12} md={4}>

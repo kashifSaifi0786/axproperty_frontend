@@ -32,9 +32,35 @@ export const HrmsSideBarList = [
     link: "/HrManagement/interview",
   },
   {
-    text: "Public Holidays",
+    text: "Payroll",
     icons: Diversity2Icon,
-    link: "/HrManagement/holidays",
+    children: [
+      {
+        text: "Department",
+        icons: Diversity2Icon,
+        link: "/HrManagement/payroll/department",
+      },
+      {
+        text: "Shift",
+        icons: Diversity2Icon,
+        link: "/HrManagement/shift",
+      },
+      {
+        text: "Off Days",
+        icons: Diversity2Icon,
+        link: "/HrManagement/offDays",
+      },
+      {
+        text: "Allowance",
+        icons: Diversity2Icon,
+        link: "/HrManagement/allowance",
+      },
+      {
+        text: "Public Holidays",
+        icons: Diversity2Icon,
+        link: "/HrManagement/holidays",
+      },
+    ],
   },
   {
     text: "Salary Slips",

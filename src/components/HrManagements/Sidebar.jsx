@@ -11,10 +11,6 @@ import IconButton from "@mui/material/IconButton";
 import { useLocation } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import ListItem from "@mui/material/ListItem";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -26,6 +22,8 @@ import Logo from "../../assets/AuthLogo.svg";
 // HrManagement
 import { Header } from "./Header";
 import { HrmsSideBarList as DefaultHrmsSideBarList } from "../../utils/HrmsSideBarList";
+import SidebarAccordion from "./SidebarAccordion";
+import SidebarItem from "./SidebarItem";
 
 const drawerWidth = 240;
 
@@ -159,7 +157,7 @@ export default function Sidebar() {
             </IconButton>
           )}
         </DrawerHeader>
-        <List>
+        {/* <List>
           {HrmsSideBarList?.filter((item) => {
             if (
               item?.text === "Users" &&
@@ -243,7 +241,56 @@ export default function Sidebar() {
                 </ListItemButton>
               </ListItem>
             </Link>
-          ))}
+          ))
+                // }}
+
+          <Accordion
+            sx={{
+              boxShadow: "none",
+            }}
+          >
+            <AccordionSummary
+              expandIcon={<ExpandMore />}
+              aria-controls="panel1-content"
+              id="panel1-header"
+            >
+              <Typography component="span">Accordion 1</Typography>
+            </AccordionSummary>
+            <AccordionDetails sx={{ ml: 2 }}>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+              eget.
+            </AccordionDetails>
+          </Accordion>
+        </List>  */}
+        <List>
+          {HrmsSideBarList?.filter(
+            (item) => !(auth?.role === "agent" && item?.text === "Users")
+          ).map((item, index) =>
+            item.children?.length ? (
+              <SidebarAccordion
+                key={index}
+                item={item}
+                index={index}
+                open={open}
+                auth={auth}
+                selectedItem={selectedItem}
+                handleListItemClick={handleListItemClick}
+                location={location}
+              />
+            ) : (
+              <SidebarItem
+                key={index}
+                item={item}
+                index={index}
+                open={open}
+                auth={auth}
+                selectedItem={selectedItem}
+                handleListItemClick={handleListItemClick}
+                location={location}
+              />
+            )
+          )}
         </List>
         <Box
           sx={{
