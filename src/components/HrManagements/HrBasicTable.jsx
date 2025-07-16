@@ -171,7 +171,9 @@ const CustomToolbar = ({
           <TextField
             size="small"
             placeholder="Search"
-            onChange={(e) => handleSearchChange(e.target.value)}
+            onChange={(e) => {
+              if (handleSearchChange) handleSearchChange(e.target.value);
+            }}
             sx={{
               "@media(max-width: 600px)": {
                 width: "100%",

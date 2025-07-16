@@ -9,6 +9,7 @@ import ServerTable from "../ServerTable";
 import BasicSelect from "../BasicSelect";
 import { toast } from "react-toastify";
 import { userTypes } from "../../utils/menuItems";
+import HrBasicTable from "./HrBasicTable";
 
 const AllOffDays = ({ title }) => {
   const { auth } = useSelector((state) => state.auth);
@@ -178,7 +179,7 @@ const AllOffDays = ({ title }) => {
           marginTop: "2rem",
         }}
       >
-        <ServerTable
+        <HrBasicTable
           title="Off Days"
           columns={columns}
           rows={rows}
@@ -193,9 +194,10 @@ const AllOffDays = ({ title }) => {
             setRowSelectionModel(newRowSelectionModel);
           }}
           rowSelectionModel={rowSelectionModel}
-          onSearchChange={(v) => setSearchValue(v)}
+          handleSearchChange={(v) => setSearchValue(v)}
           loading={loading}
-          checkboxSelection={false}
+          showDateFilter={false}
+          exportHide
           customButtons={
             <BasicSelect
               name="viewType"

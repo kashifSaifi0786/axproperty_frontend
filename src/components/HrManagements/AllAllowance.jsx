@@ -13,6 +13,7 @@ import {
 } from "../../utils/commonMethods";
 import ServerTable from "../ServerTable";
 import { toast } from "react-toastify";
+import HrBasicTable from "./HrBasicTable";
 
 const AllAllowance = ({ title }) => {
   const { auth } = useSelector((state) => state.auth);
@@ -164,7 +165,7 @@ const AllAllowance = ({ title }) => {
           marginTop: "2rem",
         }}
       >
-        <ServerTable
+        <HrBasicTable
           title="Allowance Groups"
           columns={columns}
           rows={rows}
@@ -179,18 +180,10 @@ const AllAllowance = ({ title }) => {
             setRowSelectionModel(newRowSelectionModel);
           }}
           rowSelectionModel={rowSelectionModel}
-          onSearchChange={(v) => setSearchValue(v)}
+          handleSearchChange={(v) => setSearchValue(v)}
           loading={loading}
-          checkboxSelection={false}
-          //   customButtons={
-          //     <>
-          //       {/* {isAdmin && ( */}
-          //       <IconButton color="custom" onClick={handleOpenDelete}>
-          //         <Delete />
-          //       </IconButton>
-          //       {/* )} */}
-          //     </>
-          //   }
+          exportHide
+          showDateFilter={false}
         />
       </Box>
 
