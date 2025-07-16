@@ -116,7 +116,7 @@ const AddLead = () => {
         assign: editLead?.assign?._id || "",
       });
     }
-  }, [id, editLead]);
+  }, [id]);
 
   const filterUsers = (value) => {
     return users

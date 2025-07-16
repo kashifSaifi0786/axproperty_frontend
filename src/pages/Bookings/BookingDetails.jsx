@@ -26,7 +26,11 @@ import { toast } from "react-toastify";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import { downloadFile, formatDate } from "../../utils/commonMethods";
+import {
+  checkPermission,
+  downloadFile,
+  formatDate,
+} from "../../utils/commonMethods";
 import BasicDialog from "../../components/BasicDialog";
 import ImageReviewIcon from "../../ImageReviewIcon.svg";
 import LoadButton from "../../components/LoadButton";
@@ -36,6 +40,7 @@ import { useGetCommissionDataQuery } from "../../store/services/commissionData";
 import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
 import BasicSelect from "../../components/BasicSelect";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { useUserPermission } from "../../hooks/user";
 
 // const developerObj = {};
 
@@ -48,6 +53,8 @@ const BookingDetails = () => {
   const { id } = useParams();
   const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const { developers } = useSelector((state) => state.developers);
   const [openImage, setOpenImage] = useState(false);
   const [url, setUrl] = useState("");
@@ -204,7 +211,7 @@ const BookingDetails = () => {
 
         {!isFetching &&
           booking &&
-          (auth?.role === "sup_admin" || auth?.role === "sr_manager") && (
+          checkPermission(perm, "Bookings", "approveReject", auth?.role) && (
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2 }}>
               {booking.status === "rejected" && (
                 <Button
@@ -316,7 +323,12 @@ const BookingDetails = () => {
       >
         <Grid item xs={12} md={12}>
           <Grid container rowSpacing={3}>
-            {auth?.role === "sup_admin" &&
+            {checkPermission(
+              perm,
+              "Bookings",
+              "changePaymentStatus",
+              auth?.role
+            ) &&
               booking?.inputStatus === "executed" &&
               booking?.status === "approved" && (
                 <Grid
@@ -907,7 +919,12 @@ const BookingDetails = () => {
 
           <Grid item xs={12} md={6}>
             {/* Child grid */}
-            {auth?.role === "sup_admin" &&
+            {checkPermission(
+              perm,
+              "Bookings",
+              "changePaymentStatus",
+              auth?.role
+            ) &&
               booking?.inputStatus === "executed" &&
               booking?.status === "approved" && (
                 <Grid
@@ -1389,13 +1406,11 @@ const ApproveRejComponent = ({
 };
 
 const PaymentForm = ({ handleClose, setIsPayout }) => {
-  const dispatch = useDispatch();
   const { id } = useParams();
-  const { users } = useSelector((state) => state.users);
   const { auth } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(false);
   const [payment, setPayment] = useState("");
-  // const { data } = useGetAssignUsersQuery(srManager);
+  const perm = useUserPermission(auth?._id);
 
   const handleChange = (e) => {
     setPayment(e.target.value);
@@ -1430,7 +1445,7 @@ const PaymentForm = ({ handleClose, setIsPayout }) => {
         py: 1,
       }}
     >
-      {auth?.role === "sup_admin" || auth?.role === "sub_admin" ? (
+      {checkPermission(perm, "Bookings", "changePaymentStatus", auth?.role) ? (
         <BasicSelect
           label={"Payment Status"}
           items={paymentStatus}

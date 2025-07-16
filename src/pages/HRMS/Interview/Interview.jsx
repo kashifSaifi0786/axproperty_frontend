@@ -1,25 +1,21 @@
-import React, { useEffect, useState } from "react";
-import { Box, CircularProgress, Typography } from "@mui/material";
-import { Grid } from "@mui/material";
-import HrBasicTable from "../../../components/HrManagements/HrBasicTable";
-import { Link, useNavigate } from "react-router-dom";
+import React from "react";
+import { Box, Typography } from "@mui/material";
+
+import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { HrmsStatusObj, isAdmin } from "../../../utils/menuItems";
-import { userTypes } from "../../../utils/menuItems";
-import { statusColor } from "../../../utils/menuItems";
-import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
-import { formatDate } from "../../../utils/commonMethods";
-import IssueList from "../../../components/HrManagements/Attendance/IssueList";
+
+import { checkPermission } from "../../../utils/commonMethods";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
-import ExportModule from "../../../components/HrManagements/Attendance/ExportModul";
-import { toast } from "react-toastify";
-import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import AllInterviewList from "../../../components/HrManagements/AllInterviewList";
+import { useUserPermission } from "../../../hooks/user";
 
 const Interview = () => {
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const handleScheduleInterview = () => {
     navigate("/HrManagement/addInterview");
   };
@@ -61,12 +57,19 @@ const Interview = () => {
           >
             Schedule Interview
           </Typography>
-          <CustomBottom
-            style={{ width: "18%" }}
-            onClick={handleScheduleInterview}
-          >
-            Schedule Interview
-          </CustomBottom>
+          {checkPermission(
+            perm,
+            "Recruitment",
+            "scheduleInterview",
+            auth?.role
+          ) && (
+            <CustomBottom
+              style={{ width: "18%" }}
+              onClick={handleScheduleInterview}
+            >
+              Schedule Interview
+            </CustomBottom>
+          )}
         </Box>
       </CustomBox>
       <AllInterviewList title={"Interviews"} />

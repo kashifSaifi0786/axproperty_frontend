@@ -17,16 +17,19 @@ import {
   isAdminSrmanager,
   userTypes,
 } from "../../../utils/menuItems";
-import { formatDate } from "../../../utils/commonMethods";
+import { checkPermission, formatDate } from "../../../utils/commonMethods";
 import { formatTime } from "../../../utils/commonMethods";
 import AttUpdateStatus from "../../../components/HrManagements/AttUpdateStatus";
 import { statusColor } from "../../../utils/menuItems";
 import { punchType } from "../../../utils/menuItems";
+import { useUserPermission } from "../../../hooks/user";
 
 const AttendenceDetails = () => {
   const [open, setOpen] = useState(false);
   const { id } = useParams();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const [attendaceDetails, setAttendanceDetails] = useState();
   let issueDetails = attendaceDetails?.issueDetails || {};
 
@@ -68,7 +71,12 @@ const AttendenceDetails = () => {
         }}
       >
         <CommonHeader title={"Attendance Details"}>
-          {isAdmin.includes(auth?.role) && (
+          {checkPermission(
+            perm,
+            "HRMS",
+            "changeAttendanceStatus",
+            auth?.role
+          ) && (
             <CustomBottom onClick={handleOpen} style={{ width: "18%" }}>
               Update Attendance
             </CustomBottom>

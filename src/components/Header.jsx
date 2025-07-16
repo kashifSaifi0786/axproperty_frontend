@@ -23,7 +23,7 @@ import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { useNavigate, useLocation } from "react-router-dom";
 import { logout } from "../store/reducers/auth";
-import { navItems } from "../utils/menuItems";
+import { isAdmin, navItems } from "../utils/menuItems";
 import { useSelector } from "react-redux";
 import Dialog from "@mui/material/Dialog";
 import AppBar from "@mui/material/AppBar";
@@ -39,6 +39,8 @@ import CreditCardIcon from "@mui/icons-material/CreditCard";
 import DescriptionIcon from "@mui/icons-material/Description";
 
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import { checkPermission } from "../utils/commonMethods";
+import { useUserPermission } from "../hooks/user";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return (
@@ -66,6 +68,7 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const { pathname } = useLocation();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [notificationopen, setNotificationOpen] = React.useState(null);
@@ -216,60 +219,66 @@ const Header = () => {
               </Link>
             )}
 
-            {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
-              <Link to={"/"}>
-                <Box sx={{ display: "flex" }}>
-                  <MenuItem>
-                    <AccountBalanceWalletIcon sx={{ color: "#FFC857" }} />
-                  </MenuItem>
-                  <MenuItem onClick={toggleAccountsMenu}>Accounts</MenuItem>
-                </Box>
-              </Link>
-            )}
+            {/* {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && ( */}
+            <Link to={"/"}>
+              <Box sx={{ display: "flex" }}>
+                <MenuItem>
+                  <AccountBalanceWalletIcon sx={{ color: "#FFC857" }} />
+                </MenuItem>
+                <MenuItem onClick={toggleAccountsMenu}>Accounts</MenuItem>
+              </Box>
+            </Link>
+            {/* )} */}
 
             {accountsOpen && (
               <Box sx={{ paddingLeft: 2 }}>
-                {/* <Link to={"/expense/expense-list"}>
-                  <MenuItem>Expenses</MenuItem>
-                </Link> */}
-                <Link to={"/expense/expense-list"}>
-                  <Box sx={{ display: "flex" }}>
-                    <MenuItem>
-                      <CreditCardIcon sx={{ color: "#FFC857" }} />
-                    </MenuItem>
-                    <MenuItem>Expenses</MenuItem>
-                  </Box>
-                </Link>
-                <Link to={"/invoice"}>
-                  <Box sx={{ display: "flex" }}>
-                    <MenuItem>
-                      <DescriptionIcon sx={{ color: "#FFC857" }} />
-                    </MenuItem>
-                    <MenuItem>Invoice</MenuItem>
-                  </Box>
-                </Link>
-                <Link to={"/incentive"}>
-                  {/* <Box sx={{ display: "flex" }}>
-                    <MenuItem>
-                      <img src="" alt="" />
-                    </MenuItem>
-                    <MenuItem>Incentive</MenuItem>
-                  </Box> */}
-                  <Box sx={{ display: "flex" }}>
-                    <MenuItem>
-                      <AttachMoneyIcon sx={{ color: "#FFC857" }} />
-                    </MenuItem>
-                    <MenuItem>Incentive</MenuItem>
-                  </Box>
-                </Link>
-                <Link to={"/referral"}>
-                  <Box sx={{ display: "flex" }}>
-                    <MenuItem>
-                      <AttachMoneyIcon sx={{ color: "#FFC857" }} />
-                    </MenuItem>
-                    <MenuItem>Referral</MenuItem>
-                  </Box>
-                </Link>
+                {checkPermission(perm, "Expenses", "viewList", auth?.role) && (
+                  <Link to={"/expense/expense-list"}>
+                    <Box sx={{ display: "flex" }}>
+                      <MenuItem>
+                        <CreditCardIcon sx={{ color: "#FFC857" }} />
+                      </MenuItem>
+                      <MenuItem>Expenses</MenuItem>
+                    </Box>
+                  </Link>
+                )}
+
+                {checkPermission(perm, "Invoices", "viewList", auth?.role) && (
+                  <Link to={"/invoice"}>
+                    <Box sx={{ display: "flex" }}>
+                      <MenuItem>
+                        <DescriptionIcon sx={{ color: "#FFC857" }} />
+                      </MenuItem>
+                      <MenuItem>Invoice</MenuItem>
+                    </Box>
+                  </Link>
+                )}
+
+                {isAdmin.includes(auth.role) && (
+                  <Link to={"/incentive"}>
+                    <Box sx={{ display: "flex" }}>
+                      <MenuItem>
+                        <AttachMoneyIcon sx={{ color: "#FFC857" }} />
+                      </MenuItem>
+                      <MenuItem>Incentive</MenuItem>
+                    </Box>
+                  </Link>
+                )}
+                {checkPermission(
+                  perm,
+                  "Passback",
+                  "viewRecordList",
+                  auth?.role
+                ) && (
+                  <Link to={"/referral"}>
+                    <Box sx={{ display: "flex" }}>
+                      <MenuItem>
+                        <AttachMoneyIcon sx={{ color: "#FFC857" }} />
+                      </MenuItem>
+                      <MenuItem>Referral</MenuItem>
+                    </Box>
+                  </Link>
+                )}
               </Box>
             )}
 

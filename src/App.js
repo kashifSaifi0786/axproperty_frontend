@@ -38,6 +38,9 @@ const Attendance = Loadable(
 const AgentAttendence = Loadable(
   lazy(() => import("./pages/HRMS/Attendence/AgentAttendence"))
 );
+const UserPermission = Loadable(
+  lazy(() => import("./pages/HRMS/Users/UserPermission"))
+);
 const User = Loadable(lazy(() => import("./pages/HRMS/Users/User")));
 const UserDetails = Loadable(
   lazy(() => import("./pages/HRMS/Users/UserDetails"))
@@ -228,6 +231,10 @@ function App() {
             {
               path: "userUpdate",
               element: <UserUpdate />,
+            },
+            {
+              path: "userPermission/:id",
+              element: <UserPermission />,
             },
             {
               path: "attendance",
