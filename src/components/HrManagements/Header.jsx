@@ -21,7 +21,11 @@ export const Header = () => {
   let path = location.pathname.split("/");
   let header = path.at(-1);
   const [isScrolled, setIsScrolled] = useState(false);
-  const CapitalHeader = header?.charAt(0).toUpperCase() + header.slice(1);
+  // const CapitalHeader = header?.charAt(0).toUpperCase() + header.slice(1);
+  const CapitalHeader = header
+    ?.replace(/([a-z])([A-Z])/g, "$1 $2") // insert space between camelCase
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2") // handle PascalCase (e.g., "HTMLParser" → "HTML Parser")
+    .replace(/^./, (str) => str.toUpperCase());
   //model
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [anchorE2, setAnchorE2] = React.useState(null);

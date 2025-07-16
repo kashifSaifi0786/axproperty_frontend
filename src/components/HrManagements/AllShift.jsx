@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Box, Button, IconButton, Menu, MenuItem } from "@mui/material";
-import { Delete, MoreVert } from "@mui/icons-material";
+import { Box, Menu, MenuItem } from "@mui/material";
+import { MoreVert } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import { updateSearchParams } from "../../utils/commonMethods";
-import ServerTable from "../ServerTable";
 import { toast } from "react-toastify";
+import HrBasicTable from "./HrBasicTable";
 
 const AllShift = ({ title }) => {
   const { auth } = useSelector((state) => state.auth);
@@ -54,7 +54,7 @@ const AllShift = ({ title }) => {
 
   useEffect(() => {
     getInterview();
-  }, [paginationModel?.page]);
+  }, [paginationModel?.page, search]);
 
   useEffect(() => {
     const myTimeout = setTimeout(async () => {
@@ -152,7 +152,7 @@ const AllShift = ({ title }) => {
           marginTop: "2rem",
         }}
       >
-        <ServerTable
+        <HrBasicTable
           title="Shift Details"
           columns={columns}
           rows={rows}
@@ -163,13 +163,11 @@ const AllShift = ({ title }) => {
             updateSearchParams(setSearchParams, { page: newModel.page });
             setPaginationModel(newModel);
           }}
-          onRowSelectionModelChange={(newRowSelectionModel) => {
-            setRowSelectionModel(newRowSelectionModel);
-          }}
           rowSelectionModel={rowSelectionModel}
-          onSearchChange={(v) => setSearchValue(v)}
+          handleSearchChange={(v) => setSearchValue(v)}
           loading={loading}
-          checkboxSelection={false}
+          exportHide
+          showDateFilter={false}
         />
       </Box>
 
