@@ -12,7 +12,7 @@ const CustomSelect = ({
   label,
   handleChange,
   handleBlur,
-  items,
+  items = [],
   labelStyle,
   sx,
   placeholder,

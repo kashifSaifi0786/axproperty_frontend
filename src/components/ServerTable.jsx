@@ -9,6 +9,7 @@ const ServerTable = ({
   pageSize,
   sx,
   title,
+  subtitle,
   exportHide,
   showSearchBar = true,
   enableRowSelection = true,
@@ -70,6 +71,7 @@ const ServerTable = ({
           },
           toolbar: {
             title,
+            subtitle,
             customButtons,
             onSearchChange,
             showSearchBar,
@@ -94,6 +96,7 @@ const ServerTable = ({
 
 const CustomToolbar = ({
   title,
+  subtitle,
   customButtons,
   exportHide,
   onSearchChange,
@@ -103,47 +106,61 @@ const CustomToolbar = ({
   const { auth } = useSelector((state) => state.auth);
 
   return (
-    <GridToolbarContainer
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-      }}
-    >
-      <Box>
-        {title && (
-          <Box
-            sx={{
-              fontWeight: 700,
-              fontSize: { xs: "1rem", md: "1.7rem" },
-            }}
-          >
-            {title}
-          </Box>
-        )}
-      </Box>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        {customButtons}
-        {showSearchBar && (
-          <OutlinedInput
-            size="small"
-            placeholder="Search..."
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              if (onSearchChange) {
-                onSearchChange(e.target.value);
-              }
-            }}
-          />
-        )}
-        {/* {exportHide ||
+    <>
+      <GridToolbarContainer
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <Box>
+          {title && (
+            <Box
+              sx={{
+                fontWeight: 700,
+                fontSize: { xs: "1rem", md: "1.7rem" },
+              }}
+            >
+              {title}
+            </Box>
+          )}
+        </Box>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          {customButtons}
+          {showSearchBar && (
+            <OutlinedInput
+              size="small"
+              placeholder="Search..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                if (onSearchChange) {
+                  onSearchChange(e.target.value);
+                }
+              }}
+            />
+          )}
+          {/* {exportHide ||
         (auth?.role !== "sup_admin" && auth?.role !== "sub_admin") ? null : (
           <GridToolbarExport />
         )}
         <GridToolbarQuickFilter variant="outlined" size="small" /> */}
-      </Box>
-    </GridToolbarContainer>
+        </Box>
+      </GridToolbarContainer>
+
+      {subtitle && (
+        <Box
+          sx={{
+            fontWeight: 600,
+            fontSize: { xs: "0.8rem", md: "1.1rem" },
+            paddingLeft: "8px",
+          }}
+        >
+          {subtitle}
+        </Box>
+      )}
+    </>
   );
 };
 

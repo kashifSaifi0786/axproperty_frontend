@@ -28,3 +28,25 @@ export const dashboardDataApi = createApi({
 });
 
 export const { useGetDashboardDataQuery } = dashboardDataApi;
+
+
+
+
+
+
+export const dashboardPnLDataApi = createApi({
+  reducerPath: "dashboardPnL",
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["dashboardPnL"],
+  endpoints: (builder) => ({
+    getDashboardPnLData: builder.query({
+      query: ({ duration }) => ({
+        url: `${Apis.dashboardProfitAndLoss}/${duration}`,
+      }),
+      providesTags: ["dashboardPnL"],
+      keepUnusedDataFor: 300,
+    }),
+  }),
+});
+
+export const { useGetDashboardPnLDataQuery } = dashboardPnLDataApi;

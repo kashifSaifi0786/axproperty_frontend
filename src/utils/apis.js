@@ -22,6 +22,7 @@ const Apis = {
   getLeadById: baseUrl + "lead/getLeadById",
   meetingDetailsById: baseUrl + "meeting/meetingDetailsById",
 
+  dashboardProfitAndLoss: baseUrl + "salary/pnl",
   dashboard: baseUrl + "dashboard",
   meetingDashboard: baseUrl + "dashboard/meetings",
   bookingDashboard: baseUrl + "dashboard/bookings",
@@ -110,6 +111,25 @@ const Apis = {
   referralAdd: baseUrl + "refferal",
   statusChangeReferralIds: baseUrl + "refferal/update_status",
   downloadInterview: baseUrl + "recruitment/download/excel",
+  getShiftList: baseUrl + "shifts",
+  addShift: baseUrl + "shifts/add",
+  viewDepartment: (id) => `${baseUrl}shifts/${id}/departments`,
+  assignShift: baseUrl + "shifts/assign",
+  allDepartments: baseUrl + "departments",
+  allUsers: (id) => `${baseUrl}shifts/${id}/users`,
+  updateShift: baseUrl + "shifts",
+  deleteShift: baseUrl + "shifts",
+  getUsersOffDays: baseUrl + "offdays/users",
+  getDepartmentsOffDays: baseUrl + "departments",
+  addsetOffDays: baseUrl + "offdays/set",
+  addGroup: baseUrl + "extra-allowances/groups/add",
+  getListGroup: baseUrl + "extra-allowances/groups",
+  updateGroup: baseUrl + "extra-allowances/groups",
+  deleteGroup: baseUrl + "extra-allowances/groups",
+  addAllowances: baseUrl + "extra-allowances/add",
+  getViewAllowanceList: baseUrl + "extra-allowances",
+  updateExtraAllowance: baseUrl + "extra-allowances",
+  deleteExtraAllowance: baseUrl + "extra-allowances",
 
   // HRMS Settings
   getHrmsSettings: baseUrl + "hrms/hrms-settings",
@@ -172,7 +192,6 @@ const Apis = {
   deleteDevices: baseUrl + "hrms/user/update-devices",
   uploadFile: baseUrl + "media/upload",
 
-
   // HRMS payroll/holidays
   getHolidays: baseUrl + "holidays",
   addHolidays: baseUrl + "holidays/add",
@@ -184,6 +203,10 @@ const Apis = {
   permission: baseUrl + "permission",
   updatePermission: baseUrl + "permission/updatePermission",
 
+  //Department
+  addDepartment: baseUrl + "departments/add",
+  departments: baseUrl + "departments",
+  assignDepartments: baseUrl + "departments/assign",
 };
 
 export default Apis;
