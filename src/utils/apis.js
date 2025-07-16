@@ -203,6 +203,9 @@ const Apis = {
   permission: baseUrl + "permission",
   updatePermission: baseUrl + "permission/updatePermission",
 
+  // HRMS payroll/salary-slips
+  getSalarySlips: baseUrl + "salary",
+
   //Department
   addDepartment: baseUrl + "departments/add",
   departments: baseUrl + "departments",

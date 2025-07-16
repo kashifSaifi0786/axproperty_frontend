@@ -310,3 +310,11 @@ export const AllowanceSchema = Yup.object().shape({
   description: Yup.string().required("Description is required"),
 });
 
+export const updateSalaryStatusSchema = Yup.object().shape({
+  status: Yup.string().required("Status is required"),
+  paymentMethod: Yup.string().when("status", {
+    is: (val) => val?.toLowerCase() === "paid",
+    then: (schema) => schema.required("Payment method is required"),
+    otherwise: (schema) => schema.notRequired().nullable(),
+  }),
+});

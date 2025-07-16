@@ -62,4 +62,9 @@ export const HrmsSideBarList = [
       },
     ],
   },
+  {
+    text: "Salary Slips",
+    icons: Diversity2Icon,
+    link: "/HrManagement/salary-slips",
+  },
 ];
