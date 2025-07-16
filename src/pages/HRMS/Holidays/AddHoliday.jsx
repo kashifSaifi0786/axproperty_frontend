@@ -38,7 +38,6 @@ const AddHoliday = () => {
     onSubmit: async (values, { resetForm }) => {
       try {
         setLoading(true);
-        console.log({ values });
 
         const { data } = await API_AXIOS.post(Apis.addHolidays, values);
         toast.success(data?.message || "Candidate detail add succesfully");

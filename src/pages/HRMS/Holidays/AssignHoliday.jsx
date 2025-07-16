@@ -189,8 +189,6 @@ const AssignHoliday = () => {
           })),
         };
 
-        console.log({ finalPayload });
-
         const { data } = await API_AXIOS.post(
           Apis.assignHolidays,
           finalPayload
@@ -352,11 +350,6 @@ const AssignHoliday = () => {
             name="customHolidays"
             value={formik.values.customHolidays
               .map((h) => {
-                console.log({
-                  customHolidays: formik.values.customHolidays,
-                  holidays,
-                });
-
                 return holidays.find((opt) => opt._id === h.holiday);
               })
               .filter(Boolean)}

@@ -41,13 +41,6 @@ const UserHolidayDetail = () => {
   const customHolidaysFromDepartments =
     holidayDetails?.department?.customHolidays || [];
 
-  console.log({
-    excludedHolidays,
-    excludedHolidaysFromDepartments,
-    customHolidays,
-    customHolidaysFromDepartments,
-  });
-
   return (
     <Box sx={{ width: "100%", marginTop: "1rem" }}>
       <BackBox onClick={handleBack} />

@@ -16,7 +16,10 @@ import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { HolidaySchema } from "../../../utils/validation";
+import {
+  HolidayAssignmentSchema,
+  HolidaySchema,
+} from "../../../utils/validation";
 import CustomTextInput from "../CustomInput";
 import DropDown from "../../DropDown";
 import { Delete } from "@mui/icons-material";
@@ -74,7 +77,6 @@ const EditAssignedHoliday = ({
           ? Apis.getUsersHoliday
           : Apis.getDepartmentsHoliday;
       const { data } = await API_AXIOS.get(`${endpoint}/${id}`);
-      console.log("holidays", data);
 
       if (holidayListType === "users") {
         setInitialDeprtData(null);
@@ -133,8 +135,6 @@ const EditAssignedHoliday = ({
       }
       setInitialLoading(false);
     } catch (error) {
-      console.log(error);
-
       setInitialLoading(false);
       toast.error("Failed to fetch holiday data");
     }
@@ -242,12 +242,18 @@ const EditAssignedHoliday = ({
             customHolidays: [],
             excludedHolidays: [],
           },
-    // validationSchema: HolidaySchema,
+    validationSchema: HolidayAssignmentSchema,
     onSubmit: async (values, { resetForm }) => {
       const { customHolidays, excludedHolidays } = values;
       try {
         setLoading(true);
         let payload;
+
+        const formattedCustomHolidays = customHolidays.map((h) => ({
+          ...h,
+          changedStartDate: h?.startDate,
+          changedEndDate: h?.endDate,
+        }));
 
         const removedExcludedHolidays = initialExcludedHolidays.filter(
           (initId) =>
@@ -261,7 +267,7 @@ const EditAssignedHoliday = ({
         if (holidayListType === "users") {
           payload = {
             users: [id],
-            customHolidays,
+            customHolidays: formattedCustomHolidays,
             excludedHolidays,
             removeExcludedHolidays: removedExcludedHolidays,
             removeCustomHolidays: removedCustomHolidays,
@@ -269,18 +275,12 @@ const EditAssignedHoliday = ({
         } else {
           payload = {
             departments: [id],
-            customHolidays,
+            customHolidays: formattedCustomHolidays,
             excludedHolidays,
             removeExcludedHolidays: removedExcludedHolidays,
             removeCustomHolidays: removedCustomHolidays,
           };
         }
-
-        console.log({
-          initialExcludedHolidays,
-          initialCustomHolidays,
-          payload,
-        });
 
         const { data } = await API_AXIOS.post(
           `${Apis.assignHolidays}`,
@@ -462,13 +462,10 @@ const EditAssignedHoliday = ({
           onMenuScrollToBottom={() => handleMenuScrollToBottom("custHolidays")}
           isLoading={loadingCustom}
           onChange={(selectedOptions) => {
-            console.log({ selectedOptions });
-
             const merged = selectedOptions.map((opt) => {
               const existing = changedHolidays.find(
                 (h) => h.id === opt?._id || opt?.id
               );
-              console.log({ existing });
 
               return {
                 id: existing?.id ?? opt._id,
