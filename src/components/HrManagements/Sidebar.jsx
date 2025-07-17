@@ -264,9 +264,17 @@ export default function Sidebar() {
           </Accordion>
         </List>  */}
         <List>
-          {HrmsSideBarList?.filter(
-            (item) => !(auth?.role === "agent" && item?.text === "Users")
-          ).map((item, index) =>
+          {HrmsSideBarList?.filter((item) => {
+            if (
+              item?.text === "Users" &&
+              (auth?.role === "agent" ||
+                !checkPermission(perm, "Users", "viewUserList", auth?.role))
+            ) {
+              return false;
+            } else {
+              return true;
+            }
+          }).map((item, index) =>
             item.children?.length ? (
               <SidebarAccordion
                 key={index}
