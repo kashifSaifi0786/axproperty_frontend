@@ -87,15 +87,6 @@ const LeadList = () => {
     type: leadType,
     ...(isLeadPool && projectId && { projectId }),
     ...(checkQuery && query),
-    // type: "calling_data",
-    // status: searchParams.get("status") || "",
-    // srManager: searchParams.get("srManager") || "",
-    // manager: searchParams.get("manager") || "",
-    // assistantManager: searchParams.get("assistantManager") || "",
-    // teamLead: searchParams.get("teamLead") || "",
-    // agent: searchParams.get("agent") || "",
-    // startDate: searchParams.get("startDate") || "",
-    // endDate: searchParams.get("endDate") || "",
   };
   const { data, isFetching } = useGetLeadsDataQuery(params);
 

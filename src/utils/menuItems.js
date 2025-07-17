@@ -71,8 +71,8 @@ export const userTypes = {
   agent: "Agent",
 };
 export const referralType = [
-  { value: "clientLoyality", label: "Client Loyality" },
-  { value: "bookingRefferal", label: "Broker Referral" },
+  { value: "clientLoyalty", label: "Client Loyalty" },
+  { value: "brokerReferral", label: "Broker Referral" },
 ];
 
 export const userTypeArr = [

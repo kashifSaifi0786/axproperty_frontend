@@ -79,15 +79,7 @@ const ServerTable = ({
           },
         }}
         slots={{
-          toolbar: (props) => (
-            <CustomToolbar
-              {...props}
-              title={title}
-              customButtons={customButtons}
-              onSearchChange={onSearchChange}
-              showSearchBar={showSearchBar}
-            />
-          ),
+          toolbar: CustomToolbar,
         }}
       />
     </Box>

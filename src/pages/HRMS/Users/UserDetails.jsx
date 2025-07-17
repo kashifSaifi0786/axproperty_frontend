@@ -263,14 +263,13 @@ const UserDetails = () => {
               },
             }}
           >
-            <Link to={`/HrManagement/userPermission/${id}`}>
-              <CustomBottom
-                hoverColor={{ background: "none", color: "#FFC857" }}
-                style={buttonStyle}
-              >
-                Permissions
-              </CustomBottom>
-            </Link>
+            <CustomBottom
+              hoverColor={{ background: "none", color: "#FFC857" }}
+              style={buttonStyle}
+              onClick={() => navigate(`/HrManagement/userPermission/${id}`)}
+            >
+              Permissions
+            </CustomBottom>
 
             {/* {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && ( */}
             <>
