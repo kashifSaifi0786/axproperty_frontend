@@ -2,7 +2,6 @@ import React from "react";
 import TextField from "@mui/material/TextField";
 import { Typography, Box } from "@mui/material";
 
-
 const CustomTextInput = ({
   label,
   style,
@@ -20,8 +19,7 @@ const CustomTextInput = ({
   ...props
 }) => {
   const isError = !!error;
-  
-  
+
   return (
     <Box>
       <Typography

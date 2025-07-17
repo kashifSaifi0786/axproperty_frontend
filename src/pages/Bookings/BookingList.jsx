@@ -10,6 +10,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import Header from "../../components/Booking/Header";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import {
+  checkPermission,
   formatDate,
   formatTime,
   updateSearchParams,
@@ -37,11 +38,14 @@ import {
 import ServerTable from "../../components/ServerTable";
 import { useGetDashboardBookingQuery } from "../../store/services/bookingDashboard";
 import DownloadExcel from "../../components/DownloadExcel";
+import { useUserPermission } from "../../hooks/user";
 
 const BookingsList = () => {
   const dispatch = useDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const { developers } = useSelector((state) => state.developers);
   const { users } = useSelector((state) => state.users);
   const { type, query } = useSelector((state) => state.query);
@@ -145,13 +149,7 @@ const BookingsList = () => {
       minWidth: 170,
       flex: 1,
     },
-    // {
-    //   field: "typeOfProperty",
-    //   headerName: "Type of Property",
-    //   valueGetter: (params) => params.row.typeOfProperty,
-    //   minWidth: 150,
-    //   flex: 1,
-    // },
+
     {
       field: "agentCommissions",
       headerName: "Agents",
@@ -180,9 +178,20 @@ const BookingsList = () => {
     {
       field: "projectName",
       headerName: "Project Name",
-      renderCell: (params) => (
-        <Link to={`/bookings/${params.row._id}`}>{params.row.projectName}</Link>
-      ),
+      renderCell: (params) => {
+        if (
+          auth?._id === params.row.createdBy ||
+          checkPermission(perm, "Bookings", "viewDetails", auth?.role)
+        ) {
+          return (
+            <Link to={`/bookings/${params.row._id}`}>
+              {params.row.projectName}
+            </Link>
+          );
+        } else {
+          <Typography>{params.row.projectName}</Typography>;
+        }
+      },
       minWidth: 150,
       flex: 1,
     },
@@ -256,12 +265,7 @@ const BookingsList = () => {
           (item) => item.value === params?.row?.businessStatus
         )?.label,
     },
-    // {
-    //   field: "self",
-    //   headerName: "Self(Yes/No)",
-    //   minWidth: 150,
-    //   flex: 1,
-    // },
+
     {
       field: "self",
       headerName: "Self",
@@ -293,51 +297,6 @@ const BookingsList = () => {
       minWidth: 80,
       flex: 1,
     },
-    // {
-    //   field: "areaSQFT",
-    //   headerName: "Area SQFT",
-    //   minWidth: 100,
-    //   flex: 1,
-    // },
-
-    // {
-    //   field: "token",
-    //   headerName: "Token",
-    //   valueGetter: (params) => (params.row.token ? "Paid" : "UnPaid"),
-    //   minWidth: 100,
-    //   flex: 1,
-    // },
-    // {
-    //   field: "paymentMode",
-    //   headerName: "Mode of Payment",
-    //   valueGetter: (params) => paymentModeObj[params.row.paymentMode],
-    //   minWidth: 100,
-    //   flex: 1,
-    // },
-    // {
-    //   field: "bookingAmount",
-    //   headerName: "Booking Amount",
-    //   minWidth: 100,
-    //   flex: 1,
-    // },
-
-    // {
-    //   field: "commission",
-    //   headerName: "Total Commission",
-    //   minWidth: 100,
-    //   flex: 1,
-    // },
-
-    // {
-    //   field: "updatedAt",
-    //   headerName: "Last Update",
-    //   valueGetter: (params) =>
-    //     `${formatTime(params.row.updatedAt)} ${formatDate(
-    //       params.row.updatedAt
-    //     )}`,
-    //   minWidth: 170,
-    //   flex: 1,
-    // },
   ];
 
   return (
@@ -362,14 +321,14 @@ const BookingsList = () => {
         loading={isFetching}
         customButtons={
           <>
-            {isAdmin.includes(auth?.role) && (
+            {checkPermission(perm, "Bookings", "export", auth?.role) && (
               <DownloadExcel
                 api={Apis.booking}
                 params={params}
                 module={"Bookings"}
               />
             )}
-            {auth?.role === "sup_admin" && (
+            {checkPermission(perm, "Bookings", "delete", auth?.role) && (
               <IconButton color="custom" onClick={handleOpenDelete}>
                 <Delete />
               </IconButton>
@@ -399,14 +358,14 @@ const BookingsList = () => {
 };
 
 const More = (params) => {
-  console.log("paramsdata", params);
+  const { createdBy } = params.row;
   const [anchorEl, setAnchorEl] = React.useState(null);
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const navigate = useNavigate();
   const isSupAdmin = auth?.role === "sup_admin";
   const isSubSrmanagerCreatedby =
-    auth?.role === "sub_admin" ||
-    auth?.role === "sr_manager" ||
+    checkPermission(perm, "Bookings", "update", auth?.role) ||
     params.row.createdBy === auth?._id;
 
   const open = Boolean(anchorEl);
@@ -434,9 +393,12 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/bookings/${params.row._id}`}>
-          <MenuItem>View Details</MenuItem>
-        </Link>
+        {(auth?._id === createdBy ||
+          checkPermission(perm, "Bookings", "viewDetails", auth?.role)) && (
+          <Link to={`/bookings/${params.row._id}`}>
+            <MenuItem>View Details</MenuItem>
+          </Link>
+        )}
         {(isSupAdmin ||
           (isSubSrmanagerCreatedby && params.row.status !== "approved")) && (
           <Link to={`/bookings/addBooking?type=booking&id=${params.row._id}`}>
@@ -448,24 +410,27 @@ const More = (params) => {
             Update Case
           </MenuItem>
         )}
-        {console.log("booking", params.row)}
-        {auth?.role === "sup_admin" && params?.row?.status === "approved" && (
-          // <Link to="/invoice/add-invoice" state={{ row: params.row }}>
-          <MenuItem onClick={handleNavigate}>Create Invoice</MenuItem>
-          // </Link>
-          // <MenuItem>Create Invoice</MenuItem>
-          // </Link>
+
+        {checkPermission(perm, "Invoices", "raise", auth?.role) &&
+          params?.row?.status === "approved" && (
+            <MenuItem onClick={handleNavigate}>Create Invoice</MenuItem>
+          )}
+
+        {checkPermission(perm, "Passback", "releaseRecords", auth?.role) && (
+          <Link
+            to={`/referral/add-referral?type=clientLoyality&id=${params.row._id}`}
+          >
+            <MenuItem>Pay Client Loyality</MenuItem>
+          </Link>
         )}
-        <Link
-          to={`/referral/add-referral?type=clientLoyality&id=${params.row._id}`}
-        >
-          <MenuItem>Pay Client Loyality</MenuItem>
-        </Link>
-        <Link
-          to={`/referral/add-referral?type=bookingRefferal&id=${params.row._id}`}
-        >
-          <MenuItem>Pay Booking Refferal</MenuItem>
-        </Link>
+
+        {checkPermission(perm, "Passback", "releaseRecords", auth?.role) && (
+          <Link
+            to={`/referral/add-referral?type=bookingRefferal&id=${params.row._id}`}
+          >
+            <MenuItem>Pay Booking Refferal</MenuItem>
+          </Link>
+        )}
       </Menu>
     </>
   );

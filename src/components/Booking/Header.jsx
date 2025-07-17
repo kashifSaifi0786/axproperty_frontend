@@ -4,8 +4,14 @@ import { Link } from "react-router-dom";
 import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
 import BookingDrop from "./BookingDrop";
+import { checkPermission } from "../../utils/commonMethods";
+import { useSelector } from "react-redux";
+import { useUserPermission } from "../../hooks/user";
 
 const Header = ({ bookingType, setBookingType }) => {
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   return (
     <Box
       sx={{
@@ -23,11 +29,13 @@ const Header = ({ bookingType, setBookingType }) => {
         <BookingDrop value={bookingType} setValue={setBookingType} />
         <CloseAdvance />
 
-        <Link to={"/bookings/addBooking"}>
-          <Button variant="contained" color="custom">
-            Add Booking
-          </Button>
-        </Link>
+        {checkPermission(perm, "Bookings", "add", auth?.role) && (
+          <Link to={"/bookings/addBooking"}>
+            <Button variant="contained" color="custom">
+              Add Booking
+            </Button>
+          </Link>
+        )}
       </Box>
     </Box>
   );

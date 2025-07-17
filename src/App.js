@@ -13,16 +13,7 @@ import { Box } from "@mui/material";
 import Login from "./pages/Login";
 /*HR Management*/
 import HrmsMainLayout from "./layouts/HrmsMainLayout";
-//import { HrDashboard } from "./pages/HRMS/Dashboard/Dashboard";
-//import { HrAddUser } from "./pages/HRMS/Users/AddUser";
-//import { Attendence } from "./pages/HRMS/Attendence/Attendence";
-//import { User } from "./pages/HRMS/Users/User";
-//import { UserDetails } from "./pages/HRMS/Users/UserDetails";
-//import { UserUpdate } from "./pages/HRMS/Users/UserUpdate";
-//import { AttendenceDetails } from "./pages/HRMS/Attendence/AttendenceDetails";
-//import { AllLeaveList } from "./pages/HRMS/Leaves/AllLeaveList";
-//import { AddLeave } from "./pages/HRMS/Leaves/AddLeave";
-//import { LeaveDetails } from "./pages/HRMS/Leaves/LeaveDetails";
+
 import { UserApplication } from "./pages/HRMS/Users/UserApplication";
 import Protected from "./components/Protected";
 
@@ -35,6 +26,9 @@ const Attendance = Loadable(
 );
 const AgentAttendence = Loadable(
   lazy(() => import("./pages/HRMS/Attendence/AgentAttendence"))
+);
+const UserPermission = Loadable(
+  lazy(() => import("./pages/HRMS/Users/UserPermission"))
 );
 const User = Loadable(lazy(() => import("./pages/HRMS/Users/User")));
 const UserDetails = Loadable(
@@ -64,6 +58,49 @@ const HrPostInterview = Loadable(
 );
 const InterviewDetail = Loadable(
   lazy(() => import("./pages/HRMS/Interview/InterviewDetail"))
+);
+const Departments = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments"))
+);
+const DepartmentDetails = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments/DepartmentDetails"))
+);
+const EmployeesByDept = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments/EmployeesByDept"))
+);
+const AddDepartment = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments/AddDepartment"))
+);
+const AssignUsers = Loadable(
+  lazy(() => import("./pages/HRMS/Payroll/Departments/AssignUsers"))
+);
+const Shift = Loadable(lazy(() => import("./pages/HRMS/Shift/Shift")));
+const AddShift = Loadable(lazy(() => import("./pages/HRMS/Shift/AddShift")));
+const AssignShift = Loadable(
+  lazy(() => import("./pages/HRMS/Shift/AssignShift"))
+);
+const ViewDepartment = Loadable(
+  lazy(() => import("./pages/HRMS/Shift/ViewDepartment"))
+);
+const ViewEmployees = Loadable(
+  lazy(() => import("./pages/HRMS/Shift/ViewEmployees"))
+);
+
+const OffDays = Loadable(lazy(() => import("./pages/HRMS/OffDays/OffDays")));
+const AddOffDays = Loadable(
+  lazy(() => import("./pages/HRMS/OffDays/AddOffDays"))
+);
+const Allowance = Loadable(
+  lazy(() => import("./pages/HRMS/Allowance/Allowance"))
+);
+const AddGroup = Loadable(
+  lazy(() => import("./pages/HRMS/Allowance/AddGroup"))
+);
+const ViewAllowance = Loadable(
+  lazy(() => import("./pages/HRMS/Allowance/ViewAllowance"))
+);
+const AddAllowance = Loadable(
+  lazy(() => import("./pages/HRMS/Allowance/AddAllowance"))
 );
 const Projects = Loadable(lazy(() => import("./pages/Projects/ProjectList")));
 const AddProject = Loadable(
@@ -161,6 +198,34 @@ const ReferralDetails = Loadable(
 const ReferralEdit = Loadable(
   lazy(() => import("./pages/Referral/ReferralEdit"))
 );
+
+// hrms/holiday
+const Holidays = Loadable(lazy(() => import("./pages/HRMS/Holidays/Holidays")));
+const AddHoliday = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/AddHoliday"))
+);
+const AssignHoliday = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/AssignHoliday"))
+);
+const HolidayDetail = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/HolidayDetail"))
+);
+const UserHolidayDetail = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/UserHolidayDetail"))
+);
+
+const DepartmentHolidayDetail = Loadable(
+  lazy(() => import("./pages/HRMS/Holidays/DepartmentHolidayDetail"))
+);
+
+// hrms/salary
+const SalarySlips = Loadable(
+  lazy(() => import("./pages/HRMS/SalarySlip/SalarySlips"))
+);
+const SalarySlipDetails = Loadable(
+  lazy(() => import("./pages/HRMS/SalarySlip/SalarySlipDetails"))
+);
+
 function App() {
   const router = createBrowserRouter([
     {
@@ -215,6 +280,10 @@ function App() {
               element: <UserUpdate />,
             },
             {
+              path: "userPermission/:id",
+              element: <UserPermission />,
+            },
+            {
               path: "attendance",
               element: <Attendance />,
             },
@@ -253,6 +322,115 @@ function App() {
             {
               path: "interviewDetail/:id",
               element: <InterviewDetail />,
+            },
+            {
+              path: "payroll/department",
+              element: <Departments />,
+            },
+            {
+              path: "payroll/department/addDepartment",
+              element: <AddDepartment />,
+            },
+            {
+              path: "payroll/department/assignUsers",
+              element: <AssignUsers />,
+            },
+            {
+              path: "payroll/department/employeesByDepartment",
+              element: <EmployeesByDept />,
+            },
+            {
+              path: "payroll/department/:id",
+              element: <DepartmentDetails />,
+            },
+            {
+              path: "shift",
+              element: <Shift />,
+            },
+            {
+              path: "addShift",
+              element: <AddShift />,
+            },
+            {
+              path: "addShift/:id",
+              element: <AddShift />,
+            },
+            {
+              path: "viewDepartment/:id",
+              element: <ViewDepartment />,
+            },
+            {
+              path: "assignShift",
+              element: <AssignShift />,
+            },
+            {
+              path: "viewEmployees/:id",
+              element: <ViewEmployees />,
+            },
+            {
+              path: "offDays",
+              element: <OffDays />,
+            },
+            {
+              path: "addOffDays",
+              element: <AddOffDays />,
+            },
+            {
+              path: "allowance",
+              element: <Allowance />,
+            },
+            {
+              path: "addGroup",
+              element: <AddGroup />,
+            },
+            {
+              path: "addGroup/:id",
+              element: <AddGroup />,
+            },
+            {
+              path: "addGroup/viewAllowance/:id",
+              element: <ViewAllowance />,
+            },
+            {
+              path: "addAllowance",
+              element: <AddAllowance />,
+            },
+            {
+              path: "addAllowance/:id",
+              element: <AddAllowance />,
+            },
+
+            {
+              path: "holidays",
+              element: <Holidays />,
+            },
+            {
+              path: "holidays/add",
+              element: <AddHoliday />,
+            },
+            {
+              path: "holidays/assign",
+              element: <AssignHoliday />,
+            },
+            {
+              path: "holidays/details/:id",
+              element: <HolidayDetail />,
+            },
+            {
+              path: "holidays/user-details/:id",
+              element: <UserHolidayDetail />,
+            },
+            {
+              path: "holidays/department-details/:id",
+              element: <DepartmentHolidayDetail />,
+            },
+            {
+              path: "salary-slips",
+              element: <SalarySlips />,
+            },
+            {
+              path: "salary-slips/details/:id",
+              element: <SalarySlipDetails />,
             },
           ],
         },

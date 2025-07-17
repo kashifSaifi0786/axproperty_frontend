@@ -11,6 +11,8 @@ import Apis from "../../utils/apis";
 import { toast } from "react-toastify";
 import { MoreVert } from "@mui/icons-material";
 import { Link } from "react-router-dom";
+import { checkPermission } from "../../utils/commonMethods";
+import { useUserPermission } from "../../hooks/user";
 
 const UserList = () => {
   const { users } = useSelector((state) => state.users);
@@ -66,6 +68,8 @@ const UserList = () => {
 const More = (params) => {
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const [openDialog, setOpenDialog] = useState(false);
@@ -113,15 +117,19 @@ const More = (params) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+        {checkPermission(perm, "Users", "delete", auth?.role) && (
+          <MenuItem onClick={openDeleteDialog}>Delete</MenuItem>
+        )}
 
-        <MenuItem>
-          <Link to={`/users/addUser?id=${params.row?._id}`}>Edit</Link>
-        </MenuItem>
+        {checkPermission(perm, "Users", "edit", auth?.role) && (
+          <MenuItem>
+            <Link to={`/users/addUser?id=${params.row?._id}`}>Edit</Link>
+          </MenuItem>
+        )}
       </Menu>
       <ConfirmDialog
         open={openDialog}
-       title={`Are you sure, you want to delete ${params.row.email}`}
+        title={`Are you sure, you want to delete ${params.row.email}`}
         actionButtonLabel={"Delete"}
         handleConfirm={() => handleDelete(params.row._id)}
         handleClose={closeDialog}

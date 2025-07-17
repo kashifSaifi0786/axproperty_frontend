@@ -237,13 +237,13 @@ const InterviewDetail = () => {
   const statusQualification = interviewDetails?.data?.qualification || "";
 
   const matchQualification =
-    qualification.find((item) => item?.value === statusQualification)?.label ||
+    qualification?.find((item) => item?.value === statusQualification)?.label ||
     "";
 
-  const statusDesign = interviewDetails?.data?.offer?.designation || "";
+  const statusDesign = interviewDetails?.data?.designation || "";
 
   const matchedDesination =
-    designation.find((item) => item?.value === statusDesign)?.label || "";
+    designation?.find((item) => item?.value === statusDesign)?.label || "";
 
   return (
     <>
@@ -302,6 +302,7 @@ const InterviewDetail = () => {
                   interviewDetails?.data?.referredBy?.lastName || ""
                 }`}
               />
+              <LeaveItem lable={"Designation"} value={matchedDesination} />
               <LeaveItem lable={"Status"} value={matchedLabel} />
               <LeaveItem
                 lable={"Date & Time"}
@@ -316,12 +317,9 @@ const InterviewDetail = () => {
               <Grid item xs={12} md={12}>
                 <DetailsHeader heading={"Offer Details"} />
               </Grid>
-              {interviewDetails?.data?.offer?.designation && (
-                <LeaveItem lable={"Designation"} value={matchedDesination} />
-              )}
               {interviewDetails?.data?.offer?.pnl?.name && (
                 <LeaveItem
-                  lable={"PnL"}
+                  lable={"PNL"}
                   value={`${interviewDetails?.data?.offer?.pnl?.name || ""} ${
                     interviewDetails?.data?.offer?.pnl?.lastName || ""
                   }`}

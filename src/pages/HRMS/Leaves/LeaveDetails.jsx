@@ -14,10 +14,9 @@ import CustomTextInput from "../../../components/HrManagements/CustomInput";
 import { useParams, useNavigate } from "react-router-dom";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
-import { formatDate } from "../../../utils/commonMethods";
+import { checkPermission, formatDate } from "../../../utils/commonMethods";
 import {
   HrmsStatusObj,
-  isAdminSrmanager,
   LeaveTypeObj,
   leaveTypeVals,
   statusColor,
@@ -26,10 +25,12 @@ import {
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
 import LeaveItem from "../../../components/HrManagements/Leaves/LeaveDetails/LeaveItem";
+import { useUserPermission } from "../../../hooks/user";
 
 const LeaveDetails = () => {
   const navigate = useNavigate();
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const { id } = useParams();
   const [openDelete, setOpenDelete] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -157,46 +158,13 @@ const LeaveDetails = () => {
                 ({HrmsStatusObj[leaveDetails?.status]})
               </Typography>
             </Box>
-            {/* {auth?.role === "agent" ? null : leaveDetails?.status !==
-              "approved" ? (
-              <Box sx={{ display: "flex", gap: 1 }}>
-                {leaveDetails?.status !== "cancel" && (
-                  <>
-                    <CustomBottom
-                      onClick={() => handleToggle("openApproved")}
-                      style={{ padding: "0px 15px" }}
-                    >
-                      Approve
-                    </CustomBottom>
-                    <CustomBottom
-                      onClick={() => handleToggle("openRejected")}
-                      hoverColor={{ background: "none", color: "#FFC857" }}
-                      style={{
-                        border: "1.5px solid #FFC857",
-                        boxShadow: "none",
-                        padding: "0px 15px",
-                        background: "none",
-                        color: "#FFC857",
-                      }}
-                    >
-                      Reject
-                    </CustomBottom>
-                  </>
-                )}
-              </Box>
-            ) : (
-              leaveDetails?.status !== "cancel" && (
-                <CustomBottom
-                  hoverColor={"#C10404"}
-                  style={{ padding: "0px 15px", backgroundColor: "#C10404" }}
-                  loading={loading}
-                  onClick={handleStausCancel}
-                >
-                  Cancel
-                </CustomBottom>
-              )
-            )} */}
-            {![...isAdminSrmanager, "manager"].includes(auth?.role) ? null : (
+
+            {!checkPermission(
+              perm,
+              "Leaves",
+              "leaveApproval",
+              auth?.role
+            ) ? null : (
               <>
                 {leaveDetails?.status !== "cancel" && (
                   <>

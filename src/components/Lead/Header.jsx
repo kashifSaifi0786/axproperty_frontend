@@ -1,11 +1,13 @@
 import { Box, Button } from "@mui/material";
 import React from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
 import LeadDrop from "./LeadDrop";
 import { useSelector } from "react-redux";
 import { useGetLatestAuthQuery } from "../../store/services/authService";
+import { useUserPermission } from "../../hooks/user";
+import { checkPermission } from "../../utils/commonMethods";
 
 let style = {
   "@media(max-width: 600px)": {
@@ -19,7 +21,7 @@ const Header = ({ leadType, setLeadType }) => {
   const isLeadPool = location.pathname === "/lead-pool";
   const { auth } = useSelector((state) => state.auth);
   const { data: user } = useGetLatestAuthQuery(auth?._id);
-  // console.log("url", url);
+  const perm = useUserPermission(auth?._id);
 
   return (
     <>
@@ -48,11 +50,13 @@ const Header = ({ leadType, setLeadType }) => {
                 </Button>
               </Link>
             )}
-            <Link to={"/leads/addLead"}>
-              <Button variant="contained" color="custom" sx={style}>
-                Add Leads
-              </Button>
-            </Link>
+            {checkPermission(perm, "Leads", "add", auth?.role) && (
+              <Link to={"/leads/addLead"}>
+                <Button variant="contained" color="custom" sx={style}>
+                  Add Leads
+                </Button>
+              </Link>
+            )}
           </Box>
         ) : (
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>

@@ -3,7 +3,6 @@ import {
   Box,
   Button,
   CircularProgress,
-  Grid,
   IconButton,
   Menu,
   MenuItem,
@@ -11,8 +10,7 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import BasicTable from "../../components/BasicTable";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../components/Lead/Header";
 import {
@@ -38,7 +36,7 @@ import {
 } from "../../utils/menuItems";
 import {
   checkInTeam,
-  filterArr,
+  checkPermission,
   formatDate,
   formatTime,
   updateSearchParams,
@@ -47,20 +45,20 @@ import ServerTable from "../../components/ServerTable";
 import { leadsApi, useGetLeadsDataQuery } from "../../store/services/leads";
 import { useGetAssignUsersQuery } from "../../store/services/assigningUsers";
 import DownloadExcel from "../../components/DownloadExcel";
-import SelectProject from "../Projects/SelectProject";
-import DetailsItem from "../../components/Lead/DetailsItem";
 import { DateTimePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
+import { useUserPermission } from "../../hooks/user";
 
 // const socket = io("http://localhost:5000/");
 
 const LeadList = () => {
   const dispatch = useDispatch();
-  const { leads } = useSelector((state) => state.leads);
   const { teams } = useSelector((state) => state.teams);
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const { advanceSearch } = useSelector((state) => state.advanceSearch);
-  const { type, exist, query } = useSelector((state) => state.query);
+  const { type, query } = useSelector((state) => state.query);
   const [open, setOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [openStatusChange, setOpenStatusChange] = useState(false);
@@ -465,13 +463,7 @@ const LeadList = () => {
       ></Box>
 
       <ServerTable
-        title={
-          // true ? (
-          //   <SelectProject onChange={(value) => setProjectId(value)} />
-          // ) : (
-          `All Leads`
-          // )
-        }
+        title={`All Leads`}
         columns={isAdminSrManager ? exportColumns : columns}
         rows={data?.data}
         getRowId={(row) => row._id}
@@ -489,14 +481,14 @@ const LeadList = () => {
         loading={isFetching}
         customButtons={
           <>
-            {isAdmin && (
+            {checkPermission(perm, "Leads", "export", auth?.role) && (
               <DownloadExcel
                 api={Apis.leads}
                 params={params}
                 module={"Leads"}
               />
             )}
-            {isAdmin && (
+            {checkPermission(perm, "Leads", "delete", auth?.role) && (
               <IconButton
                 color="custom"
                 title="Delete"
@@ -514,7 +506,12 @@ const LeadList = () => {
                 <AutoMode />
               </IconButton>
             )}
-            {isAdmin && (
+            {checkPermission(
+              perm,
+              "Leads",
+              "leadPoolManagement",
+              auth?.role
+            ) && (
               <IconButton
                 color="custom"
                 title="Send to Lead Pool"
@@ -523,7 +520,7 @@ const LeadList = () => {
                 <Backup />
               </IconButton>
             )}
-            {assignPermission && (
+            {checkPermission(perm, "Leads", "assign", auth?.role) && (
               <IconButton
                 sx={{ ml: { xs: "0px", md: 1 } }}
                 color="custom"
@@ -645,6 +642,8 @@ const LeadList = () => {
 const More = (params) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -668,7 +667,7 @@ const More = (params) => {
         <Link to={`/leads/${params.row._id}`}>
           <MenuItem>View Details</MenuItem>
         </Link>
-        {(auth?.role === "sup_admin" || auth?.role === "sub_admin") && (
+        {checkPermission(perm, "Leads", "edit", auth?.role) && (
           <Link to={`/leads/addLead?id=${params.row._id}`}>
             <MenuItem>Edit</MenuItem>
           </Link>
