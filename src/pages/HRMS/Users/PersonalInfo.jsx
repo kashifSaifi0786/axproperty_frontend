@@ -31,6 +31,7 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
         name: name || "",
         lastName: "",
         DOB: dayjs(user?.DOB) || "",
+        designation: "",
         mobile: "",
         currentAddress: {
           currentAdd: "",
@@ -106,6 +107,7 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
       setFieldValue("lastName", user?.lastName || "");
       setFieldValue("DOB", dayjs(user?.DOB) || "");
       setFieldValue("mobile", user?.mobile || "");
+      setFieldValue("designation", user?.designation || "");
       if (user.currentAddress) {
         setFieldValue(
           "currentAddress.currentAdd",
@@ -278,6 +280,17 @@ export const PersonalInfo = ({ onNext, user, isAdmin }) => {
               setFieldValue("DOB", date);
             }}
             disabled={checkDisable("DOB")}
+          />
+        </Grid>
+
+        <Grid item xs={12} sm={6} md={6}>
+          <CustomTextInput
+            label={"Designation"}
+            placeholder={"Enter designation"}
+            name="designation"
+            value={values.designation}
+            onChange={handleChange}
+            disabled={checkDisable("designation")}
           />
         </Grid>
       </Grid>
