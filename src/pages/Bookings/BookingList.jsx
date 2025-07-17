@@ -418,7 +418,7 @@ const More = (params) => {
 
         {checkPermission(perm, "Passback", "releaseRecords", auth?.role) && (
           <Link
-            to={`/referral/add-referral?type=clientLoyality&id=${params.row._id}`}
+            to={`/referral/add-referral?type=clientLoyalty&id=${params.row._id}`}
           >
             <MenuItem>Pay Client Loyality</MenuItem>
           </Link>
@@ -426,7 +426,7 @@ const More = (params) => {
 
         {checkPermission(perm, "Passback", "releaseRecords", auth?.role) && (
           <Link
-            to={`/referral/add-referral?type=bookingRefferal&id=${params.row._id}`}
+            to={`/referral/add-referral?type=brokerReferral&id=${params.row._id}`}
           >
             <MenuItem>Pay Booking Refferal</MenuItem>
           </Link>
