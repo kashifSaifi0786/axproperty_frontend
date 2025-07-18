@@ -16,7 +16,11 @@ import {
 import { Delete, MoreVert } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import Apis from "../../../utils/apis";
-import { formatDate, updateSearchParams } from "../../../utils/commonMethods";
+import {
+  checkPermission,
+  formatDate,
+  updateSearchParams,
+} from "../../../utils/commonMethods";
 import { toast } from "react-toastify";
 import { API_AXIOS } from "../../../http/interceptor";
 import ServerTable from "../../../components/ServerTable";
@@ -24,9 +28,11 @@ import ConfirmDialog from "../../../components/ConfirmDialog";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
+import { useUserPermission } from "../../../hooks/user";
 
 const ViewAllowance = ({ title }) => {
   const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const navigate = useNavigate();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -230,18 +236,22 @@ const ViewAllowance = ({ title }) => {
               Extra Allowance
             </Typography>
             <Box sx={{ display: "flex", gap: 2 }}>
-              <CustomBottom
-                //   style={{ width: "18%" }}
-                onClick={handleScheduleInterview}
-              >
-                Add Allowance
-              </CustomBottom>
-              <CustomBottom
-                //   style={{ width: "18%" }}
-                onClick={handleAddAllowance}
-              >
-                Add Group
-              </CustomBottom>
+              {checkPermission(perm, "Allowence", "add", auth?.role) && (
+                <CustomBottom
+                  //   style={{ width: "18%" }}
+                  onClick={handleScheduleInterview}
+                >
+                  Add Allowance
+                </CustomBottom>
+              )}
+              {checkPermission(perm, "Allowence", "addGroup", auth?.role) && (
+                <CustomBottom
+                  //   style={{ width: "18%" }}
+                  onClick={handleAddAllowance}
+                >
+                  Add Group
+                </CustomBottom>
+              )}
             </Box>
           </Box>
         </CustomBox>
@@ -286,6 +296,8 @@ export default ViewAllowance;
 
 const More = ({ params, handleOpenFile, handleSingleDelete }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -307,20 +319,25 @@ const More = ({ params, handleOpenFile, handleSingleDelete }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link
-          to={`/HrManagement/addAllowance/${params.row._id}`}
-          state={{ shift: params.row }}
-        >
-          <MenuItem>Update</MenuItem>
-        </Link>
-        <MenuItem
-          onClick={() => {
-            handleSingleDelete(id);
-            handleClose();
-          }}
-        >
-          Delete
-        </MenuItem>
+        {checkPermission(perm, "Allowence", "edit", auth?.role) && (
+          <Link
+            to={`/HrManagement/addAllowance/${params.row._id}`}
+            state={{ shift: params.row }}
+          >
+            <MenuItem>Update</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(perm, "Allowence", "delete", auth?.role) && (
+          <MenuItem
+            onClick={() => {
+              handleSingleDelete(id);
+              handleClose();
+            }}
+          >
+            Delete
+          </MenuItem>
+        )}
       </Menu>
     </>
   );

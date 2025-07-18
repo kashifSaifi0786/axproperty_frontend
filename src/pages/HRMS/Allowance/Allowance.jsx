@@ -5,9 +5,14 @@ import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import AllAllowance from "../../../components/HrManagements/AllAllowance";
+import { useSelector } from "react-redux";
+import { useUserPermission } from "../../../hooks/user";
+import { checkPermission } from "../../../utils/commonMethods";
 
 const Allowance = () => {
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const handleScheduleInterview = () => {
     navigate("/HrManagement/addAllowance");
   };
@@ -53,18 +58,17 @@ const Allowance = () => {
             Extra Allowance
           </Typography>
           <Box sx={{ display: "flex", gap: 2 }}>
-            <CustomBottom
-              //   style={{ width: "18%" }}
-              onClick={handleScheduleInterview}
-            >
-              Add Allowance
-            </CustomBottom>
-            <CustomBottom
-              //   style={{ width: "18%" }}
-              onClick={handleAddAllowance}
-            >
-              Add Group
-            </CustomBottom>
+            {checkPermission(perm, "Allowence", "add", auth?.role) && (
+              <CustomBottom onClick={handleScheduleInterview}>
+                Add Allowance
+              </CustomBottom>
+            )}
+
+            {checkPermission(perm, "Allowence", "addGroup", auth?.role) && (
+              <CustomBottom onClick={handleAddAllowance}>
+                Add Group
+              </CustomBottom>
+            )}
           </Box>
         </Box>
       </CustomBox>

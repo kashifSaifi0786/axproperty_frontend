@@ -19,6 +19,7 @@ import ConfirmDialog from "../../../components/ConfirmDialog";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import {
+  checkPermission,
   formatDate,
   formatTime,
   updateSearchParams,
@@ -27,6 +28,7 @@ import ServerTable from "../../ServerTable";
 import { toast } from "react-toastify";
 import dayjs from "dayjs";
 import EditHoliday from "./EditHoliday";
+import { useUserPermission } from "../../../hooks/user";
 
 const AllHolidaysList = () => {
   const { auth } = useSelector((state) => state.auth);
@@ -218,6 +220,8 @@ const AllHolidaysList = () => {
 export default AllHolidaysList;
 
 const More = ({ params, handleOpenFile, handleOpenDelete }) => {
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -240,15 +244,24 @@ const More = ({ params, handleOpenFile, handleOpenDelete }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/HrManagement/holidays/details/${params.row._id}`}>
-          <MenuItem>View Holiday</MenuItem>
-        </Link>
+        {checkPermission(perm, "PublicHolidays", "viewDetails", auth?.role) && (
+          <Link to={`/HrManagement/holidays/details/${params.row._id}`}>
+            <MenuItem>View Holiday</MenuItem>
+          </Link>
+        )}
+
         {/* <Link to={`/HrManagement/holidayDetails/${params.row._id}`}>
           <MenuItem>Edit Holiday</MenuItem>
         </Link> */}
-        <MenuItem onClick={() => handleOpenFile(id)}>Edit Holiday</MenuItem>
+        {checkPermission(perm, "PublicHolidays", "edit", auth?.role) && (
+          <MenuItem onClick={() => handleOpenFile(id)}>Edit Holiday</MenuItem>
+        )}
 
-        <MenuItem onClick={() => handleOpenDelete(id)}>Delete Holiday</MenuItem>
+        {checkPermission(perm, "PublicHolidays", "delete", auth?.role) && (
+          <MenuItem onClick={() => handleOpenDelete(id)}>
+            Delete Holiday
+          </MenuItem>
+        )}
       </Menu>
     </>
   );

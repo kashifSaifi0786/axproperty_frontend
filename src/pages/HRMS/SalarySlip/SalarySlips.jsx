@@ -14,7 +14,7 @@ import { HrmsStatusObj, isAdmin } from "../../../utils/menuItems";
 import { userTypes } from "../../../utils/menuItems";
 import { statusColor } from "../../../utils/menuItems";
 import AttDashboardGraph from "../../../components/HrManagements/AttDashboardGraph";
-import { formatDate } from "../../../utils/commonMethods";
+import { checkPermission, formatDate } from "../../../utils/commonMethods";
 import IssueList from "../../../components/HrManagements/Attendance/IssueList";
 import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import ExportModule from "../../../components/HrManagements/Attendance/ExportModul";
@@ -30,8 +30,11 @@ import SalarySlipsList from "../../../components/HrManagements/SalarySlips/Salar
 import { Delete, Share, Download } from "@mui/icons-material";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
+import { useUserPermission } from "../../../hooks/user";
 
 const SalarySlips = () => {
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [downloading, setDownloading] = useState(false);
@@ -94,27 +97,29 @@ const SalarySlips = () => {
               columnGap: "10px",
             }}
           >
-            <IconButton
-              color="custom"
-              onClick={handleExportSalaries}
-              disabled={downloading}
-            >
-              {downloading ? (
-                <CircularProgress size={20} color="inherit" />
-              ) : (
-                <Download />
-              )}
-              <Typography
-                sx={{
-                  color: "#463812",
-                  fontSize: "16px",
-                  fontWeight: "400",
-                  ml: 1,
-                }}
+            {checkPermission(perm, "Salary", "export", auth?.role) && (
+              <IconButton
+                color="custom"
+                onClick={handleExportSalaries}
+                disabled={downloading}
               >
-                Export
-              </Typography>
-            </IconButton>
+                {downloading ? (
+                  <CircularProgress size={20} color="inherit" />
+                ) : (
+                  <Download />
+                )}
+                <Typography
+                  sx={{
+                    color: "#463812",
+                    fontSize: "16px",
+                    fontWeight: "400",
+                    ml: 1,
+                  }}
+                >
+                  Export
+                </Typography>
+              </IconButton>
+            )}
 
             <OutlinedInput
               size="small"

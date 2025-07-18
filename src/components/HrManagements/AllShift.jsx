@@ -6,9 +6,10 @@ import { useSelector } from "react-redux";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
-import { updateSearchParams } from "../../utils/commonMethods";
+import { checkPermission, updateSearchParams } from "../../utils/commonMethods";
 import { toast } from "react-toastify";
 import HrBasicTable from "./HrBasicTable";
+import { useUserPermission } from "../../hooks/user";
 
 const AllShift = ({ title }) => {
   const { auth } = useSelector((state) => state.auth);
@@ -186,6 +187,9 @@ export default AllShift;
 
 const More = ({ params, handleOpenFile, handleSingleDelete }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -207,26 +211,37 @@ const More = ({ params, handleOpenFile, handleSingleDelete }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/HrManagement/viewDepartment/${params.row._id}`}>
-          <MenuItem>View Department</MenuItem>
-        </Link>
-        <Link to={`/HrManagement/viewEmployees/${params.row._id}`}>
-          <MenuItem>View Employees</MenuItem>
-        </Link>
-        <Link
-          to={`/HrManagement/addShift/${params.row._id}`}
-          state={{ shift: params.row }}
-        >
-          <MenuItem>Update</MenuItem>
-        </Link>
-        <MenuItem
-          onClick={() => {
-            handleSingleDelete(id);
-            handleClose();
-          }}
-        >
-          Delete
-        </MenuItem>
+        {checkPermission(perm, "Shift", "viewDepartment", auth?.role) && (
+          <Link to={`/HrManagement/viewDepartment/${params.row._id}`}>
+            <MenuItem>View Department</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(perm, "Shift", "viewEmp", auth?.role) && (
+          <Link to={`/HrManagement/viewEmployees/${params.row._id}`}>
+            <MenuItem>View Employees</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(perm, "Shift", "edit", auth?.role) && (
+          <Link
+            to={`/HrManagement/addShift/${params.row._id}`}
+            state={{ shift: params.row }}
+          >
+            <MenuItem>Update</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(perm, "Shift", "delete", auth?.role) && (
+          <MenuItem
+            onClick={() => {
+              handleSingleDelete(id);
+              handleClose();
+            }}
+          >
+            Delete
+          </MenuItem>
+        )}
       </Menu>
     </>
   );

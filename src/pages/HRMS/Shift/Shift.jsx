@@ -5,8 +5,14 @@ import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import AllShift from "../../../components/HrManagements/AllShift";
+import { useUserPermission } from "../../../hooks/user";
+import { useSelector } from "react-redux";
+import { checkPermission } from "../../../utils/commonMethods";
 
 const Shift = () => {
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const navigate = useNavigate();
   const handleScheduleInterview = () => {
     navigate("/HrManagement/addShift");
@@ -53,18 +59,16 @@ const Shift = () => {
             Shift
           </Typography>
           <Box sx={{ display: "flex", gap: 2 }}>
-            <CustomBottom
-              //   style={{ width: "18%" }}
-              onClick={handleScheduleInterview}
-            >
-              Add Shift
-            </CustomBottom>
-            <CustomBottom
-              //   style={{ width: "18%" }}
-              onClick={handleAssignInterview}
-            >
-              Assign Shift
-            </CustomBottom>
+            {checkPermission(perm, "Shift", "add", auth?.role) && (
+              <CustomBottom onClick={handleScheduleInterview}>
+                Add Shift
+              </CustomBottom>
+            )}
+            {checkPermission(perm, "Shift", "assignShift", auth?.role) && (
+              <CustomBottom onClick={handleAssignInterview}>
+                Assign Shift
+              </CustomBottom>
+            )}
           </Box>
         </Box>
       </CustomBox>

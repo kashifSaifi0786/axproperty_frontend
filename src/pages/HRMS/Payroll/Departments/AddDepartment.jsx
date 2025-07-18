@@ -83,7 +83,7 @@ const AddDepartment = () => {
         dispatch(departmentApi.util.invalidateTags(["Departments"]));
         navigate("/HrManagement/payroll/department");
       } catch (err) {
-        toast.error(err.response.data?.message);
+        toast.error(err.response.data?.message || err.response.data);
         console.log("err", err);
       } finally {
         setLoading(false);

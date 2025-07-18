@@ -20,6 +20,7 @@ import ConfirmDialog from "../../../components/ConfirmDialog";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import {
+  checkPermission,
   formatDate,
   formatTime,
   updateSearchParams,
@@ -27,6 +28,7 @@ import {
 import ServerTable from "../../ServerTable";
 import { toast } from "react-toastify";
 import EditAssignedHoliday from "./EditAssignedHoliday";
+import { useUserPermission } from "../../../hooks/user";
 
 const UsersAndDepartment = () => {
   const { auth } = useSelector((state) => state.auth);
@@ -301,6 +303,8 @@ const More = ({
   holidayListType,
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -327,10 +331,16 @@ const More = ({
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={redirectLink}>
-          <MenuItem>View Holiday</MenuItem>
-        </Link>
-        <MenuItem onClick={() => handleOpenFile(id)}>Edit Holiday</MenuItem>
+        {checkPermission(perm, "PublicHolidays", "viewDetails", auth?.role) && (
+          <Link to={redirectLink}>
+            <MenuItem>View Holiday</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(perm, "PublicHolidays", "edit", auth?.role) && (
+          <MenuItem onClick={() => handleOpenFile(id)}>Edit Holiday</MenuItem>
+        )}
+
         {/* <Link to={`/HrManagement/postInterview?candidateId=${id}`}>
           <MenuItem>Delete Holiday</MenuItem>
         </Link> */}

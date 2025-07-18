@@ -159,12 +159,12 @@ const More = ({ params }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        {/* {checkPermission(perm, "Users", "viewUserDetails", auth?.role) && ( */}
-        <Link to={`/HrManagement/payroll/department/${params.row._id}`}>
-          <MenuItem>View Details</MenuItem>
-        </Link>
-        {/* )} */}
-        {checkPermission(perm, "department", "viewEmployees", auth?.role) && (
+        {checkPermission(perm, "Department", "viewDetails", auth?.role) && (
+          <Link to={`/HrManagement/payroll/department/${params.row._id}`}>
+            <MenuItem>View Details</MenuItem>
+          </Link>
+        )}
+        {checkPermission(perm, "Department", "viewEmp", auth?.role) && (
           <Link
             to={`/HrManagement/payroll/department/employeesByDepartment?id=${params.row._id}`}
           >
@@ -172,14 +172,14 @@ const More = ({ params }) => {
           </Link>
         )}
 
-        {checkPermission(perm, "department", "viewDetails", auth?.role) && (
+        {checkPermission(perm, "Department", "edit", auth?.role) && (
           <Link
             to={`/HrManagement/payroll/department/addDepartment?id=${params.row._id}`}
           >
             <MenuItem>Edit</MenuItem>
           </Link>
         )}
-        {checkPermission(perm, "department", "delete", auth?.role) && (
+        {checkPermission(perm, "Department", "delete", auth?.role) && (
           <MenuItem onClick={() => setOpenDelete(true)}>Delete</MenuItem>
         )}
       </Menu>

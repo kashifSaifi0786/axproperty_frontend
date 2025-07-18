@@ -7,13 +7,14 @@ import ConfirmDialog from "../../components/ConfirmDialog";
 import { API_AXIOS } from "../../http/interceptor";
 import Apis from "../../utils/apis";
 import {
+  checkPermission,
   formatDate,
   formatTime,
   updateSearchParams,
 } from "../../utils/commonMethods";
-import ServerTable from "../ServerTable";
 import { toast } from "react-toastify";
 import HrBasicTable from "./HrBasicTable";
+import { useUserPermission } from "../../hooks/user";
 
 const AllAllowance = ({ title }) => {
   const { auth } = useSelector((state) => state.auth);
@@ -202,6 +203,8 @@ export default AllAllowance;
 
 const More = ({ params, handleOpenFile, handleSingleDelete }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -223,26 +226,30 @@ const More = ({ params, handleOpenFile, handleSingleDelete }) => {
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/HrManagement/addGroup/viewAllowance/${params.row._id}`}>
-          <MenuItem>View Allowances</MenuItem>
-        </Link>
-        {/* <Link to={`/HrManagement/viewEmployees/${params.row._id}`}>
-          <MenuItem>Update Group</MenuItem>
-        </Link> */}
-        <Link
-          to={`/HrManagement/addGroup/${params.row._id}`}
-          state={{ shift: params.row }}
-        >
-          <MenuItem>Update Group</MenuItem>
-        </Link>
-        <MenuItem
-          onClick={() => {
-            handleSingleDelete(id);
-            handleClose();
-          }}
-        >
-          Delete
-        </MenuItem>
+        {checkPermission(perm, "Allowence", "viewGroupDetails", auth?.role) && (
+          <Link to={`/HrManagement/addGroup/viewAllowance/${params.row._id}`}>
+            <MenuItem>View Allowances</MenuItem>
+          </Link>
+        )}
+
+        {checkPermission(perm, "Allowence", "editGroup", auth?.role) && (
+          <Link
+            to={`/HrManagement/addGroup/${params.row._id}`}
+            state={{ shift: params.row }}
+          >
+            <MenuItem>Update Group</MenuItem>
+          </Link>
+        )}
+        {checkPermission(perm, "Allowence", "deleteGroup", auth?.role) && (
+          <MenuItem
+            onClick={() => {
+              handleSingleDelete(id);
+              handleClose();
+            }}
+          >
+            Delete
+          </MenuItem>
+        )}
       </Menu>
     </>
   );

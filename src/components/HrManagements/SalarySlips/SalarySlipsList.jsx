@@ -21,6 +21,7 @@ import ConfirmDialog from "../../ConfirmDialog";
 import { API_AXIOS } from "../../../http/interceptor";
 import Apis from "../../../utils/apis";
 import {
+  checkPermission,
   formatDate,
   formatTime,
   updateSearchParams,
@@ -32,6 +33,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import UpdateSalaryStatus from "./UpdateSalaryStatus";
+import { useUserPermission } from "../../../hooks/user";
 
 const SalarySlipsList = ({ search, setSearch }) => {
   const { auth } = useSelector((state) => state.auth);
@@ -309,7 +311,6 @@ const SalarySlipsList = ({ search, setSearch }) => {
       />
 
       <BasicDialog
-        b
         open={openUpdateModel}
         handleClose={handleCloseShowUpdateScreen}
         // title={"Reschedule Time"}
@@ -337,6 +338,8 @@ const More = ({
   downloadingId,
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -358,39 +361,48 @@ const More = ({
           "aria-labelledby": "basic-button",
         }}
       >
-        <Link to={`/HrManagement/salary-slips/details/${params.row._id}`}>
-          <MenuItem>View Slip</MenuItem>
-        </Link>
-        <MenuItem
-          onClick={() => handleExportSalarySlip(id)}
-          disabled={downloadingId === id}
-        >
-          {downloadingId === id ? (
-            <>
-              <CircularProgress size={16} sx={{ mr: 1 }} /> Exporting...
-            </>
-          ) : (
-            "Export Slip"
-          )}
-        </MenuItem>
+        {checkPermission(perm, "Salary", "viewDetails", auth?.role) && (
+          <Link to={`/HrManagement/salary-slips/details/${params.row._id}`}>
+            <MenuItem>View Slip</MenuItem>
+          </Link>
+        )}
 
-        <MenuItem onClick={() => handleShowUpdateScreen(id)}>
-          Update Status
-        </MenuItem>
-        {params.row.status !== "Paid" && (
+        {checkPermission(perm, "Salary", "download", auth?.role) && (
           <MenuItem
-            onClick={() => handleRecalculateSalary(id)}
-            disabled={recalculatingId === id}
+            onClick={() => handleExportSalarySlip(id)}
+            disabled={downloadingId === id}
           >
-            {recalculatingId === id ? (
+            {downloadingId === id ? (
               <>
-                <CircularProgress size={16} sx={{ mr: 1 }} /> Recalculating...
+                <CircularProgress size={16} sx={{ mr: 1 }} /> Exporting...
               </>
             ) : (
-              "Salary Recalculate"
+              "Export Slip"
             )}
           </MenuItem>
         )}
+
+        {checkPermission(perm, "Salary", "updateStatus", auth?.role) && (
+          <MenuItem onClick={() => handleShowUpdateScreen(id)}>
+            Update Status
+          </MenuItem>
+        )}
+
+        {params.row.status !== "Paid" &&
+          checkPermission(perm, "Salary", "recalculate", auth?.role) && (
+            <MenuItem
+              onClick={() => handleRecalculateSalary(id)}
+              disabled={recalculatingId === id}
+            >
+              {recalculatingId === id ? (
+                <>
+                  <CircularProgress size={16} sx={{ mr: 1 }} /> Recalculating...
+                </>
+              ) : (
+                "Salary Recalculate"
+              )}
+            </MenuItem>
+          )}
       </Menu>
     </>
   );

@@ -5,9 +5,15 @@ import UserLable from "../../../components/HrManagements/Dashboard/UserLabel";
 import { CustomBox } from "../../../components/HrManagements/CustomBox";
 import { CustomBottom } from "../../../components/HrManagements/CustomBottom";
 import AllOffDays from "../../../components/HrManagements/AllOffDays";
+import { checkPermission } from "../../../utils/commonMethods";
+import { useSelector } from "react-redux";
+import { useUserPermission } from "../../../hooks/user";
 
 const OffDays = () => {
   const navigate = useNavigate();
+  const { auth } = useSelector((state) => state.auth);
+  const perm = useUserPermission(auth?._id);
+
   const handleScheduleInterview = () => {
     navigate("/HrManagement/addOffDays");
   };
@@ -50,12 +56,14 @@ const OffDays = () => {
             Off Days
           </Typography>
 
-          <CustomBottom
-            //   style={{ width: "18%" }}
-            onClick={handleScheduleInterview}
-          >
-            Set Off Days
-          </CustomBottom>
+          {checkPermission(perm, "OffDays", "set", auth?.role) && (
+            <CustomBottom
+              //   style={{ width: "18%" }}
+              onClick={handleScheduleInterview}
+            >
+              Set Off Days
+            </CustomBottom>
+          )}
         </Box>
       </CustomBox>
       <AllOffDays title={"Off Days"} />
