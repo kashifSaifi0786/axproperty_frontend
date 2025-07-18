@@ -40,14 +40,14 @@ const ViewAllowance = ({ title }) => {
   const [searchValue, setSearchValue] = useState("");
   const [rowSelectionModel, setRowSelectionModel] = useState([]);
   const [rowCountState, setRowCountState] = useState(0);
-  const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const { id: groupId } = useParams();
 
   let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
     limit: paginationModel.pageSize,
-    search,
+    search: searchValue,
+    groupId,
   };
   const handleScheduleInterview = () => {
     navigate("/HrManagement/addAllowance");
@@ -62,7 +62,7 @@ const ViewAllowance = ({ title }) => {
     setLoading(true);
     try {
       const { data } = await API_AXIOS.get(Apis.getViewAllowanceList, {
-        params: { groupId },
+        params,
       });
       setRows(data?.data || []);
       setRowCountState(data?.data?.length || 0);
@@ -85,11 +85,11 @@ const ViewAllowance = ({ title }) => {
     return () => {
       clearTimeout(myTimeout);
     };
-  }, [search]);
+  }, [searchValue]);
 
   useEffect(() => {
     const debounceTime = setTimeout(() => {
-      setSearch(searchValue);
+      setSearchValue(searchValue);
     }, 500);
 
     return () => {
@@ -151,10 +151,17 @@ const ViewAllowance = ({ title }) => {
     {
       field: "user",
       headerName: "User Name",
-      valueGetter: (params) => params.row.user?.name || " ",
+      valueGetter: (params) => (params.row.user?.name || " " + params.row.user?.lastName || " "),
       minWidth: 150,
       flex: 1,
     },
+    // {
+    //   field: "user.department.name",
+    //   headerName: "Department",
+    //   valueGetter: (params) => params.row.user?.department?.name || " ",
+    //   minWidth: 150,
+    //   flex: 1,
+    // },
     {
       field: "amount",
       headerName: "Amount",
