@@ -158,7 +158,7 @@ const AddDepartment = () => {
               name="departmentHead"
               handleChange={handleChange}
               handleBlur={handleBlur}
-              label="Referred By"
+              label="Department Head"
               items={filterUsers}
             />
             {/* {errors.referredBy && touched.referredBy ? (
