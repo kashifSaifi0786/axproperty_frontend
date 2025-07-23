@@ -53,8 +53,8 @@ const SalarySlips = () => {
   };
 
   const handleClearAdvanceSearch = (params) => {
-    dispatch(clearQuery());
     setIsAdvanceSearchApplied(false);
+    // dispatch(clearQuery());
   };
 
   const handleAdvanceSearchClose = () => {
@@ -182,7 +182,7 @@ const SalarySlips = () => {
           }
           isAdvanceSearchApplied={isAdvanceSearchApplied}
           handleApplyAdvanceSearch={() => setIsAdvanceSearchApplied(true)}
-          handleClearAdvanceSearch={handleClearAdvanceSearch}
+          handleClearAdvanceSearch={() => setIsAdvanceSearchApplied(false)}
         />
       </BasicDialog>
       <SalarySlipsList
