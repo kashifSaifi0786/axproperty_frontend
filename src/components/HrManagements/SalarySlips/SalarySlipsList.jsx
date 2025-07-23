@@ -11,7 +11,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Delete, FileDownload, MoreVert } from "@mui/icons-material";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   HrmsStatusInterviewObj,
   interviewStatusColor,
@@ -32,6 +32,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import UpdateSalaryStatus from "./UpdateSalaryStatus";
+import { clearQuery } from "../../../store/reducers/query";
 
 const SalarySlipsList = ({
   search,
@@ -41,6 +42,7 @@ const SalarySlipsList = ({
   handleClearAdvanceSearch,
 }) => {
   const { auth } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [salaryStatus, setSalaryStatus] = useState("All"); // Paid | Unpaid | Pending | All
@@ -315,18 +317,31 @@ const SalarySlipsList = ({
           showSearchBar={false}
           enableRowSelection={false}
           customButtons={
-            <Box sx={{ display: "flex", gap: 2 }}>
-              <StatusDropDown
-                value={salaryStatus}
-                onChange={(val) => setSalaryStatus(val)}
-                emptyRow={() => setRows([])}
-              />
-              <MonthYearDropdown
-                value={selectedMonth}
-                onChange={(val) => setSelectedMonth(val)}
-                emptyRow={() => setRows([])}
-              />
-            </Box>
+            isAdvanceSearchApplied ? (
+              <Button
+                variant="outlined"
+                color="secondary"
+                onClick={() => {
+                  dispatch(clearQuery());
+                  handleClearAdvanceSearch();
+                }}
+              >
+                Clear All Filter
+              </Button>
+            ) : (
+              <Box sx={{ display: "flex", gap: 2 }}>
+                <StatusDropDown
+                  value={salaryStatus}
+                  onChange={(val) => setSalaryStatus(val)}
+                  emptyRow={() => setRows([])}
+                />
+                <MonthYearDropdown
+                  value={selectedMonth}
+                  onChange={(val) => setSelectedMonth(val)}
+                  emptyRow={() => setRows([])}
+                />
+              </Box>
+            )
           }
         />
       </Box>
