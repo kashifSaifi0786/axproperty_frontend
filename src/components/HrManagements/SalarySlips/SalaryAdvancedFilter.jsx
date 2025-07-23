@@ -301,8 +301,6 @@ const SalaryAdvancedFilter = ({
               />
             </Grid>
 
-            {/* {console.log("207", values.individual)} */}
-
             <>
               {isAdminSrmanager.includes(auth?.role) && (
                 <Grid item xs={12} sm={6} md={4}>
