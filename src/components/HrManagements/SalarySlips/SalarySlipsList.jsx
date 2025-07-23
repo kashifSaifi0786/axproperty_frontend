@@ -57,6 +57,7 @@ const SalarySlipsList = ({
   const [openUpdateModel, setOpenUpdateModel] = useState(false);
   const [recalculatingId, setRecalculatingId] = useState(null);
   const [downloadingId, setDownloadingId] = useState(null);
+  const { query, type } = useSelector((state) => state.query);
 
   const [_id, setId] = useState(null);
 
@@ -90,14 +91,11 @@ const SalarySlipsList = ({
     const queryParams = {
       page: paginationModel.page + 1,
       limit: paginationModel.pageSize,
-      search, // this will now be the latest value
-      ...(isAdvanceSearchApplied
+      search,
+      ...(isAdvanceSearchApplied && type == "salary"
         ? {
-            ...advanceSearchParams,
-            // srManager: advanceSearchParams?.srManager.length
-            //   ? advanceSearchParams?.srManager
-            //   : undefined,
-            exclude: JSON.stringify(advanceSearchParams?.exclude || {}),
+            ...query,
+            exclude: JSON.stringify(query?.exclude || {}),
           }
         : {
             status: salaryStatus === "All" ? "" : salaryStatus,
@@ -107,6 +105,7 @@ const SalarySlipsList = ({
             }),
           }),
     };
+
     try {
       const { data } = await API_AXIOS.get(`${Apis.getSalarySlips}`, {
         params: queryParams,
@@ -122,14 +121,20 @@ const SalarySlipsList = ({
   };
 
   useEffect(() => {
-    getSalaryData();
+    const shouldCall =
+      !isAdvanceSearchApplied || (isAdvanceSearchApplied && type === "salary");
+
+    if (shouldCall) {
+      getSalaryData();
+    }
   }, [
     paginationModel?.page,
     salaryStatus,
     selectedMonth,
     search,
-    advanceSearchParams,
+    query,
     isAdvanceSearchApplied,
+    type,
   ]);
 
   const handleOpenFile = (id) => {
