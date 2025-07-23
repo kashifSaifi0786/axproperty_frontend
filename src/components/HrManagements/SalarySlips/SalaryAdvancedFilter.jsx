@@ -43,7 +43,7 @@ const SalaryAdvancedFilter = ({
   const { teams } = useSelector((state) => state.teams);
 
   const getData = useCallback(() => {
-    if (teams.length === 0) {
+    if (teams?.length === 0) {
       dispatch(getTeams());
     }
   }, [dispatch]);
@@ -285,7 +285,7 @@ const SalaryAdvancedFilter = ({
               </Typography>
               <BasicSelect
                 value={
-                  values.departmentId.length > 0 ? values.departmentId : ""
+                  values.departmentId?.length > 0 ? values.departmentId : ""
                 }
                 name={"departmentId"}
                 size="small"
@@ -549,7 +549,7 @@ const SalaryAdvancedFilter = ({
                     </Typography>
                   </Stack>
                   <BasicSelect
-                    value={values.teamId.length > 0 ? values.teamId : ""}
+                    value={values.teamId?.length > 0 ? values.teamId : ""}
                     name={"teamId"}
                     size="small"
                     handleChange={handleChange}
