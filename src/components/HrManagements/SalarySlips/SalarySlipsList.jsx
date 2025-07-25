@@ -33,7 +33,13 @@ import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import UpdateSalaryStatus from "./UpdateSalaryStatus";
 
-const SalarySlipsList = ({ search, setSearch }) => {
+const SalarySlipsList = ({
+  search,
+  setSearch,
+  advanceSearchParams,
+  isAdvanceSearchApplied,
+  handleClearAdvanceSearch,
+}) => {
   const { auth } = useSelector((state) => state.auth);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -76,6 +82,8 @@ const SalarySlipsList = ({ search, setSearch }) => {
     11: "Dec",
   };
 
+  console.log({ advanceSearchParams, isAdvanceSearchApplied });
+
   const getSalaryData = async () => {
     setLoading(true);
 
@@ -83,16 +91,28 @@ const SalarySlipsList = ({ search, setSearch }) => {
       page: paginationModel.page + 1,
       limit: paginationModel.pageSize,
       search, // this will now be the latest value
-      status: salaryStatus === "All" ? "" : salaryStatus,
-      ...(selectedMonth && {
-        month: selectedMonth.month,
-        year: selectedMonth.year,
-      }),
+      ...(isAdvanceSearchApplied
+        ? {
+            ...advanceSearchParams,
+            // srManager: advanceSearchParams?.srManager.length
+            //   ? advanceSearchParams?.srManager
+            //   : undefined,
+            exclude: JSON.stringify(advanceSearchParams?.exclude || {}),
+          }
+        : {
+            status: salaryStatus === "All" ? "" : salaryStatus,
+            ...(selectedMonth && {
+              month: selectedMonth.month,
+              year: selectedMonth.year,
+            }),
+          }),
     };
     try {
       const { data } = await API_AXIOS.get(`${Apis.getSalarySlips}`, {
         params: queryParams,
       });
+      console.log({ salary_data: data });
+
       setRows(data?.data?.data);
       setRowCountState((prev) => data?.data?.pagination?.totalItem ?? prev);
     } catch (error) {
@@ -103,7 +123,14 @@ const SalarySlipsList = ({ search, setSearch }) => {
 
   useEffect(() => {
     getSalaryData();
-  }, [paginationModel?.page, salaryStatus, selectedMonth, search]);
+  }, [
+    paginationModel?.page,
+    salaryStatus,
+    selectedMonth,
+    search,
+    advanceSearchParams,
+    isAdvanceSearchApplied,
+  ]);
 
   const handleOpenFile = (id) => {
     setId(id);
