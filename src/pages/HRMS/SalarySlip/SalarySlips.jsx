@@ -112,7 +112,7 @@ const SalarySlips = () => {
           <Typography
             sx={{ color: "#463812", fontSize: "18px", fontWeight: "700" }}
           >
-            Salary Slips
+            Salaries
           </Typography>
           <Box
             sx={{

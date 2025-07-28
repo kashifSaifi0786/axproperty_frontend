@@ -47,12 +47,12 @@ const ProfitAndLoss = () => {
   const [state, setState] = useState({
     series: [
       {
-        name: "Net Profit",
-        data: [44, 55, 57, 56, 61, 58, 63, 60, 66],
+        name: "Profit",
+        data: [0],
       },
       {
-        name: "Revenue",
-        data: [76, 85, 101, 98, 87, 105, 91, 114, 94],
+        name: "Loss",
+        data: [0],
       },
     ],
     options: {
