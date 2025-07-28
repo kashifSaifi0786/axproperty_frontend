@@ -26,6 +26,7 @@ import {
 } from "../../../store/services/hrmsSettings";
 import DetailsSubTitle from "../../../components/HrManagements/DetailsSubTitle";
 import { useUserPermission } from "../../../hooks/user";
+import dayjs from "dayjs";
 
 //columns
 export const attColumns = [
@@ -208,20 +209,30 @@ export const unApprovedAttColumns = [
 const Attendance = () => {
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
-    pageSize: 10,
+    pageSize: 20,
   });
   const [paginationModelUnAppAtt, setPaginationModelUnAppAtt] = useState({
     page: 0,
-    pageSize: 10,
+    pageSize: 20,
   });
+
+  const today = dayjs();
+  const isFirstDay = today.date() === 1;
+
+  const startDate = isFirstDay
+    ? today.subtract(1, "month").startOf("month")
+    : today.startOf("month");
+
+  const endDate = today;
+
   const [search, setSearch] = useState("");
   const [searchUnAppAtt, setSearchUnAppAtt] = useState("");
   const [attSearch, setAttSearch] = useState("");
   const [attSearchUnAppAtt, setAttSearchUnAppAtt] = useState("");
-  const [attStartDate, setAttStartDate] = useState("");
-  const [attStartDateUnAppAtt, setAttStartDateUnAppAtt] = useState("");
-  const [attEndDate, setAttEndDate] = useState("");
-  const [attEndDateUnAppAtt, setAttEndDateUnAppAtt] = useState("");
+  const [attStartDate, setAttStartDate] = useState(startDate);
+  const [attStartDateUnAppAtt, setAttStartDateUnAppAtt] = useState(startDate);
+  const [attEndDate, setAttEndDate] = useState(endDate);
+  const [attEndDateUnAppAtt, setAttEndDateUnAppAtt] = useState(endDate);
   // const { teams } = useSelector((state) => state.teams);
   const { data: settingsRes, isLoading: getSettingsLoading } =
     useGetHrmsAdminSettingsQuery();
@@ -357,6 +368,8 @@ const Attendance = () => {
         handleSearchChange={(v) =>
           handleSearchChange(v, setSearchUnAppAtt, setPaginationModelUnAppAtt)
         }
+        startDate={attStartDateUnAppAtt}
+        endDate={attEndDateUnAppAtt}
         setStartDate={(v) =>
           handleSearchChange(
             v,
@@ -387,6 +400,8 @@ const Attendance = () => {
         handleSearchChange={(v) =>
           handleSearchChange(v, setSearch, setPaginationModel)
         }
+        startDate={attStartDate}
+        endDate={attEndDate}
         setStartDate={(v) =>
           handleSearchChange(v, setAttStartDate, setPaginationModel)
         }
