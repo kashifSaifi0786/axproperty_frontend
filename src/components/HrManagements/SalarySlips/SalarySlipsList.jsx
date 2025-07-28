@@ -11,11 +11,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Delete, FileDownload, MoreVert } from "@mui/icons-material";
-import { useSelector } from "react-redux";
-import {
-  HrmsStatusInterviewObj,
-  interviewStatusColor,
-} from "../../../utils/menuItems";
+import { useDispatch, useSelector } from "react-redux";
 import BasicDialog from "../../BasicDialog";
 import ConfirmDialog from "../../ConfirmDialog";
 import { API_AXIOS } from "../../../http/interceptor";
@@ -32,6 +28,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import UpdateSalaryStatus from "./UpdateSalaryStatus";
+import { clearQuery } from "../../../store/reducers/query";
 
 const SalarySlipsList = ({
   search,
@@ -39,12 +36,15 @@ const SalarySlipsList = ({
   advanceSearchParams,
   isAdvanceSearchApplied,
   handleClearAdvanceSearch,
+  setSalaryStatus,
+  setSelectedMonth,
+  salaryStatus,
+  selectedMonth,
 }) => {
   const { auth } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [salaryStatus, setSalaryStatus] = useState("All"); // Paid | Unpaid | Pending | All
-  const [selectedMonth, setSelectedMonth] = useState("");
   const [openDelete, setOpenDelete] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
   const [paginationModel, setPaginationModel] = useState({
@@ -57,6 +57,7 @@ const SalarySlipsList = ({
   const [openUpdateModel, setOpenUpdateModel] = useState(false);
   const [recalculatingId, setRecalculatingId] = useState(null);
   const [downloadingId, setDownloadingId] = useState(null);
+  const { query, type } = useSelector((state) => state.query);
 
   const [_id, setId] = useState(null);
 
@@ -82,22 +83,17 @@ const SalarySlipsList = ({
     11: "Dec",
   };
 
-  console.log({ advanceSearchParams, isAdvanceSearchApplied });
-
   const getSalaryData = async () => {
     setLoading(true);
 
     const queryParams = {
       page: paginationModel.page + 1,
       limit: paginationModel.pageSize,
-      search, // this will now be the latest value
-      ...(isAdvanceSearchApplied
+      search,
+      ...(isAdvanceSearchApplied && type == "salary"
         ? {
-            ...advanceSearchParams,
-            // srManager: advanceSearchParams?.srManager.length
-            //   ? advanceSearchParams?.srManager
-            //   : undefined,
-            exclude: JSON.stringify(advanceSearchParams?.exclude || {}),
+            ...query,
+            exclude: JSON.stringify(query?.exclude || {}),
           }
         : {
             status: salaryStatus === "All" ? "" : salaryStatus,
@@ -107,11 +103,11 @@ const SalarySlipsList = ({
             }),
           }),
     };
+
     try {
       const { data } = await API_AXIOS.get(`${Apis.getSalarySlips}`, {
         params: queryParams,
       });
-      console.log({ salary_data: data });
 
       setRows(data?.data?.data);
       setRowCountState((prev) => data?.data?.pagination?.totalItem ?? prev);
@@ -122,14 +118,20 @@ const SalarySlipsList = ({
   };
 
   useEffect(() => {
-    getSalaryData();
+    const shouldCall =
+      !isAdvanceSearchApplied || (isAdvanceSearchApplied && type === "salary");
+
+    if (shouldCall) {
+      getSalaryData();
+    }
   }, [
     paginationModel?.page,
     salaryStatus,
     selectedMonth,
     search,
-    advanceSearchParams,
+    query,
     isAdvanceSearchApplied,
+    type,
   ]);
 
   const handleOpenFile = (id) => {
@@ -279,7 +281,7 @@ const SalarySlipsList = ({
   // Merge columns conditionally
   const columns = [
     ...baseColumns,
-    ...(salaryStatus === "All" ? [statusColumn] : []),
+    ...(salaryStatus === "All" || isAdvanceSearchApplied ? [statusColumn] : []),
     actionColumn,
   ];
 
@@ -310,18 +312,33 @@ const SalarySlipsList = ({
           showSearchBar={false}
           enableRowSelection={false}
           customButtons={
-            <Box sx={{ display: "flex", gap: 2 }}>
-              <StatusDropDown
-                value={salaryStatus}
-                onChange={(val) => setSalaryStatus(val)}
-                emptyRow={() => setRows([])}
-              />
-              <MonthYearDropdown
-                value={selectedMonth}
-                onChange={(val) => setSelectedMonth(val)}
-                emptyRow={() => setRows([])}
-              />
-            </Box>
+            isAdvanceSearchApplied ? (
+              <Button
+                variant="outlined"
+                color="secondary"
+                onClick={() => {
+                  dispatch(clearQuery());
+                  handleClearAdvanceSearch();
+                  setSalaryStatus("All");
+                  setSelectedMonth("");
+                }}
+              >
+                Clear All Filter
+              </Button>
+            ) : (
+              <Box sx={{ display: "flex", gap: 2 }}>
+                <StatusDropDown
+                  value={salaryStatus}
+                  onChange={setSalaryStatus}
+                  emptyRow={() => setRows([])}
+                />
+                <MonthYearDropdown
+                  value={selectedMonth}
+                  onChange={setSelectedMonth}
+                  emptyRow={() => setRows([])}
+                />
+              </Box>
+            )
           }
         />
       </Box>

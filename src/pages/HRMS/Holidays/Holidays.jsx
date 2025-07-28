@@ -34,7 +34,7 @@ const Holidays = () => {
   };
   return (
     <Box sx={{ width: "100%", overflowX: "hidden" }}>
-      <BackBox onClick={handleBack} />
+      {/* <BackBox onClick={handleBack} /> */}
       <CustomBox style={{ border: "0.5px solid #cfcecb", marginTop: "2rem" }}>
         <Box
           sx={{
