@@ -10,11 +10,20 @@ import {
   statusColor,
   userTypes,
 } from "../../../utils/menuItems";
+import dayjs from "dayjs";
 
 const IssueList = () => {
+    const today = dayjs();
+    const isFirstDay = today.date() === 1;
+  
+    const startDate = isFirstDay
+      ? today.subtract(1, "month").startOf("month")
+      : today.startOf("month");
+  
+    const endDate = today;
   const [issueSearch, setIssueSearch] = useState("");
-  const [issueStartDate, setIssueStartDate] = useState("");
-  const [issueEndDate, setIssueEndDate] = useState("");
+  const [issueStartDate, setIssueStartDate] = useState(startDate);
+  const [issueEndDate, setIssueEndDate] = useState(endDate);
   const [search, setSearch] = useState("");
   const [issuePaginationModel, setIssuePaginationModel] = useState({
     page: 0,
@@ -135,6 +144,8 @@ const IssueList = () => {
       handleSearchChange={(v) =>
         handleSearchChange(v, setIssueSearch, setIssuePaginationModel)
       }
+      startDate={startDate}
+      endDate={endDate}
       setStartDate={(v) =>
         handleSearchChange(v, setIssueStartDate, setIssuePaginationModel)
       }

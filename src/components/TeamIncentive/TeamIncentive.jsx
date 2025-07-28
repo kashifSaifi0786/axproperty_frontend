@@ -5,7 +5,7 @@ import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import CloseAdvance from "../CloseAdvance";
 import LeadDrop from "../Lead/LeadDrop";
 
-const TeamIncentiveHeader = () => {
+const TeamIncentiveHeader = ({openInfo = () => {}}) => {
   const location = useLocation();
 
   return (
@@ -26,6 +26,29 @@ const TeamIncentiveHeader = () => {
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             {/* <LeadDrop value={leadType} setValue={setLeadType} /> */}
             <CloseAdvance />
+            <Button
+              variant="contained"
+              color="info"
+              sx={{
+                bgcolor: "#e6e6e6ff",
+                fontWeight: "bold",
+                py: "8px",
+                px: "45px",
+                color: "#000000",
+                "&:hover": {
+                  bgcolor: "#BFBFBF",
+                },
+                "@media(max-width: 600px)": {
+                  py: "2px",
+                  px: "20px",
+                },
+                marginRight: "10px",
+                boxShadow: "none",
+              }}
+              onClick={() => openInfo()}
+            >
+              Info
+            </Button>
             <Link to={`/incentive`}>
               <Button variant="contained" color="custom">
                 Incentive

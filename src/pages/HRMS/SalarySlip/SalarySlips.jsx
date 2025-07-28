@@ -44,6 +44,12 @@ const SalarySlips = () => {
     setAdvanceSearchParams(params);
   };
 
+
+  const handleClearAdvanceSearch = (params) => {
+    setIsAdvanceSearchApplied(false);
+    // dispatch(clearQuery());
+  };
+
   const handleAdvanceSearchClose = () => {
     setOpenAdvanceSearch(false);
   };
