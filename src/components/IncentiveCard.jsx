@@ -2,7 +2,7 @@ import React from "react";
 import { Box, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
-const IncentiveCard = ({ data, title, id, revenue, project, lead, pay }) => {
+const IncentiveCard = ({ data, title, id, revenue, project, lead, pay, TIincentive }) => {
   console.log("incentive", data);
   const navigate = useNavigate();
 
@@ -85,23 +85,47 @@ const IncentiveCard = ({ data, title, id, revenue, project, lead, pay }) => {
             </span>
           </Typography>
 
-          <Typography
-            variant="body1"
-            sx={{
-              fontWeight: 500,
-              fontSize: "16px",
-              display: "flex",
-              gap: pay ? 18 : 24,
-              width: "100%",
-            }}
-          >
-            <span>Revenue</span>
-            <span>
-              <span style={{ marginLeft: "42px" }}>:</span>{" "}
-              {/* Colon with margin */}
-              <span style={{ marginLeft: "10px" }}>{revenue || "N/A"}</span>
-            </span>
-          </Typography>
+          {!isNaN(revenue) && (
+            <Typography
+              variant="body1"
+              sx={{
+                fontWeight: 500,
+                fontSize: "16px",
+                display: "flex",
+                gap: pay ? 18 : 24,
+                width: "100%",
+              }}
+            >
+              <span>Revenue</span>
+              <span>
+                <span style={{ marginLeft: "42px" }}>:</span>{" "}
+                {/* Colon with margin */}
+                <span style={{ marginLeft: "10px" }}>{revenue || "N/A"}</span>
+              </span>
+            </Typography>
+          )}
+
+          {!isNaN(TIincentive) && (
+            <Typography
+              variant="body1"
+              sx={{
+                fontWeight: 500,
+                fontSize: "16px",
+                display: "flex",
+                gap: pay ? 18 : 24,
+                width: "100%",
+              }}
+            >
+              <span>TI Earned</span>
+              <span>
+                <span style={{ marginLeft: "42px" }}>:</span>{" "}
+                {/* Colon with margin */}
+                <span style={{ marginLeft: "10px" }}>
+                  {TIincentive || "N/A"}
+                </span>
+              </span>
+            </Typography>
+          )}
         </>
       )}
 

@@ -1,4 +1,4 @@
-import { Box, Menu, MenuItem } from "@mui/material";
+import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, List, ListItem, Menu, MenuItem } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { MoreVert } from "@mui/icons-material";
@@ -22,6 +22,7 @@ const TeamInvoiceList = () => {
     page: searchParams.get("page") || 0,
     pageSize: 10,
   });
+  const [openInfo, setOpenInfo] = React.useState(false);
 
   let params = {
     page: parseInt(searchParams.get("page")) + 1 || 1,
@@ -141,6 +142,7 @@ const TeamInvoiceList = () => {
       <TeamIncentiveHeader
         expenseType={expenseType}
         setExpenseType={setExpenseType}
+        openInfo={() => setOpenInfo(true)}
       />
       <Box
         sx={{
@@ -186,6 +188,39 @@ const TeamInvoiceList = () => {
           }
         }}
       />
+
+
+        <Dialog
+              open={openInfo}
+              onClose={() => setOpenInfo(false)}
+              aria-labelledby="alert-dialog-title"
+              aria-describedby="alert-dialog-description"
+            >
+              <DialogTitle id="alert-dialog-title">
+                {"Important Information"}
+              </DialogTitle>
+              <DialogContent>
+                <DialogContentText id="alert-dialog-description">
+                  <List>
+                    <ListItem>
+                      1. Team incentive will be calculated only after payment is
+                      received for bookings, as it is highly dependent on individual
+                      incentives and revenue.
+                    </ListItem>
+                    <ListItem>
+                      2. Team incentives are applicable only if the team consists of
+                      more than five members.
+                    </ListItem>
+                    <ListItem>
+                      3. Agents are not eligible for team incentives.
+                    </ListItem>
+                  </List>
+                </DialogContentText>
+              </DialogContent>
+              <DialogActions>
+                <Button onClick={() => setOpenInfo(false)}>Close</Button>
+              </DialogActions>
+            </Dialog>
     </Box>
   );
 };

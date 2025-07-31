@@ -22,7 +22,7 @@ import { useGetDepartmentDataQuery } from "../../../store/services/department";
 import CustomRadio from "../../CustomRadio";
 import MultiSelect from "../../MultiSelect";
 import { Navigate } from "react-router-dom";
-import { setQuery } from "../../../store/reducers/query";
+import { clearQuery, setQuery } from "../../../store/reducers/query";
 import { useHierarchyUsersDataQuery } from "../../../store/services/user";
 import { getTeams } from "../../../store/reducers/team";
 
@@ -51,6 +51,13 @@ const SalaryAdvancedFilter = ({
   useEffect(() => {
     getData();
   }, [getData]);
+
+  const handleClearFilters = () => {
+    dispatch(clearQuery());
+    handleClearAdvanceSearch();
+    setValues(defaultValues);
+    handleClose();
+  };
 
   const defaultValues = {
     status: "",
@@ -133,6 +140,7 @@ const SalaryAdvancedFilter = ({
   return (
     <Formik
       initialValues={values}
+      enableReinitialize
       onSubmit={async (values) => {
         setLoading(true);
         try {
@@ -145,7 +153,6 @@ const SalaryAdvancedFilter = ({
               ? dayjs(values?.endDate).toISOString()
               : "",
           };
-          console.log({ finalValues });
           dispatch(setQuery({ values: finalValues, type: "salary" }));
           handleAdvanceSearchParams(values);
           handleApplyAdvanceSearch();
@@ -285,7 +292,7 @@ const SalaryAdvancedFilter = ({
               </Typography>
               <BasicSelect
                 value={
-                  values.departmentId?.length > 0 ? values.departmentId : ""
+                  values?.departmentId?.length > 0 ? values?.departmentId : ""
                 }
                 name={"departmentId"}
                 size="small"
@@ -293,8 +300,6 @@ const SalaryAdvancedFilter = ({
                 items={departmentList}
               />
             </Grid>
-
-            {/* {console.log("207", values.individual)} */}
 
             <>
               {isAdminSrmanager.includes(auth?.role) && (
@@ -549,7 +554,7 @@ const SalaryAdvancedFilter = ({
                     </Typography>
                   </Stack>
                   <BasicSelect
-                    value={values.teamId?.length > 0 ? values.teamId : ""}
+                    value={values?.teamId?.length > 0 ? values.teamId : ""}
                     name={"teamId"}
                     size="small"
                     handleChange={handleChange}
@@ -584,7 +589,7 @@ const SalaryAdvancedFilter = ({
                 <Button
                   variant="outlined"
                   color="secondary"
-                  onClick={handleClearAdvanceSearch}
+                  onClick={handleClearFilters}
                 >
                   Clear Filters
                 </Button>
